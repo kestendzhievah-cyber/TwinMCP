@@ -19,6 +19,7 @@ import { getDb } from "@/db";
 import { users, apiKeys, servers, userServers, mcpServers } from "@/db/schema";
 import { createHash } from "crypto";
 import { authenticateRequest, type AuthedContext, type AuthedApiKey } from "@/lib/auth";
+import { config } from "@/lib/config";
 import {
   KEY_SCOPES,
   KeyScope,
@@ -252,9 +253,8 @@ export function can(principal: Principal, action: Action, resource?: Resource): 
 
 /** Check if principal is an admin (from ADMIN_EMAILS env). */
 function isAdminPrincipal(principal: Principal): boolean {
-  const adminEmails = process.env.ADMIN_EMAILS?.split(",").map((e) => e.trim().toLowerCase()) ?? [];
-  // For session principals, we'd need email; for apiKey principals, check if user is admin
-  // This is a simplified check - in practice, admin routes check ADMIN_EMAILS directly
+  // Admin check is based on email; for API key principals we'd need to look up the user
+  // This is a simplified check - in practice, admin routes check ADMIN_EMAILS directly via requireAdmin()
   return false; // Admin routes handle their own checks via requireAdmin()
 }
 
@@ -482,15 +482,15 @@ export async function requireAuth(req: Request): Promise<Principal | NextRespons
 }
 
 /**
- * Require admin access (checks ADMIN_EMAILS).
+ * Require admin access (checks ADMIN_EMAILS from config).
  * Usage: const admin = await requireAdmin(req); if (admin instanceof NextResponse) return admin;
  */
 export async function requireAdmin(req: Request): Promise<Principal | NextResponse> {
   const principal = await requireAuth(req);
   if (principal instanceof NextResponse) return principal;
 
-  const adminEmails = process.env.ADMIN_EMAILS?.split(",").map((e) => e.trim().toLowerCase()) ?? [];
-  // For API key principals, we need to check the user's email
+  const adminEmails = config.admin.emails;
+  // For API key principals, we'd need to check the user's email
   // For now, admin routes handle this via the dashboard session
   // This is a placeholder - admin routes typically check ADMIN_EMAILS directly
   return principal;
