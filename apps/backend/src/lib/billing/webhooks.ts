@@ -38,16 +38,17 @@ export interface WebhookEvent<TPayload = unknown> {
 }
 
 /** Handler function for a specific event type */
-export type EventHandler<TPayload = unknown> = (
-  event: WebhookEvent<TPayload>
-) => Promise<void>;
+export type EventHandler<TPayload = unknown> = (event: WebhookEvent<TPayload>) => Promise<void>;
 
 /** Provider-specific configuration */
 export interface ProviderConfig {
   /** Provider name for logging/errors */
   name: string;
   /** Verify the incoming request signature */
-  verifySignature: (req: NextRequest, rawBody: string) => Promise<{ event: unknown; providerEventId: string; providerEventType: string }>;
+  verifySignature: (
+    req: NextRequest,
+    rawBody: string
+  ) => Promise<{ event: unknown; providerEventId: string; providerEventType: string }>;
   /** Optional: list of event types this provider handles (for early filtering) */
   handledEventTypes?: string[];
   /** Event handlers for this provider */
@@ -129,7 +130,10 @@ export function createWebhookRouter(config: WebhookRouterConfig) {
       }
 
       // Early filter: skip event types we don't handle
-      if (provider.handledEventTypes?.length && !provider.handledEventTypes.includes(providerEventType)) {
+      if (
+        provider.handledEventTypes?.length &&
+        !provider.handledEventTypes.includes(providerEventType)
+      ) {
         return NextResponse.json({ received: true, ignored: true });
       }
 
@@ -157,9 +161,11 @@ export function createWebhookRouter(config: WebhookRouterConfig) {
           await handler(event);
         } catch (err) {
           // Release claim on failure so Stripe retries
-          await idempotency.release(providerEventId).catch((e) =>
-            console.error(`[webhook:${provider.name}] failed to release idempotency claim:`, e)
-          );
+          await idempotency
+            .release(providerEventId)
+            .catch((e) =>
+              console.error(`[webhook:${provider.name}] failed to release idempotency claim:`, e)
+            );
           console.error(`[webhook:${provider.name}] handler failed for ${providerEventType}:`, err);
           return NextResponse.json({ error: "handler failed" }, { status: 500 });
         }
@@ -270,7 +276,10 @@ export function createQStashProvider(config: {
 /** Create a custom provider config */
 export function createCustomProvider(config: {
   name: string;
-  verifySignature: (req: NextRequest, rawBody: string) => Promise<{ event: unknown; providerEventId: string; providerEventType: string }>;
+  verifySignature: (
+    req: NextRequest,
+    rawBody: string
+  ) => Promise<{ event: unknown; providerEventId: string; providerEventType: string }>;
   handlers?: Record<string, (event: WebhookEvent) => Promise<void>>;
   handledEventTypes?: string[];
 }): ProviderConfig {
