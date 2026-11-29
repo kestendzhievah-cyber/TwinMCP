@@ -17,11 +17,11 @@ const inviteSchema = z.object({ email: z.string().email() });
 /** Returns the teamspace row iff the caller owns it, else null. */
 async function ownedBy(userId: string, teamspaceId: string) {
   const [ts] = await getDb()
-    .select({ ownerId: teamspaces.ownerId })
+    .select({ userId: teamspaces.userId })
     .from(teamspaces)
     .where(eq(teamspaces.id, teamspaceId))
     .limit(1);
-  return ts && ts.ownerId === userId ? ts : null;
+  return ts && ts.userId === userId ? ts : null;
 }
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -104,7 +104,7 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
     const db = getDb();
     const owner = await ownedBy(session.userId, teamspaceId);
     if (!owner) return forbidden("Only the teamspace owner can remove members.");
-    if (memberId === owner.ownerId) return badRequest("The owner cannot be removed.");
+    if (memberId === owner.userId) return badRequest("The owner cannot be removed.");
 
     await db
       .delete(teamspaceMembers)

@@ -50,7 +50,7 @@ async function main() {
 
   console.log("[seed] creating test teamspace…");
   const tsId = randomUUID();
-  await db.insert(schema.teamspaces).values({ id: tsId, ownerId: userId, name: "Test Team" });
+  await db.insert(schema.teamspaces).values({ id: tsId, userId, name: "Test Team" });
   await db.insert(schema.teamspaceMembers).values({ teamspaceId: tsId, userId, role: "owner" });
 
   console.log("[seed] done!");

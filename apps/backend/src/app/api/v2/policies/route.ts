@@ -34,11 +34,11 @@ export async function PUT(req: NextRequest) {
     // Tenant isolation: only the teamspace owner may write its policy. Without
     // this, any signed-in user could overwrite another org's library filters.
     const [ts] = await db
-      .select({ ownerId: teamspaces.ownerId })
+      .select({ userId: teamspaces.userId })
       .from(teamspaces)
       .where(eq(teamspaces.id, parsed.data.teamspaceId))
       .limit(1);
-    if (!ts || ts.ownerId !== session.userId) {
+    if (!ts || ts.userId !== session.userId) {
       return forbidden("Only the teamspace owner can edit its policy.");
     }
 

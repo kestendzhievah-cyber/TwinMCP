@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
     }
 
     const id = randomUUID();
-    await db.insert(teamspaces).values({ id, ownerId: session.userId, name: parsed.data.name });
+    await db.insert(teamspaces).values({ id, userId: session.userId, name: parsed.data.name });
     await db
       .insert(teamspaceMembers)
       .values({ teamspaceId: id, userId: session.userId, role: "owner" });
