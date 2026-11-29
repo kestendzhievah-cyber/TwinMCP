@@ -39,7 +39,8 @@ export type AuditAction =
   | "user.onboarding.complete"
   | "secret.create"
   | "secret.update"
-  | "secret.delete";
+  | "secret.delete"
+  | "wallet.enforce.realtime_pause";
 
 export type AuditTargetType =
   | "server"

@@ -44,101 +44,169 @@ interface ExplainPlan {
   "Actual Loops"?: number;
   "Index Name"?: string;
   "Relation Name"?: string;
-  "Filter"?: string;
-  "Plans"?: ExplainPlan[];
+  Filter?: string;
+  Plans?: ExplainPlan[];
 }
 
 interface ExplainRow {
-  "Plan": ExplainPlan;
+  Plan: ExplainPlan;
 }
 
 const CRITICAL_QUERIES = [
   {
     name: "servers_by_user",
     description: "Get all servers for a user (dashboard list)",
-    builder: (db: any) => db.select().from(schema.servers).where(eq(schema.servers.userId, "test-user-id")).orderBy(desc(schema.servers.createdAt)),
+    builder: (db: any) =>
+      db
+        .select()
+        .from(schema.servers)
+        .where(eq(schema.servers.userId, "test-user-id"))
+        .orderBy(desc(schema.servers.createdAt)),
   },
   {
     name: "server_by_slug",
     description: "Find server by slug (tenant isolation)",
-    builder: (db: any) => db.select().from(schema.servers).where(eq(schema.servers.slug, "test-server")).limit(1),
+    builder: (db: any) =>
+      db.select().from(schema.servers).where(eq(schema.servers.slug, "test-server")).limit(1),
   },
   {
     name: "mcp_catalogue_public",
     description: "Public MCP catalogue (isPublic + isOfficial)",
-    builder: (db: any) => db.select().from(schema.mcpServers).where(sql`${schema.mcpServers.isPublic} = true AND ${schema.mcpServers.isOfficial} = false`).orderBy(schema.mcpServers.name).limit(50),
+    builder: (db: any) =>
+      db
+        .select()
+        .from(schema.mcpServers)
+        .where(
+          sql`${schema.mcpServers.isPublic} = true AND ${schema.mcpServers.isOfficial} = false`
+        )
+        .orderBy(schema.mcpServers.name)
+        .limit(50),
   },
   {
     name: "mcp_catalogue_category",
     description: "MCPs by category (public)",
-    builder: (db: any) => db.select().from(schema.mcpServers).where(sql`${schema.mcpServers.isPublic} = true AND ${schema.mcpServers.category} = 'dev'`).orderBy(schema.mcpServers.name).limit(50),
+    builder: (db: any) =>
+      db
+        .select()
+        .from(schema.mcpServers)
+        .where(sql`${schema.mcpServers.isPublic} = true AND ${schema.mcpServers.category} = 'dev'`)
+        .orderBy(schema.mcpServers.name)
+        .limit(50),
   },
   {
     name: "user_servers_with_mcps",
     description: "User's installed MCPs with catalogue details",
-    builder: (db: any) => db.select({
-      id: schema.userServers.id,
-      serverId: schema.userServers.serverId,
-      mcpServerId: schema.userServers.mcpServerId,
-      enabled: schema.userServers.enabled,
-      installedAt: schema.userServers.installedAt,
-      mcp: schema.mcpServers,
-    }).from(schema.userServers).innerJoin(schema.mcpServers, eq(schema.mcpServers.id, schema.userServers.mcpServerId)).where(eq(schema.userServers.userId, "test-user-id")).orderBy(desc(schema.userServers.installedAt)),
+    builder: (db: any) =>
+      db
+        .select({
+          id: schema.userServers.id,
+          serverId: schema.userServers.serverId,
+          mcpServerId: schema.userServers.mcpServerId,
+          enabled: schema.userServers.enabled,
+          installedAt: schema.userServers.installedAt,
+          mcp: schema.mcpServers,
+        })
+        .from(schema.userServers)
+        .innerJoin(schema.mcpServers, eq(schema.mcpServers.id, schema.userServers.mcpServerId))
+        .where(eq(schema.userServers.userId, "test-user-id"))
+        .orderBy(desc(schema.userServers.installedAt)),
   },
   {
     name: "user_servers_by_server",
     description: "MCPs installed on a specific server",
-    builder: (db: any) => db.select().from(schema.userServers).where(and(eq(schema.userServers.serverId, "test-server-id"), eq(schema.userServers.enabled, true))),
+    builder: (db: any) =>
+      db
+        .select()
+        .from(schema.userServers)
+        .where(
+          and(
+            eq(schema.userServers.serverId, "test-server-id"),
+            eq(schema.userServers.enabled, true)
+          )
+        ),
   },
   {
     name: "mcp_by_slug",
     description: "MCP catalogue lookup by slug",
-    builder: (db: any) => db.select().from(schema.mcpServers).where(eq(schema.mcpServers.slug, "filesystem")).limit(1),
+    builder: (db: any) =>
+      db.select().from(schema.mcpServers).where(eq(schema.mcpServers.slug, "filesystem")).limit(1),
   },
   {
     name: "api_key_by_hash",
     description: "API key authentication lookup",
-    builder: (db: any) => db.select().from(schema.apiKeys).where(eq(schema.apiKeys.keyHash, "test-hash")).limit(1),
+    builder: (db: any) =>
+      db.select().from(schema.apiKeys).where(eq(schema.apiKeys.keyHash, "test-hash")).limit(1),
   },
   {
     name: "api_keys_by_user",
     description: "User's API keys list",
-    builder: (db: any) => db.select().from(schema.apiKeys).where(eq(schema.apiKeys.userId, "test-user-id")).orderBy(schema.apiKeys.createdAt),
+    builder: (db: any) =>
+      db
+        .select()
+        .from(schema.apiKeys)
+        .where(eq(schema.apiKeys.userId, "test-user-id"))
+        .orderBy(schema.apiKeys.createdAt),
   },
   {
     name: "api_key_by_prefix",
     description: "API key lookup by prefix",
-    builder: (db: any) => db.select().from(schema.apiKeys).where(eq(schema.apiKeys.prefix, "ctx7sk_test")).limit(1),
+    builder: (db: any) =>
+      db.select().from(schema.apiKeys).where(eq(schema.apiKeys.prefix, "ctx7sk_test")).limit(1),
   },
   {
     name: "users_by_plan",
     description: "Admin: users by plan",
-    builder: (db: any) => db.select().from(schema.users).where(eq(schema.users.plan, "pro")).orderBy(desc(schema.users.createdAt)).limit(50),
+    builder: (db: any) =>
+      db
+        .select()
+        .from(schema.users)
+        .where(eq(schema.users.plan, "pro"))
+        .orderBy(desc(schema.users.createdAt))
+        .limit(50),
   },
   {
     name: "user_by_email",
     description: "User lookup by email (auth)",
-    builder: (db: any) => db.select().from(schema.users).where(eq(schema.users.email, "test@example.com")).limit(1),
+    builder: (db: any) =>
+      db.select().from(schema.users).where(eq(schema.users.email, "test@example.com")).limit(1),
   },
   {
     name: "api_key_by_hash_auth",
     description: "API key auth (hash lookup)",
-    builder: (db: any) => db.select().from(schema.apiKeys).where(eq(schema.apiKeys.keyHash, "test-hash")).limit(1),
+    builder: (db: any) =>
+      db.select().from(schema.apiKeys).where(eq(schema.apiKeys.keyHash, "test-hash")).limit(1),
   },
   {
     name: "audit_logs_user",
     description: "User audit trail",
-    builder: (db: any) => db.select().from(schema.auditLogs).where(eq(schema.auditLogs.userId, "test-user-id")).orderBy(desc(schema.auditLogs.createdAt)).limit(50),
+    builder: (db: any) =>
+      db
+        .select()
+        .from(schema.auditLogs)
+        .where(eq(schema.auditLogs.userId, "test-user-id"))
+        .orderBy(desc(schema.auditLogs.createdAt))
+        .limit(50),
   },
   {
     name: "usage_events_user",
     description: "User usage events (time range)",
-    builder: (db: any) => db.select().from(schema.usageEvents).where(eq(schema.usageEvents.userId, "test-user-id")).orderBy(desc(schema.usageEvents.timestamp)).limit(100),
+    builder: (db: any) =>
+      db
+        .select()
+        .from(schema.usageEvents)
+        .where(eq(schema.usageEvents.userId, "test-user-id"))
+        .orderBy(desc(schema.usageEvents.timestamp))
+        .limit(100),
   },
   {
     name: "mcp_catalogue_search",
     description: "MCP catalogue search by name",
-    builder: (db: any) => db.select().from(schema.mcpServers).where(sql`${schema.mcpServers.name} ILIKE '%filesystem%'`).limit(20),
+    builder: (db: any) =>
+      db
+        .select()
+        .from(schema.mcpServers)
+        .where(sql`${schema.mcpServers.name} ILIKE '%filesystem%'`)
+        .limit(20),
   },
 ];
 
@@ -204,7 +272,6 @@ async function runExplainAnalyze() {
         hasWarnings = true;
       }
       console.log();
-
     } catch (error) {
       console.error(`❌ Error analyzing ${query.name}:`, error);
       hasWarnings = true;
@@ -218,9 +285,9 @@ async function runExplainAnalyze() {
   console.log("EXPLAIN ANALYZE SUMMARY");
   console.log("=".repeat(60));
   console.log(`Total queries analyzed: ${results.length}`);
-  console.log(`Sequential scans: ${results.filter(r => r.hasSeqScan).length}`);
-  console.log(`Index scans: ${results.filter(r => r.hasIndexScan).length}`);
-  console.log(`Slow queries (>100ms): ${results.filter(r => r.durationMs > 100).length}`);
+  console.log(`Sequential scans: ${results.filter((r) => r.hasSeqScan).length}`);
+  console.log(`Index scans: ${results.filter((r) => r.hasIndexScan).length}`);
+  console.log(`Slow queries (>100ms): ${results.filter((r) => r.durationMs > 100).length}`);
 
   if (hasWarnings) {
     console.log("\n⚠️  WARNINGS DETECTED - Review sequential scans and slow queries");
@@ -241,7 +308,7 @@ function checkSeqScan(plan: ExplainRow["Plan"]): boolean {
   if (!plan) return false;
   if (plan["Node Type"] === "Seq Scan") return true;
   if (plan.Plans) {
-    return plan.Plans.some(p => checkSeqScan(p));
+    return plan.Plans.some((p) => checkSeqScan(p));
   }
   return false;
 }
@@ -250,7 +317,7 @@ function checkIndexScan(plan: ExplainRow["Plan"]): boolean {
   if (!plan) return false;
   if (plan["Node Type"] === "Index Scan" || plan["Node Type"] === "Index Only Scan") return true;
   if (plan.Plans) {
-    return plan.Plans.some(p => checkIndexScan(p));
+    return plan.Plans.some((p) => checkIndexScan(p));
   }
   return false;
 }

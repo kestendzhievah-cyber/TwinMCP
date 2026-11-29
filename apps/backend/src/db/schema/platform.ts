@@ -13,7 +13,14 @@ import { users } from "./core";
 export const hostTypes = ["upstash_box", "external_url", "local_agent"] as const;
 export type HostType = (typeof hostTypes)[number];
 
-export const serverStatuses = ["provisioning", "running", "stopped", "error", "destroyed"] as const;
+export const serverStatuses = [
+  "provisioning",
+  "running",
+  "stopped",
+  "paused",
+  "error",
+  "destroyed",
+] as const;
 export type ServerStatus = (typeof serverStatuses)[number];
 
 export const boxSizes = ["small", "medium", "large"] as const;

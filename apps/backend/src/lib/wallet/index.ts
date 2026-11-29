@@ -9,3 +9,12 @@ export {
   type BalanceChange,
   type WalletNotifyEvent,
 } from "./after-debit";
+export {
+  enforceZeroBalance,
+  checkAndEnforceWallet,
+  triggerRealtimeEnforcement,
+  getRealtimeWalletStatus,
+  rateLimitedEnforce,
+  type EnforceResult,
+  type RealtimeEnforceConfig,
+} from "./realtime-enforce";
