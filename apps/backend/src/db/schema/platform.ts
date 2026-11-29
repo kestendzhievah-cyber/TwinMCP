@@ -60,6 +60,7 @@ export const servers = pgTable(
     uniqueIndex("servers_user_slug_idx").on(t.userId, t.slug),
     index("servers_user_idx").on(t.userId),
     index("servers_status_idx").on(t.status),
+    index("servers_box_id_idx").on(t.boxId),
   ]
 );
 
@@ -129,6 +130,8 @@ export const userServers = pgTable(
     uniqueIndex("user_servers_server_mcp_idx").on(t.serverId, t.mcpServerId),
     index("user_servers_user_idx").on(t.userId),
     index("user_servers_server_idx").on(t.serverId),
+    index("user_servers_user_server_mcp_idx").on(t.userId, t.serverId, t.mcpServerId),
+    index("user_servers_user_mcp_idx").on(t.userId, t.mcpServerId),
   ]
 );
 
