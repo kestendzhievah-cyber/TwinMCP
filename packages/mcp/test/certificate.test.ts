@@ -6,7 +6,7 @@ import { expect, test } from "vitest";
 import { getDefaultCACertificates, loadCustomCACerts } from "../src/lib/api.js";
 
 test("loadCustomCACerts returns undefined when no path is provided", () => {
-  expect(loadCustomCACerts(undefined)).toBeUndefined();
+  expect(loadCustomCACerts()).toBeUndefined();
 });
 
 test("loadCustomCACerts appends custom certs to Node default CAs", () => {

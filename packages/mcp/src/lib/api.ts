@@ -54,16 +54,17 @@ export function getDefaultCACertificates(): string[] {
   return [...tls.rootCertificates];
 }
 
-export function loadCustomCACerts(customCACertsPath = CUSTOM_CA_CERTS): string[] | undefined {
-  if (!customCACertsPath) return undefined;
+export function loadCustomCACerts(customCACertsPath?: string): string[] | undefined {
+  // Explicit undefined = no custom certs requested
+  if (customCACertsPath === undefined) return undefined;
+  // Use provided path or fall back to env var
+  const path = customCACertsPath ?? CUSTOM_CA_CERTS;
+  if (!path) return undefined;
   try {
-    const customCa = readFileSync(customCACertsPath, "utf-8");
+    const customCa = readFileSync(path, "utf-8");
     return [...getDefaultCACertificates(), customCa];
   } catch (error) {
-    console.error(
-      `[TwinMCP] Failed to load custom CA certificates from ${customCACertsPath}:`,
-      error
-    );
+    console.error(`[TwinMCP] Failed to load custom CA certificates from ${path}:`, error);
     return undefined;
   }
 }
