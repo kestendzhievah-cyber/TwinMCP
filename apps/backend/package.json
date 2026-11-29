@@ -23,7 +23,9 @@
     "seed:mcps": "tsx scripts/seed-mcps.ts",
     "setup:prices": "tsx scripts/setup-prices.ts",
     "smoke:mcp": "tsx scripts/smoke-mcp.ts",
-    "stripe:webhook": "tsx scripts/configure-stripe-webhook.ts"
+    "stripe:webhook": "tsx scripts/configure-stripe-webhook.ts",
+    "db:explain": "tsx scripts/explain-analyze.ts",
+    "db:explain:json": "tsx scripts/explain-analyze.ts --output=json"
   },
   "dependencies": {
     "@asteasolutions/zod-to-openapi": "^7.3.0",

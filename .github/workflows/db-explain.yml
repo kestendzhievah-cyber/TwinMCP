@@ -1,0 +1,121 @@
+name: Database EXPLAIN ANALYZE
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/backend/src/db/**'
+      - 'apps/backend/src/lib/dal/**'
+      - 'apps/backend/src/app/api/**'
+  pull_request:
+    paths:
+      - 'apps/backend/src/db/**'
+      - 'apps/backend/src/lib/dal/**'
+      - 'apps/backend/src/app/api/**'
+  schedule:
+    # Run weekly on Mondays at 3 AM UTC
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+jobs:
+  explain-analyze:
+    name: EXPLAIN ANALYZE Critical Queries
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: twinmcp
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+        working-directory: ./packages/backend
+
+      - name: Run migrations
+        run: pnpm db:migrate
+        working-directory: ./packages/backend
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/twinmcp
+          DATABASE_URL_UNPOOLED: postgresql://postgres:postgres@localhost:5432/twinmcp
+
+      - name: Seed test data
+        run: pnpm tsx scripts/seed-test-data.ts
+        working-directory: ./packages/backend
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/twinmcp
+          DATABASE_URL_UNPOOLED: postgresql://postgres:postgres@localhost:5432/twinmcp
+
+      - name: Run EXPLAIN ANALYZE
+        run: pnpm db:explain
+        working-directory: ./packages/backend
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/twinmcp
+          DATABASE_URL_UNPOOLED: postgresql://postgres:postgres@localhost:5432/twinmcp
+        continue-on-error: true
+
+      - name: Upload EXPLAIN ANALYZE results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: explain-analyze-results
+          path: |
+            packages/backend/explain-results.json
+          retention-days: 30
+
+      - name: Comment on PR with results
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            const resultsPath = path.join(process.env.GITHUB_WORKSPACE, 'packages/backend/explain-results.json');
+
+            if (fs.existsSync(resultsPath)) {
+              const results = JSON.parse(fs.readFileSync(resultsPath, 'utf8'));
+
+              let comment = '## 📊 EXPLAIN ANALYZE Results\n\n';
+              comment += `| Query | Duration | Cost | Seq Scan | Index Scan | Status |\n`;
+              comment += `|-------|----------|------|----------|------------|--------|\n`;
+
+              for (const r of results) {
+                const status = r.hasSeqScan ? '⚠️ SEQ SCAN' : r.hasIndexScan ? '✅ INDEX' : '❓';
+                const slow = r.durationMs > 100 ? '🐌' : '';
+                comment += `| ${r.queryName} | ${r.durationMs}ms | ${r.estimatedCost.toFixed(2)} | ${r.hasSeqScan ? '⚠️' : '✅'} | ${r.hasIndexScan ? '✅' : '❌'} | ${status} ${slow} |\n`;
+              }
+
+              comment += '\n> ⚠️ = Sequential scan detected | 🐌 = Slow query (>100ms)';
+
+              github.rest.issues.createComment({
+                issue_number: context.issue.number,
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                body: comment
+              });
+            }
