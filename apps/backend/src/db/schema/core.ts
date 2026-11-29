@@ -84,15 +84,19 @@ export const apiKeys = pgTable(
   ]
 );
 
-export const teamspaces = pgTable("teamspaces", {
-  id: text("id").primaryKey(),
-  ownerId: text("owner_id")
-    .notNull()
-    .references(() => users.id, { onDelete: "cascade" }),
-  name: text("name").notNull(),
-  plan: text("plan").$type<Plan>().notNull().default("free"),
-  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-});
+export const teamspaces = pgTable(
+  "teamspaces",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    plan: text("plan").$type<Plan>().notNull().default("free"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("teamspaces_user_id_idx").on(t.userId)]
+);
 
 export const teamspaceMembers = pgTable(
   "teamspace_members",
