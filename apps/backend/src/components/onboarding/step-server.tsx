@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { AlertCircle, AlertTriangle, ArrowRight, Check, Loader2, Server } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { walletFacts } from "@/components/pricing/wallet-copy";
+import { cn } from "@/lib/utils";
 
 // The small box's MCP allowance, from the plan rules (lib/plan-features.ts).
 const W = walletFacts("en");
@@ -22,12 +23,33 @@ interface StepServerProps {
   onBack: () => void;
 }
 
+function useElapsedTime(startTime: number | null) {
+  const [elapsed, setElapsed] = useState(0);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    if (startTime === null) {
+      setElapsed(0);
+      return;
+    }
+    const update = () => setElapsed(Date.now() - startTime);
+    update();
+    intervalRef.current = setInterval(update, 500);
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
+  }, [startTime]);
+
+  return elapsed;
+}
+
 export function StepServer({ existingServer, onReady, onBack }: StepServerProps) {
   const [name, setName] = useState("my-mcp");
   const [phase, setPhase] = useState<Phase>(existingServer ? "ready" : "form");
   const [error, setError] = useState("");
   const [serverId, setServerId] = useState<string | null>(existingServer?.id ?? null);
   const [serverSlug, setServerSlug] = useState<string | null>(existingServer?.slug ?? null);
+  const [startTime, setStartTime] = useState<number | null>(null);
 
   // Polling for provisioning status.
   useEffect(() => {
@@ -81,6 +103,7 @@ export function StepServer({ existingServer, onReady, onBack }: StepServerProps)
   async function handleCreate() {
     setError("");
     setPhase("provisioning");
+    setStartTime(Date.now());
     try {
       const res = await fetch("/api/v2/servers", {
         method: "POST",
@@ -142,6 +165,15 @@ export function StepServer({ existingServer, onReady, onBack }: StepServerProps)
   }
 
   if (phase === "provisioning" || phase === "stuck") {
+    const elapsed = useElapsedTime(startTime);
+    const progress = Math.min((elapsed / PROVISIONING_TIMEOUT_MS) * 100, 95);
+    const steps = [
+      { label: "Allocating micro-VM", done: elapsed > 2000 },
+      { label: "Installing TwinMCP Docs MCP", done: elapsed > 8000 },
+      { label: "Assigning endpoint", done: elapsed > 15000 },
+      { label: "Health checks passing", done: phase === "ready" },
+    ];
+
     return (
       <div className="space-y-8">
         <div>
@@ -151,27 +183,69 @@ export function StepServer({ existingServer, onReady, onBack }: StepServerProps)
           <p className="mt-2 text-base text-muted-foreground">
             {phase === "stuck"
               ? "Upstash Box is taking longer than usual. You can move on — your server will keep provisioning in the background."
-              : "Allocating an isolated micro-VM, installing the TwinMCP Docs MCP and assigning your endpoint. This takes about 15 seconds."}
+              : "This usually takes 15-30 seconds. You&apos;ll see each step complete below."}
           </p>
         </div>
 
-        {/* Status line in mono; the warning tint once it is overdue. */}
-        <div
-          role="status"
-          className={
-            phase === "stuck"
-              ? "flex items-center gap-3 rounded-lg border border-warning/30 bg-warning/10 px-4 py-3 font-mono text-xs text-warning"
-              : "flex items-center gap-3 rounded-lg border border-border bg-secondary px-4 py-3 font-mono text-xs text-muted-foreground"
-          }
-        >
-          {phase === "provisioning" ? (
-            <Loader2 aria-hidden className="h-4 w-4 shrink-0 animate-spin text-brand" />
-          ) : (
-            <AlertTriangle aria-hidden className="h-4 w-4 shrink-0" />
-          )}
-          <span>
-            {phase === "provisioning" ? "status: provisioning" : "status: still provisioning"}
-          </span>
+        {/* Animated progress steps */}
+        <div className="space-y-3" role="status" aria-live="polite">
+          {steps.map((step, i) => (
+            <div
+              key={step.label}
+              className={cn(
+                "flex items-center gap-3 rounded-xl border bg-card p-4 transition-all",
+                step.done
+                  ? "border-success/30 bg-success/5"
+                  : i === steps.findIndex(s => !s.done)
+                  ? "border-brand/30 bg-brand/5 animate-pulse"
+                  : "border-border"
+              )}
+            >
+              <div
+                className={cn(
+                  "flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-medium",
+                  step.done
+                    ? "bg-success text-success-foreground"
+                    : i === steps.findIndex(s => !s.done)
+                    ? "bg-brand text-brand-foreground animate-spin"
+                    : "bg-secondary text-muted-foreground"
+                )}
+              >
+                {step.done ? (
+                  <Check className="h-4 w-4" aria-hidden />
+                ) : i === steps.findIndex(s => !s.done) ? (
+                  <Loader2 className="h-4 w-4" aria-hidden />
+                ) : (
+                  <span aria-hidden>{i + 1}</span>
+                )}
+              </div>
+              <span className={cn("font-medium", step.done ? "text-foreground" : "text-muted-foreground")}>
+                {step.label}
+              </span>
+              {step.done && (
+                <span className="ml-auto text-xs text-success font-mono tabular-nums">
+                  ✓ Done
+                </span>
+              )}
+            </div>
+          ))}
+
+          {/* Overall progress bar */}
+          <div className="mt-4 h-2 w-full rounded-full bg-secondary overflow-hidden">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-brand to-primary transition-all duration-500"
+              style={{ width: `${progress}%` }}
+              role="progressbar"
+              aria-valuenow={Math.round(progress)}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label="Provisioning progress"
+            />
+          </div>
+
+          <p className="text-center text-xs text-muted-foreground font-mono tabular-nums">
+            {phase === "stuck" ? "Taking longer than expected…" : `~${Math.max(0, Math.ceil((PROVISIONING_TIMEOUT_MS - elapsed) / 1000))}s remaining`}
+          </p>
         </div>
 
         {error && (
