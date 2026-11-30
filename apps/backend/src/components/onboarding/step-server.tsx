@@ -233,7 +233,7 @@ export function StepServer({ existingServer, onReady, onBack }: StepServerProps)
           {/* Overall progress bar */}
           <div className="mt-4 h-2 w-full rounded-full bg-secondary overflow-hidden">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-brand to-primary transition-all duration-500"
+              className="h-full rounded-full bg-brand transition-all duration-500"
               style={{ width: `${progress}%` }}
               role="progressbar"
               aria-valuenow={Math.round(progress)}

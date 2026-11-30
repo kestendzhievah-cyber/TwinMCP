@@ -81,8 +81,8 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
   const o = offerCopy(locale);
   return (
     <section className="bg-background relative overflow-hidden">
-      {/* Subtle animated background gradient */}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-primary/5 via-background to-secondary/5" aria-hidden="true" />
+      {/* Subtle animated background - using brand tokens only */}
+      <div className="absolute inset-0 -z-10 bg-primary/5" aria-hidden="true" />
 
       <div className="mx-auto grid max-w-6xl gap-10 px-4 pb-14 pt-10 sm:px-6 md:pb-20 md:pt-16 lg:grid-cols-12 lg:items-center lg:gap-12">
         <div className="flex min-w-0 flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">
@@ -105,7 +105,7 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
                 {o.cta}
                 <ArrowRight aria-hidden className="group-hover:translate-x-1 transition-transform" />
               </Link>
-              <span className="absolute inset-0 bg-gradient-to-r from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true" />
+              <span className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true" />
             </Button>
 
             {/* Secondary CTA - ghost style, less prominent */}
@@ -125,8 +125,8 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
               aria-label={t.demoAriaLabel}
               data-cta-location="hero_demo"
             >
-              {/* Animated gradient placeholder simulating dashboard */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-secondary/10 animate-pulse" aria-hidden="true" />
+              {/* Animated background placeholder simulating dashboard */}
+              <div className="absolute inset-0 bg-primary/10 animate-pulse" aria-hidden="true" />
 
               {/* Play button overlay */}
               <div className="absolute inset-0 flex items-center justify-center z-10">
@@ -166,7 +166,7 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
         <div className="min-w-0 lg:col-span-5 relative">
           <div className="relative rounded-2xl border border-border bg-card shadow-2xl overflow-hidden">
             {/* Subtle top accent bar */}
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-secondary to-accent" aria-hidden="true" />
+            <div className="absolute top-0 left-0 right-0 h-1 bg-primary" aria-hidden="true" />
             <HeroConfigCard locale={locale} />
           </div>
 
