@@ -6,6 +6,7 @@ export const webhookEventTypes = [
   "server.health_failed",
   "quota.reached",
   "mcp.installed",
+  "wallet.zero_balance_realtime",
   "test",
 ] as const;
 export type WebhookEventType = (typeof webhookEventTypes)[number];
@@ -32,6 +33,10 @@ export const WEBHOOK_EVENT_LABELS: Record<WebhookEventType, { label: string; hel
   "mcp.installed": {
     label: "MCP installed",
     help: "An MCP was added to one of your servers.",
+  },
+  "wallet.zero_balance_realtime": {
+    label: "Wallet zero balance (real-time)",
+    help: "A server was paused in real-time because the wallet balance reached zero.",
   },
   test: { label: "Test", help: "Sent from the dashboard to check the endpoint." },
 };

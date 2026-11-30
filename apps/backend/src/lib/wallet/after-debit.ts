@@ -1,4 +1,5 @@
 import type { LedgerKind } from "@/db/schema/wallet";
+import { triggerRealtimeEnforcement } from "./realtime-enforce";
 
 // Follow-ups of a balance change (contract W1 → W3 / W5). A caller that
 // applied a debit (tool-call flush, compute metering, clawback) passes the
@@ -76,6 +77,25 @@ export async function runFollowUps(
       log(`[wallet] auto-recharge failed for ${userId}`, err);
     }
   }
+
+  // Real-time enforcement when balance crosses zero
+  if (change.crossedZero) {
+    try {
+      const result = await triggerRealtimeEnforcement(userId);
+      if (result.paused.length > 0) {
+        log(
+          `[wallet] Real-time enforcement: paused ${result.paused.length} servers for user ${userId}`,
+          null
+        );
+      }
+      if (result.errors.length > 0) {
+        log(`[wallet] Real-time enforcement errors for ${userId}:`, result.errors);
+      }
+    } catch (err) {
+      log(`[wallet] real-time enforcement failed for ${userId}:`, err);
+    }
+  }
+
   if (!plan.notify) return;
 
   if (recharged) {

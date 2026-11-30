@@ -96,6 +96,7 @@ describe("event catalogue", () => {
       "server.health_failed",
       "quota.reached",
       "mcp.installed",
+      "wallet.zero_balance_realtime",
     ]);
   });
 

@@ -13,7 +13,14 @@ import { users } from "./core";
 export const hostTypes = ["upstash_box", "external_url", "local_agent"] as const;
 export type HostType = (typeof hostTypes)[number];
 
-export const serverStatuses = ["provisioning", "running", "stopped", "error", "destroyed"] as const;
+export const serverStatuses = [
+  "provisioning",
+  "running",
+  "stopped",
+  "paused",
+  "error",
+  "destroyed",
+] as const;
 export type ServerStatus = (typeof serverStatuses)[number];
 
 export const boxSizes = ["small", "medium", "large"] as const;
@@ -60,6 +67,7 @@ export const servers = pgTable(
     uniqueIndex("servers_user_slug_idx").on(t.userId, t.slug),
     index("servers_user_idx").on(t.userId),
     index("servers_status_idx").on(t.status),
+    index("servers_box_id_idx").on(t.boxId),
   ]
 );
 
@@ -129,6 +137,8 @@ export const userServers = pgTable(
     uniqueIndex("user_servers_server_mcp_idx").on(t.serverId, t.mcpServerId),
     index("user_servers_user_idx").on(t.userId),
     index("user_servers_server_idx").on(t.serverId),
+    index("user_servers_user_server_mcp_idx").on(t.userId, t.serverId, t.mcpServerId),
+    index("user_servers_user_mcp_idx").on(t.userId, t.mcpServerId),
   ]
 );
 
