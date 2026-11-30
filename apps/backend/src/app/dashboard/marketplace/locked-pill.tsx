@@ -11,7 +11,13 @@ export const UNLOCK_LABEL = "Unlocks with first top-up";
  * Soft-pink offer pill with a lock: the MCP is shown, not hidden, and a first
  * top-up unlocks it. The API enforces the rule; this is only the label.
  */
-export function LockedPill({ className, locale = "en" }: { className?: string; locale?: "en" | "fr" }) {
+export function LockedPill({
+  className,
+  locale = "en",
+}: {
+  className?: string;
+  locale?: "en" | "fr";
+}) {
   const W = walletFacts(locale);
   const tooltip = `Compute-heavy MCPs (shell, code, browser) require a funded account. Your ${W.signupCredit} free credit covers standard MCPs. Top up from ${W.minTopup} to unlock these.`;
 

@@ -97,7 +97,8 @@ export function StepWelcome({
         </div>
 
         <p className="mb-4 text-xs text-muted-foreground">
-          We&apos;ll pre-select <strong>Cursor</strong> if you skip. You can change this anytime in Settings.
+          We&apos;ll pre-select <strong>Cursor</strong> if you skip. You can change this anytime in
+          Settings.
         </p>
 
         {/* Choice tiles: the client's logo, its name and where its config
@@ -121,8 +122,8 @@ export function StepWelcome({
                   active
                     ? "border-brand bg-brand/5 ring-1 ring-brand"
                     : isDefault
-                    ? "border-brand/30 bg-brand/5 ring-1 ring-brand/30"
-                    : "border-border hover:border-input hover:shadow-md"
+                      ? "border-brand/30 bg-brand/5 ring-1 ring-brand/30"
+                      : "border-border hover:border-input hover:shadow-md"
                 )}
                 aria-pressed={active}
               >

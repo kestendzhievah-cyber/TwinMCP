@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import { AlertCircle, AlertTriangle, ArrowRight, Check, Loader2, Server } from "lucide-react";
+import { AlertCircle, ArrowRight, Check, Loader2, Server } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -196,9 +196,9 @@ export function StepServer({ existingServer, onReady, onBack }: StepServerProps)
                 "flex items-center gap-3 rounded-xl border bg-card p-4 transition-all",
                 step.done
                   ? "border-success/30 bg-success/5"
-                  : i === steps.findIndex(s => !s.done)
-                  ? "border-brand/30 bg-brand/5 animate-pulse"
-                  : "border-border"
+                  : i === steps.findIndex((s) => !s.done)
+                    ? "border-brand/30 bg-brand/5 animate-pulse"
+                    : "border-border"
               )}
             >
               <div
@@ -206,26 +206,29 @@ export function StepServer({ existingServer, onReady, onBack }: StepServerProps)
                   "flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-medium",
                   step.done
                     ? "bg-success text-success-foreground"
-                    : i === steps.findIndex(s => !s.done)
-                    ? "bg-brand text-brand-foreground animate-spin"
-                    : "bg-secondary text-muted-foreground"
+                    : i === steps.findIndex((s) => !s.done)
+                      ? "bg-brand text-brand-foreground animate-spin"
+                      : "bg-secondary text-muted-foreground"
                 )}
               >
                 {step.done ? (
                   <Check className="h-4 w-4" aria-hidden />
-                ) : i === steps.findIndex(s => !s.done) ? (
+                ) : i === steps.findIndex((s) => !s.done) ? (
                   <Loader2 className="h-4 w-4" aria-hidden />
                 ) : (
                   <span aria-hidden>{i + 1}</span>
                 )}
               </div>
-              <span className={cn("font-medium", step.done ? "text-foreground" : "text-muted-foreground")}>
+              <span
+                className={cn(
+                  "font-medium",
+                  step.done ? "text-foreground" : "text-muted-foreground"
+                )}
+              >
                 {step.label}
               </span>
               {step.done && (
-                <span className="ml-auto text-xs text-success font-mono tabular-nums">
-                  ✓ Done
-                </span>
+                <span className="ml-auto text-xs text-success font-mono tabular-nums">✓ Done</span>
               )}
             </div>
           ))}
@@ -244,7 +247,9 @@ export function StepServer({ existingServer, onReady, onBack }: StepServerProps)
           </div>
 
           <p className="text-center text-xs text-muted-foreground font-mono tabular-nums">
-            {phase === "stuck" ? "Taking longer than expected…" : `~${Math.max(0, Math.ceil((PROVISIONING_TIMEOUT_MS - elapsed) / 1000))}s remaining`}
+            {phase === "stuck"
+              ? "Taking longer than expected…"
+              : `~${Math.max(0, Math.ceil((PROVISIONING_TIMEOUT_MS - elapsed) / 1000))}s remaining`}
           </p>
         </div>
 

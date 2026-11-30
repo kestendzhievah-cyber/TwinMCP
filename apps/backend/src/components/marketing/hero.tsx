@@ -101,16 +101,31 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
           {/* Primary CTA - single, prominent */}
           <div className="mt-7 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <Button asChild size="xl" className="w-full sm:w-auto group relative overflow-hidden">
-              <Link id="hero-cta" href={o.signUpHref as Route} data-cta-location="hero_primary" className="flex items-center gap-2">
+              <Link
+                id="hero-cta"
+                href={o.signUpHref as Route}
+                data-cta-location="hero_primary"
+                className="flex items-center gap-2"
+              >
                 {o.cta}
-                <ArrowRight aria-hidden className="group-hover:translate-x-1 transition-transform" />
+                <ArrowRight
+                  aria-hidden
+                  className="group-hover:translate-x-1 transition-transform"
+                />
               </Link>
-              <span className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true" />
+              <span
+                className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"
+                aria-hidden="true"
+              />
             </Button>
 
             {/* Secondary CTA - ghost style, less prominent */}
             <Button asChild size="xl" variant="ghost" className="w-full sm:w-auto">
-              <Link href={t.catalogue as Route} data-cta-location="hero_secondary" className="flex items-center gap-2">
+              <Link
+                href={t.catalogue as Route}
+                data-cta-location="hero_secondary"
+                className="flex items-center gap-2"
+              >
                 <Monitor className="h-4 w-4" aria-hidden />
                 {t.secondary}
               </Link>
@@ -133,7 +148,10 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
                 <div className="group relative flex h-16 w-16 items-center justify-center rounded-full bg-background/80 backdrop-blur-sm border border-border/50 text-primary transition-all hover:scale-110 hover:bg-primary hover:text-primary-foreground">
                   <Play className="h-8 w-8 ml-1" aria-hidden />
                   {/* Ripple effect */}
-                  <span className="absolute inset-0 rounded-full bg-primary/30 animate-ping opacity-0 group-hover:opacity-100" aria-hidden="true" />
+                  <span
+                    className="absolute inset-0 rounded-full bg-primary/30 animate-ping opacity-0 group-hover:opacity-100"
+                    aria-hidden="true"
+                  />
                 </div>
               </div>
 
@@ -147,10 +165,16 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
           </div>
 
           {/* Trust stats bar */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 text-center lg:justify-start" role="list" aria-label="Key metrics">
+          <div
+            className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 text-center lg:justify-start"
+            role="list"
+            aria-label="Key metrics"
+          >
             {t.trustStats.map((stat, i) => (
               <div key={stat.label} className="flex flex-col items-center gap-1" role="listitem">
-                <span className="font-display text-2xl font-bold tracking-tight text-foreground tabular-nums">{stat.value}</span>
+                <span className="font-display text-2xl font-bold tracking-tight text-foreground tabular-nums">
+                  {stat.value}
+                </span>
                 <span className="text-xs text-muted-foreground">{stat.label}</span>
                 {i < t.trustStats.length - 1 && (
                   <span className="h-4 w-px bg-border mx-2 hidden sm:block" aria-hidden="true" />
@@ -171,7 +195,10 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
           </div>
 
           {/* Floating trust badges */}
-          <div className="absolute -bottom-6 -right-6 flex flex-col gap-2 sm:flex-row lg:bottom-6 lg:right-6 pointer-events-none" aria-hidden="true">
+          <div
+            className="absolute -bottom-6 -right-6 flex flex-col gap-2 sm:flex-row lg:bottom-6 lg:right-6 pointer-events-none"
+            aria-hidden="true"
+          >
             <div className="flex items-center gap-2 rounded-xl bg-background/80 backdrop-blur-sm border border-border/50 px-4 py-2 shadow-lg">
               <CheckCircle2 className="h-5 w-5 text-success" />
               <span className="text-sm font-medium text-foreground">SOC2 ready</span>
