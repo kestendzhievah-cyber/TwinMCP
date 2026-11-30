@@ -16,6 +16,10 @@
     "build:backend": "pnpm --filter @twinmcp/backend build",
     "typecheck": "pnpm -r run typecheck",
     "test": "pnpm -r run test",
+    "test:e2e": "pnpm exec playwright test",
+    "test:e2e:headed": "pnpm exec playwright test --headed",
+    "test:e2e:debug": "pnpm exec playwright test --debug",
+    "test:e2e:report": "pnpm exec playwright show-report",
     "test:sdk": "pnpm --filter @twinmcp/sdk test",
     "test:tools-ai-sdk": "pnpm --filter @twinmcp/tools-ai-sdk test",
     "test:cli": "pnpm --filter @twinmcp/cli test",
@@ -48,6 +52,7 @@
   "homepage": "https://github.com/kestendzhievah-cyber/TwinMCP#readme",
   "devDependencies": {
     "@changesets/cli": "^2.29.8",
+    "@playwright/test": "^1.65.1",
     "@types/node": "^25.0.3",
     "@typescript-eslint/eslint-plugin": "^8.28.0",
     "@typescript-eslint/parser": "^8.28.0",
