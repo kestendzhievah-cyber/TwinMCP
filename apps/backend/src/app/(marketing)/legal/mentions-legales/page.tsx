@@ -194,8 +194,8 @@ export default function MentionsLegalesPage() {
               </a>
             </p>
             <p className="text-sm text-muted-foreground">
-              Cette plateforme permet aux consommateurs de soumettre des réclamations liées à des contrats
-              conclus en ligne, sans passer par les tribunaux.
+              Cette plateforme permet aux consommateurs de soumettre des réclamations liées à des
+              contrats conclus en ligne, sans passer par les tribunaux.
             </p>
           </div>
         </section>
