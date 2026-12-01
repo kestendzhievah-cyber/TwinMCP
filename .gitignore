@@ -120,6 +120,10 @@ web_modules/
 .next
 out
 
+# Playwright test output
+playwright-report/
+test-results/
+
 # Nuxt.js build / generate output
 
 .nuxt

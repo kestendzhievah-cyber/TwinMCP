@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Route } from "next";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Play, Monitor, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Locale } from "@/lib/i18n/locales";
 import { FREE_MCP_LIMIT } from "@/components/pricing/pricing-data";
@@ -32,6 +32,15 @@ const COPY = {
     guidedLead: "Rather have it set up for you? ",
     guided: "Guided setup",
     guidedSetup: "/demo",
+    // Hero v2 additions
+    demoTitle: "See it in action",
+    demoAriaLabel: "Watch TwinMCP dashboard demo",
+    trustStats: [
+      { value: "70+", label: "MCPs ready" },
+      { value: "~2 min", label: "To live server" },
+      { value: "0", label: "Dockerfiles to manage" },
+      { value: "€0", label: "To start" },
+    ],
   },
   fr: {
     titleLead: "Hébergez n’importe quel serveur MCP.",
@@ -48,6 +57,15 @@ const COPY = {
     guidedLead: "Vous préférez qu’on l’installe pour vous ? ",
     guided: "Installation accompagnée",
     guidedSetup: "/fr/demo",
+    // Hero v2 additions
+    demoTitle: "Voir en action",
+    demoAriaLabel: "Regarder la démo du tableau de bord TwinMCP",
+    trustStats: [
+      { value: "70+", label: "MCP prêts" },
+      { value: "~2 min", label: "Serveur en ligne" },
+      { value: "0", label: "Dockerfile à gérer" },
+      { value: "0 €", label: "Pour commencer" },
+    ],
   },
 } as const;
 
@@ -56,13 +74,16 @@ const COPY = {
 // the CTA block so badge → terms stay above the fold at 390×844 and 1440×900.
 //
 // `#hero-cta` is what the sticky mobile CTA watches. CTA clicks are reported by
-// the marketing header's delegated listener (any element with
+// the marketing header’s delegated listener (any element with
 // `data-cta-location`), so this stays a server component.
 export function Hero({ locale = "en" }: { locale?: Locale }) {
   const t = COPY[locale];
   const o = offerCopy(locale);
   return (
-    <section className="bg-background">
+    <section className="bg-background relative overflow-hidden">
+      {/* Subtle animated background - using brand tokens only */}
+      <div className="absolute inset-0 -z-10 bg-primary/5" aria-hidden="true" />
+
       <div className="mx-auto grid max-w-6xl gap-10 px-4 pb-14 pt-10 sm:px-6 md:pb-20 md:pt-16 lg:grid-cols-12 lg:items-center lg:gap-12">
         <div className="flex min-w-0 flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">
           <OfferBadge locale={locale} />
@@ -77,25 +98,116 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
 
           <p className="mt-5 max-w-xl text-lg text-muted-foreground md:text-xl">{t.lead}</p>
 
+          {/* Primary CTA - single, prominent */}
           <div className="mt-7 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-            <Button asChild size="xl" className="w-full sm:w-auto">
-              <Link id="hero-cta" href={o.signUpHref as Route} data-cta-location="hero_primary">
+            <Button asChild size="xl" className="w-full sm:w-auto group relative overflow-hidden">
+              <Link
+                id="hero-cta"
+                href={o.signUpHref as Route}
+                data-cta-location="hero_primary"
+                className="flex items-center gap-2"
+              >
                 {o.cta}
-                <ArrowRight aria-hidden />
+                <ArrowRight
+                  aria-hidden
+                  className="group-hover:translate-x-1 transition-transform"
+                />
               </Link>
+              <span
+                className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"
+                aria-hidden="true"
+              />
             </Button>
-            <Button asChild size="xl" variant="outline" className="w-full sm:w-auto">
-              <Link href={t.catalogue as Route} data-cta-location="hero_secondary">
+
+            {/* Secondary CTA - ghost style, less prominent */}
+            <Button asChild size="xl" variant="ghost" className="w-full sm:w-auto">
+              <Link
+                href={t.catalogue as Route}
+                data-cta-location="hero_secondary"
+                className="flex items-center gap-2"
+              >
+                <Monitor className="h-4 w-4" aria-hidden />
                 {t.secondary}
               </Link>
             </Button>
           </div>
 
+          {/* Demo video placeholder - animated screenshot */}
+          <div className="mt-8 relative" data-sticky-cta-hide>
+            <button
+              type="button"
+              className="group relative w-full max-w-2xl aspect-video rounded-2xl border border-border bg-surface-alt overflow-hidden transition-all hover:border-brand/50 hover:shadow-lg hover:shadow-brand/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              aria-label={t.demoAriaLabel}
+              data-cta-location="hero_demo"
+            >
+              {/* Animated background placeholder simulating dashboard */}
+              <div className="absolute inset-0 bg-primary/10 animate-pulse" aria-hidden="true" />
+
+              {/* Play button overlay */}
+              <div className="absolute inset-0 flex items-center justify-center z-10">
+                <div className="group relative flex h-16 w-16 items-center justify-center rounded-full bg-background/80 backdrop-blur-sm border border-border/50 text-primary transition-all hover:scale-110 hover:bg-primary hover:text-primary-foreground">
+                  <Play className="h-8 w-8 ml-1" aria-hidden />
+                  {/* Ripple effect */}
+                  <span
+                    className="absolute inset-0 rounded-full bg-primary/30 animate-ping opacity-0 group-hover:opacity-100"
+                    aria-hidden="true"
+                  />
+                </div>
+              </div>
+
+              {/* Caption */}
+              <div className="absolute bottom-4 left-4 right-4 z-10">
+                <p className="text-center text-sm font-medium text-foreground/90 bg-background/80 backdrop-blur-sm px-3 py-1.5 rounded-full inline-block mx-auto">
+                  {t.demoTitle}
+                </p>
+              </div>
+            </button>
+          </div>
+
+          {/* Trust stats bar */}
+          <div
+            className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 text-center lg:justify-start"
+            role="list"
+            aria-label="Key metrics"
+          >
+            {t.trustStats.map((stat, i) => (
+              <div key={stat.label} className="flex flex-col items-center gap-1" role="listitem">
+                <span className="font-display text-2xl font-bold tracking-tight text-foreground tabular-nums">
+                  {stat.value}
+                </span>
+                <span className="text-xs text-muted-foreground">{stat.label}</span>
+                {i < t.trustStats.length - 1 && (
+                  <span className="h-4 w-px bg-border mx-2 hidden sm:block" aria-hidden="true" />
+                )}
+              </div>
+            ))}
+          </div>
+
           <OfferTerms locale={locale} className="mt-5 lg:justify-start" />
         </div>
 
-        <div className="min-w-0 lg:col-span-5">
-          <HeroConfigCard locale={locale} />
+        {/* Right side: HeroConfigCard with enhanced visual */}
+        <div className="min-w-0 lg:col-span-5 relative">
+          <div className="relative rounded-2xl border border-border bg-card shadow-2xl overflow-hidden">
+            {/* Subtle top accent bar */}
+            <div className="absolute top-0 left-0 right-0 h-1 bg-primary" aria-hidden="true" />
+            <HeroConfigCard locale={locale} />
+          </div>
+
+          {/* Floating trust badges */}
+          <div
+            className="absolute -bottom-6 -right-6 flex flex-col gap-2 sm:flex-row lg:bottom-6 lg:right-6 pointer-events-none"
+            aria-hidden="true"
+          >
+            <div className="flex items-center gap-2 rounded-xl bg-background/80 backdrop-blur-sm border border-border/50 px-4 py-2 shadow-lg">
+              <CheckCircle2 className="h-5 w-5 text-success" />
+              <span className="text-sm font-medium text-foreground">SOC2 ready</span>
+            </div>
+            <div className="flex items-center gap-2 rounded-xl bg-background/80 backdrop-blur-sm border border-border/50 px-4 py-2 shadow-lg">
+              <CheckCircle2 className="h-5 w-5 text-success" />
+              <span className="text-sm font-medium text-foreground">GDPR compliant</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>

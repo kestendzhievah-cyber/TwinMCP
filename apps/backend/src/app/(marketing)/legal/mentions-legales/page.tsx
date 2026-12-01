@@ -173,6 +173,44 @@ export default function MentionsLegalesPage() {
             </p>
           </div>
         </section>
+
+        <section className={SECTION}>
+          <h2 className={H2}>
+            <span className={NUM}>7.</span> Règlement des litiges — Plateforme ODR
+          </h2>
+          <div className={BODY}>
+            <p>
+              Conformément au règlement (UE) n° 524/2013, la Commission européenne met à disposition
+              une plateforme de règlement en ligne des litiges (RLL), accessible à l'adresse :
+            </p>
+            <p>
+              <a
+                href="https://ec.europa.eu/consumers/odr"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={FOOTER_LINK}
+              >
+                https://ec.europa.eu/consumers/odr
+              </a>
+            </p>
+            <p className="text-sm text-muted-foreground">
+              Cette plateforme permet aux consommateurs de soumettre des réclamations liées à des
+              contrats conclus en ligne, sans passer par les tribunaux.
+            </p>
+          </div>
+        </section>
+
+        <section className={SECTION}>
+          <h2 className={H2}>
+            <span className={NUM}>8.</span> Contact
+          </h2>
+          <div className={BODY}>
+            <p>
+              Pour toute question relative au site ou à ces mentions :{" "}
+              <a href={`mailto:${EDITEUR.email}`}>{EDITEUR.email}</a>.
+            </p>
+          </div>
+        </section>
       </div>
 
       <footer className="mt-10 flex flex-wrap items-center justify-center gap-x-3 text-sm text-muted-foreground">

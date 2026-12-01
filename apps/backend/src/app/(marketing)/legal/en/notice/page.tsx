@@ -178,6 +178,44 @@ export default function LegalNoticePageEn() {
             </p>
           </div>
         </section>
+
+        <section className={SECTION}>
+          <h2 className={H2}>
+            <span className={NUM}>7.</span> Dispute resolution — ODR platform
+          </h2>
+          <div className={BODY}>
+            <p>
+              In accordance with Regulation (EU) No 524/2013, the European Commission provides an
+              Online Dispute Resolution (ODR) platform, accessible at:
+            </p>
+            <p>
+              <a
+                href="https://ec.europa.eu/consumers/odr"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={FOOTER_LINK}
+              >
+                https://ec.europa.eu/consumers/odr
+              </a>
+            </p>
+            <p className="text-sm text-muted-foreground">
+              This platform allows consumers to submit complaints related to online contracts
+              without going through the courts.
+            </p>
+          </div>
+        </section>
+
+        <section className={SECTION}>
+          <h2 className={H2}>
+            <span className={NUM}>8.</span> Contact
+          </h2>
+          <div className={BODY}>
+            <p>
+              For any question about the site or this notice:{" "}
+              <a href={`mailto:${EDITEUR.email}`}>{EDITEUR.email}</a>.
+            </p>
+          </div>
+        </section>
       </div>
 
       <footer className="mt-10 flex flex-wrap items-center justify-center gap-x-3 text-sm text-muted-foreground">

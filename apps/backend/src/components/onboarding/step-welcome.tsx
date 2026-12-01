@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { Route } from "next";
-import { ArrowRight, Check, Code2, Info } from "lucide-react";
+import { ArrowRight, Check, Code2, Info, SkipForward } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { BrandLogo, hasBrandLogo } from "@/components/brand/brand-logo";
@@ -75,9 +75,32 @@ export function StepWelcome({
       )}
 
       <div>
-        <h3 id="ide-choice" className="mb-3 text-sm font-semibold">
-          Which AI client do you use?
-        </h3>
+        <div className="flex items-center justify-between mb-3">
+          <h3 id="ide-choice" className="text-sm font-semibold">
+            Which AI client do you use?
+          </h3>
+          {/* Skip button - allows user to defer IDE choice */}
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              if (!selected) onSelect("cursor"); // Default to Cursor
+              onContinue();
+            }}
+            className="text-xs text-muted-foreground hover:text-foreground"
+            aria-label="Skip IDE selection for now (defaults to Cursor)"
+          >
+            <SkipForward className="h-3 w-3 mr-1" aria-hidden />
+            Skip for now
+          </Button>
+        </div>
+
+        <p className="mb-4 text-xs text-muted-foreground">
+          We&apos;ll pre-select <strong>Cursor</strong> if you skip. You can change this anytime in
+          Settings.
+        </p>
+
         {/* Choice tiles: the client's logo, its name and where its config
             lives. The chosen one is outlined in brand blue. VS Code is text
             only (no Microsoft mark). */}
@@ -88,6 +111,7 @@ export function StepWelcome({
         >
           {ides.map((ide) => {
             const active = selected === ide.id;
+            const isDefault = ide.id === "cursor" && !selected;
             return (
               <button
                 key={ide.id}
@@ -97,7 +121,9 @@ export function StepWelcome({
                   "relative flex min-w-0 flex-col items-start gap-2 rounded-xl border bg-card p-3.5 pr-8 text-left transition-[border-color,box-shadow,background-color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:p-4 sm:pr-9",
                   active
                     ? "border-brand bg-brand/5 ring-1 ring-brand"
-                    : "border-border hover:border-input hover:shadow-md"
+                    : isDefault
+                      ? "border-brand/30 bg-brand/5 ring-1 ring-brand/30"
+                      : "border-border hover:border-input hover:shadow-md"
                 )}
                 aria-pressed={active}
               >
@@ -110,6 +136,14 @@ export function StepWelcome({
                 <span className="break-all font-mono text-xs text-muted-foreground">
                   {ide.hint}
                 </span>
+                {isDefault && !active && (
+                  <span
+                    aria-hidden
+                    className="absolute right-2.5 top-2.5 text-xs px-1.5 py-0.5 rounded bg-brand/10 text-brand font-medium"
+                  >
+                    Default
+                  </span>
+                )}
                 {active && (
                   <span
                     aria-hidden

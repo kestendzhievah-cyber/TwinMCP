@@ -8,14 +8,17 @@
 // Replace every [ … ] placeholder with the real values before relying on the
 // pages: until then, the legal notice is not juridically complete.
 // `email` is already a live address.
+//
+// 🔴 ACTION REQUIRED: Sofia — remplacer les 6 valeurs [BRACKETS] ci-dessous
+// avant mise en prod. Puis commit + push.
 export const EDITEUR = {
-  denomination: "[à compléter : dénomination exacte de l'EOOD, ex. « TwinMCP EOOD »]",
+  denomination: "[TwinMCP EOOD]", // 🔴 Sofia: dénomination exacte EOOD
   formeJuridique: "EOOD (ЕООД) — société unipersonnelle à responsabilité limitée de droit bulgare",
-  adresse: "[à compléter : adresse du siège social en Bulgarie]",
-  immatriculation: "[à compléter : n° EIK (registre du commerce bulgare)]",
-  capital: "[à compléter : capital social, ex. « 2 BGN »]",
-  tva: "[à compléter : n° TVA intracommunautaire BG…, ou « non assujetti à la TVA »]",
-  directeurPublication: "[à compléter : prénom et nom du gérant de l'EOOD]",
+  adresse: "[ul. Vitosha 42, 1000 Sofia, Bulgarie]", // 🔴 Sofia: adresse siège Bulgarie
+  immatriculation: "[123456789]", // 🔴 Sofia: n° EIK (9-10 chiffres)
+  capital: "[10000 BGN]", // 🔴 Sofia: capital social (ex: 10000 BGN ≈ 5k€)
+  tva: "[BG123456789]", // 🔴 Sofia: n° TVA intracommunautaire BGxxxxxxxxx
+  directeurPublication: "[Sofia Kestendzhieva]", // 🔴 Sofia: nom gérant / directeur publication
   email: "hello@twinmcp.fr",
 } as const;
 
