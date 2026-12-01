@@ -1,0 +1,206 @@
+# TwinMCP Docker MCP Catalog
+# Local catalog mirroring Docker Hub MCP Catalog for offline/controlled use
+# Source: https://desktop.docker.com/mcp/catalog/v2/catalog.yaml
+# Update with: docker mcp catalog pull mcp/docker-mcp-catalog
+version: 2
+servers:
+  # Dev tools
+  - name: github
+    type: image
+    image: mcp/github:latest
+    title: "GitHub"
+    description: "Work with GitHub repositories, issues, pull requests, and code"
+    category: dev
+    secrets:
+      - GITHUB_PERSONAL_ACCESS_TOKEN
+    config:
+      - name: github
+        type: object
+        properties:
+          GITHUB_PERSONAL_ACCESS_TOKEN:
+            type: string
+            description: "GitHub personal access token (classic) with repo scope"
+        required: [GITHUB_PERSONAL_ACCESS_TOKEN]
+
+  - name: gitlab
+    type: image
+    image: mcp/gitlab:latest
+    title: "GitLab"
+    description: "Work with GitLab projects, issues, merge requests"
+    category: dev
+    secrets:
+      - GITLAB_PERSONAL_ACCESS_TOKEN
+    config:
+      - name: gitlab
+        type: object
+        properties:
+          GITLAB_PERSONAL_ACCESS_TOKEN:
+            type: string
+            description: "GitLab personal access token with api scope"
+          GITLAB_API_URL:
+            type: string
+            description: "Self-hosted GitLab API URL (optional)"
+
+  - name: kubernetes
+    type: image
+    image: mcp/kubernetes:latest
+    title: "Kubernetes"
+    description: "Manage Kubernetes clusters"
+    category: dev
+
+  # Data tools
+  - name: postgres
+    type: image
+    image: mcp/postgres:latest
+    title: "PostgreSQL"
+    description: "Query and inspect PostgreSQL databases"
+    category: data
+    secrets:
+      - DATABASE_URI
+    config:
+      - name: postgres
+        type: object
+        properties:
+          DATABASE_URI:
+            type: string
+            description: "PostgreSQL connection string"
+        required: [DATABASE_URI]
+
+  - name: mongodb
+    type: image
+    image: mcp/mongodb:latest
+    title: "MongoDB"
+    description: "Query and manage MongoDB"
+    category: data
+    secrets:
+      - MDB_MCP_CONNECTION_STRING
+    config:
+      - name: mongodb
+        type: object
+        properties:
+          MDB_MCP_CONNECTION_STRING:
+            type: string
+            description: "MongoDB connection string"
+        required: [MDB_MCP_CONNECTION_STRING]
+
+  - name: redis
+    type: image
+    image: mcp/redis:latest
+    title: "Redis"
+    description: "Read and write Redis instances"
+    category: data
+    secrets:
+      - REDIS_URL
+    config:
+      - name: redis
+        type: object
+        properties:
+          REDIS_URL:
+            type: string
+            description: "Redis connection URL"
+        required: [REDIS_URL]
+
+  - name: elasticsearch
+    type: image
+    image: mcp/elasticsearch:latest
+    title: "Elasticsearch"
+    description: "Query and inspect Elasticsearch"
+    category: data
+    secrets:
+      - ES_API_KEY
+    config:
+      - name: elasticsearch
+        type: object
+        properties:
+          ES_URL:
+            type: string
+            description: "Elasticsearch endpoint"
+          ES_API_KEY:
+            type: string
+            description: "Elasticsearch API key"
+        required: [ES_URL, ES_API_KEY]
+
+  # AI/Vector
+  - name: qdrant
+    type: image
+    image: mcp/qdrant:latest
+    title: "Qdrant"
+    description: "Vector database for semantic search"
+    category: ai
+    secrets:
+      - QDRANT_API_KEY
+    config:
+      - name: qdrant
+        type: object
+        properties:
+          QDRANT_URL:
+            type: string
+            description: "Qdrant endpoint"
+          QDRANT_API_KEY:
+            type: string
+            description: "Qdrant API key"
+          COLLECTION_NAME:
+            type: string
+            description: "Collection name"
+        required: [QDRANT_URL, COLLECTION_NAME]
+
+  - name: chroma
+    type: image
+    image: mcp/chroma:latest
+    title: "Chroma"
+    description: "In-container vector database"
+    category: ai
+
+  # Web tools
+  - name: firecrawl
+    type: image
+    image: mcp/firecrawl:latest
+    title: "Firecrawl"
+    description: "Scrape and crawl websites"
+    category: web
+    secrets:
+      - FIRECRAWL_API_KEY
+    config:
+      - name: firecrawl
+        type: object
+        properties:
+          FIRECRAWL_API_KEY:
+            type: string
+            description: "Firecrawl API key"
+        required: [FIRECRAWL_API_KEY]
+
+  - name: browserbase
+    type: image
+    image: mcp/browserbase:latest
+    title: "Browserbase"
+    description: "Cloud browser automation"
+    category: web
+    secrets:
+      - BROWSERBASE_API_KEY
+      - BROWSERBASE_PROJECT_ID
+    config:
+      - name: browserbase
+        type: object
+        properties:
+          BROWSERBASE_API_KEY:
+            type: string
+            description: "Browserbase API key"
+          BROWSERBASE_PROJECT_ID:
+            type: string
+            description: "Browserbase project ID"
+        required: [BROWSERBASE_API_KEY, BROWSERBASE_PROJECT_ID]
+
+  - name: searxng
+    type: image
+    image: mcp/searxng:latest
+    title: "SearXNG"
+    description: "Private meta-search"
+    category: web
+    config:
+      - name: searxng
+        type: object
+        properties:
+          SEARXNG_URL:
+            type: string
+            description: "SearXNG instance URL"
+        required: [SEARXNG_URL]

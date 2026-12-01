@@ -39,7 +39,14 @@ export type AuditAction =
   | "user.onboarding.complete"
   | "secret.create"
   | "secret.update"
-  | "secret.delete";
+  | "secret.delete"
+  | "admin.gateway-profile.create"
+  | "admin.gateway-profile.update"
+  | "admin.gateway-profile.delete"
+  | "admin.gateway-profile.server.add"
+  | "admin.gateway-profile.server.remove"
+  | "admin.gateway-profile.secret.set"
+  | "admin.gateway-profile.secret.delete";
 
 export type AuditTargetType =
   | "server"
@@ -48,7 +55,10 @@ export type AuditTargetType =
   | "api_key"
   | "teamspace"
   | "user"
-  | "secret";
+  | "secret"
+  | "gateway_profile"
+  | "gateway_profile_server"
+  | "gateway_profile_secret";
 
 export interface AuditEntry {
   userId: string | null;

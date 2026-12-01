@@ -5,13 +5,16 @@
 // That port is then published to a bearer-protected public URL via the Box SDK
 // (`getPublicURL`). The control plane proxy forwards client traffic to that URL.
 //
+// Docker-based MCPs run via `docker run` directly exposing Streamable HTTP.
+// The exact supergateway/Docker flags live HERE so they are trivial to adjust.
+//
 // The exact supergateway flags live HERE so they are trivial to adjust against a
 // live Upstash Box at deploy time (see docs/adr/0001-mcp-runtime.md).
 
 /** First port assigned to an MCP bridge inside a box. */
 export const BRIDGE_BASE_PORT = 8080;
 
-/** Path supergateway serves the Streamable HTTP MCP transport on. */
+/** Path supergateway/Docker serves the Streamable HTTP MCP transport on. */
 export const MCP_STREAM_PATH = "/mcp";
 
 /**
@@ -22,6 +25,9 @@ export const MCP_STREAM_PATH = "/mcp";
  * re-download (measured: cold 7.8s → warm 2.2s on a free-tier box).
  */
 export const SUPERGATEWAY_VERSION = "3.4.3";
+
+/** Bridge launch mode: "stdio" (supergateway) or "docker" (native container). */
+export type BridgeMode = "stdio" | "docker";
 
 // The box runs as a non-root user whose home (and only writable persistent dir)
 // is /workspace/home — the workspace root /workspace is NOT user-writable.
@@ -61,15 +67,35 @@ function envExports(config: Record<string, unknown>): string {
 }
 
 /**
- * Build the per-MCP launcher script. It exports the MCP's config as env vars,
- * then runs supergateway in the foreground (the init script backgrounds it).
+ * Build the per-MCP launcher script for stdio mode (supergateway).
+ * It exports the MCP's config as env vars, then runs supergateway in the foreground.
  */
 export function buildLauncherScript(opts: {
   slug: string;
   startCmd: string;
   port: number;
   config: Record<string, unknown>;
+  mode?: BridgeMode;
+  // Docker-specific fields (used when mode === "docker")
+  dockerImage?: string;
+  dockerEntrypoint?: string[];
 }): string {
+  // Default to stdio mode for backward compatibility
+  const mode = opts.mode ?? "stdio";
+
+  if (mode === "docker") {
+    if (!opts.dockerImage) {
+      throw new Error(`dockerImage is required when mode is "docker" for slug ${opts.slug}`);
+    }
+    return buildDockerLauncherScript({
+      slug: opts.slug,
+      port: opts.port,
+      config: opts.config,
+      dockerImage: opts.dockerImage,
+      dockerEntrypoint: opts.dockerEntrypoint,
+    });
+  }
+
   const exports = envExports(opts.config);
   // The MCP stdio command. supergateway runs it and bridges stdio↔HTTP.
   const stdio = opts.startCmd.replace(/"/g, '\\"');
@@ -91,6 +117,47 @@ export function buildLauncherScript(opts: {
     `  --port ${opts.port} \\`,
     `  --healthEndpoint /healthz \\`,
     `  --cors`,
+    "",
+  ].join("\n");
+}
+
+/**
+ * Build the per-MCP launcher script for Docker mode.
+ * Runs the MCP server directly in a container exposing Streamable HTTP.
+ */
+export function buildDockerLauncherScript(opts: {
+  slug: string;
+  port: number;
+  config: Record<string, unknown>;
+  dockerImage: string;
+  dockerEntrypoint?: string[];
+}): string {
+  const exports = envExports(opts.config);
+  const envVars = Object.entries(opts.config)
+    .filter(([k]) => /^[A-Z_][A-Z0-9_]*$/.test(k))
+    .map(([k, v]) => `-e ${k}='${String(v).replace(/'/g, "'\\''")}'`)
+    .join(" \\\n  ");
+
+  const entrypoint = opts.dockerEntrypoint?.length
+    ? `--entrypoint ${opts.dockerEntrypoint.map(e => `'${e}'`).join(" ")}`
+    : "";
+
+  return [
+    "#!/bin/sh",
+    "set -e",
+    // The box filesystem (incl. Docker image cache) survives an idle pause.
+    exports,
+    // Record the PID `exec` will inherit so the process can be stopped later.
+    `echo $$ > ${pidPath(opts.slug)}`,
+    `exec docker run --rm \\`,
+    `  --network host \\`,
+    `  -p ${opts.port}:${opts.port} \\`,
+    `  -e MCP_TRANSPORT=streamableHttp \\`,
+    `  -e MCP_PORT=${opts.port} \\`,
+    `  -e MCP_STREAM_PATH=${MCP_STREAM_PATH} \\`,
+    `  ${envVars} \\`,
+    `  ${entrypoint} \\`,
+    `  ${opts.dockerImage}`,
     "",
   ].join("\n");
 }

@@ -28,6 +28,7 @@ export const mcpRuntimes = [
   "golang-alpine",
   "ruby",
   "rust",
+  "docker",
 ] as const;
 export type McpRuntime = (typeof mcpRuntimes)[number];
 
@@ -80,6 +81,9 @@ export const mcpServers = pgTable(
     startCmd: text("start_cmd").notNull(),
     version: text("version").notNull().default("latest"),
     configSchema: jsonb("config_schema").notNull().default({}),
+    // Docker support: when set, the MCP runs via `docker run` instead of stdio+supergateway.
+    dockerImage: text("docker_image"),
+    dockerEntrypoint: jsonb("docker_entrypoint").$type<string[] | null>(),
     publishedByUserId: text("published_by_user_id").references(() => users.id, {
       onDelete: "set null",
     }),
@@ -239,3 +243,88 @@ export type AuditLog = typeof auditLogs.$inferSelect;
 export type UsageMetric = typeof usageMetrics.$inferSelect;
 export type Prospect = typeof prospects.$inferSelect;
 export type ProspectActivity = typeof prospectActivities.$inferSelect;
+
+// ─── MCP Gateway Profiles (VPS-hosted docker/mcp-gateway) ─────────────────────
+// Each tenant gets a gateway profile with their Docker MCPs and secrets.
+// The gateway runs on the VPS (not in Upstash Box) and exposes Streamable HTTP.
+export const gatewayProfiles = pgTable(
+  "gateway_profiles",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    description: text("description"),
+    // Profile configuration as YAML/JSON (servers, secrets refs, tool allowlists)
+    config: jsonb("config").notNull().default({}),
+    // Gateway endpoint URL (e.g., http://mcp-gateway:8811/mcp/{profileId})
+    endpointUrl: text("endpoint_url"),
+    // Status: provisioning | ready | error | deleted
+    status: text("status").notNull().default("provisioning"),
+    // Error message if status is error
+    error: text("error"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("gateway_profiles_user_idx").on(t.userId), // one profile per user
+    index("gateway_profiles_status_idx").on(t.status),
+  ]
+);
+
+// Gateway profile servers (which Docker MCPs are in this profile)
+export const gatewayProfileServers = pgTable(
+  "gateway_profile_servers",
+  {
+    id: text("id").primaryKey(),
+    profileId: text("profile_id")
+      .notNull()
+      .references(() => gatewayProfiles.id, { onDelete: "cascade" }),
+    // Reference to mcp_servers catalog entry
+    mcpServerId: text("mcp_server_id")
+      .notNull()
+      .references(() => mcpServers.id, { onDelete: "restrict" }),
+    // Server-specific config (overrides catalog defaults)
+    config: jsonb("config").notNull().default({}),
+    // Whether this server is enabled in the profile
+    enabled: boolean("enabled").notNull().default(true),
+    // Tool allowlist/denylist for this server in this profile
+    toolPolicy: jsonb("tool_policy"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("gateway_profile_servers_profile_mcp_idx").on(t.profileId, t.mcpServerId),
+    index("gateway_profile_servers_profile_idx").on(t.profileId),
+  ]
+);
+
+// Gateway profile secrets (encrypted, per-profile secrets for Docker MCPs)
+export const gatewayProfileSecrets = pgTable(
+  "gateway_profile_secrets",
+  {
+    id: text("id").primaryKey(),
+    profileId: text("profile_id")
+      .notNull()
+      .references(() => gatewayProfiles.id, { onDelete: "cascade" }),
+    // Secret key name (e.g., GITHUB_PERSONAL_ACCESS_TOKEN)
+    key: text("key").notNull(),
+    // Encrypted secret value
+    valueCiphertext: text("value_ciphertext").notNull(),
+    valueIv: text("value_iv").notNull(),
+    valueTag: text("value_tag").notNull(),
+    // Which server(s) this secret belongs to (empty = all servers in profile)
+    serverNames: jsonb("server_names").$type<string[]>().notNull().default([]),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("gateway_profile_secrets_profile_key_idx").on(t.profileId, t.key),
+    index("gateway_profile_secrets_profile_idx").on(t.profileId),
+  ]
+);
+
+export type GatewayProfile = typeof gatewayProfiles.$inferSelect;
+export type GatewayProfileServer = typeof gatewayProfileServers.$inferSelect;
+export type GatewayProfileSecret = typeof gatewayProfileSecrets.$inferSelect;
