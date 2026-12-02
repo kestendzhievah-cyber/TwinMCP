@@ -22,3 +22,59 @@ services:
       timeout: 5s
       retries: 3
       start_period: 40s
+    networks:
+      - twinmcp
+
+  # MCP Gateway (docker/mcp-gateway) — runs Docker-based MCPs on the VPS
+  # Provides Streamable HTTP transport on port 8811 for all tenant profiles.
+  # Single gateway instance serves all tenants via profile-based isolation.
+  # Profiles are YAML files in /mcp/config/profiles/ (one per tenant).
+  # The gateway watches for changes and auto-reloads (--watch=true).
+  # See docs/mcp-gateway-vps.md for architecture.
+  mcp-gateway:
+    image: docker/mcp-gateway:latest
+    restart: unless-stopped
+    # Port for Streamable HTTP transport (shared by all profiles)
+    ports:
+      - "8811:8811"
+    volumes:
+      # Docker socket required to start MCP server containers
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Gateway configuration (profiles, catalogs, registry)
+      - ./mcp-gateway/config:/mcp:ro
+      # Secrets directory (encrypted secrets mounted by Dokploy)
+      - ./mcp-gateway/secrets:/mcp/secrets:ro
+    environment:
+      # Use online Docker MCP Catalog v2 by default
+      # Can be overridden with local catalog: --catalog=/mcp/catalogs/custom.yaml
+      - DOCKER_MCP_CATALOG_URL=https://desktop.docker.com/mcp/catalog/v2/catalog.yaml
+      # Gateway will auto-discover profiles in /mcp/config/profiles/
+      # Each profile is a YAML file with servers, secrets refs, tool policies
+    command:
+      - --transport=streaming
+      - --port=8811
+      # No --profile flag: gateway loads ALL profiles from /mcp/config/profiles/
+      # Each profile is served at /mcp/{profileId}
+      - --watch=true
+      # Log tool calls for debugging (set to false in production if needed)
+      - --log-calls=true
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8811/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    networks:
+      - twinmcp
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+networks:
+  twinmcp:
+    driver: bridge

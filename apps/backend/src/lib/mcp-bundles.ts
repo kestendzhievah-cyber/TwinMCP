@@ -46,6 +46,50 @@ export const MCP_BUNDLES: McpBundle[] = [
     description: "Yahoo Finance, CoinGecko et calculatrice.",
     slugs: ["yahoo-finance", "coingecko", "calculator"],
   },
+  // ─────────────────────────── Docker MCP Bundles ───────────────────────────
+  // These bundles use MCPs with Docker images (mcp/* from Docker Hub).
+  // They require Docker to be available in the target runtime (Box or VPS).
+  // See docs/adr/0001-mcp-runtime.md: Docker not in Upstash Box by default.
+  // Recommended: run docker/mcp-gateway on VPS for production Docker MCPs.
+  //
+  // Note: Bundle install only works for zero-config MCPs (empty config validates).
+  // MCPs requiring API keys/connection strings are SKIPPED by the bundle installer
+  // and must be installed individually via the MCP dialog with config provided.
+  {
+    id: "docker-starter",
+    label: "Docker Starter",
+    description:
+      "Zero-config Docker MCPs to get started: Chroma (vector DB) + Kubernetes (optional kubeconfig). Requires Docker runtime.",
+    slugs: ["chroma", "kubernetes"],
+  },
+  {
+    id: "docker-dev",
+    label: "Dev (Docker) — requires config",
+    description:
+      "GitHub, GitLab, Kubernetes via official Docker MCP images. ALL REQUIRE API KEYS/CONFIG — install individually after bundle or use MCP dialog.",
+    slugs: ["github", "gitlab", "kubernetes"],
+  },
+  {
+    id: "docker-data",
+    label: "Data (Docker) — requires config",
+    description:
+      "PostgreSQL, MongoDB, Redis, Elasticsearch via official Docker MCP images. ALL REQUIRE CONNECTION STRINGS — install individually with config.",
+    slugs: ["postgres", "mongodb", "redis", "elasticsearch"],
+  },
+  {
+    id: "docker-ai",
+    label: "AI/ML (Docker) — requires config",
+    description:
+      "Vector databases via Docker. ALL REQUIRE CONFIG (URLs, API keys) — install individually with config.",
+    slugs: ["qdrant", "pinecone", "chroma", "milvus"],
+  },
+  {
+    id: "docker-web",
+    label: "Web (Docker) — requires config",
+    description:
+      "Search and scraping tools via Docker. ALL REQUIRE API KEYS/URLS — install individually with config.",
+    slugs: ["firecrawl", "browserbase", "searxng"],
+  },
 ];
 
 export function getBundle(id: string): McpBundle | undefined {

@@ -232,7 +232,13 @@ export async function DELETE(
     const db = getDb();
     // Capture the box teardown info before the row is gone.
     const [meta] = await db
-      .select({ slug: mcpServers.slug, boxId: servers.boxId, port: userServers.bridgePort })
+      .select({
+        slug: mcpServers.slug,
+        boxId: servers.boxId,
+        port: userServers.bridgePort,
+        dockerImage: mcpServers.dockerImage,
+        mcpServerId: mcpServers.id,
+      })
       .from(userServers)
       .innerJoin(mcpServers, eq(mcpServers.id, userServers.mcpServerId))
       .innerJoin(servers, eq(servers.id, userServers.serverId))
@@ -250,6 +256,10 @@ export async function DELETE(
         serverId,
         slug: meta.slug,
         port: meta.port,
+        // For Docker MCPs: pass userId and mcpServerId to remove from gateway
+        ...(meta.dockerImage
+          ? { userId: session.userId, mcpServerId: meta.mcpServerId }
+          : {}),
       }).catch((err) =>
         console.error(`[mcps DELETE] enqueue uninstall ${userServerId} failed:`, err)
       );

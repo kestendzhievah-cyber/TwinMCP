@@ -1,0 +1,28 @@
+# TwinMCP Registry
+# Custom server entries that extend the Docker MCP Catalog
+# Format: https://github.com/docker/mcp-gateway/blob/main/docs/server-entry-spec.md
+version: 1
+servers:
+  # Example: Custom PostgreSQL with specific configuration
+  # - name: postgres-prod
+  #   type: image
+  #   image: mcp/postgres:latest
+  #   title: "PostgreSQL (Production)"
+  #   description: "Production PostgreSQL with restricted access"
+  #   category: data
+  #   longLived: true
+  #   secrets:
+  #     - DATABASE_URI
+  #   config:
+  #     - name: postgres-prod
+  #       type: object
+  #       properties:
+  #         DATABASE_URI:
+  #           type: string
+  #           description: "Production PostgreSQL connection string"
+  #         ACCESS_MODE:
+  #           type: string
+  #           enum: [restricted, unrestricted]
+  #           default: restricted
+  #           description: "Access mode for the MCP server"
+  #       required: [DATABASE_URI]

@@ -94,6 +94,8 @@ export interface ServerEntry {
   category: string;
   /** "box": runs in an isolated Upstash Box. "local": on the user's machine via `ctx7 connect`. */
   hostMode: "box" | "local";
+  /** Runtime: "node", "python", "docker", etc. */
+  runtime: string;
   relatedBlogSlugs: string[];
   /** The raw seed entry (launch command, config schema, repo URL). */
   seed: SeedEntry;
@@ -108,6 +110,7 @@ function toEntry(seed: SeedEntry): ServerEntry {
     categoryKey,
     category: categoryLabel(categoryKey, "en"),
     hostMode: seed.hostMode ?? "box",
+    runtime: seed.runtime,
     relatedBlogSlugs: RELATED_BLOG_SLUGS[seed.slug] ?? [],
     seed,
   };
@@ -254,6 +257,8 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Indexe des documents et les recherche par le sens dans une base vectorielle Chroma à l’intérieur de votre box : ajouter des documents, interroger par le sens. Base éphémère, sans clé API.",
   "yahoo-finance":
     "Cours de bourse, historiques et informations sur les entreprises via Yahoo Finance : des données de marché sur lesquelles le modèle peut raisonner. Sans clé API.",
+  github:
+    "Travaillez avec GitHub depuis le modèle : rechercher et lire des dépôts, parcourir des fichiers, créer des issues et des PR, pousser des modifications. Nécessite un jeton d'accès personnel GitHub. (Image Docker : mcp/github)",
   elevenlabs:
     "Synthèse vocale, clonage de voix et transcription audio via ElevenLabs : une voix et des outils audio pour le modèle. Nécessite une clé API ElevenLabs.",
   replicate:
@@ -326,6 +331,8 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "slack.SLACK_BOT_TOKEN": "Jeton de bot Slack (xoxb-…) avec les scopes channels/chat.",
   "slack.SLACK_TEAM_ID": "L’ID de votre espace de travail (team) Slack, qui commence par T…",
   "gitlab.GITLAB_PERSONAL_ACCESS_TOKEN": "Jeton d’accès personnel GitLab avec le scope api.",
+  "github.GITHUB_PERSONAL_ACCESS_TOKEN":
+    "Votre jeton d'accès personnel GitHub (classic) avec le scope repo.",
   "gitlab.GITLAB_API_URL":
     "Facultatif. URL de l’API d’un GitLab auto-hébergé. Par défaut : https://gitlab.com/api/v4.",
   "sentry.SENTRY_AUTH_TOKEN":

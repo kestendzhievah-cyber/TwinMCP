@@ -88,6 +88,7 @@ interface McpRow {
   mcpSlug: string;
   category: string | null;
   hostMode: string;
+  runtime: string;
 }
 interface KeyRow {
   prefix: string;
@@ -449,19 +450,30 @@ export function ClientDetailPanel({ clientId }: { clientId: string }) {
                             <DropdownMenuContent align="end" className="max-w-xs">
                               <DropdownMenuLabel>Déployer un pack</DropdownMenuLabel>
                               <DropdownMenuSeparator />
-                              {MCP_BUNDLES.map((b) => (
-                                <DropdownMenuItem
-                                  key={b.id}
-                                  onSelect={() => void installBundle(s.id, b.id)}
-                                >
-                                  <div className="flex flex-col">
-                                    <span className="font-medium">{b.label}</span>
-                                    <span className="text-xs text-muted-foreground">
-                                      {b.description}
-                                    </span>
-                                  </div>
-                                </DropdownMenuItem>
-                              ))}
+                              {MCP_BUNDLES.map((b) => {
+                                const isDocker = b.id.startsWith("docker-");
+                                return (
+                                  <DropdownMenuItem
+                                    key={b.id}
+                                    onSelect={() => void installBundle(s.id, b.id)}
+                                  >
+                                    <div className="flex flex-col">
+                                      <span className="font-medium flex items-center gap-1.5">
+                                        {b.label}
+                                        {isDocker && (
+                                          <Badge variant="secondary" className="text-[10px] px-1.5 py-0.5">
+                                            <span className="text-[9px]">🐳</span>
+                                            Docker
+                                          </Badge>
+                                        )}
+                                      </span>
+                                      <span className="text-xs text-muted-foreground">
+                                        {b.description}
+                                      </span>
+                                    </div>
+                                  </DropdownMenuItem>
+                                );
+                              })}
                             </DropdownMenuContent>
                           </DropdownMenu>
                           <Button
@@ -567,6 +579,12 @@ export function ClientDetailPanel({ clientId }: { clientId: string }) {
                   <span className="font-mono text-xs text-muted-foreground">{m.mcpSlug}</span>
                   {m.category && (
                     <span className="text-xs text-muted-foreground">{m.category}</span>
+                  )}
+                  {m.runtime === "docker" && (
+                    <Badge variant="secondary" className="text-xs gap-1 px-2 py-0.5">
+                      <span className="text-[10px]">🐳</span>
+                      Docker
+                    </Badge>
                   )}
                 </span>
                 <span className="flex shrink-0 items-center gap-2">

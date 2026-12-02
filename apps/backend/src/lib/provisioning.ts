@@ -24,6 +24,11 @@ import {
 } from "@/lib/crypto/config-encryption";
 import { MissingSecretError, resolveSecretRefs } from "@/lib/vault/resolve";
 import { emitWebhookEvent } from "@/lib/webhooks/emit";
+import {
+  addMcpToGatewayProfile,
+  removeMcpFromGatewayProfile,
+  updateMcpInGatewayProfile,
+} from "@/lib/gateway/profile-sync";
 
 // Re-export core provisioning primitives
 export * from "./provisioning/core";
@@ -86,6 +91,9 @@ interface InstallRow {
   mcpSlug: string;
   installCmd: string;
   startCmd: string;
+  // Docker support
+  dockerImage: string | null;
+  dockerEntrypoint: string[] | null;
 }
 
 function decryptMcpConfig(row: {
@@ -159,7 +167,7 @@ function notifyStatusChange(
 
 /**
  * Install one MCP and bring up its HTTP bridge:
- * install → write launcher → start supergateway → expose public URL →
+ * install → write launcher → start supergateway/docker → expose public URL →
  * real `initialize` healthcheck. Throws (never swallows) on any failure.
  * Returns the public URL and bearer token to persist on the user_servers row.
  */
@@ -171,13 +179,21 @@ async function setupMcpBridge(
     startCmd: string;
     port: number;
     config: Record<string, unknown>;
+    // Docker support
+    dockerImage?: string | null;
+    dockerEntrypoint?: string[] | null;
   }
 ): Promise<{ endpointUrl: string; token: string | null }> {
   const client = getBoxClient();
 
-  const install = await client.exec(boxId, opts.installCmd);
-  if (install.status !== "completed") {
-    throw new Error(`install failed for ${opts.slug}: ${install.result.slice(0, 500)}`);
+  const mode = opts.dockerImage ? "docker" : "stdio";
+
+  // For Docker mode, installCmd is typically empty/no-op (image is pre-built)
+  if (mode === "stdio") {
+    const install = await client.exec(boxId, opts.installCmd);
+    if (install.status !== "completed") {
+      throw new Error(`install failed for ${opts.slug}: ${install.result.slice(0, 500)}`);
+    }
   }
 
   const script = buildLauncherScript({
@@ -185,6 +201,9 @@ async function setupMcpBridge(
     startCmd: opts.startCmd,
     port: opts.port,
     config: opts.config,
+    mode,
+    dockerImage: opts.dockerImage ?? undefined,
+    dockerEntrypoint: opts.dockerEntrypoint ?? undefined,
   });
   await client.writeFile(boxId, launcherPath(opts.slug), script);
 
@@ -400,6 +419,8 @@ export async function provisionServer(serverId: string): Promise<void> {
         mcpSlug: mcpServers.slug,
         installCmd: mcpServers.installCmd,
         startCmd: mcpServers.startCmd,
+        dockerImage: mcpServers.dockerImage,
+        dockerEntrypoint: mcpServers.dockerEntrypoint,
       })
       .from(userServers)
       .innerJoin(mcpServers, eq(mcpServers.id, userServers.mcpServerId))
@@ -438,6 +459,8 @@ export async function provisionServer(serverId: string): Promise<void> {
           startCmd: inst.startCmd,
           port,
           config,
+          dockerImage: inst.dockerImage ?? undefined,
+          dockerEntrypoint: inst.dockerEntrypoint ?? undefined,
         });
         await persistEndpoint(inst.usId, port, endpointUrl, token);
         launchedSlugs.push(inst.mcpSlug);
@@ -727,6 +750,9 @@ export async function claimReprovision(serverId: string): Promise<boolean> {
  * Install a single MCP onto an already-running server. If the server has no box
  * yet (still provisioning), the install is deferred — the next `start` re-runs
  * `provisionServer`, which reinstalls every enabled MCP.
+ *
+ * For Docker MCPs (dockerImage set), installs to the VPS gateway profile instead
+ * of the Upstash Box.
  */
 export async function installMcpInBox(userServerId: string): Promise<void> {
   const db = getDb();
@@ -741,9 +767,12 @@ export async function installMcpInBox(userServerId: string): Promise<void> {
       mcpSlug: mcpServers.slug,
       installCmd: mcpServers.installCmd,
       startCmd: mcpServers.startCmd,
+      dockerImage: mcpServers.dockerImage,
+      dockerEntrypoint: mcpServers.dockerEntrypoint,
       serverId: servers.id,
       serverBoxId: servers.boxId,
       serverStatus: servers.status,
+      mcpServerId: mcpServers.id,
     })
     .from(userServers)
     .innerJoin(mcpServers, eq(mcpServers.id, userServers.mcpServerId))
@@ -753,6 +782,38 @@ export async function installMcpInBox(userServerId: string): Promise<void> {
 
   if (!row) return;
   if (row.mcpSlug === TWINMCP_DOCS_SLUG) return; // proxy-handled
+
+  // Docker MCPs: route to VPS gateway profile instead of Upstash Box
+  if (row.dockerImage) {
+    // Deferred if server not running (gateway doesn't need a box, but we still
+    // respect the server status for consistency)
+    if (row.serverStatus !== "running") return;
+
+    // Missing vault secret: leave the MCP down with a clear log line.
+    let config: Record<string, unknown>;
+    try {
+      config = await buildMcpConfig(row.userId, row);
+    } catch (err) {
+      if (!(err instanceof MissingSecretError)) throw err;
+      console.warn(`[install] MCP ${row.mcpSlug} on ${row.serverId}: ${err.message}`);
+      // Log to gateway profile or server log
+      return;
+    }
+
+    // Add to user's gateway profile
+    try {
+      await addMcpToGatewayProfile(row.userId, row.mcpServerId, config);
+      console.log(`[install] MCP ${row.mcpSlug} added to gateway profile for user ${row.userId}`);
+    } catch (err) {
+      console.error(`[install] Failed to add MCP ${row.mcpSlug} to gateway profile:`, err);
+      // Don't throw — let the job be retried
+      throw err;
+    }
+
+    return;
+  }
+
+  // Non-Docker MCPs: proceed with Upstash Box provisioning
   if (row.serverStatus !== "running" || !row.serverBoxId) return; // deferred to next start
 
   // Missing vault secret: leave the MCP down with a clear log line. Not thrown:
@@ -775,6 +836,8 @@ export async function installMcpInBox(userServerId: string): Promise<void> {
     startCmd: row.startCmd,
     port,
     config,
+    dockerImage: row.dockerImage ?? undefined,
+    dockerEntrypoint: row.dockerEntrypoint ?? undefined,
   });
   await persistEndpoint(row.usId, port, endpointUrl, token);
 
@@ -784,15 +847,30 @@ export async function installMcpInBox(userServerId: string): Promise<void> {
 
 /**
  * Stop and tear down a single MCP bridge. The user_servers row has already been
- * deleted by the route; we only touch the box and re-sync the resume script.
+ * deleted by the route; we only touch the box/gateway and re-sync the resume script.
  */
 export async function uninstallMcpFromBox(opts: {
   boxId: string | null;
   serverId: string;
   slug: string;
   port: number | null;
+  // For Docker MCPs: userId and mcpServerId to remove from gateway
+  userId?: string;
+  mcpServerId?: string;
 }): Promise<void> {
   if (opts.slug === TWINMCP_DOCS_SLUG) return;
+
+  // Docker MCP: remove from gateway profile
+  if (opts.userId && opts.mcpServerId) {
+    try {
+      await removeMcpFromGatewayProfile(opts.userId, opts.mcpServerId);
+      console.log(`[uninstall] MCP ${opts.slug} removed from gateway profile for user ${opts.userId}`);
+    } catch (err) {
+      console.error(`[uninstall] Failed to remove MCP ${opts.slug} from gateway profile:`, err);
+    }
+    return;
+  }
+
   if (!opts.boxId) return; // never provisioned in a box
   await stopMcpBridge(opts.boxId, opts.slug, opts.port);
   await syncInitScript(opts.serverId, opts.boxId);
@@ -806,9 +884,12 @@ export async function disableMcp(userServerId: string): Promise<void> {
       usId: userServers.id,
       bridgePort: userServers.bridgePort,
       mcpSlug: mcpServers.slug,
+      dockerImage: mcpServers.dockerImage,
       serverId: servers.id,
       serverBoxId: servers.boxId,
       serverStatus: servers.status,
+      userId: userServers.userId,
+      mcpServerId: mcpServers.id,
     })
     .from(userServers)
     .innerJoin(mcpServers, eq(mcpServers.id, userServers.mcpServerId))
@@ -818,6 +899,18 @@ export async function disableMcp(userServerId: string): Promise<void> {
 
   if (!row) return;
   if (row.mcpSlug === TWINMCP_DOCS_SLUG) return;
+
+  // Docker MCP: update gateway profile (disable)
+  if (row.dockerImage) {
+    try {
+      await updateMcpInGatewayProfile(row.userId, row.mcpServerId, {}, false);
+      console.log(`[disable] MCP ${row.mcpSlug} disabled in gateway profile for user ${row.userId}`);
+    } catch (err) {
+      console.error(`[disable] Failed to disable MCP ${row.mcpSlug} in gateway profile:`, err);
+    }
+    await clearEndpoint(row.usId);
+    return;
+  }
 
   if (row.serverStatus === "running" && row.serverBoxId) {
     await stopMcpBridge(row.serverBoxId, row.mcpSlug, row.bridgePort);
@@ -840,9 +933,12 @@ export async function reconfigureMcp(userServerId: string): Promise<void> {
       mcpSlug: mcpServers.slug,
       installCmd: mcpServers.installCmd,
       startCmd: mcpServers.startCmd,
+      dockerImage: mcpServers.dockerImage,
+      dockerEntrypoint: mcpServers.dockerEntrypoint,
       serverId: servers.id,
       serverBoxId: servers.boxId,
       serverStatus: servers.status,
+      mcpServerId: mcpServers.id,
     })
     .from(userServers)
     .innerJoin(mcpServers, eq(mcpServers.id, userServers.mcpServerId))
@@ -852,6 +948,34 @@ export async function reconfigureMcp(userServerId: string): Promise<void> {
 
   if (!row) return;
   if (row.mcpSlug === TWINMCP_DOCS_SLUG) return;
+
+  // Docker MCP: update gateway profile config
+  if (row.dockerImage) {
+    // Resolve vault references BEFORE updating: with a missing secret the old
+    // process keeps serving with its previous env and the log says why the new
+    // config was not applied.
+    let config: Record<string, unknown>;
+    try {
+      config = await buildMcpConfig(row.userId, row);
+    } catch (err) {
+      if (!(err instanceof MissingSecretError)) throw err;
+      console.warn(`[reconfigure] MCP ${row.mcpSlug} on ${row.serverId}: ${err.message}`);
+      // Log to gateway profile or server log
+      return;
+    }
+
+    try {
+      await updateMcpInGatewayProfile(row.userId, row.mcpServerId, config, true);
+      console.log(`[reconfigure] MCP ${row.mcpSlug} reconfigured in gateway profile for user ${row.userId}`);
+    } catch (err) {
+      console.error(`[reconfigure] Failed to reconfigure MCP ${row.mcpSlug} in gateway profile:`, err);
+      throw err;
+    }
+
+    return;
+  }
+
+  // Non-Docker MCPs: proceed with Upstash Box provisioning
   if (row.serverStatus !== "running" || !row.serverBoxId) return; // deferred to next start
 
   // Resolve vault references BEFORE stopping the running bridge: with a
@@ -877,6 +1001,8 @@ export async function reconfigureMcp(userServerId: string): Promise<void> {
     startCmd: row.startCmd,
     port,
     config,
+    dockerImage: row.dockerImage ?? undefined,
+    dockerEntrypoint: row.dockerEntrypoint ?? undefined,
   });
   await persistEndpoint(row.usId, port, endpointUrl, token);
   await syncInitScript(row.serverId, row.serverBoxId);

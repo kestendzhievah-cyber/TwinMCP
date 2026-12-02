@@ -20,6 +20,8 @@ const jobSchema = z.discriminatedUnion("type", [
     serverId: z.string(),
     slug: z.string(),
     port: z.number().nullable(),
+    userId: z.string().optional(),
+    mcpServerId: z.string().optional(),
   }),
   z.object({ type: z.literal("disable-mcp"), userServerId: z.string() }),
   z.object({ type: z.literal("reconfigure-mcp"), userServerId: z.string() }),
