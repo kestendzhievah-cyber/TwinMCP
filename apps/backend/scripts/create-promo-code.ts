@@ -64,7 +64,7 @@ if (!priceId) {
   process.exit(1);
 }
 
-const stripe = new Stripe(secret, { apiVersion: "2026-03-25.dahlia" });
+const stripe = new Stripe(secret, { apiVersion: "2026-08-26.dahlia" });
 
 async function main() {
   // Resolve the Product behind the Price so we can scope `applies_to.products`.

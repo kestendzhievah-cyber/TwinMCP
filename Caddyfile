@@ -1,0 +1,27 @@
+{
+    # Use local certs from mkcert
+    local_certs
+}
+
+twinmcp.fr {
+    # TLS with mkcert-generated certificates
+    tls /certs/twinmcp.fr.pem /certs/twinmcp.fr-key.pem
+
+    # Main app
+    reverse_proxy app:3000
+
+    # MCP Gateway (for Docker MCPs)
+    handle_path /mcp/* {
+        reverse_proxy mcp-gateway:8811
+    }
+
+    # Health check endpoint
+    handle /health {
+        reverse_proxy app:3000
+    }
+}
+
+# Also serve on localhost for convenience
+localhost {
+    reverse_proxy app:3000
+}

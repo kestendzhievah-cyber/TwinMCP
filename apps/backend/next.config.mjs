@@ -77,10 +77,8 @@ const nextConfig = {
             "font-src 'self' https://fonts.gstatic.com",
           ].join("; "),
         },
-        {
-          key: "Strict-Transport-Security",
-          value: "max-age=63072000; includeSubDomains; preload",
-        },
+        // HSTS désactivé : Cloudflare Tunnel gère la terminaison TLS
+        // { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
       ],
     },
     {

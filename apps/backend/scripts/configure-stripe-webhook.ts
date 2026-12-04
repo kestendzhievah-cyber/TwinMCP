@@ -61,7 +61,7 @@ async function main(): Promise<void> {
   }
   if (guard.warning) console.warn(`[stripe:webhook] WARNING: ${guard.warning}`);
 
-  const stripe = new Stripe(key!, { apiVersion: "2026-03-25.dahlia" });
+  const stripe = new Stripe(key!, { apiVersion: "2026-08-26.dahlia" });
   console.log(
     `[stripe:webhook] ${args.apply ? "APPLY" : "DRY RUN"} · ${stripeKeyMode(key)} key · ${args.url}`
   );

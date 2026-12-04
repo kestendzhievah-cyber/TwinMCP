@@ -59,7 +59,7 @@ if (!secret) {
   process.exit(1);
 }
 const isLive = secret.startsWith("sk_live_") || secret.startsWith("rk_live_");
-const stripe = new Stripe(secret, { apiVersion: "2026-03-25.dahlia" });
+const stripe = new Stripe(secret, { apiVersion: "2026-08-26.dahlia" });
 
 async function findOrCreateProduct(spec: PlanSpec): Promise<Stripe.Product> {
   const products = await stripe.products.list({ active: true, limit: 100 });

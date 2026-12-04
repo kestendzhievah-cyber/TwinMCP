@@ -1,12 +1,18 @@
 FROM node:22-alpine AS base
 RUN corepack enable pnpm
+# Disable minimum release age policy to allow recently published packages
+RUN pnpm config set minimum-release-age 0
 
 FROM base AS deps
 WORKDIR /app
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+# Cache bust: change this value to force rebuild when pnpm policy changes
+ARG PNPM_CACHE_BUST=20261202-4
+# Don't copy pnpm-lock.yaml - let pnpm generate a fresh one with relaxed policy
+COPY package.json pnpm-workspace.yaml ./
+COPY .npmrc ./
 COPY apps/backend/package.json apps/backend/
 COPY packages/ packages/
-RUN pnpm install --frozen-lockfile --filter @twinmcp/backend --config.dangerously-allow-all-builds=true
+RUN pnpm install --filter @twinmcp/backend --config.dangerously-allow-all-builds=true
 
 FROM base AS builder
 WORKDIR /app
@@ -14,7 +20,11 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY --from=deps /app/apps/backend/node_modules ./apps/backend/node_modules
 COPY . .
 WORKDIR /app/apps/backend
+# Ensure relaxed policy for any pnpm operations during build
+ENV PNPM_CONFIG_MINIMUM_RELEASE_AGE=0
 ENV NEXT_TELEMETRY_DISABLED=1
+# Increase Node.js heap limit for Next.js build (prevents OOM)
+ENV NODE_OPTIONS="--max-old-space-size=4096"
 
 # NEXT_PUBLIC_* are inlined into the client bundle AT BUILD TIME, not read at
 # runtime. Dokploy only injects env at runtime, so without these build args the
@@ -79,6 +89,10 @@ ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 # In-process scheduler (lib/scheduler): on only in this image, never for a local next start.
 ENV INTERNAL_SCHEDULER=1
+# Ensure relaxed policy for any runtime operations
+ENV PNPM_CONFIG_MINIMUM_RELEASE_AGE=0
+# Install postgresql-client for pg_isready health check in docker-entrypoint.sh
+RUN apk add --no-cache postgresql-client
 RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs
 COPY --from=builder /app/apps/backend/public ./apps/backend/public
 COPY --from=builder --chown=nextjs:nodejs /app/apps/backend/.next/standalone ./

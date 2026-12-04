@@ -13,7 +13,12 @@ export async function middleware(request: NextRequest) {
   // HSTS (Strict-Transport-Security) is set in next.config.mjs for subsequent
   // visits; this handles the first/direct http hit.
   const proto = request.headers.get("x-forwarded-proto")?.split(",")[0].trim();
-  if (proto === "http" && host) {
+
+  // Skip HTTPS redirect for health checks and internal Docker/tunnel access
+  const isHealthCheck = request.nextUrl.pathname === "/api/health";
+  const isInternalHost = host?.startsWith("app") || host?.includes(".internal") || host === "localhost";
+
+  if (proto === "http" && host && !isHealthCheck && !isInternalHost) {
     return NextResponse.redirect(
       `https://${host}${request.nextUrl.pathname}${request.nextUrl.search}`,
       308
