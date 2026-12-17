@@ -11,6 +11,14 @@
 #   - SKIP_DB_MIGRATIONS=1 skips both (emergency escape hatch).
 set -e
 
+# Wait for PostgreSQL to be ready
+echo "[boot] waiting for PostgreSQL..."
+until pg_isready -h postgres -U twinmcp -d twinmcp >/dev/null 2>&1; do
+  echo "[boot] PostgreSQL not ready yet, waiting..."
+  sleep 2
+done
+echo "[boot] PostgreSQL is ready!"
+
 if [ "${SKIP_DB_MIGRATIONS:-0}" != "1" ]; then
   echo "[boot] applying database migrations"
   node ops/migrate.mjs

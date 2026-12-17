@@ -1,0 +1,161 @@
+// Prisma Schema for TwinMCP Backend
+// Run `pnpm db:generate` after changes
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  // For pgvector extension
+  // extensions = [vector]
+}
+
+enum UserTier {
+  FREE
+  PRO
+  ENTERPRISE
+}
+
+enum ApiKeyStatus {
+  ACTIVE
+  REVOKED
+  EXPIRED
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  tier          UserTier  @default(FREE)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  apiKeys       ApiKey[]
+  usageLogs     UsageLog[]
+
+  @@index([email])
+  @@index([tier])
+}
+
+model ApiKey {
+  id          String       @id @default(cuid())
+  prefix      String       // e.g., "ctx7sk"
+  keyHash     String       @unique // SHA256 hash
+  name        String
+  userId      String
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tier        UserTier
+  rateLimit   Int          @default(100) // requests per hour
+  status      ApiKeyStatus @default(ACTIVE)
+  lastUsedAt  DateTime?
+  expiresAt   DateTime?
+  revokedAt   DateTime?
+  createdAt   DateTime     @default(now())
+
+  @@index([userId])
+  @@index([keyHash])
+  @@index([status])
+}
+
+model Library {
+  id                String   @id // e.g., "/vercel/next.js"
+  name              String
+  description       String   @db.Text
+  codeSnippets      Int      @default(0)
+  sourceReputation  String   // "high", "medium", "low", "unknown"
+  benchmarkScore    Float    @default(0)
+  repositoryUrl     String?
+  homepageUrl       String?
+  tags              String[]
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  versions          LibraryVersion[]
+  codeSnippets      CodeSnippet[]
+  infoSnippets      InfoSnippet[]
+
+  @@index([name])
+  @@index([sourceReputation])
+  @@index([benchmarkScore])
+}
+
+model LibraryVersion {
+  id          String    @id @default(cuid())
+  libraryId   String
+  library     Library   @relation(fields: [libraryId], references: [id], onDelete: Cascade)
+  version     String    // e.g., "v14.0.0"
+  isLatest    Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+
+  @@unique([libraryId, version])
+  @@index([libraryId])
+}
+
+model CodeSnippet {
+  id          String   @id @default(cuid())
+  libraryId   String
+  library     Library  @relation(fields: [libraryId], references: [id], onDelete: Cascade)
+  versionId   String?
+  version     LibraryVersion? @relation(fields: [versionId], references: [id], onDelete: SetNull)
+  title       String
+  description String   @db.Text
+  code        String   @db.Text
+  language    String
+  tags        String[]
+  sourceUrl   String?
+  embedding   Unsupported("vector(1536)")? // pgvector for semantic search
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([libraryId])
+  @@index([versionId])
+  @@index([language])
+}
+
+model InfoSnippet {
+  id          String   @id @default(cuid())
+  libraryId   String
+  library     Library  @relation(fields: [libraryId], references: [id], onDelete: Cascade)
+  versionId   String?
+  version     LibraryVersion? @relation(fields: [versionId], references: [id], onDelete: SetNull)
+  title       String
+  content     String   @db.Text
+  category    String?
+  sourceUrl   String?
+  embedding   Unsupported("vector(1536)")? // pgvector for semantic search
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([libraryId])
+  @@index([versionId])
+  @@index([category])
+}
+
+model UsageLog {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  apiKeyId    String
+  endpoint    String   // e.g., "/v2/libs/search"
+  method      String   // "GET", "POST"
+  statusCode  Int
+  latencyMs   Int
+  ipAddress   String?
+  userAgent   String?
+  createdAt   DateTime @default(now())
+
+  @@index([userId])
+  @@index([apiKeyId])
+  @@index([createdAt])
+  @@index([endpoint])
+}
+
+model RateLimitWindow {
+  id        String   @id @default(cuid())
+  key       String   @unique // e.g., "ratelimit:user:abc123"
+  count     Int      @default(0)
+  resetAt   DateTime
+  createdAt DateTime @default(now())
+
+  @@index([resetAt])
+}

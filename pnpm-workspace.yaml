@@ -1,13 +1,4 @@
 packages:
-  - "packages/*"
-  - "apps/*"
-
-onlyBuiltDependencies:
-  - "@sentry/cli"
-  - core-js
-  - esbuild
-  - msgpackr-extract
-  - protobufjs
-  - sharp
-  - unrs-resolver
-  - vue-demi
+  - packages/*
+  - packages/backend
+  - packages/core

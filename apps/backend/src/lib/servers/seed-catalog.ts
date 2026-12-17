@@ -32,6 +32,12 @@ export type SeedEntry = {
       }
     >;
   };
+  // Optional: Docker image reference (e.g. "mcp/github@sha256:...").
+  // When set, the MCP runs via `docker run` instead of stdio+supergateway.
+  // Requires Docker to be available in the target runtime (Box or VPS).
+  dockerImage?: string;
+  // Optional: Override entrypoint for the docker image.
+  dockerEntrypoint?: string[];
 };
 
 // First-party, actively-maintained servers. Node servers run via `npx`; the
@@ -159,6 +165,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     // Python server (PyPI: mcp-server-sqlite), run via uvx. Zero-config: the DB
     // file is created on first use. SQLITE_DB_PATH overrides the default via a
     // shell default in the launcher (${VAR:-default}); proven end-to-end.
+    // Also available as Docker image: mcp/sqlite
     slug: "sqlite",
     name: "SQLite",
     description:
@@ -168,6 +175,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
     startCmd: "uvx mcp-server-sqlite --db-path ${SQLITE_DB_PATH:-/workspace/home/twinmcp.db}",
     version: "latest",
+    dockerImage: "mcp/sqlite",
     configSchema: {
       properties: {
         SQLITE_DB_PATH: {
@@ -252,6 +260,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     // Python server (PyPI: mcp-server-duckdb), run via uvx. Analytical SQL over a
     // fast in-box DuckDB; db file auto-created. DUCKDB_DB_PATH overrides via a
     // shell default in the launcher. Proven end-to-end.
+    // Also available as Docker image: mcp/duckdb
     slug: "duckdb",
     name: "DuckDB",
     description:
@@ -261,6 +270,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
     startCmd: "uvx mcp-server-duckdb --db-path ${DUCKDB_DB_PATH:-/workspace/home/twin.duckdb}",
     version: "latest",
+    dockerImage: "mcp/duckdb",
     configSchema: {
       properties: {
         DUCKDB_DB_PATH: {
@@ -656,6 +666,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     // Python server (PyPI: postgres-mcp, by Crystal DBA), run via uvx. Query +
     // inspect a Postgres DB; restricted access-mode is read-only-ish. Needs a
     // connection string. (Distinct from the retired official server.)
+    // Also available as Docker image: mcp/postgres
     slug: "postgres",
     name: "PostgreSQL",
     description:
@@ -665,6 +676,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
     startCmd: "uvx postgres-mcp --access-mode=restricted",
     version: "latest",
+    dockerImage: "mcp/postgres",
     configSchema: {
       properties: {
         DATABASE_URI: {
@@ -679,6 +691,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
   {
     // Node server (npm: mongodb-mcp-server, official MongoDB). Query collections,
     // run aggregations, inspect schema. Needs a connection string.
+    // Also available as Docker image: mcp/mongodb
     slug: "mongodb",
     name: "MongoDB",
     description:
@@ -688,6 +701,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     installCmd: "true",
     startCmd: "npx -y mongodb-mcp-server@2.1.0",
     version: "2.1.0",
+    dockerImage: "mcp/mongodb",
     configSchema: {
       properties: {
         MDB_MCP_CONNECTION_STRING: {
@@ -786,6 +800,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
   {
     // Node server (npm: @elastic/mcp-server-elasticsearch, official Elastic).
     // Search + inspect Elasticsearch indices. Needs a cluster URL + API key.
+    // Also available as Docker image: mcp/elasticsearch
     slug: "elasticsearch",
     name: "Elasticsearch",
     description:
@@ -795,6 +810,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     installCmd: "true",
     startCmd: "npx -y @elastic/mcp-server-elasticsearch@0.3.1",
     version: "0.3.1",
+    dockerImage: "mcp/elasticsearch",
     configSchema: {
       properties: {
         ES_URL: {
@@ -814,6 +830,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
   {
     // Node server (npm: @modelcontextprotocol/server-redis). Read/write a Redis
     // instance. The connection URL is passed as an argument.
+    // Also available as Docker image: mcp/redis
     slug: "redis",
     name: "Redis",
     description:
@@ -823,6 +840,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     installCmd: "true",
     startCmd: "npx -y @modelcontextprotocol/server-redis@2025.4.25 $REDIS_URL",
     version: "2025.4.25",
+    dockerImage: "mcp/redis",
     configSchema: {
       properties: {
         REDIS_URL: {
@@ -1742,12 +1760,38 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
       },
     },
   },
+  {
+    // Docker image: mcp/github (official Docker MCP Catalog).
+    // Previously retired (Go/Docker-only, no docker in box).
+    // Now viable via Docker runtime when Docker is available in the target.
+    slug: "github",
+    name: "GitHub",
+    description:
+      "Work with GitHub from the model — search and read repos, browse files, create issues and PRs, and push changes. Requires a GitHub personal access token.",
+    repoUrl: "https://github.com/docker/mcp-gateway/blob/main/catalog/github",
+    runtime: "docker",
+    installCmd: "true",
+    startCmd: "",
+    version: "latest",
+    hostMode: "box",
+    dockerImage: "mcp/github",
+    configSchema: {
+      properties: {
+        GITHUB_PERSONAL_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "GitHub personal access token (classic) with the repo scope.",
+        },
+      },
+    },
+  },
 ];
 
-// Servers with no viable runtime in a Node box: github (Go/Docker-only) and the
-// old postgres server (deprecated + Docker-only successor; no docker in the box).
+// Servers with no viable runtime in a Node box: old postgres server
+// (deprecated + Docker-only successor; no docker in the box).
 // Unpublished (not deleted — installs keep their FK).
-export const RETIRED_SLUGS: string[] = ["github", "postgres-readonly"];
+export const RETIRED_SLUGS: string[] = ["postgres-readonly"];
 
 // Marketplace category per official slug (keeps the entries above uncluttered).
 export const CATEGORY: Record<string, string> = {
@@ -1786,6 +1830,7 @@ export const CATEGORY: Record<string, string> = {
   firecrawl: "web",
   linear: "dev",
   stripe: "dev",
+  github: "dev",
   postgres: "data",
   mongodb: "data",
   excel: "data",

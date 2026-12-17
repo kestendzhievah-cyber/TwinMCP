@@ -1,0 +1,79 @@
+{
+  "name": "@twinmcp/backend",
+  "version": "0.1.0",
+  "description": "TwinMCP Backend API - REST API for library documentation search and retrieval",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc && tsc-alias",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "clean": "rm -rf dist",
+    "lint": "eslint src --fix",
+    "lint:check": "eslint src",
+    "format": "prettier --write src",
+    "format:check": "prettier --check src",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:migrate": "prisma migrate deploy",
+    "db:studio": "prisma studio",
+    "db:seed": "tsx prisma/seed.ts"
+  },
+  "keywords": [
+    "twinmcp",
+    "backend",
+    "api",
+    "rest",
+    "documentation"
+  ],
+  "author": "TwinMCP",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kestendzhievah-cyber/TwinMCP.git",
+    "directory": "packages/backend"
+  },
+  "bugs": {
+    "url": "https://github.com/kestendzhievah-cyber/TwinMCP/issues"
+  },
+  "homepage": "https://twinmcp.fr",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@twinmcp/core": "workspace:*",
+    "hono": "^4.6.0",
+    "@prisma/client": "^5.22.0",
+    "zod": "^4.3.4",
+    "ioredis": "^5.4.1",
+    "bullmq": "^5.15.0",
+    "pgvector": "^0.1.8",
+    "openai": "^4.60.0",
+    "@hono/zod-validator": "^0.4.0",
+    "hono-rate-limiter": "^0.5.0",
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.1",
+    "@types/js-yaml": "^4.0.9",
+    "@typescript-eslint/eslint-plugin": "^8.28.0",
+    "@typescript-eslint/parser": "^8.28.0",
+    "eslint": "^9.34.0",
+    "eslint-plugin-prettier": "^5.2.5",
+    "prettier": "^3.6.2",
+    "prisma": "^5.22.0",
+    "tsc-alias": "^1.8.10",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.28.0",
+    "vitest": "^4.0.13",
+    "@vitest/coverage-v8": "^4.0.13",
+    "supertest": "^7.0.0",
+    "@types/supertest": "^6.0.2"
+  }
+}

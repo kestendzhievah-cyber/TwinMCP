@@ -380,6 +380,7 @@ export interface ServerPageData {
   categoryKey: CategoryKey;
   categoryLabel: string;
   hostMode: "box" | "local";
+  runtime: string;
   launch: LaunchInfo;
   repoUrl: string | null;
   /** Blog posts that discuss this MCP (catalog.ts). */
@@ -412,8 +413,13 @@ function factsFor(
 ): string[] {
   const fr = locale === "fr";
   const out = [categoryLabel(entry.categoryKey, locale)];
-  if (launch.runtime === "node") out.push(fr ? "Node.js · npm" : "Node.js · npm");
-  if (launch.runtime === "python") out.push(fr ? "Python · uvx" : "Python · uvx");
+  if (entry.runtime === "docker") {
+    out.push(fr ? "Docker · mcp/* image" : "Docker · mcp/* image");
+  } else if (launch.runtime === "node") {
+    out.push(fr ? "Node.js · npm" : "Node.js · npm");
+  } else if (launch.runtime === "python") {
+    out.push(fr ? "Python · uvx" : "Python · uvx");
+  }
   if (launch.pinnedVersion) {
     out.push(fr ? `version ${launch.pinnedVersion} épinglée` : `pinned ${launch.pinnedVersion}`);
   } else if (launch.launcher) {
@@ -506,6 +512,10 @@ function stepsFor(
       ? fr
         ? `Installez ${name} depuis la marketplace sur ce serveur : ${configure} L’agent local lance ${pkg} sur votre machine.`
         : `Install ${name} from the marketplace on that server: ${configure} The local agent runs ${pkg} on your machine.`
+      : entry.runtime === "docker"
+      ? fr
+        ? `Installez ${name} depuis la marketplace : ${configure} TwinMCP lance l'image Docker ${entry.seed.dockerImage ?? "mcp/*"} dans la box (nécessite Docker dans le runtime).`
+        : `Install ${name} from the marketplace: ${configure} TwinMCP runs the Docker image ${entry.seed.dockerImage ?? "mcp/*"} in the box (requires Docker in the runtime).`
       : fr
         ? `Installez ${name} depuis la marketplace : ${configure} TwinMCP lance ${pkg} dans la box${launch.launcher === "uvx" ? " avec uvx" : launch.launcher === "npx" ? " avec npx" : ""}.`
         : `Install ${name} from the marketplace: ${configure} TwinMCP runs ${pkg} in the box${launch.launcher === "uvx" ? " with uvx" : launch.launcher === "npx" ? " with npx" : ""}.`,
@@ -562,6 +572,13 @@ function faqFor(
       a: fr
         ? `Sur votre propre machine. ${name} est un outil local : ${LOCAL_AGENT.fr} le lance sur un serveur Local (agent) et TwinMCP lui relaie les requêtes de votre client. Il ne répond que tant que l’agent tourne.`
         : `On your own machine. ${name} is a local tool: ${LOCAL_AGENT.en} runs it on a Local (agent) server and TwinMCP relays your client's requests to it. It only answers while the agent is running.`,
+    });
+  } else if (entry.runtime === "docker") {
+    out.push({
+      q: fr ? `Où s’exécute ${name} ?` : `Where does ${name} run?`,
+      a: fr
+        ? `Dans l’Upstash Box isolée du serveur, sous forme de container Docker (image ${entry.seed.dockerImage ?? "mcp/*"}). TwinMCP lance le container avec docker run et l’expose en Streamable HTTP via le proxy, authentifié par votre clé API. Note : Docker doit être disponible dans la box (ou utiliser docker/mcp-gateway sur VPS).`
+        : `In the isolated Upstash Box of the server, as a Docker container (image ${entry.seed.dockerImage ?? "mcp/*"}). TwinMCP runs the container with docker run and exposes it over Streamable HTTP through the TwinMCP proxy, authenticated with your API key. Note: Docker must be available in the box (or use docker/mcp-gateway on VPS).`,
     });
   } else {
     out.push({
@@ -649,6 +666,7 @@ export function buildServerPage(entry: ServerEntry, locale: Locale): ServerPageD
     categoryKey: entry.categoryKey,
     categoryLabel: categoryLabel(entry.categoryKey, locale),
     hostMode: entry.hostMode,
+    runtime: entry.runtime,
     launch,
     repoUrl: entry.seed.repoUrl ?? null,
     relatedBlogSlugs: entry.relatedBlogSlugs,

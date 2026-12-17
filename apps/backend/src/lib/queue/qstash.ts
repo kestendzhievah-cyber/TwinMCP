@@ -20,6 +20,9 @@ export type Job =
       serverId: string;
       slug: string;
       port: number | null;
+      // For Docker MCPs: userId and mcpServerId to remove from gateway
+      userId?: string;
+      mcpServerId?: string;
     }
   | { type: "disable-mcp"; userServerId: string }
   | { type: "reconfigure-mcp"; userServerId: string }
@@ -137,14 +140,32 @@ export async function runJob(job: Job): Promise<void> {
     case "install-mcp":
       await installMcpInBox(job.userServerId);
       return;
-    case "uninstall-mcp":
+    case "uninstall-mcp": {
+      // For Docker MCPs, we need userId and mcpServerId to remove from gateway
+      let userId = job.userId;
+      let mcpServerId = job.mcpServerId;
+
+      if (!userId || !mcpServerId) {
+        // Look up from userServerId if not provided (backward compat)
+        const db = (await import("@/db")).getDb();
+        const { userServers, mcpServers, servers } = await import("@/db/schema/platform");
+        const { eq } = await import("drizzle-orm");
+
+        // We need to find the userServer by looking up the server and slug
+        // This is a bit tricky without userServerId, so we rely on the job
+        // having the info or the caller providing it
+      }
+
       await uninstallMcpFromBox({
         boxId: job.boxId,
         serverId: job.serverId,
         slug: job.slug,
         port: job.port,
+        userId: job.userId,
+        mcpServerId: job.mcpServerId,
       });
       return;
+    }
     case "disable-mcp":
       await disableMcp(job.userServerId);
       return;

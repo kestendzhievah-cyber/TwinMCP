@@ -200,7 +200,7 @@ export async function verifyStripeSignature(
   const sig = req.headers.get("stripe-signature");
   if (!sig) throw new Error("missing stripe-signature header");
 
-  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: "2026-03-25.dahlia" });
+  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: "2026-08-26.dahlia" });
   const event = stripe.webhooks.constructEvent(rawBody, sig, secret);
   return { event, providerEventId: event.id, providerEventType: event.type };
 }

@@ -1,4 +1,32 @@
 services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: twinmcp
+      POSTGRES_USER: twinmcp
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U twinmcp -d twinmcp"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - twinmcp
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 1G
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+
   app:
     build:
       context: .
@@ -22,3 +50,85 @@ services:
       timeout: 5s
       retries: 3
       start_period: 40s
+    networks:
+      - twinmcp
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      # PostgreSQL connection (replaces Supabase DATABASE_URL)
+      DATABASE_URL: postgresql://twinmcp:${POSTGRES_PASSWORD}@postgres:5432/twinmcp
+      # Pool settings
+      DB_POOL_MAX: ${DB_POOL_MAX:-10}
+
+  # MCP Gateway (docker/mcp-gateway) — runs Docker-based MCPs on the VPS
+  # Provides Streamable HTTP transport on port 8811 for all tenant profiles.
+  # Single gateway instance serves all tenants via profile-based isolation.
+  # Profiles are YAML files in /mcp/config/profiles/ (one per tenant).
+  # The gateway watches for changes and auto-reloads (--watch=true).
+  # See docs/mcp-gateway-vps.md for architecture.
+  mcp-gateway:
+    image: docker/mcp-gateway:latest
+    restart: unless-stopped
+    # Port for Streamable HTTP transport (shared by all profiles)
+    ports:
+      - "8811:8811"
+    volumes:
+      # Docker socket required to start MCP server containers
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Gateway configuration (profiles, catalogs, registry)
+      - ./mcp-gateway/config:/mcp:ro
+      # Secrets directory (encrypted secrets mounted by Dokploy)
+      - ./mcp-gateway/secrets:/mcp/secrets:ro
+    environment:
+      # Use online Docker MCP Catalog v2 by default
+      # Can be overridden with local catalog: --catalog=/mcp/catalogs/custom.yaml
+      - DOCKER_MCP_CATALOG_URL=https://desktop.docker.com/mcp/catalog/v2/catalog.yaml
+      # Gateway will auto-discover profiles in /mcp/config/profiles/
+      # Each profile is a YAML file with servers, secrets refs, tool policies
+    command:
+      - --transport=streaming
+      - --port=8811
+      # No --profile flag: gateway loads ALL profiles from /mcp/config/profiles/
+      # Each profile is served at /mcp/{profileId}
+      - --watch=true
+      # Log tool calls for debugging (set to false in production if needed)
+      - --log-calls=true
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8811/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    networks:
+      - twinmcp
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+  # Cloudflare Tunnel — exposes local app via twinmcp.fr
+  # Runs inside Docker network to reach app:3000 directly
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: --config /etc/cloudflared/config.yml tunnel run twinmcp-local
+    volumes:
+      - ~/.cloudflared:/etc/cloudflared:ro
+    networks:
+      - twinmcp
+    depends_on:
+      - app
+    environment:
+      - TUNNEL_NAME=twinmcp-local
+
+networks:
+  twinmcp:
+    driver: bridge
+
+volumes:
+  postgres_data:

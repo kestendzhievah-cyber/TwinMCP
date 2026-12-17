@@ -30,7 +30,8 @@ const nextConfig = {
   output: "standalone",
   outputFileTracingRoot: path.join(__dirname, "../.."),
   reactStrictMode: true,
-  typedRoutes: true,
+  // Disable typedRoutes due to Next.js 15 bug: infers [id/] instead of [id] for dynamic routes
+  typedRoutes: false,
   // Lint is enforced in CI (`pnpm lint`) and locally during dev, but blocking
   // `next build` on pre-existing prettier/unused-vars debt slows iteration.
   eslint: { ignoreDuringBuilds: true },
@@ -76,10 +77,8 @@ const nextConfig = {
             "font-src 'self' https://fonts.gstatic.com",
           ].join("; "),
         },
-        {
-          key: "Strict-Transport-Security",
-          value: "max-age=63072000; includeSubDomains; preload",
-        },
+        // HSTS désactivé : Cloudflare Tunnel gère la terminaison TLS
+        // { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
       ],
     },
     {

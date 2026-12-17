@@ -12,17 +12,17 @@ export async function middleware(request: NextRequest) {
   // sets no such header) are left alone — no redirect loop, no broken probe.
   // HSTS (Strict-Transport-Security) is set in next.config.mjs for subsequent
   // visits; this handles the first/direct http hit.
-  // Skip in development (no TLS cert on localhost)
-  if (process.env.NODE_ENV !== "production") {
-    // In dev, allow HTTP without redirect
-  } else {
-    const proto = request.headers.get("x-forwarded-proto")?.split(",")[0].trim();
-    if (proto === "http" && host) {
-      return NextResponse.redirect(
-        `https://${host}${request.nextUrl.pathname}${request.nextUrl.search}`,
-        308
-      );
-    }
+  const proto = request.headers.get("x-forwarded-proto")?.split(",")[0].trim();
+
+  // Skip HTTPS redirect for health checks and internal Docker/tunnel access
+  const isHealthCheck = request.nextUrl.pathname === "/api/health";
+  const isInternalHost = host?.startsWith("app") || host?.includes(".internal") || host === "localhost";
+
+  if (proto === "http" && host && !isHealthCheck && !isInternalHost) {
+    return NextResponse.redirect(
+      `https://${host}${request.nextUrl.pathname}${request.nextUrl.search}`,
+      308
+    );
   }
 
   if (isApiHost(host)) return handleApiHost(request);

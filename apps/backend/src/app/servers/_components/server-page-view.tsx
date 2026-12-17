@@ -102,6 +102,14 @@ export function ServerPageView({
                 {f}
               </li>
             ))}
+            {data.runtime === "docker" && (
+              <li>
+                <Badge variant="secondary" className="gap-1 px-2 py-1">
+                  <span className="text-[10px]">🐳</span>
+                  Docker
+                </Badge>
+              </li>
+            )}
             {locked && (
               <li>
                 <Badge variant="offer" className="px-3 py-1">
