@@ -16,7 +16,7 @@ export const dynamic = "force-dynamic";
 // Before the reminders, promo credit past its expiry is written off
 // (lib/wallet/ledger.ts expirePromos, batched, safe to re-run); `?expire=0`
 // skips that step. `?dryRun=1` returns the decisions without sending or
-// expiring anything — open it as an admin to check.
+// expiring anything (admins: POST it while signed in).
 //
 // Schedule it once a day (e.g. 08:00 UTC) with `Authorization: Bearer $CRON_SECRET`.
 

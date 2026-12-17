@@ -26,10 +26,10 @@ L'accès admin repose sur une **liste blanche d'emails**, pas sur un rôle en ba
 
 Le contrôle est appliqué **deux fois**, côté serveur :
 
-| Couche | Comportement si non-admin |
-| --- | --- |
+| Couche                          | Comportement si non-admin                 |
+| ------------------------------- | ----------------------------------------- |
 | Les pages `/dashboard/admin/**` | redirection silencieuse vers `/dashboard` |
-| Les routes `/api/v2/admin/**` | `403 Admins only` |
+| Les routes `/api/v2/admin/**`   | `403 Admins only`                         |
 
 Les liens de navigation sont masqués pour les non-admins, mais **ce masquage n'est
 pas la protection** — les deux couches ci-dessus le sont.
@@ -41,12 +41,12 @@ pas la protection** — les deux couches ci-dessus le sont.
 Une fois connecté avec un email admin, quatre entrées apparaissent en bas de la
 navigation latérale :
 
-| Ordre | Entrée | URL | À quoi ça sert |
-| --- | --- | --- | --- |
-| 1 | **Admin** | `/dashboard/admin` | Les chiffres de la plateforme |
-| 2 | **À traiter** `badge` | `/dashboard/admin/cockpit` | Ta to-do du jour, calculée |
-| 3 | **Clients** | `/dashboard/admin/clients` | Chaque compte client + actions |
-| 4 | **Prospection** `badge` | `/dashboard/admin/prospects` | Le CRM de démarchage |
+| Ordre | Entrée                  | URL                          | À quoi ça sert                 |
+| ----- | ----------------------- | ---------------------------- | ------------------------------ |
+| 1     | **Admin**               | `/dashboard/admin`           | Les chiffres de la plateforme  |
+| 2     | **À traiter** `badge`   | `/dashboard/admin/cockpit`   | Ta to-do du jour, calculée     |
+| 3     | **Clients**             | `/dashboard/admin/clients`   | Chaque compte client + actions |
+| 4     | **Prospection** `badge` | `/dashboard/admin/prospects` | Le CRM de démarchage           |
 
 Les deux pastilles chiffrées sont calculées à chaque chargement du dashboard, et
 ne s'affichent que pour un admin.
@@ -63,14 +63,14 @@ ne s'affichent que pour un admin.
 Six blocs, qui n'apparaissent que s'ils contiennent quelque chose. Si tout est
 vide, l'écran affiche **« Tout est à jour 🎉 »**.
 
-| Bloc | Ce qu'il liste | Compté dans la pastille |
-| --- | --- | --- |
-| **Relances du jour** | Prospects dont la date de relance est passée et qui ne sont ni gagnés ni perdus | ✅ |
-| **Nouveaux leads · 24 h** | Prospects créés dans les dernières 24 h | ✅ |
-| **Serveurs en erreur** | Tout serveur au statut `error`, avec l'email du client | ✅ |
-| **Provisioning bloqué** | Serveurs en `provisioning` depuis **plus de 15 minutes** | ✅ |
-| **Clients à risque** | Signal de churn calculé (voir plus bas) | ❌ informatif |
-| **Nouveaux inscrits · 24 h** | Comptes créés dans les dernières 24 h | ❌ informatif |
+| Bloc                         | Ce qu'il liste                                                                  | Compté dans la pastille |
+| ---------------------------- | ------------------------------------------------------------------------------- | ----------------------- |
+| **Relances du jour**         | Prospects dont la date de relance est passée et qui ne sont ni gagnés ni perdus | ✅                      |
+| **Nouveaux leads · 24 h**    | Prospects créés dans les dernières 24 h                                         | ✅                      |
+| **Serveurs en erreur**       | Tout serveur au statut `error`, avec l'email du client                          | ✅                      |
+| **Provisioning bloqué**      | Serveurs en `provisioning` depuis **plus de 15 minutes**                        | ✅                      |
+| **Clients à risque**         | Signal de churn calculé (voir plus bas)                                         | ❌ informatif           |
+| **Nouveaux inscrits · 24 h** | Comptes créés dans les dernières 24 h                                           | ❌ informatif           |
 
 Chaque ligne de serveur, de client à risque ou de nouvel inscrit est cliquable et
 mène directement à la fiche client. Les blocs prospects renvoient au CRM.
@@ -92,14 +92,14 @@ C'est la partie la moins évidente, et celle qui pilote aussi les alertes email.
 Logique dans [health.ts](../apps/backend/src/lib/admin/health.ts), évaluée dans cet ordre —
 le premier cas qui matche gagne :
 
-| Statut | Condition | Libellé |
-| --- | --- | --- |
-| `new` | compte créé il y a moins de 7 jours | Nouveau |
+| Statut     | Condition                                                                                                                                               | Libellé  |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| `new`      | compte créé il y a moins de 7 jours                                                                                                                     | Nouveau  |
 | `critical` | client **payant** avec un serveur en erreur, **ou** payant dont l'usage des 7 derniers jours est tombé à 0 alors qu'il y en avait la semaine précédente | Critique |
-| `at_risk` | serveur en erreur (client non payant) | À risque |
-| `at_risk` | usage divisé par deux ou plus entre les 7 jours précédents et les 7 derniers | À risque |
-| `inactive` | possède au moins un serveur, mais zéro requête sur 14 jours | Inactif |
-| `healthy` | aucun des cas ci-dessus | OK |
+| `at_risk`  | serveur en erreur (client non payant)                                                                                                                   | À risque |
+| `at_risk`  | usage divisé par deux ou plus entre les 7 jours précédents et les 7 derniers                                                                            | À risque |
+| `inactive` | possède au moins un serveur, mais zéro requête sur 14 jours                                                                                             | Inactif  |
+| `healthy`  | aucun des cas ci-dessus                                                                                                                                 | OK       |
 
 Seuls `critical` et `at_risk` remontent dans « Clients à risque ».
 
@@ -140,14 +140,14 @@ produit des erreurs — survole-la pour le détail `req / err`.
 
 #### Les serveurs : ce que tu peux faire
 
-| Bouton | Effet |
-| --- | --- |
+| Bouton                                 | Effet                                                                                                                                                                          |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Créer un serveur** (en haut du bloc) | Provisionne une box Upstash pour ce client. Nom libre + taille&nbsp;: `small` ≤ 4 MCPs, `medium` ≤ 8, `large` ≤ 16. Le connecteur `twinmcp-docs` est installé automatiquement. |
-| **Pack** | Déploie un lot de MCPs en un clic (voir la liste ci-dessous) |
-| **MCP** | Installe un connecteur du catalogue à l'unité, avec son formulaire de configuration (les champs marqués `*` sont obligatoires) |
-| **⋮ → Démarrer** | Disponible si le serveur est `stopped` ou `error` |
-| **⋮ → Arrêter** | Disponible si le serveur est `running` ou `provisioning` |
-| **⋮ → Supprimer le serveur** | **Définitif.** Une confirmation navigateur, puis destruction. |
+| **Pack**                               | Déploie un lot de MCPs en un clic (voir la liste ci-dessous)                                                                                                                   |
+| **MCP**                                | Installe un connecteur du catalogue à l'unité, avec son formulaire de configuration (les champs marqués `*` sont obligatoires)                                                 |
+| **⋮ → Démarrer**                       | Disponible si le serveur est `stopped` ou `error`                                                                                                                              |
+| **⋮ → Arrêter**                        | Disponible si le serveur est `running` ou `provisioning`                                                                                                                       |
+| **⋮ → Supprimer le serveur**           | **Définitif.** Une confirmation navigateur, puis destruction.                                                                                                                  |
 
 > ⚠️ **Deux choses à avoir en tête.**
 >
@@ -161,13 +161,13 @@ produit des erreurs — survole-la pour le détail `req / err`.
 
 #### Les packs disponibles
 
-| Pack | Contenu |
-| --- | --- |
-| **Essentiel** | `fetch`, `time`, `sequential-thinking`, `memory` — recherche web, heure, mémoire, raisonnement |
-| **Développeur** | `git`, `filesystem`, `sqlite` |
-| **Recherche** | `duckduckgo`, `wikipedia`, `arxiv` |
-| **Data** | `duckdb`, `postgres` (la chaîne de connexion reste à renseigner ensuite) |
-| **Finance** | `yahoo-finance`, `coingecko`, `calculator` |
+| Pack            | Contenu                                                                                        |
+| --------------- | ---------------------------------------------------------------------------------------------- |
+| **Essentiel**   | `fetch`, `time`, `sequential-thinking`, `memory` — recherche web, heure, mémoire, raisonnement |
+| **Développeur** | `git`, `filesystem`, `sqlite`                                                                  |
+| **Recherche**   | `duckduckgo`, `wikipedia`, `arxiv`                                                             |
+| **Data**        | `duckdb`, `postgres` (la chaîne de connexion reste à renseigner ensuite)                       |
+| **Finance**     | `yahoo-finance`, `coingecko`, `calculator`                                                     |
 
 L'installation d'un pack **ne plante jamais à moitié**. Chaque connecteur du lot
 est ignoré silencieusement s'il est absent du catalogue, non public, en mode
@@ -207,14 +207,14 @@ utile de l'écran.
 La **prévision pondérée** est la somme des valeurs estimées multipliées par une
 probabilité par étape&nbsp;:
 
-| Statut | Probabilité |
-| --- | --- |
-| Nouveau | 10 % |
-| Contacté | 20 % |
-| A répondu | 35 % |
-| RDV | 60 % |
-| Gagné | 100 % |
-| Perdu | 0 % |
+| Statut    | Probabilité |
+| --------- | ----------- |
+| Nouveau   | 10 %        |
+| Contacté  | 20 %        |
+| A répondu | 35 %        |
+| RDV       | 60 %        |
+| Gagné     | 100 %       |
+| Perdu     | 0 %         |
 
 ### Trois vues
 
@@ -230,13 +230,13 @@ probabilité par étape&nbsp;:
 
 ### Les cinq actions par ligne
 
-| Icône | Action | Effets de bord |
-| --- | --- | --- |
-| ✉️ | **Email** — quatre modèles&nbsp;: *Premier contact*, *Relance 1*, *Relance 2 (dernière)*, *Après un RDV* | Ouvre ton client mail pré-rempli, **écrit une ligne dans la timeline**, et fait passer un prospect `Nouveau` en `Contacté` |
-| 💬 | **WhatsApp** | Envoie le modèle Meta approuvé. Même bascule automatique `Nouveau → Contacté`. Grisé sans numéro. |
-| 🕐 | **Historique / notes** | Ouvre la timeline&nbsp;: tout l'historique + ajout de notes libres |
-| ✏️ | **Modifier** | Le formulaire complet |
-| 🗑️ | **Supprimer** | Définitif, avec confirmation |
+| Icône | Action                                                                                                   | Effets de bord                                                                                                             |
+| ----- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| ✉️    | **Email** — quatre modèles&nbsp;: _Premier contact_, _Relance 1_, _Relance 2 (dernière)_, _Après un RDV_ | Ouvre ton client mail pré-rempli, **écrit une ligne dans la timeline**, et fait passer un prospect `Nouveau` en `Contacté` |
+| 💬    | **WhatsApp**                                                                                             | Envoie le modèle Meta approuvé. Même bascule automatique `Nouveau → Contacté`. Grisé sans numéro.                          |
+| 🕐    | **Historique / notes**                                                                                   | Ouvre la timeline&nbsp;: tout l'historique + ajout de notes libres                                                         |
+| ✏️    | **Modifier**                                                                                             | Le formulaire complet                                                                                                      |
+| 🗑️    | **Supprimer**                                                                                            | Définitif, avec confirmation                                                                                               |
 
 Les modèles d'email sont dans
 [prospects-shared.ts](../apps/backend/src/app/dashboard/admin/prospects/prospects-shared.ts) —
@@ -252,8 +252,8 @@ compte n'a encore aucun serveur vivant, le système&nbsp;:
 2. installe le pack **Essentiel**,
 3. écrit une note dans la timeline du prospect confirmant ce qui a été fait.
 
-Si ça échoue, la timeline te le dit aussi&nbsp;: *« l'onboarding auto a échoué&nbsp;;
-provisionnez manuellement depuis la fiche Client. »* Rien ne se passe si le
+Si ça échoue, la timeline te le dit aussi&nbsp;: _« l'onboarding auto a échoué&nbsp;;
+provisionnez manuellement depuis la fiche Client. »_ Rien ne se passe si le
 prospect n'a pas de compte, ou s'il a déjà un serveur — dans ce cas la timeline
 l'indique également.
 
@@ -265,15 +265,15 @@ provisionnement échoue. Logique dans [onboard.ts](../apps/backend/src/lib/admin
 - **Importer** — colle un CSV ou choisis un fichier. Les en-têtes sont reconnus
   en français comme en anglais&nbsp;:
 
-  | Champ | En-têtes acceptés |
-  | --- | --- |
-  | Entreprise | `company`, `entreprise`, `société`, `societe` |
-  | Contact | `contact`, `contactname`, `nom`, `name` |
-  | Email | `email`, `mail`, `e-mail`, `courriel` |
-  | Téléphone | `phone`, `téléphone`, `telephone`, `tel`, `mobile`, `numéro`, `whatsapp` |
-  | Rôle | `role`, `rôle`, `poste`, `title`, `fonction` |
-  | Source | `source` |
-  | Valeur | `value`, `valeur`, `montant`, `estimatedvalueeur` |
+  | Champ      | En-têtes acceptés                                                        |
+  | ---------- | ------------------------------------------------------------------------ |
+  | Entreprise | `company`, `entreprise`, `société`, `societe`                            |
+  | Contact    | `contact`, `contactname`, `nom`, `name`                                  |
+  | Email      | `email`, `mail`, `e-mail`, `courriel`                                    |
+  | Téléphone  | `phone`, `téléphone`, `telephone`, `tel`, `mobile`, `numéro`, `whatsapp` |
+  | Rôle       | `role`, `rôle`, `poste`, `title`, `fonction`                             |
+  | Source     | `source`                                                                 |
+  | Valeur     | `value`, `valeur`, `montant`, `estimatedvalueeur`                        |
 
   Sans ligne d'en-tête reconnaissable, les colonnes sont lues **dans cet ordre**&nbsp;:
   entreprise, contact, email, téléphone, rôle, source, valeur. Les lignes sans
@@ -314,15 +314,16 @@ C'est un tableau de bord d'observation. Aucune action n'y est possible.
 
 ## 5. Les automatismes
 
-Deux tâches planifiables, chacune accessible en `GET` comme en `POST`, avec la
-**même double authentification**&nbsp;: soit un en-tête
-`Authorization: Bearer <CRON_SECRET>` (appel programmé), soit une session admin
-(déclenchement manuel depuis le navigateur).
+Deux tâches planifiables. Un appel programmé utilise `GET` ou `POST` avec
+l'en-tête `Authorization: Bearer <CRON_SECRET>`. Un admin connecté peut aussi
+les lancer à la main, mais **en `POST` uniquement** (bouton du cockpit, ou
+`fetch` depuis la console) : un `GET` authentifié par cookie pourrait être
+déclenché par n'importe quel lien.
 
-| Route | Ce qu'elle fait |
-| --- | --- |
+| Route              | Ce qu'elle fait                                                                                                                |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
 | `/api/cron/digest` | Envoie par email le contenu de « À traiter ». Destinataire&nbsp;: `DIGEST_EMAIL`, à défaut le premier email de `ADMIN_EMAILS`. |
-| `/api/cron/churn` | Repère les clients `critical` / `at_risk` et envoie une alerte avec un lien direct vers chaque fiche. |
+| `/api/cron/churn`  | Repère les clients `critical` / `at_risk` et envoie une alerte avec un lien direct vers chaque fiche.                          |
 
 L'alerte churn est **dédoublonnée sur 7 jours**&nbsp;: un client déjà signalé ne
 revient pas dans l'email de la semaine. Le dédoublonnage s'appuie sur les entrées
@@ -369,15 +370,15 @@ dans le journal d'audit mais dans la **timeline du prospect**, qui est le journa
 
 ## 7. Configuration requise
 
-| Variable | Obligatoire | Rôle | Dans `.env.example` |
-| --- | --- | --- | --- |
-| `ADMIN_EMAILS` | recommandé | Qui est admin — `akestendzhiev@gmail.com`. Absente, le repli codé en dur prend le relais&nbsp;; définie, elle le remplace, donc elle doit contenir cette adresse. | ✅ |
-| `WHATSAPP_PHONE_NUMBER_ID` | pour WhatsApp | Numéro expéditeur Meta | ✅ |
-| `WHATSAPP_ACCESS_TOKEN` | pour WhatsApp | Jeton système permanent | ✅ |
-| `RESEND_API_KEY` | pour le digest | Envoi des emails admin | ✅ |
-| `EMAIL_FROM` | pour le digest | Expéditeur | ✅ |
-| `CRON_SECRET` | pour la planification | Authentifie les appels programmés du digest et du churn | ❌ **absente** |
-| `DIGEST_EMAIL` | optionnel | Destinataire du digest (défaut&nbsp;: premier `ADMIN_EMAILS`) | ❌ **absente** |
+| Variable                   | Obligatoire           | Rôle                                                                                                                                                              | Dans `.env.example` |
+| -------------------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
+| `ADMIN_EMAILS`             | recommandé            | Qui est admin — `akestendzhiev@gmail.com`. Absente, le repli codé en dur prend le relais&nbsp;; définie, elle le remplace, donc elle doit contenir cette adresse. | ✅                  |
+| `WHATSAPP_PHONE_NUMBER_ID` | pour WhatsApp         | Numéro expéditeur Meta                                                                                                                                            | ✅                  |
+| `WHATSAPP_ACCESS_TOKEN`    | pour WhatsApp         | Jeton système permanent                                                                                                                                           | ✅                  |
+| `RESEND_API_KEY`           | pour le digest        | Envoi des emails admin                                                                                                                                            | ✅                  |
+| `EMAIL_FROM`               | pour le digest        | Expéditeur                                                                                                                                                        | ✅                  |
+| `CRON_SECRET`              | pour la planification | Authentifie les appels programmés du digest et du churn                                                                                                           | ❌ **absente**      |
+| `DIGEST_EMAIL`             | optionnel             | Destinataire du digest (défaut&nbsp;: premier `ADMIN_EMAILS`)                                                                                                     | ❌ **absente**      |
 
 > `CRON_SECRET` et `DIGEST_EMAIL` sont lues par le code mais **ne sont documentées
 > nulle part** dans `.env.example`. À ajouter, sinon la planification du digest
@@ -387,16 +388,16 @@ dans le journal d'audit mais dans la **timeline du prospect**, qui est le journa
 
 ## 8. Dépannage
 
-| Symptôme | Cause probable | Quoi faire |
-| --- | --- | --- |
-| Les entrées admin n'apparaissent pas dans la navigation | Ton email n'est pas dans `ADMIN_EMAILS`, ou la variable a été définie sans t'inclure (elle **remplace** le défaut) | Corriger `ADMIN_EMAILS`, redéployer, se reconnecter |
-| `/dashboard/admin` renvoie vers `/dashboard` | Idem | Idem |
-| « Provisioning bloqué » se remplit | Les jobs de provisionnement ne tournent pas — sans QStash ils s'exécutent en direct et un redémarrage du conteneur les perd | Vérifier `QSTASH_TOKEN` + `APP_URL`, puis relancer le serveur depuis la fiche client |
-| Le bouton WhatsApp renvoie 503 | Variables WhatsApp absentes côté serveur | Voir [WHATSAPP-SETUP.md](WHATSAPP-SETUP.md) |
-| « M'envoyer le digest » échoue | `RESEND_API_KEY` absente ou domaine non vérifié | Configurer Resend |
-| Un pack s'installe « à moitié » | Comportement normal&nbsp;: les connecteurs non éligibles sont ignorés | Lire le compte `installé(s) / ignoré(s)` du message, installer les manquants à l'unité |
-| Le badge « À traiter » reste à zéro alors qu'il y a des choses à faire | Le comptage exclut volontairement les clients à risque et les nouveaux inscrits | Normal&nbsp;: ouvrir l'écran |
-| Les chiffres d'un écran semblent figés | Aucun rafraîchissement automatique | Bouton ↻ |
+| Symptôme                                                               | Cause probable                                                                                                              | Quoi faire                                                                             |
+| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Les entrées admin n'apparaissent pas dans la navigation                | Ton email n'est pas dans `ADMIN_EMAILS`, ou la variable a été définie sans t'inclure (elle **remplace** le défaut)          | Corriger `ADMIN_EMAILS`, redéployer, se reconnecter                                    |
+| `/dashboard/admin` renvoie vers `/dashboard`                           | Idem                                                                                                                        | Idem                                                                                   |
+| « Provisioning bloqué » se remplit                                     | Les jobs de provisionnement ne tournent pas — sans QStash ils s'exécutent en direct et un redémarrage du conteneur les perd | Vérifier `QSTASH_TOKEN` + `APP_URL`, puis relancer le serveur depuis la fiche client   |
+| Le bouton WhatsApp renvoie 503                                         | Variables WhatsApp absentes côté serveur                                                                                    | Voir [WHATSAPP-SETUP.md](WHATSAPP-SETUP.md)                                            |
+| « M'envoyer le digest » échoue                                         | `RESEND_API_KEY` absente ou domaine non vérifié                                                                             | Configurer Resend                                                                      |
+| Un pack s'installe « à moitié »                                        | Comportement normal&nbsp;: les connecteurs non éligibles sont ignorés                                                       | Lire le compte `installé(s) / ignoré(s)` du message, installer les manquants à l'unité |
+| Le badge « À traiter » reste à zéro alors qu'il y a des choses à faire | Le comptage exclut volontairement les clients à risque et les nouveaux inscrits                                             | Normal&nbsp;: ouvrir l'écran                                                           |
+| Les chiffres d'un écran semblent figés                                 | Aucun rafraîchissement automatique                                                                                          | Bouton ↻                                                                               |
 
 ---
 

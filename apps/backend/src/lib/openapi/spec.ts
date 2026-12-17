@@ -184,6 +184,8 @@ registry.registerComponent("securitySchemes", "cookieAuth", {
 // Management routes: the dashboard cookie, or a `full`-scope API key.
 const sessionAuth: Array<Record<string, string[]>> = [{ cookieAuth: [] }, { bearerAuth: [] }];
 const apiKeyAuth = [{ bearerAuth: [] }];
+/** Signed-in browser session only: API keys are refused (403 api_key_not_allowed). */
+const humanAuth = [{ cookieAuth: [] }];
 
 const errorResponses = {
   400: { description: "Bad request", content: { "application/json": { schema: ErrorResponse } } },
@@ -346,7 +348,7 @@ registry.registerPath({
   path: "/api/v2/account",
   tags: ["Account"],
   summary: "Permanently delete the account (GDPR)",
-  security: sessionAuth,
+  security: humanAuth,
   responses: {
     200: { description: "Deleted", content: { "application/json": { schema: OkResponse } } },
     ...errorResponses,
@@ -902,7 +904,7 @@ registry.registerPath({
   summary: "Open a Stripe Checkout to top up the prepaid wallet",
   description:
     "Whole euros between the minimum and maximum top-up (lib/wallet/pricing.ts). `saveCard` stores the card for auto-recharge. The paid amount (excluding VAT) is credited by the Stripe webhook.",
-  security: sessionAuth,
+  security: humanAuth,
   request: {
     body: jsonBody(
       z.object({

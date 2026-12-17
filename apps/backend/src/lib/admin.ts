@@ -28,9 +28,9 @@ export interface AdminIdentity {
 }
 
 /**
- * An admin is someone whose CONFIRMED email is on the allowlist. Without the
- * confirmation check, anyone could sign up with an allowlisted address that
- * has no account yet and get the console when email confirmation is off.
+ * An admin is someone whose CONFIRMED email is on the allowlist: an address
+ * nobody proved they own must not open the console. This only protects while
+ * Supabase "Confirm email" is on; with it off, sign-up confirms instantly.
  */
 export function isAdmin(identity: AdminIdentity | null | undefined): boolean {
   const email = identity?.email?.trim().toLowerCase();

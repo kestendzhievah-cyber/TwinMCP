@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 // Daily Free → Pro nudge emails (offer + quota limit). Schedule it once a day
 // (see TODO.md) or trigger the "upgrade-nudges" QStash job. `?dryRun=1` returns
-// the decisions without sending anything — open it as an admin to check.
+// the decisions without sending anything (admins: POST it while signed in).
 
 function wantsDryRun(req: NextRequest): boolean {
   const v = req.nextUrl.searchParams.get("dryRun");
