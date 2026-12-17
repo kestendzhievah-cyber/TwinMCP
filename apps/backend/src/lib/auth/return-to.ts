@@ -29,7 +29,7 @@ export type IntentCadence = "monthly" | "yearly";
 /** A paid intent carried through the email round trip in the URL. */
 export interface ProIntent {
   cadence: IntentCadence;
-  /** Creator landing slug (lib/promos/creators.ts) or a Stripe promo_… id. */
+  /** A promo slug or a Stripe promo_… id (carried through, never trusted). */
   promo?: string;
 }
 

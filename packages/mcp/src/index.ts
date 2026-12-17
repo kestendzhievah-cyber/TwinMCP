@@ -15,7 +15,6 @@ import { SERVER_VERSION, RESOURCE_URL, AUTH_SERVER_URL } from "./lib/constants.j
 /** Default HTTP server port */
 const DEFAULT_PORT = 3000;
 
-// Parse CLI arguments using commander
 const program = new Command()
   .version(SERVER_VERSION, "-v, --version", "output the current version")
   .option("--transport <stdio|http>", "transport type", "stdio")
@@ -30,7 +29,6 @@ const cliOptions = program.opts<{
   apiKey?: string;
 }>();
 
-// Validate transport option
 const allowedTransports = ["stdio", "http"];
 if (!allowedTransports.includes(cliOptions.transport)) {
   console.error(
