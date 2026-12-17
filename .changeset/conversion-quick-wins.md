@@ -1,5 +1,5 @@
 ---
-"@twinmcp/backend": feature
+"@twinmcp/backend": minor
 ---
 
 Conversion optimization quick wins:

@@ -142,7 +142,6 @@ interface Processor {
 //   Sentry     @sentry/nextjs (instrumentation*.ts, when a DSN is set)
 //   OpenAI     openai (lib/openai.ts embed(), used by /api/v2/context)
 //   Google     lib/analytics/google-ads.ts (gtag.js after ads consent)
-//   Axiom      lib/logger.ts (when AXIOM_TOKEN is set)
 const PROCESSORS: Processor[] = [
   {
     name: HEBERGEUR.nom,

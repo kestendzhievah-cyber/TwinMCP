@@ -25,9 +25,6 @@ import {
 import { MissingSecretError, resolveSecretRefs } from "@/lib/vault/resolve";
 import { emitWebhookEvent } from "@/lib/webhooks/emit";
 
-// Re-export core provisioning primitives
-export * from "./provisioning/core";
-
 export const TWINMCP_DOCS_SLUG = "twinmcp-docs";
 
 /** Where users add credit; quoted in every "out of credit" message. */

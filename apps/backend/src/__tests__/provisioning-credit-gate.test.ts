@@ -71,7 +71,6 @@ import {
   provisionServer,
   resumeServer,
 } from "@/lib/provisioning";
-import { reconcileServersForPlan } from "@/lib/billing/reconcile";
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -128,8 +127,3 @@ describe("destroyServerRuntime — meter before delete", () => {
   });
 });
 
-describe("reconcileServersForPlan — billing no longer stops servers", () => {
-  it("is a no-op", async () => {
-    expect(await reconcileServersForPlan("u_1", "free")).toEqual({ stopped: [] });
-  });
-});
