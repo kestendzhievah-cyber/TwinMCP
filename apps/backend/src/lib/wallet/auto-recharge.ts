@@ -482,7 +482,7 @@ export async function retryDueAutoRecharges(limit = 200): Promise<number> {
       and(
         eq(walletAccounts.autoRechargeEnabled, true),
         isNotNull(walletAccounts.stripePaymentMethodId),
-        sql`${walletAccounts.paidMicros} + ${walletAccounts.promoMicros} < ${walletAccounts.autoRechargeThresholdMicros}`
+        sql`${walletAccounts.paidMicros} + CASE WHEN ${walletAccounts.promoExpiresAt} IS NULL OR ${walletAccounts.promoExpiresAt} > now() THEN ${walletAccounts.promoMicros} ELSE 0 END < ${walletAccounts.autoRechargeThresholdMicros}`
       )
     )
     .limit(limit);
@@ -551,8 +551,17 @@ export async function settleAutoRecharge(pi: Stripe.PaymentIntent): Promise<void
       currency: pi.currency,
     },
   });
-  await markFunded(userId);
-  await clearPendingMarkerFor(userId, pi.id);
+  // Same rule as applyTopupSession: an error after the credit is held until
+  // the audit, revenue event and receipt of an APPLIED credit went out. A
+  // Stripe retry would find the credit applied (applied=false) and skip them.
+  // The retry still re-runs both steps (idempotent).
+  let followUpError: unknown = null;
+  try {
+    await markFunded(userId);
+    await clearPendingMarkerFor(userId, pi.id);
+  } catch (err) {
+    followUpError = err;
+  }
 
   const calculation = pi.metadata.taxCalculation;
   if (calculation) {
@@ -563,7 +572,10 @@ export async function settleAutoRecharge(pi: Stripe.PaymentIntent): Promise<void
       .catch((err) => console.warn("[wallet/auto-recharge] tax transaction:", err?.message));
   }
 
-  if (!res.applied) return;
+  if (!res.applied) {
+    if (followUpError) throw followUpError;
+    return;
+  }
   auditWallet({
     userId,
     action: "wallet.auto_recharge",
@@ -582,6 +594,7 @@ export async function settleAutoRecharge(pi: Stripe.PaymentIntent): Promise<void
     source: "auto_recharge",
     paymentIntentId: pi.id,
   }).catch((err) => console.warn("[wallet/auto-recharge] notify failed:", err));
+  if (followUpError) throw followUpError;
 }
 
 // ---------------------------------------------------------------------------

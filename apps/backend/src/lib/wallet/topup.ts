@@ -765,7 +765,7 @@ async function clawbackDebit(
 
 /** charge.refunded on a top-up / auto-recharge charge: claw the refunded share back. */
 export async function applyChargeRefund(
-  customerUserId: string,
+  customerUserId: string | null,
   charge: Stripe.Charge,
   eventId: string
 ): Promise<void> {
@@ -775,6 +775,7 @@ export async function applyChargeRefund(
   // Not a wallet payment (legacy invoice, …).
   if (summarizePaymentLedger(rows).creditedMicros <= 0) return;
   const userId = paymentOwner(rows) ?? customerUserId;
+  if (!userId) return;
   const out = await clawbackDebit(
     paymentIntentId,
     (r) => {
@@ -830,7 +831,7 @@ export async function applyChargeRefund(
  * (no more off-session charges on a disputed card).
  */
 export async function applyDisputeCreated(
-  customerUserId: string,
+  customerUserId: string | null,
   dispute: Stripe.Dispute,
   eventId: string
 ): Promise<void> {
@@ -840,6 +841,7 @@ export async function applyDisputeCreated(
   const first = summarizePaymentLedger(rows);
   if (first.creditedMicros <= 0) return;
   const userId = paymentOwner(rows) ?? customerUserId;
+  if (!userId) return;
   let grossCents = first.grossCents;
   if (!grossCents) {
     const chargeId = stripeId(dispute.charge);
@@ -898,20 +900,26 @@ export async function applyDisputeCreated(
   });
 }
 
-/** charge.dispute.closed: a dispute WON gives the clawed-back credit back. */
+/**
+ * charge.dispute.closed: a dispute WON gives the clawed-back credit back, to
+ * the wallet the clawback was taken from (not whoever the Stripe customer
+ * maps to now).
+ */
 export async function applyDisputeClosed(
-  userId: string,
+  customerUserId: string | null,
   dispute: Stripe.Dispute,
   eventId: string
 ): Promise<void> {
   if (dispute.status !== "won") return;
   const [row] = await getDb()
-    .select({ deltaMicros: creditLedger.deltaMicros })
+    .select({ deltaMicros: creditLedger.deltaMicros, userId: creditLedger.userId })
     .from(creditLedger)
     .where(eq(creditLedger.idempotencyKey, `clawback:dispute:${dispute.id}`))
     .limit(1);
   const clawed = row ? -Number(row.deltaMicros) : 0;
   if (!(clawed > 0)) return;
+  const userId = row?.userId ?? customerUserId;
+  if (!userId) return;
   const paymentIntentId = stripeId(dispute.payment_intent);
   const res = await credit({
     userId,
