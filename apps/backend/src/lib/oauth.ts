@@ -1,4 +1,5 @@
-import { createHash, randomBytes, randomUUID, timingSafeEqual } from "crypto";
+import { createHash, randomBytes, randomUUID } from "crypto";
+import { safeEqual } from "@/lib/crypto/safe-equal";
 import { and, desc, eq, gt, isNull, lt, or, sql } from "drizzle-orm";
 import { getDb } from "@/db";
 import { users, type Plan } from "@/db/schema/core";
@@ -107,13 +108,6 @@ export function hashToken(raw: string): string {
 /** `<prefix><43 base64url chars>` — 256 bits of entropy. */
 export function generateToken(prefix: string): string {
   return `${prefix}${randomBytes(32).toString("base64url")}`;
-}
-
-/** Constant-time string equality (hashes both sides so lengths never leak). */
-export function safeEqual(a: string, b: string): boolean {
-  const ha = createHash("sha256").update(a).digest();
-  const hb = createHash("sha256").update(b).digest();
-  return timingSafeEqual(ha, hb) && a.length === b.length;
 }
 
 const PKCE_VERIFIER = /^[A-Za-z0-9\-._~]{43,128}$/;

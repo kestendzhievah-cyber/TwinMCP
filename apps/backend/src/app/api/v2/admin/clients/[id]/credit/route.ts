@@ -5,8 +5,7 @@ import { z } from "zod";
 import { getDb } from "@/db";
 import { auditLogs, users } from "@/db/schema";
 import { badRequest, notFound, serverError } from "@/lib/errors";
-import { requireAdmin } from "@/lib/admin/prospects-lib";
-import { refuseApiKeySession } from "@/lib/session";
+import { requireAdmin } from "@/lib/admin";
 import { trustedClientIp } from "@/lib/net/client-ip";
 import { credit, debit, decodeLedgerCursor, getWallet, listLedger } from "@/lib/wallet/ledger";
 import { afterBalanceChange } from "@/lib/wallet/after-debit";
@@ -99,9 +98,6 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const admin = await requireAdmin(req);
   if (admin instanceof NextResponse) return admin;
-  // Minting credit needs a signed-in admin, never a (possibly leaked) API key.
-  const keyRefusal = refuseApiKeySession(admin);
-  if (keyRefusal) return keyRefusal;
 
   const { id: clientId } = await params;
   let body: unknown;

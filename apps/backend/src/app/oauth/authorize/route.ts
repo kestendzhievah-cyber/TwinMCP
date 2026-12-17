@@ -19,8 +19,8 @@ import {
   readAuthorizeParams,
   redirectTargetLabel,
   resolveAuthorize,
-  safeEqual,
 } from "@/lib/oauth";
+import { safeEqual } from "@/lib/crypto/safe-equal";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

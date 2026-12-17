@@ -11,7 +11,7 @@ import {
   walletAccounts,
 } from "@/db/schema";
 import type { Plan } from "@/db/schema";
-import { requireAdmin } from "@/lib/admin/prospects-lib";
+import { requireAdmin } from "@/lib/admin";
 import { computeClientHealth } from "@/lib/admin/health";
 
 export const runtime = "nodejs";

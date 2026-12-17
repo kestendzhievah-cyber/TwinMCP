@@ -3,7 +3,7 @@ import { desc, eq, gte, ne, sql } from "drizzle-orm";
 import { getDb } from "@/db";
 import { users, servers, userServers, usageMetrics } from "@/db/schema";
 import type { Plan } from "@/db/schema";
-import { requireAdmin } from "@/lib/admin/prospects-lib";
+import { requireAdmin } from "@/lib/admin";
 import { toCsv } from "@/lib/admin/csv";
 import { clientIp, logAudit } from "@/lib/audit/log";
 

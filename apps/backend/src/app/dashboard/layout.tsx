@@ -3,7 +3,7 @@ import { and, count, eq, ne, sql } from "drizzle-orm";
 import { createClient } from "@/utils/supabase/server";
 import { getDb } from "@/db";
 import { prospects, servers, teamspaceMembers, users } from "@/db/schema";
-import { isAdminEmail } from "@/lib/admin";
+import { isAdmin as isAdminUser } from "@/lib/admin";
 import { attentionCount } from "@/lib/admin/attention";
 import { computeWalletNudge } from "@/lib/billing/upgrade-state";
 import { loadWalletSignals } from "@/lib/billing/upgrade-signals";
@@ -27,7 +27,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   if (!user) redirect("/sign-in?returnTo=/dashboard");
 
   const db = getDb();
-  const isAdmin = isAdminEmail(user.email);
+  const isAdmin = isAdminUser(user);
 
   // The wallet signals (lib/billing/upgrade-signals.ts) are loaded once per
   // request and shared with the overview page through React cache. The Team

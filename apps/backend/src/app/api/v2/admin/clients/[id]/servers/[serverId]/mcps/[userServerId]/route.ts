@@ -3,7 +3,7 @@ import { eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import { mcpServers, userServers, servers } from "@/db/schema";
 import { notFound, serverError } from "@/lib/errors";
-import { requireAdmin } from "@/lib/admin/prospects-lib";
+import { requireAdmin } from "@/lib/admin";
 import { enqueue } from "@/lib/queue/qstash";
 import { logAudit, clientIp } from "@/lib/audit/log";
 

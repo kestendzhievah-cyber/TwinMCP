@@ -4,7 +4,8 @@ import { desc, inArray, sql } from "drizzle-orm";
 import { getDb } from "@/db";
 import { prospects, prospectStatuses, users, type ProspectStatus } from "@/db/schema";
 import { badRequest } from "@/lib/errors";
-import { requireAdmin, str, int, logActivity } from "@/lib/admin/prospects-lib";
+import { requireAdmin } from "@/lib/admin";
+import { str, int, logActivity } from "@/lib/admin/prospects-lib";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

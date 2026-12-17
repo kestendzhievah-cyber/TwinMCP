@@ -13,9 +13,8 @@ import {
   creditLedger,
 } from "@/db/schema";
 import type { CreditLedgerRow } from "@/db/schema";
-import { forbidden, serverError } from "@/lib/errors";
-import { requireManagementUser } from "@/lib/session";
-import { isAdminEmail } from "@/lib/admin";
+import { serverError } from "@/lib/errors";
+import { requireAdmin } from "@/lib/admin";
 import type { Plan } from "@/db/schema";
 
 export const runtime = "nodejs";
@@ -49,9 +48,8 @@ function zeroFill(
 }
 
 export async function GET(req: NextRequest) {
-  const session = await requireManagementUser(req);
-  if (session instanceof NextResponse) return session;
-  if (!isAdminEmail(session.email)) return forbidden("Admins only");
+  const admin = await requireAdmin(req);
+  if (admin instanceof NextResponse) return admin;
 
   try {
     const db = getDb();

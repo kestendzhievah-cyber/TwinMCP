@@ -4,7 +4,7 @@ import { and, count, eq, ne } from "drizzle-orm";
 import { getDb } from "@/db";
 import { servers, mcpServers, userServers } from "@/db/schema";
 import { badRequest, forbidden, notFound, serverError } from "@/lib/errors";
-import { requireAdmin } from "@/lib/admin/prospects-lib";
+import { requireAdmin } from "@/lib/admin";
 import {
   installMcpSchema,
   configSchemaShape,
