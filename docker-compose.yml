@@ -1,4 +1,33 @@
 services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: twinmcp
+      POSTGRES_USER: twinmcp
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    # Not published: the app reaches it on the compose network. A published
+    # port is opened by Docker in iptables ahead of ufw, i.e. on the internet.
+    # For a local psql, use `docker compose exec postgres psql -U twinmcp`.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U twinmcp -d twinmcp"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - twinmcp
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 1G
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+
   app:
     build:
       context: .
@@ -14,11 +43,49 @@ services:
         NEXT_PUBLIC_POSTHOG_HOST: ${NEXT_PUBLIC_POSTHOG_HOST}
         NEXT_PUBLIC_SENTRY_DSN: ${NEXT_PUBLIC_SENTRY_DSN}
     restart: unless-stopped
+    # Loopback only: public traffic arrives through cloudflared (same network).
+    # Published on 0.0.0.0 it would bypass Cloudflare (TLS, WAF) entirely.
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/health"]
       interval: 30s
       timeout: 5s
       retries: 3
       start_period: 40s
+    networks:
+      - twinmcp
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      # PostgreSQL connection (replaces Supabase DATABASE_URL)
+      DATABASE_URL: postgresql://twinmcp:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/twinmcp
+      # Direct connection (no PgBouncer): prepared statements are safe here.
+      DB_PREPARE: "1"
+      # Same private network, no TLS on the compose postgres (catalogue seed).
+      DB_SSL: disable
+      # Pool settings
+      DB_POOL_MAX: ${DB_POOL_MAX:-10}
+
+  # Cloudflare Tunnel — exposes local app via twinmcp.fr
+  # Runs inside Docker network to reach app:3000 directly
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: --config /etc/cloudflared/config.yml tunnel run twinmcp-local
+    volumes:
+      - ~/.cloudflared:/etc/cloudflared:ro
+    networks:
+      - twinmcp
+    depends_on:
+      - app
+    environment:
+      - TUNNEL_NAME=twinmcp-local
+
+networks:
+  twinmcp:
+    driver: bridge
+
+volumes:
+  postgres_data:

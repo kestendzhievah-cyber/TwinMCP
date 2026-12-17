@@ -10,12 +10,15 @@ export function getDb() {
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error("DATABASE_URL is not set");
   _client = postgres(url, {
-    prepare: false, // required for Supabase pooler (PgBouncer transaction mode)
-    // A real pool — one long-lived container, multiplexed onto backends by the
-    // Supabase pooler (transaction mode). max:1 serialized every query in the
-    // whole process (and silently defeated every Promise.all); keep this under
-    // the pooler's per-role client budget. Tune with DB_POOL_MAX.
+    // Prepared statements break behind PgBouncer in transaction mode (the
+    // Supabase pooler): opt in with DB_PREPARE=1 only on a direct connection
+    // (e.g. the compose `postgres` service).
+    prepare: process.env.DB_PREPARE === "1",
+    // Connection pool for the single container
     max: Number(process.env.DB_POOL_MAX ?? 10),
+    // Connection lifecycle
+    idle_timeout: 20,
+    connect_timeout: 10,
   });
   _db = drizzle(_client, { schema });
   return _db;

@@ -21,7 +21,7 @@ import Stripe from "stripe";
 import { getDb } from "@/db";
 import { processedStripeEvents } from "@/db/schema";
 import { eq } from "drizzle-orm";
-import { getReceiver } from "@/lib/queue/qstash";
+import { Receiver } from "@upstash/qstash";
 
 /** Supported webhook providers */
 export type Provider = "stripe" | "qstash" | "custom";
@@ -205,27 +205,32 @@ export async function verifyStripeSignature(
   return { event, providerEventId: event.id, providerEventType: event.type };
 }
 
-/** Verify QStash signature (uses @upstash/qstash Receiver) */
+/**
+ * Verify a QStash signature with the given signing keys. Throws unless the
+ * signature is valid for this body. Pass `url` (the public URL QStash
+ * signed for, see jobVerifyUrl) when the app sits behind a proxy.
+ */
 export async function verifyQStashSignatureFromRequest(
   req: NextRequest,
   rawBody: string,
   currentSigningKey: string,
-  nextSigningKey?: string
+  nextSigningKey?: string,
+  url?: string
 ): Promise<{ event: unknown; providerEventId: string; providerEventType: string }> {
   const signature = req.headers.get("upstash-signature");
   if (!signature) throw new Error("missing upstash-signature header");
+  if (!currentSigningKey) throw new Error("QStash signing key not configured");
 
-  // Use the shared receiver from the qstash module (caches the Receiver instance)
-  const { getReceiver } = await import("@/lib/queue/qstash");
-  const receiver = getReceiver();
-  if (!receiver) throw new Error("QStash receiver not configured");
+  const receiver = new Receiver({ currentSigningKey, nextSigningKey: nextSigningKey ?? "" });
+  const valid = await receiver.verify({ signature, body: rawBody, url });
+  if (!valid) throw new Error("invalid upstash-signature");
 
-  // Verify the signature - the Receiver.verify method takes the full request
-  // Note: The @upstash/qstash Receiver.verify signature may vary by version
-  // This is a best-effort implementation; adjust based on actual SDK version
-  await (receiver as any).verify(signature, rawBody);
-
-  const event = JSON.parse(rawBody);
+  const event = JSON.parse(rawBody) as {
+    messageId?: string;
+    id?: string;
+    topic?: string;
+    type?: string;
+  };
   return {
     event,
     providerEventId: event.messageId ?? event.id ?? crypto.randomUUID(),

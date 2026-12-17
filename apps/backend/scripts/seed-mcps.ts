@@ -18,7 +18,9 @@ if (!url) {
   process.exit(1);
 }
 
-const client = postgres(url, { max: 1, ssl: "require" });
+// TLS required by default (Supabase); DB_SSL=disable for a database on the
+// same private network (the compose `postgres` service has no TLS).
+const client = postgres(url, { max: 1, ssl: process.env.DB_SSL === "disable" ? false : "require" });
 const db = drizzle(client, { schema });
 
 async function main() {
