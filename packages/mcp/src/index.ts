@@ -3,17 +3,14 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
-import { HttpClient, createHttpClient } from "@twinmcp/core/utils/http-client";
-import { ClientContext, generateHeaders } from "./lib/encryption.js";
+import { searchLibraries, fetchLibraryContext } from "./lib/api.js";
+import { ClientContext } from "./lib/encryption.js";
 import { formatSearchResults, extractClientInfoFromUserAgent } from "./lib/utils.js";
 import express from "express";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { Command } from "commander";
 import { AsyncLocalStorage } from "async_hooks";
-import { SERVER_VERSION, TWINMCP_API_BASE_URL, RESOURCE_URL, AUTH_SERVER_URL } from "./lib/constants.js";
-import { TwinMCPError, ErrorCodes, AuthenticationError } from "@twinmcp/core/errors";
-import { validateLibrarySearchParams, validateContextParams, LibrarySearchParamsSchema, ContextParamsSchema } from "@twinmcp/core/schemas";
-import type { LibrarySearchParams, ContextParams, Library, ContextResult } from "@twinmcp/core/types";
+import { SERVER_VERSION, RESOURCE_URL, AUTH_SERVER_URL } from "./lib/constants.js";
 
 /** Default HTTP server port */
 const DEFAULT_PORT = 3000;
@@ -122,16 +119,6 @@ function getClientIp(req: express.Request): string | undefined {
   return undefined;
 }
 
-// Create HTTP client for backend API calls
-const httpClient = createHttpClient({
-  baseUrl: TWINMCP_API_BASE_URL,
-  apiKey: process.env.TWINMCP_API_KEY,
-  defaultHeaders: {
-    "X-TwinMCP-Source": "mcp-server",
-    "X-TwinMCP-Server-Version": SERVER_VERSION,
-  },
-});
-
 const server = new McpServer(
   {
     name: "TwinMCP",
@@ -163,25 +150,6 @@ server.server.oninitialized = () => {
     };
   }
 };
-
-// Helper function to handle API errors
-function handleApiError(error: unknown): TwinMCPError {
-  if (error instanceof TwinMCPError) {
-    return error;
-  }
-  if (error instanceof Error) {
-    return new TwinMCPError({
-      code: ErrorCodes.INTERNAL_ERROR,
-      message: error.message,
-      statusCode: 500,
-    });
-  }
-  return new TwinMCPError({
-    code: ErrorCodes.INTERNAL_ERROR,
-    message: "Unknown error occurred",
-    statusCode: 500,
-  });
-}
 
 server.registerTool(
   "resolve-library-id",
@@ -237,77 +205,35 @@ IMPORTANT: Do not call this tool more than 3 times per question. If you cannot f
     },
   },
   async ({ query, libraryName }) => {
-    const context = getClientContext();
+    const searchResponse = await searchLibraries(query, libraryName, getClientContext());
 
-    try {
-      // Validate input
-      const params = validateLibrarySearchParams({ query, libraryName });
-
-      // Call backend API
-      const response = await httpClient.get<{ data: { libraries: Library[]; total: number; page: number; limit: number; hasMore: boolean } }>(
-        "/v2/libs/search",
-        { query: { query: params.query, libraryName: params.libraryName, limit: params.limit, offset: params.offset } }
-      );
-
-      const searchResponse = {
-        results: response.data.data.libraries.map((lib) => ({
-          id: lib.id,
-          title: lib.name,
-          description: lib.description,
-          branch: "main",
-          lastUpdateDate: new Date().toISOString(),
-          state: "finalized" as const,
-          totalTokens: 0,
-          totalSnippets: lib.codeSnippets,
-          stars: 0,
-          trustScore: lib.sourceReputation === "high" ? 10 : lib.sourceReputation === "medium" ? 6 : 3,
-          benchmarkScore: lib.benchmarkScore,
-          versions: lib.versions,
-          source: "twinmcp",
-        })),
-        total: response.data.data.total,
-        page: response.data.data.page,
-        limit: response.data.data.limit,
-        hasMore: response.data.data.hasMore,
-      };
-
-      if (!searchResponse.results || searchResponse.results.length === 0) {
-        return {
-          content: [
-            {
-              type: "text",
-              text: "No libraries found matching the provided name.",
-            },
-          ],
-        };
-      }
-
-      const resultsText = formatSearchResults(searchResponse);
-
-      const responseText = `Available Libraries:
-
-${resultsText}`;
-
+    if (!searchResponse.results || searchResponse.results.length === 0) {
       return {
         content: [
           {
             type: "text",
-            text: responseText,
-          },
-        ],
-      };
-    } catch (error) {
-      const mcpError = handleApiError(error);
-      console.error("Error in resolve-library-id:", mcpError.message);
-      return {
-        content: [
-          {
-            type: "text",
-            text: `Error searching libraries: ${mcpError.message}`,
+            text: searchResponse.error
+              ? searchResponse.error
+              : "No libraries found matching the provided name.",
           },
         ],
       };
     }
+
+    const resultsText = formatSearchResults(searchResponse);
+
+    const responseText = `Available Libraries:
+
+${resultsText}`;
+
+    return {
+      content: [
+        {
+          type: "text",
+          text: responseText,
+        },
+      ],
+    };
   }
 );
 
@@ -337,40 +263,16 @@ IMPORTANT: Do not call this tool more than 3 times per question. If you cannot f
     },
   },
   async ({ query, libraryId }) => {
-    const context = getClientContext();
+    const response = await fetchLibraryContext({ query, libraryId }, getClientContext());
 
-    try {
-      // Validate input
-      const params = validateContextParams({ query, libraryId });
-
-      // Call backend API
-      const response = await httpClient.get<{ data: ContextResult }>(
-        "/v2/context",
-        { query: { query: params.query, libraryId: params.libraryId, type: params.type, limit: params.limit, version: params.version } }
-      );
-
-      return {
-        content: [
-          {
-            type: "text",
-            text: response.data.data.codeSnippets.length > 0 || response.data.data.infoSnippets.length > 0
-              ? JSON.stringify(response.data.data, null, 2)
-              : "Documentation not found or not finalized for this library. This might have happened because you used an invalid TwinMCP-compatible library ID. To get a valid TwinMCP-compatible library ID, use the 'resolve-library-id' with the package name you wish to retrieve documentation for.",
-          },
-        ],
-      };
-    } catch (error) {
-      const mcpError = handleApiError(error);
-      console.error("Error in query-docs:", mcpError.message);
-      return {
-        content: [
-          {
-            type: "text",
-            text: `Error fetching library context: ${mcpError.message}`,
-          },
-        ],
-      };
-    }
+    return {
+      content: [
+        {
+          type: "text",
+          text: response.data,
+        },
+      ],
+    };
   }
 );
 
@@ -467,7 +369,7 @@ async function main() {
           // forwarded in ClientContext.apiKey and validated upstream.
         }
 
-        const mcpContext: ClientContext = {
+        const context: ClientContext = {
           clientIp: getClientIp(req),
           apiKey: apiKey,
           clientInfo: extractClientInfoFromUserAgent(req.headers["user-agent"]),
@@ -483,7 +385,7 @@ async function main() {
           transport.close();
         });
 
-        await requestContext.run(mcpContext, async () => {
+        await requestContext.run(context, async () => {
           await server.connect(transport);
           await transport.handleRequest(req, res, req.body);
         });

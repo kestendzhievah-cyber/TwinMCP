@@ -46,7 +46,6 @@
   "homepage": "https://twinmcp.fr",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.25.1",
-    "@twinmcp/core": "workspace:*",
     "@types/express": "^5.0.4",
     "commander": "^14.0.0",
     "express": "^5.1.0",

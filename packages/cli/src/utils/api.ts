@@ -1,27 +1,17 @@
 import type { DownloadResponse, LibrarySearchResponse, ContextResponse } from "../types.js";
 import { downloadSkillFromGitHub, getSkillFromGitHub } from "./github.js";
 import { VERSION } from "../constants.js";
-import { HttpClient, createHttpClient } from "@twinmcp/core/utils/http-client";
-import { validateLibrarySearchParams, validateContextParams } from "@twinmcp/core/schemas";
-import type { LibrarySearchParams, ContextParams } from "@twinmcp/core/types";
 
-// Create HTTP client for backend API
-const httpClient = createHttpClient({
-  baseUrl: "https://twinmcp.fr/api",
-  defaultHeaders: {
-    "X-TwinMCP-Source": "cli",
-    "X-TwinMCP-Client-IDE": "twinmcp-cli",
-    "X-TwinMCP-Client-Version": VERSION,
-    "X-TwinMCP-Transport": "cli",
-  },
-});
+// Every path this module calls must exist under apps/backend/src/app/api
+// (src/__tests__/api-paths.test.ts).
+let baseUrl = "https://twinmcp.fr";
 
 export function getBaseUrl(): string {
-  return "https://twinmcp.fr";
+  return baseUrl;
 }
 
 export function setBaseUrl(url: string): void {
-  httpClient.baseUrl = url.replace(/\/api$/, "") + "/api";
+  baseUrl = url;
 }
 
 /**
@@ -55,14 +45,29 @@ export async function searchLibraries(
   query: string,
   accessToken?: string
 ): Promise<LibrarySearchResponse> {
-  const params = validateLibrarySearchParams({ query, libraryName: query });
+  const params = new URLSearchParams({ query });
+  const headers: Record<string, string> = {};
+  if (accessToken) {
+    headers["Authorization"] = `Bearer ${accessToken}`;
+  }
+  const response = await fetch(`${baseUrl}/api/v2/libs/search?${params}`, { headers });
+  return (await response.json()) as LibrarySearchResponse;
+}
 
-  const response = await httpClient.get<{ data: LibrarySearchResponse }>(
-    "/v2/libs/search",
-    { query: { query: params.query, libraryName: params.libraryName, limit: params.limit, offset: params.offset } }
-  );
-
-  return response.data;
+function getAuthHeaders(accessToken?: string): Record<string, string> {
+  const headers: Record<string, string> = {
+    "X-TwinMCP-Source": "cli",
+    "X-TwinMCP-Client-IDE": "twinmcp-cli",
+    "X-TwinMCP-Client-Version": VERSION,
+    "X-TwinMCP-Transport": "cli",
+  };
+  const apiKey = process.env.TWINMCP_API_KEY;
+  if (apiKey) {
+    headers["Authorization"] = `Bearer ${apiKey}`;
+  } else if (accessToken) {
+    headers["Authorization"] = `Bearer ${accessToken}`;
+  }
+  return headers;
 }
 
 export async function resolveLibrary(
@@ -70,17 +75,28 @@ export async function resolveLibrary(
   query?: string,
   accessToken?: string
 ): Promise<LibrarySearchResponse> {
-  const params = validateLibrarySearchParams({
-    query: query ?? libraryName,
-    libraryName,
+  const params = new URLSearchParams({ libraryName });
+  if (query) {
+    params.set("query", query);
+  }
+
+  const response = await fetch(`${baseUrl}/api/v2/libs/search?${params}`, {
+    headers: getAuthHeaders(accessToken),
   });
 
-  const response = await httpClient.get<{ data: LibrarySearchResponse }>(
-    "/v2/libs/search",
-    { query: { query: params.query, libraryName: params.libraryName, limit: params.limit, offset: params.offset } }
-  );
+  if (!response.ok) {
+    const errorData = (await response.json().catch(() => ({}))) as {
+      error?: string;
+      message?: string;
+    };
+    return {
+      results: [],
+      error: errorData.error || `HTTP error ${response.status}`,
+      message: errorData.message,
+    };
+  }
 
-  return response.data;
+  return (await response.json()) as LibrarySearchResponse;
 }
 
 export interface GetContextOptions {
@@ -93,24 +109,42 @@ export async function getLibraryContext(
   options?: GetContextOptions,
   accessToken?: string
 ): Promise<ContextResponse | string> {
-  const params = validateContextParams({
-    query,
-    libraryId,
-    type: options?.type ?? "json",
+  const params = new URLSearchParams({ libraryId, query });
+  if (options?.type) {
+    params.set("type", options.type);
+  }
+  const response = await fetch(`${baseUrl}/api/v2/context?${params}`, {
+    headers: getAuthHeaders(accessToken),
   });
 
-  if (params.type === "txt") {
-    const response = await httpClient.get<string>(
-      "/v2/context",
-      { query: { query: params.query, libraryId: params.libraryId, type: "txt" } }
-    );
-    return response.data;
+  if (!response.ok) {
+    const errorData = (await response.json().catch(() => ({}))) as {
+      error?: string;
+      message?: string;
+      redirectUrl?: string;
+    };
+
+    if (response.status === 301 && errorData.redirectUrl) {
+      return {
+        codeSnippets: [],
+        infoSnippets: [],
+        error: errorData.error || "library_redirected",
+        message: errorData.message,
+        redirectUrl: errorData.redirectUrl,
+      };
+    }
+
+    return {
+      codeSnippets: [],
+      infoSnippets: [],
+      error: errorData.error || `HTTP error ${response.status}`,
+      message: errorData.message,
+    };
   }
 
-  const response = await httpClient.get<{ data: ContextResponse }>(
-    "/v2/context",
-    { query: { query: params.query, libraryId: params.libraryId, type: "json", limit: params.limit, version: params.version } }
-  );
+  if (options?.type === "txt") {
+    return await response.text();
+  }
 
-  return response.data;
+  return (await response.json()) as ContextResponse;
 }
