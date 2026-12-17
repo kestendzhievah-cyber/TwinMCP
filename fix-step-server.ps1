@@ -1,1 +1,0 @@
-(Get-Content C:\Users\sofia\Desktop\TwinMCP-master\apps\backend\src\components\onboarding\step-server.tsx) -replace 'done: phase === "ready"', 'done: false' | Set-Content C:\Users\sofia\Desktop\TwinMCP-master\apps\backend\src\components\onboarding\step-server.tsx

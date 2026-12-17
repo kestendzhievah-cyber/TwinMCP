@@ -137,10 +137,8 @@ describe("parseLaunch", () => {
     ).toMatchObject({ runtime: "python", packageName: "revit-mcp", fromGit: true });
   });
 
-  it("parses every catalogue entry (excluding Docker MCPs with empty startCmd)", () => {
+  it("parses every catalogue entry", () => {
     for (const s of SERVERS) {
-      // Docker MCPs have empty startCmd (they run via dockerImage, not stdio)
-      if (s.runtime === "docker") continue;
       const l = parseLaunch(s.seed.startCmd);
       expect(l.runtime, s.slug).not.toBe("other");
       expect(l.packageName, s.slug).toBeTruthy();

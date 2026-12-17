@@ -2,6 +2,8 @@ import { type NextRequest, NextResponse } from "next/server";
 import { updateSession } from "@/utils/supabase/middleware";
 import { isApiHost, apiCorsHeaders } from "@/lib/api-host";
 
+const INTERNAL_HOSTS = new Set(["localhost", "127.0.0.1", "app"]);
+
 export async function middleware(request: NextRequest) {
   const rawHost = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
   const host = rawHost?.split(",")[0].trim();
@@ -14,9 +16,12 @@ export async function middleware(request: NextRequest) {
   // visits; this handles the first/direct http hit.
   const proto = request.headers.get("x-forwarded-proto")?.split(",")[0].trim();
 
-  // Skip HTTPS redirect for health checks and internal Docker/tunnel access
+  // Skip the redirect for the health probe and for the container's own
+  // internal names (compose service, loopback) — exact names only: the Host
+  // header is client-controlled, so a prefix/substring test would let any
+  // "app…" or "….internal" host opt out of HTTPS.
   const isHealthCheck = request.nextUrl.pathname === "/api/health";
-  const isInternalHost = host?.startsWith("app") || host?.includes(".internal") || host === "localhost";
+  const isInternalHost = host !== undefined && INTERNAL_HOSTS.has(host.replace(/:\d+$/, ""));
 
   if (proto === "http" && host && !isHealthCheck && !isInternalHost) {
     return NextResponse.redirect(

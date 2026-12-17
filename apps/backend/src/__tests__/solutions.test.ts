@@ -61,9 +61,8 @@ function allCopy(locale: Locale): string {
 }
 
 describe("solutions data", () => {
-  it("has exactly one page per MCP bundle (excluding Docker bundles which require config)", () => {
-    const nonDockerBundles = MCP_BUNDLES.filter((b) => !b.id.startsWith("docker-")).map((b) => b.id).sort();
-    expect(SOLUTIONS.map((s) => s.bundleId).sort()).toEqual(nonDockerBundles);
+  it("has exactly one page per MCP bundle", () => {
+    expect(SOLUTIONS.map((s) => s.bundleId).sort()).toEqual(MCP_BUNDLES.map((b) => b.id).sort());
   });
 
   it("describes every MCP of every pack, in bundle order", () => {
@@ -144,7 +143,6 @@ describe("solutions data", () => {
     const needing = Object.fromEntries(
       SOLUTIONS.map((s) => [s.bundleId, mcpsNeedingInput(s).map((m) => m.slug)])
     );
-    // Docker bundles are tested separately; they all require config.
     expect(needing).toEqual({
       essentiel: [],
       dev: ["git", "filesystem"],

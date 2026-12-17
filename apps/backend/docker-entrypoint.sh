@@ -11,13 +11,28 @@
 #   - SKIP_DB_MIGRATIONS=1 skips both (emergency escape hatch).
 set -e
 
-# Wait for PostgreSQL to be ready
-echo "[boot] waiting for PostgreSQL..."
-until pg_isready -h postgres -U twinmcp -d twinmcp >/dev/null 2>&1; do
-  echo "[boot] PostgreSQL not ready yet, waiting..."
-  sleep 2
-done
-echo "[boot] PostgreSQL is ready!"
+# Wait (bounded) for the database the app is configured with — never a
+# hard-coded host: on a deployment whose DATABASE_URL points elsewhere (e.g.
+# Supabase) an `until pg_isready -h postgres` loop never ends and the container
+# never starts. After DB_WAIT_SECONDS the migration runs anyway and fails loudly.
+DB_URL="${DATABASE_URL_UNPOOLED:-${DATABASE_URL:-}}"
+if [ -n "$DB_URL" ] && command -v pg_isready >/dev/null 2>&1; then
+  echo "[boot] waiting for the database"
+  waited=0
+  while :; do
+    rc=0
+    pg_isready -q -d "$DB_URL" >/dev/null 2>&1 || rc=$?
+    # 0 = accepting; 3 = pg_isready cannot parse this URL (driver-only query
+    # params): nothing to wait for, let the migration report any real problem.
+    if [ "$rc" -eq 0 ] || [ "$rc" -eq 3 ]; then break; fi
+    if [ "$waited" -ge "${DB_WAIT_SECONDS:-60}" ]; then
+      echo "[boot] WARNING: database not ready after ${waited}s, continuing"
+      break
+    fi
+    sleep 2
+    waited=$((waited + 2))
+  done
+fi
 
 if [ "${SKIP_DB_MIGRATIONS:-0}" != "1" ]; then
   echo "[boot] applying database migrations"

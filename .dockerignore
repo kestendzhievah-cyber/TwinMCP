@@ -32,6 +32,3 @@ apps/backend/ops
 **/*.test.tsx
 **/*.spec.ts
 docs
-
-# Lockfile - generated during build
-pnpm-lock.yaml

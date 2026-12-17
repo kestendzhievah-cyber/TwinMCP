@@ -5,14 +5,13 @@ RUN pnpm config set minimum-release-age 0
 
 FROM base AS deps
 WORKDIR /app
-# Cache bust: change this value to force rebuild when pnpm policy changes
-ARG PNPM_CACHE_BUST=20261202-4
-# Don't copy pnpm-lock.yaml - let pnpm generate a fresh one with relaxed policy
-COPY package.json pnpm-workspace.yaml ./
-COPY .npmrc ./
+# The lockfile is the supply-chain pin: every dependency at the exact version
+# and integrity hash reviewed in git. --frozen-lockfile fails the build instead
+# of silently resolving something new.
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
 COPY apps/backend/package.json apps/backend/
 COPY packages/ packages/
-RUN pnpm install --filter @twinmcp/backend --config.dangerously-allow-all-builds=true
+RUN pnpm install --frozen-lockfile --filter @twinmcp/backend --config.dangerously-allow-all-builds=true
 
 FROM base AS builder
 WORKDIR /app

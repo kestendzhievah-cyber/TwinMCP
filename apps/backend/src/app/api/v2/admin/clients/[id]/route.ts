@@ -76,7 +76,6 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
         mcpSlug: mcpServers.slug,
         category: mcpServers.category,
         hostMode: mcpServers.hostMode,
-        runtime: mcpServers.runtime,
       })
       .from(userServers)
       .innerJoin(mcpServers, eq(userServers.mcpServerId, mcpServers.id))

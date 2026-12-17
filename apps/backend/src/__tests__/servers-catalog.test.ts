@@ -13,10 +13,7 @@ const retired = new Set(RETIRED_SLUGS);
 describe("public server catalogue", () => {
   it("parses the seed", () => {
     expect(seeded.size).toBeGreaterThan(50);
-    // github was retired but is now available via Docker (mcp/github)
-    expect(retired.has("github")).toBe(false);
-    // Only postgres-readonly should remain retired
-    expect(retired.has("postgres-readonly")).toBe(true);
+    expect(retired.has("github")).toBe(true);
   });
 
   it("only lists installable MCPs", () => {
@@ -39,11 +36,10 @@ describe("public server catalogue", () => {
     }
   });
 
-  it("explains GitHub MCP is now available via Docker", () => {
+  it("never promises a hosted GitHub MCP", () => {
     const github = USE_CASES.find((u) => u.slug === "github-mcp");
     expect(github).toBeDefined();
     const copy = [github!.description, github!.heroHeadline, github!.heroSubheadline].join(" ");
-    // The use case should now mention Docker availability
-    expect(copy).toMatch(/Docker|docker/i);
+    expect(copy).toMatch(/does not host/i);
   });
 });

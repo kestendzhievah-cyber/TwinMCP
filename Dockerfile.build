@@ -7,16 +7,12 @@ RUN pnpm config set minimum-release-age 0
 
 FROM base AS deps
 WORKDIR /app
-ARG PNPM_CACHE_BUST=20261202-5
-# Don't copy pnpm-lock.yaml - let pnpm generate a fresh one with relaxed policy
-COPY package.json pnpm-workspace.yaml ./
-COPY .npmrc ./
+# Lockfile pinned (see Dockerfile): never resolve fresh versions in a build.
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
 COPY apps/backend/package.json apps/backend/
 COPY packages/ packages/
 # Install all workspace dependencies (needed for both @twinmcp/backend and apps/backend)
-RUN pnpm install --config.dangerously-allow-all-builds=true
-# Ensure apps/backend/node_modules exists (pnpm may use symlinks)
-RUN find apps/backend -name node_modules -type d -exec ls -la {} \;
+RUN pnpm install --frozen-lockfile --config.dangerously-allow-all-builds=true
 
 FROM base AS builder
 WORKDIR /app
@@ -24,9 +20,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 WORKDIR /app/apps/backend
 # Install dependencies for apps/backend (needed for standalone build)
-RUN pnpm install --config.dangerously-allow-all-builds=true
-# Install dependencies for apps/backend (needed for standalone build)
-RUN pnpm install --config.dangerously-allow-all-builds=true
+RUN pnpm install --frozen-lockfile --config.dangerously-allow-all-builds=true
 ENV PNPM_CONFIG_MINIMUM_RELEASE_AGE=0
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_OPTIONS="--max-old-space-size=4096"

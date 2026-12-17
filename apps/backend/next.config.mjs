@@ -30,8 +30,7 @@ const nextConfig = {
   output: "standalone",
   outputFileTracingRoot: path.join(__dirname, "../.."),
   reactStrictMode: true,
-  // Disable typedRoutes due to Next.js 15 bug: infers [id/] instead of [id] for dynamic routes
-  typedRoutes: false,
+  typedRoutes: true,
   // Lint is enforced in CI (`pnpm lint`) and locally during dev, but blocking
   // `next build` on pre-existing prettier/unused-vars debt slows iteration.
   eslint: { ignoreDuringBuilds: true },
@@ -77,8 +76,13 @@ const nextConfig = {
             "font-src 'self' https://fonts.gstatic.com",
           ].join("; "),
         },
-        // HSTS désactivé : Cloudflare Tunnel gère la terminaison TLS
-        // { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+        // HSTS stays on behind Cloudflare: the browser only ever talks to
+        // Cloudflare over TLS, and this header tells it never to try plain
+        // http (no SSL-strip of the dashboard session or API keys).
+        {
+          key: "Strict-Transport-Security",
+          value: "max-age=63072000; includeSubDomains; preload",
+        },
       ],
     },
     {

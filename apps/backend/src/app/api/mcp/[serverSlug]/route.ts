@@ -12,6 +12,11 @@ import {
   proxyError,
   withProxyRequestId,
 } from "@/lib/errors";
+import {
+  MAX_MCP_REQUEST_BYTES,
+  formatByteLimit,
+  readRequestTextCapped,
+} from "@/lib/net/request-body";
 import { TWINMCP_DOCS_SLUG } from "@/lib/provisioning";
 import { isPausedRuntime } from "@/lib/server-lifecycle";
 import { connKey, isAgentOnline } from "@/lib/agent/registry";
@@ -248,7 +253,18 @@ async function handlePost(
   if (!auth) return unauthorizedMcp(req, requestId, null);
   const { serverSlug } = await params;
 
-  const parsed = parseRpcBody(await req.text());
+  // Bounded read (lib/net/request-body.ts): one huge body must not exhaust the
+  // container every tenant's traffic shares.
+  const raw = await readRequestTextCapped(req, MAX_MCP_REQUEST_BYTES);
+  if (raw.kind === "too_large") {
+    return proxyError({
+      status: 413,
+      code: PROXY_ERROR.INVALID_REQUEST,
+      message: `Request body larger than ${formatByteLimit(raw.limit)}, the most the MCP proxy accepts.`,
+      requestId,
+    });
+  }
+  const parsed = parseRpcBody(raw.text);
   if (parsed.kind === "invalid") {
     return proxyError({
       status: 400,
