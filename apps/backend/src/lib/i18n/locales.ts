@@ -1,8 +1,7 @@
+import { SITE_URL } from "@/lib/site-url";
 // Locale definitions for hreflang alternates and language switcher.
 // Phase 5 is additive — we have an English site at `/` and a French
 // shadow at `/fr`. Dashboards and auth remain English-only by design.
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
 
 export type Locale = "en" | "fr";
 

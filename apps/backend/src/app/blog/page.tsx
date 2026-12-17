@@ -5,8 +5,7 @@ import { getSortedPosts } from "@/lib/blog/posts";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbListSchema, itemListSchema } from "@/lib/seo/schema";
 import { Badge } from "@/components/ui/badge";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
+import { SITE_URL } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: "Blog — TwinMCP",

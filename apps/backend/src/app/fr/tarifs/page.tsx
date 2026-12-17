@@ -15,12 +15,12 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { faqPageSchema, breadcrumbListSchema } from "@/lib/seo/schema";
 import { trackPageServed } from "@/lib/analytics/server";
 import { FUNDED_UNLOCKS, walletFacts, walletProductSchema } from "@/components/pricing/wallet-copy";
+import { SITE_URL } from "@/lib/site-url";
 
 // French twin of /plans. Same facts (lib/wallet/pricing.ts through
 // components/pricing/wallet-copy.ts, lib/plan-features.ts), same components
 // with locale="fr".
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
 const PATH = "/fr/tarifs";
 const W = walletFacts("fr");
 

@@ -4,8 +4,7 @@ import { USE_CASES } from "@/lib/use-cases/registry";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbListSchema, itemListSchema } from "@/lib/seo/schema";
 import { BrandLogo, hasBrandLogo } from "@/components/brand/brand-logo";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
+import { SITE_URL } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: "Use cases — TwinMCP",

@@ -1,5 +1,6 @@
 import { createHash, randomBytes, randomUUID } from "crypto";
 import { safeEqual } from "@/lib/crypto/safe-equal";
+import { siteUrl } from "@/lib/site-url";
 import { and, desc, eq, gt, isNull, lt, or, sql } from "drizzle-orm";
 import { getDb } from "@/db";
 import { users, type Plan } from "@/db/schema/core";
@@ -57,11 +58,7 @@ export function isOAuthEnabled(): boolean {
 
 /** The public origin that issues tokens (no trailing slash). */
 export function oauthIssuer(): string {
-  const raw =
-    process.env.OAUTH_ISSUER?.trim() ||
-    process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
-    "https://twinmcp.fr";
-  return raw.replace(/\/+$/, "");
+  return (process.env.OAUTH_ISSUER?.trim() || siteUrl()).replace(/\/+$/, "");
 }
 
 /** Origins a `resource` indicator (RFC 8707) may name: the MCP endpoints we serve. */

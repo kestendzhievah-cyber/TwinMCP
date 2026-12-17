@@ -1,9 +1,9 @@
 import { buildLlmsFullTxt } from "@/lib/marketing/llms";
+import { SITE_URL } from "@/lib/site-url";
 
 // /llms-full.txt (https://llmstxt.org): the long plain-text brief AI assistants
 // read about TwinMCP. Built per request from the plan and wallet price code, so
 // it follows env overrides of the prices; cached for an hour at the edge.
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
 
 export function GET() {
   const body = buildLlmsFullTxt({

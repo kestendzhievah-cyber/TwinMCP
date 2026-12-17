@@ -3,10 +3,10 @@ import Link from "next/link";
 import { PostLayout } from "@/components/blog/post-layout";
 import { faqPageSchema } from "@/lib/seo/schema";
 import { getPostBySlug } from "@/lib/blog/posts";
+import { SITE_URL } from "@/lib/site-url";
 
 const SLUG = "upstash-box-vs-cloudflare-workers";
 const post = getPostBySlug(SLUG)!;
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
 
 export const metadata: Metadata = {
   title: post.title,

@@ -13,11 +13,11 @@ import { TrackOnMount } from "@/components/analytics/track-event";
 import { JsonLd } from "@/components/seo/json-ld";
 import { faqPageSchema, breadcrumbListSchema } from "@/lib/seo/schema";
 import { FUNDED_UNLOCKS, walletFacts, walletProductSchema } from "@/components/pricing/wallet-copy";
+import { SITE_URL } from "@/lib/site-url";
 
 // Every price on this page comes from lib/wallet/pricing.ts through
 // components/pricing/wallet-copy.ts (publicPriceTable, whatTenEuroBuys).
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
 const W = walletFacts("en");
 
 export const metadata: Metadata = {

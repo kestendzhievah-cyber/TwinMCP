@@ -10,8 +10,8 @@ import { computeClientHealth, atRiskClients } from "@/lib/admin/health";
 import { sendAdminDigest } from "@/lib/email";
 import { logAudit } from "@/lib/audit/log";
 import { cardEmail, esc, link, p, row, table } from "@/lib/email-layout";
+import { SITE_URL } from "@/lib/site-url";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
 const DAY = 86_400_000;
 
 const HEALTH_FR: Record<string, string> = {
@@ -47,7 +47,7 @@ export async function runChurnAlerts(to: string): Promise<{ alerted: number; atR
     row(
       `${esc(HEALTH_FR[c.status] ?? c.status)}`,
       `<strong>${esc(c.email)}</strong> · ${esc(c.reason)} · ${link(
-        `${SITE}/dashboard/admin/clients/${c.userId}`,
+        `${SITE_URL}/dashboard/admin/clients/${c.userId}`,
         "voir"
       )}`
     )
@@ -56,7 +56,7 @@ export async function runChurnAlerts(to: string): Promise<{ alerted: number; atR
     eyebrow: "Admin",
     title: `${fresh.length} client(s) à risque`,
     body: p("Clients à risque non signalés ces 7 derniers jours.") + table(rows),
-    cta: { label: "Ouvrir le cockpit", href: `${SITE}/dashboard/admin/cockpit` },
+    cta: { label: "Ouvrir le cockpit", href: `${SITE_URL}/dashboard/admin/cockpit` },
   });
   await sendAdminDigest(to, `TwinMCP · ${fresh.length} client(s) à risque`, html);
 

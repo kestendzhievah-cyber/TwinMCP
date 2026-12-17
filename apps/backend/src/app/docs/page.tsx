@@ -21,8 +21,7 @@ import { API_KEY_PLACEHOLDER, IDE_LABELS, MATRIX_CLIENTS } from "@/lib/mcp/clien
 import { TOOL_POLICY_DENIED_CODE } from "@/lib/mcp/aggregate";
 import { CREDIT_RPC_CODE, CreditDocsSection } from "@/components/pricing/credit-docs-section";
 import { walletFacts } from "@/components/pricing/wallet-copy";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
+import { SITE_URL } from "@/lib/site-url";
 
 const CLIENT_NAMES = MATRIX_CLIENTS.map((k) => IDE_LABELS[k]);
 

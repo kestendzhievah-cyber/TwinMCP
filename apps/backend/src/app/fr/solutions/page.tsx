@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { SolutionsIndexView } from "@/app/solutions/_components/solution-view";
 import { solutionAlternates } from "@/lib/solutions/data";
+import { SITE_URL } from "@/lib/site-url";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
 const ALT = solutionAlternates(null, "fr");
 
 const TITLE = "Stacks MCP par métier : essentiel, développeurs, recherche, data, finance";

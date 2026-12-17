@@ -3,10 +3,10 @@ import Link from "next/link";
 import { UseCaseLayout } from "@/components/use-cases/use-case-layout";
 import { getUseCaseBySlug } from "@/lib/use-cases/registry";
 import { FUNDED_UNLOCKS, SIGNUP_OFFER, WALLET_SUMMARY } from "@/components/pricing/wallet-copy";
+import { SITE_URL } from "@/lib/site-url";
 
 const SLUG = "cursor-mcp-hosting";
 const useCase = getUseCaseBySlug(SLUG)!;
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
 
 export const metadata: Metadata = {
   title: useCase.metaTitle,

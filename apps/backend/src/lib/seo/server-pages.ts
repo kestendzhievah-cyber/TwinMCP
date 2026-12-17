@@ -33,8 +33,7 @@ import {
 import { PLAN_CAPABILITIES } from "@/lib/plan-features";
 import { walletFacts } from "@/components/pricing/wallet-copy";
 import { canUseMcpOnPromo } from "@/lib/wallet/eligibility";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
+import { SITE_URL } from "@/lib/site-url";
 
 /**
  * How public copy names the local agent of Local (agent) servers. No command

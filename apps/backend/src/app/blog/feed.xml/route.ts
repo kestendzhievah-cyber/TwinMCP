@@ -1,6 +1,5 @@
 import { getSortedPosts } from "@/lib/blog/posts";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
+import { SITE_URL } from "@/lib/site-url";
 
 function escapeXml(input: string): string {
   return input
