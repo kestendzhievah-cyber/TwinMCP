@@ -164,6 +164,7 @@ export default async function OnboardingPage({ searchParams }: OnboardingPagePro
         name: existing.name,
         slug: existing.slug,
         endpointUrl: existing.endpointUrl,
+        status: existing.status,
       }
     : null;
 

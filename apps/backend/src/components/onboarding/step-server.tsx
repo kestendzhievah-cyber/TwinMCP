@@ -18,7 +18,13 @@ const POLL_INTERVAL_MS = 1_500;
 type Phase = "form" | "provisioning" | "ready" | "stuck";
 
 interface StepServerProps {
-  existingServer: { id: string; name: string; slug: string; endpointUrl: string | null } | null;
+  existingServer: {
+    id: string;
+    name: string;
+    slug: string;
+    endpointUrl: string | null;
+    status?: string;
+  } | null;
   onReady: (server: { id: string; name: string; slug: string; endpointUrl: string | null }) => void;
   onBack: () => void;
 }
@@ -153,7 +159,11 @@ export function StepServer({ existingServer, onReady, onBack }: StepServerProps)
           <span className="min-w-0 flex-1 truncate font-mono text-sm text-foreground">
             {existingServer.name}
           </span>
-          <Badge variant="success">running</Badge>
+          {existingServer.status === "provisioning" ? (
+            <Badge variant="warning">provisioning</Badge>
+          ) : (
+            <Badge variant="success">running</Badge>
+          )}
         </div>
         <div className="flex items-center justify-between border-t border-border pt-6">
           <Button variant="ghost" onClick={onBack}>
@@ -187,7 +197,7 @@ export function StepServer({ existingServer, onReady, onBack }: StepServerProps)
           <p className="mt-2 text-base text-muted-foreground">
             {phase === "stuck"
               ? "Upstash Box is taking longer than usual. You can move on — your server will keep provisioning in the background."
-              : "This usually takes 15-30 seconds. You&apos;ll see each step complete below."}
+              : "This usually takes 15-30 seconds. You’ll see each step complete below."}
           </p>
         </div>
 
