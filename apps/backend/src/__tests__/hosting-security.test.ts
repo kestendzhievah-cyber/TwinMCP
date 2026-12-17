@@ -264,6 +264,7 @@ describe("proxy routes read bodies through the cap", () => {
     "src/app/api/mcp/[serverSlug]/route.ts",
     "src/app/api/mcp/[serverSlug]/[mcpSlug]/route.ts",
     "src/app/api/agent/respond/route.ts",
+    "src/app/api/v2/servers/[id]/try/route.ts",
   ])("%s", (file) => {
     const src = read(resolve(APP, file));
     expect(src).toContain("readRequestTextCapped");
