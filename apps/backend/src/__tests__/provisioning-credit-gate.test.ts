@@ -126,4 +126,3 @@ describe("destroyServerRuntime — meter before delete", () => {
     expect(calls).toEqual(["meter:box_old", "deleteBox"]);
   });
 });
-

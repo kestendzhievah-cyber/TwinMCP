@@ -1,0 +1,10 @@
+---
+"@twinmcp/backend": patch
+---
+
+Cleanup and fixes:
+- Security: API keys can no longer delete the account; admin access needs a confirmed email; all cron routes check CRON_SECRET in constant time and accept an admin session on POST only.
+- Wallet: auto-recharge receipts are no longer lost on a Stripe retry; refunds and disputes are clawed back even when the Stripe customer no longer maps to a user; a won dispute restores the credit to the right wallet; expired promo credit no longer delays auto-recharge retries.
+- Hosting: transient box-status errors no longer flip healthy servers to error; the TwinMCP Docs logs tab shows real calls; the playground caps request bodies.
+- `/api/v2/context?type=json` returns snippets, so the SDK's default `getContext()` and `twinmcp docs --json` work.
+- Removed about 4,300 lines of dead code; the site origin is defined once.
