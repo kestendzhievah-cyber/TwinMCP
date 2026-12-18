@@ -8,6 +8,7 @@ Cleanup and fixes:
 - Hosting: transient box-status errors no longer flip healthy servers to error; the TwinMCP Docs logs tab shows real calls; the playground caps request bodies.
 - Hosting: changing an MCP's config (a new API key) now restarts it with the new env: each bridge runs in its own process group and stopping it kills the whole group, plus any old bridge still on its port.
 - Hosting: Upstash box names now carry a piece of the server id, so a reused slug can no longer fail provisioning with "Box name ... is already in use".
+- Auth: "Continue with GitHub" next to Google; each button shows once its provider is enabled in Supabase.
 - Onboarding: a server whose provisioning failed now shows an error with a "Try again" button instead of spinning on "Health checks passing" forever.
 - `/api/v2/context?type=json` returns snippets, so the SDK's default `getContext()` and `twinmcp docs --json` work.
 - Removed about 4,300 lines of dead code; the site origin is defined once.
