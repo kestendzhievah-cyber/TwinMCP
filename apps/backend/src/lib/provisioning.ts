@@ -3,6 +3,7 @@ import * as Sentry from "@sentry/nextjs";
 import { getDb } from "@/db";
 import { servers, userServers, mcpServers, type ServerStatus } from "@/db/schema/platform";
 import { getBoxClient } from "@/lib/upstash/box-client";
+import { boxNameFor } from "@/lib/upstash/box-name";
 import { keepWarm } from "@/lib/plan-features";
 import { getEntitlements } from "@/lib/wallet/entitlements";
 import { isRuntimeGone, pauseFailureAction } from "@/lib/server-lifecycle";
@@ -348,7 +349,7 @@ export async function provisionServer(serverId: string): Promise<void> {
         client.createBox({
           runtime: "node", // box runs Node; MCPs run as child processes via npx
           size: srv.boxSize,
-          name: `twinmcp-${srv.slug}`,
+          name: boxNameFor(srv),
           // keepAlive:true = always warm (no cold start) but needs a paid Upstash
           // plan; keepAlive:false = pause-when-idle, woken on demand by resumeServer.
           keepAlive,
