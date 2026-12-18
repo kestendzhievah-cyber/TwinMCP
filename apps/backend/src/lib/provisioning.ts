@@ -207,11 +207,11 @@ async function setupMcpBridge(
   return { endpointUrl: endpoint.url, token: endpoint.token };
 }
 
-/** Stop a running MCP bridge (kill by PID) and tear down its public URL. */
+/** Stop a running MCP bridge (its whole process group) and tear down its public URL. */
 async function stopMcpBridge(boxId: string, slug: string, port: number | null): Promise<void> {
   const client = getBoxClient();
   try {
-    await client.exec(boxId, stopBridgeCommand(slug));
+    await client.exec(boxId, stopBridgeCommand(slug, port));
   } catch (err) {
     console.error(`[bridge] stop process failed for ${slug}:`, err);
   }
