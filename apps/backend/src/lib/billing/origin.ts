@@ -8,7 +8,9 @@ import { SITE_URL } from "@/lib/site-url";
 // header from steering the post-checkout redirect.
 
 const ALLOWED = new Set(
-  [SITE_URL, "https://twinmcp.fr", "http://localhost:3000"].map((o) => o.replace(/\/$/, ""))
+  [SITE_URL, "https://twinmcp.fr", "https://www.twinmcp.fr", "http://localhost:3000"].map((o) =>
+    o.replace(/\/$/, "")
+  )
 );
 
 export function returnOrigin(req: NextRequest): string {

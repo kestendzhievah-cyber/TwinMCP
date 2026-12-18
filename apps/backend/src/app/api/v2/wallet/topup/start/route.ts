@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { publicOrigin } from "@/lib/site-url";
 import { requireSessionUser } from "@/lib/session";
 import { returnOrigin } from "@/lib/billing/origin";
 import { ATTRIBUTION_KEYS } from "@/lib/analytics/attribution";
@@ -20,28 +21,28 @@ export const dynamic = "force-dynamic";
 // with a same-origin POST.
 const TRUSTED_FETCH_SITES = new Set(["same-origin", "same-site", "none"]);
 
-function billing(url: URL, params?: Record<string, string>): NextResponse {
+function billing(req: NextRequest, params?: Record<string, string>): NextResponse {
   const q = params ? `?${new URLSearchParams(params).toString()}` : "";
-  return NextResponse.redirect(new URL(`/dashboard/billing${q}`, url.origin), 303);
+  return NextResponse.redirect(new URL(`/dashboard/billing${q}`, publicOrigin(req)), 303);
 }
 
 export async function GET(req: NextRequest) {
   const url = new URL(req.url);
   const amount = parseTopupAmount(url.searchParams.get("amount") ?? "");
-  if (!amount.ok) return billing(url);
+  if (!amount.ok) return billing(req);
   const amountParam = { amount: String(amount.amountEur) };
 
   const session = await requireSessionUser(req);
   if (!session) {
     const resume = `/dashboard/billing?${new URLSearchParams(amountParam).toString()}`;
     return NextResponse.redirect(
-      new URL(`/sign-in?returnTo=${encodeURIComponent(resume)}`, url.origin),
+      new URL(`/sign-in?returnTo=${encodeURIComponent(resume)}`, publicOrigin(req)),
       303
     );
   }
 
   const fetchSite = req.headers.get("sec-fetch-site");
-  if (fetchSite && !TRUSTED_FETCH_SITES.has(fetchSite)) return billing(url, amountParam);
+  if (fetchSite && !TRUSTED_FETCH_SITES.has(fetchSite)) return billing(req, amountParam);
 
   // Attribution present on this URL (an email or campaign link); the stored
   // sign-up copy is the default inside createTopupCheckout.
@@ -61,7 +62,7 @@ export async function GET(req: NextRequest) {
   if (result.kind === "error") {
     // A fixed reason code, never the server's text, so the URL cannot carry
     // injected content.
-    return billing(url, { topup: "error", reason: result.reason });
+    return billing(req, { topup: "error", reason: result.reason });
   }
   return NextResponse.redirect(result.url, 303);
 }

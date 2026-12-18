@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { publicOrigin } from "@/lib/site-url";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -8,5 +9,5 @@ export const dynamic = "force-dynamic";
 // every old link lands on Billing, where the wallet and top-ups live. Top-up
 // links use GET /api/v2/wallet/topup/start?amount=… instead.
 export async function GET(req: NextRequest) {
-  return NextResponse.redirect(new URL("/dashboard/billing", req.url), 303);
+  return NextResponse.redirect(new URL("/dashboard/billing", publicOrigin(req)), 303);
 }
