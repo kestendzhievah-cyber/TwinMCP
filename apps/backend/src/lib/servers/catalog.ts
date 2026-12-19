@@ -331,7 +331,6 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Interroge Datadog : incidents, moniteurs, logs, métriques, traces, tableaux de bord et hôtes. Nécessite une clé API et une clé d’application Datadog.",
   influxdb:
     "Interroge et gère InfluxDB 3 : exécuter du SQL sur des séries temporelles, lister bases et mesures, écrire des données. Nécessite l’URL et un jeton d’une instance InfluxDB 3 Core ou Enterprise.",
-  n8n: "Construit des workflows n8n avec le modèle : documentation et paramètres de chaque nœud n8n, modèles et validation, et, avec votre clé API n8n, création, modification et exécution de workflows sur votre instance.",
   paddle:
     "Gère Paddle Billing : produits, prix, clients, abonnements, transactions et rapports (sans outils destructifs). Nécessite une clé API Paddle et l’environnement auquel elle appartient.",
   xero: "Travaille avec la comptabilité Xero : contacts, factures, devis, paiements, transactions bancaires, comptes et rapports comme le compte de résultat. Nécessite une Custom Connection Xero.",
@@ -508,9 +507,6 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "influxdb.INFLUX_DB_INSTANCE_URL": "URL de l’instance InfluxDB 3, joignable depuis Internet.",
   "influxdb.INFLUX_DB_TOKEN": "Jeton InfluxDB 3 (influxdb3 create token).",
   "influxdb.INFLUX_DB_PRODUCT_TYPE": "core (par défaut) ou enterprise.",
-  "n8n.N8N_API_URL":
-    "URL de votre n8n, ex. https://n8n.example.com (seulement pour gérer les workflows).",
-  "n8n.N8N_API_KEY": "Clé API n8n (Settings → n8n API).",
   "paddle.PADDLE_API_KEY": "Clé API Paddle (Paddle → Developer tools → Authentication).",
   "paddle.PADDLE_ENVIRONMENT": "sandbox pour tester, production pour les vraies données.",
   "xero.XERO_CLIENT_ID":

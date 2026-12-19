@@ -2132,31 +2132,6 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     },
   },
   {
-    // npm: n8n-mcp.
-    slug: "n8n",
-    name: "n8n",
-    description:
-      "Build n8n workflows with the model — documentation and settings of every n8n node, templates and validation, and, with your n8n API key, create, update and run workflows on your instance.",
-    repoUrl: "https://github.com/czlonkowski/n8n-mcp",
-    runtime: "node",
-    installCmd: "true",
-    startCmd: "MCP_MODE=stdio LOG_LEVEL=error DISABLE_CONSOLE_OUTPUT=true npx -y n8n-mcp@2.108.0",
-    version: "2.108.0",
-    configSchema: {
-      properties: {
-        N8N_API_URL: {
-          type: "string",
-          description: "Your n8n URL, e.g. https://n8n.example.com (only to manage workflows).",
-        },
-        N8N_API_KEY: {
-          type: "string",
-          secret: true,
-          description: "n8n API key (Settings → n8n API).",
-        },
-      },
-    },
-  },
-  {
     // npm: @paddle/paddle-mcp, official Paddle; destructive tools left out.
     slug: "paddle",
     name: "Paddle",
@@ -2501,7 +2476,8 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     },
   },
   {
-    // PyPI: jupyter-mcp-server, from Datalayer.
+    // PyPI: jupyter-mcp-server, from Datalayer. 2.2.7 imports httpx without
+    // declaring it, hence --with httpx.
     slug: "jupyter",
     name: "Jupyter",
     description:
@@ -2509,7 +2485,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     repoUrl: "https://github.com/datalayer/jupyter-mcp-server",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "uvx jupyter-mcp-server@2.2.7",
+    startCmd: "uvx --with httpx jupyter-mcp-server@2.2.7",
     version: "2.2.7",
     configSchema: {
       properties: {
@@ -2553,8 +2529,10 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
 
 // Servers with no viable runtime in a Node box: github (Go/Docker-only) and the
 // old postgres server (deprecated + Docker-only successor; no docker in the box).
+// n8n (n8n-mcp) was listed for a day: npm refuses the tarballs of its latest
+// versions (HTTP 403 since 2026-12-19), so it cannot install.
 // Unpublished (not deleted — installs keep their FK).
-export const RETIRED_SLUGS: string[] = ["github", "postgres-readonly"];
+export const RETIRED_SLUGS: string[] = ["github", "postgres-readonly", "n8n"];
 
 // Marketplace category per official slug (keeps the entries above uncluttered).
 export const CATEGORY: Record<string, string> = {
@@ -2653,7 +2631,6 @@ export const CATEGORY: Record<string, string> = {
   circleci: "dev",
   datadog: "dev",
   influxdb: "data",
-  n8n: "productivity",
   paddle: "dev",
   xero: "productivity",
   argocd: "dev",

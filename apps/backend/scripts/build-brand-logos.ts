@@ -115,7 +115,6 @@ const LOGOS: Record<string, LogoSpec> = {
   circleci: { si: "circleci", hex: null },
   datadog: { si: "datadog" },
   influxdb: { si: "influxdb" },
-  n8n: { si: "n8n" },
   paddle: { si: "paddle", hex: null },
   xero: { si: "xero" },
   argocd: { si: "argo" },
