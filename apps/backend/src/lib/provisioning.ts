@@ -3,6 +3,7 @@ import * as Sentry from "@sentry/nextjs";
 import { getDb } from "@/db";
 import { servers, userServers, mcpServers, type ServerStatus } from "@/db/schema/platform";
 import { getBoxClient } from "@/lib/upstash/box-client";
+import { boxNameFor } from "@/lib/upstash/box-name";
 import { keepWarm } from "@/lib/plan-features";
 import { getEntitlements } from "@/lib/wallet/entitlements";
 import { isRuntimeGone, pauseFailureAction } from "@/lib/server-lifecycle";
@@ -24,9 +25,6 @@ import {
 } from "@/lib/crypto/config-encryption";
 import { MissingSecretError, resolveSecretRefs } from "@/lib/vault/resolve";
 import { emitWebhookEvent } from "@/lib/webhooks/emit";
-
-// Re-export core provisioning primitives
-export * from "./provisioning/core";
 
 export const TWINMCP_DOCS_SLUG = "twinmcp-docs";
 
@@ -175,6 +173,12 @@ async function setupMcpBridge(
 ): Promise<{ endpointUrl: string; token: string | null }> {
   const client = getBoxClient();
 
+  // A catalog row with no start command (e.g. an image-only entry) has nothing
+  // the box can run: fail this MCP clearly instead of launching `--stdio ""`.
+  if (!opts.startCmd.trim()) {
+    throw new Error(`MCP ${opts.slug} has no start command; it cannot run in a box`);
+  }
+
   const install = await client.exec(boxId, opts.installCmd);
   if (install.status !== "completed") {
     throw new Error(`install failed for ${opts.slug}: ${install.result.slice(0, 500)}`);
@@ -203,11 +207,11 @@ async function setupMcpBridge(
   return { endpointUrl: endpoint.url, token: endpoint.token };
 }
 
-/** Stop a running MCP bridge (kill by PID) and tear down its public URL. */
+/** Stop a running MCP bridge (its whole process group) and tear down its public URL. */
 async function stopMcpBridge(boxId: string, slug: string, port: number | null): Promise<void> {
   const client = getBoxClient();
   try {
-    await client.exec(boxId, stopBridgeCommand(slug));
+    await client.exec(boxId, stopBridgeCommand(slug, port));
   } catch (err) {
     console.error(`[bridge] stop process failed for ${slug}:`, err);
   }
@@ -345,7 +349,7 @@ export async function provisionServer(serverId: string): Promise<void> {
         client.createBox({
           runtime: "node", // box runs Node; MCPs run as child processes via npx
           size: srv.boxSize,
-          name: `twinmcp-${srv.slug}`,
+          name: boxNameFor(srv),
           // keepAlive:true = always warm (no cold start) but needs a paid Upstash
           // plan; keepAlive:false = pause-when-idle, woken on demand by resumeServer.
           keepAlive,

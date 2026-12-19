@@ -1,8 +1,7 @@
+import { SITE_URL } from "@/lib/site-url";
 // Locale definitions for hreflang alternates and language switcher.
 // Phase 5 is additive — we have an English site at `/` and a French
 // shadow at `/fr`. Dashboards and auth remain English-only by design.
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
 
 export type Locale = "en" | "fr";
 
@@ -48,8 +47,6 @@ const FR_AVAILABLE_EXACT = new Set<string>([
 export function hasFrenchVersion(path: string): boolean {
   const clean = path.replace(/\/+$/, "") || "/";
   if (FR_AVAILABLE_EXACT.has(clean)) return true;
-  // Creator landing pages are localized (`fr/p/[slug]`).
-  if (clean.startsWith("/p/")) return true;
   return false;
 }
 

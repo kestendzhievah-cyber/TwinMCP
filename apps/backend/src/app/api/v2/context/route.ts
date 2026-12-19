@@ -83,9 +83,11 @@ export async function GET(req: NextRequest) {
     }
 
     let text = "";
+    const kept: typeof rows = [];
     for (const r of rows) {
       if (text.length + r.content.length > MAX_CONTEXT_CHARS) break;
       text += r.content + "\n\n----------\n\n";
+      kept.push(r);
     }
 
     logUsage({
@@ -98,6 +100,17 @@ export async function GET(req: NextRequest) {
       statusCode: 200,
     });
 
+    // type=json is what the SDK (its default) and `twinmcp docs --json` ask
+    // for. Chunks are plain documentation text, so all are info snippets.
+    if (url.searchParams.get("type") === "json") {
+      return NextResponse.json({
+        codeSnippets: [],
+        infoSnippets: kept.map((r) => ({
+          content: r.content,
+          pageId: `${libraryId}#${r.position}`,
+        })),
+      });
+    }
     return new NextResponse(text, {
       status: 200,
       headers: { "content-type": "text/plain; charset=utf-8" },

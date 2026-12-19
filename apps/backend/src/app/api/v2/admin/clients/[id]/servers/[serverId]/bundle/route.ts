@@ -4,7 +4,7 @@ import { and, count, eq, inArray, ne } from "drizzle-orm";
 import { getDb } from "@/db";
 import { servers, mcpServers, userServers } from "@/db/schema";
 import { badRequest, notFound, serverError } from "@/lib/errors";
-import { requireAdmin } from "@/lib/admin/prospects-lib";
+import { requireAdmin } from "@/lib/admin";
 import { configSchemaShape, validateConfigAgainstSchema } from "@/lib/validation/platform";
 import { encryptConfig } from "@/lib/crypto/config-encryption";
 import { enqueue } from "@/lib/queue/qstash";

@@ -41,17 +41,18 @@ describe("changelog helpers", () => {
     expect(latestChangelogDate([entry("2026-08-09", "a"), entry("2026-09-01", "b")])).toBe(
       "2026-09-01"
     );
-    expect(latestChangelogDate()).toBe("2026-10-29");
+    expect(latestChangelogDate()).toBe([...CHANGELOG.map((e) => e.date)].sort().at(-1));
   });
 });
 
 describe("CHANGELOG content", () => {
   it("only lists shipped changes since August 2026, with valid dates", () => {
+    const today = new Date().toISOString().slice(0, 10);
     for (const e of CHANGELOG) {
       expect(e.date, e.en.title).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(Number.isNaN(Date.parse(e.date)), e.date).toBe(false);
       expect(e.date >= "2026-08-01", e.date).toBe(true);
-      expect(e.date <= "2026-10-29", e.date).toBe(true);
+      expect(e.date <= today, `${e.date} is in the future`).toBe(true);
     }
   });
 

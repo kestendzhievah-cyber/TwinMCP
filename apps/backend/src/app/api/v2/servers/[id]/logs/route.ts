@@ -1,8 +1,8 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { and, desc, eq, gte, like } from "drizzle-orm";
+import { and, desc, eq, gte } from "drizzle-orm";
 import { getDb } from "@/db";
 import { userServers, mcpServers } from "@/db/schema/platform";
-import { usageEvents } from "@/db/schema/core";
+import { toolCalls } from "@/db/schema/activity";
 import { forbidden, notFound, serverError } from "@/lib/errors";
 import { requireManagementUser } from "@/lib/session";
 import { assertServerOwnership, ForbiddenError, NotFoundError } from "@/lib/auth/rbac";
@@ -46,26 +46,27 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
     const srv = await assertServerOwnership(session.userId, id);
     const db = getDb();
 
-    // Special case: TwinMCP Docs is served by the control plane.
-    // We synthesize logs from usage_events for the proxy endpoint.
+    // TwinMCP Docs is served by the control plane, so it has no box log:
+    // show its recorded tool calls instead.
     if (slugFilter === TWINMCP_DOCS_SLUG) {
       const sinceWindow = new Date(Date.now() - 24 * 60 * 60 * 1000);
       const rows = await db
         .select({
-          ts: usageEvents.timestamp,
-          endpoint: usageEvents.endpoint,
-          status: usageEvents.statusCode,
-          latency: usageEvents.latencyMs,
+          ts: toolCalls.createdAt,
+          tool: toolCalls.toolName,
+          status: toolCalls.status,
+          errorCode: toolCalls.errorCode,
+          latency: toolCalls.latencyMs,
         })
-        .from(usageEvents)
+        .from(toolCalls)
         .where(
           and(
-            eq(usageEvents.userId, session.userId),
-            like(usageEvents.endpoint, `%/api/mcp/${srv.slug}/${TWINMCP_DOCS_SLUG}%`),
-            gte(usageEvents.timestamp, sinceWindow)
+            eq(toolCalls.serverId, srv.id),
+            eq(toolCalls.mcpSlug, TWINMCP_DOCS_SLUG),
+            gte(toolCalls.createdAt, sinceWindow)
           )
         )
-        .orderBy(desc(usageEvents.timestamp))
+        .orderBy(desc(toolCalls.createdAt))
         .limit(lines);
 
       return NextResponse.json({
@@ -77,7 +78,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
           .map((r) => ({
             ts: r.ts.toISOString(),
             source: TWINMCP_DOCS_SLUG,
-            message: `${r.status} ${r.endpoint} (${r.latency}ms)`,
+            message: `${r.tool ?? "(unknown tool)"} ${r.status}${r.errorCode ? ` ${r.errorCode}` : ""} (${r.latency ?? "?"}ms)`,
           }))
           .reverse(),
       });

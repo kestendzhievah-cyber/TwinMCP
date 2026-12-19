@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { requireAdmin } from "@/lib/admin/prospects-lib";
+import { requireAdmin } from "@/lib/admin";
 import { computeAttention } from "@/lib/admin/attention";
 
 export const runtime = "nodejs";

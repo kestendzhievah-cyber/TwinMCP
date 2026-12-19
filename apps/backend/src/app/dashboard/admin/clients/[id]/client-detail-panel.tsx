@@ -541,7 +541,6 @@ export function ClientDetailPanel({ clientId }: { clientId: string }) {
         )}
       </Section>
 
-      {/* MCPs */}
       <Section icon={<Puzzle className="h-4 w-4" />} title={`MCPs installés (${mcps.length})`}>
         {mcps.length === 0 ? (
           <Empty>Aucun MCP installé.</Empty>

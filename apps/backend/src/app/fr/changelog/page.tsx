@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { ChangelogView } from "@/components/marketing/changelog-view";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbListSchema } from "@/lib/seo/schema";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
+import { SITE_URL } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: "Nouveautés",

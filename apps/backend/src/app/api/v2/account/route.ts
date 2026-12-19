@@ -4,7 +4,7 @@ import * as Sentry from "@sentry/nextjs";
 import { getDb } from "@/db";
 import { users, apiKeys, usageEvents, teamspaceMembers, servers, auditLogs } from "@/db/schema";
 import { serverError } from "@/lib/errors";
-import { requireManagementUser } from "@/lib/session";
+import { requireHumanUser } from "@/lib/session";
 import { createClient } from "@/utils/supabase/server";
 import { getSupabaseAdmin } from "@/utils/supabase/admin";
 import { getBoxClient } from "@/lib/upstash/box-client";
@@ -19,7 +19,11 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function DELETE(req: NextRequest) {
-  const session = await requireManagementUser(req);
+  // Irreversible: a (possibly leaked or retiring) API key must not do it.
+  const session = await requireHumanUser(
+    req,
+    "Delete your account from the dashboard: API keys cannot do it."
+  );
   if (session instanceof NextResponse) return session;
 
   try {

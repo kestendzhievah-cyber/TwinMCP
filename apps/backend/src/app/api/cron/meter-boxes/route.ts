@@ -1,5 +1,5 @@
-import { type NextRequest, NextResponse } from "next/server";
-import { requireAdmin } from "@/lib/admin/prospects-lib";
+import { NextResponse } from "next/server";
+import { cronRoute } from "@/lib/cron-route";
 import { runMeterBoxes } from "@/lib/wallet/compute-meter";
 import { serverError } from "@/lib/errors";
 
@@ -13,19 +13,7 @@ export const dynamic = "force-dynamic";
 // Safe to re-run: each box's sample is claimed with a compare-and-swap, so
 // overlapping runs never bill the same interval twice.
 
-// Same dual auth as the other crons: Bearer CRON_SECRET (scheduled) or an
-// admin session (manual run from the browser).
-async function authorize(req: NextRequest): Promise<null | NextResponse> {
-  const secret = process.env.CRON_SECRET;
-  const auth = req.headers.get("authorization");
-  if (secret && auth === `Bearer ${secret}`) return null;
-  const admin = await requireAdmin(req);
-  return admin instanceof NextResponse ? admin : null;
-}
-
-async function run(req: NextRequest) {
-  const denied = await authorize(req);
-  if (denied) return denied;
+async function run() {
   try {
     const result = await runMeterBoxes();
     return NextResponse.json(result);
@@ -35,9 +23,4 @@ async function run(req: NextRequest) {
   }
 }
 
-export async function POST(req: NextRequest) {
-  return run(req);
-}
-export async function GET(req: NextRequest) {
-  return run(req);
-}
+export const { GET, POST } = cronRoute(run);

@@ -15,12 +15,35 @@ const W = walletFacts("en");
 const PROVISIONING_TIMEOUT_MS = 30_000;
 const POLL_INTERVAL_MS = 1_500;
 
-type Phase = "form" | "provisioning" | "ready" | "stuck";
+// "stuck" = still provisioning past the timeout (slow, not broken);
+// "failed" = the server reported status "error" and will not come up on its own.
+type Phase = "form" | "provisioning" | "ready" | "stuck" | "failed";
+
+interface ExistingServer {
+  id: string;
+  name: string;
+  slug: string;
+  endpointUrl: string | null;
+  status?: string;
+}
 
 interface StepServerProps {
-  existingServer: { id: string; name: string; slug: string; endpointUrl: string | null } | null;
+  existingServer: ExistingServer | null;
   onReady: (server: { id: string; name: string; slug: string; endpointUrl: string | null }) => void;
   onBack: () => void;
+}
+
+/** The phase a polled server status moves the screen to (null = keep polling). */
+export function phaseForStatus(status: string): "ready" | "failed" | null {
+  if (status === "running") return "ready";
+  if (status === "error") return "failed";
+  return null;
+}
+
+/** The first phase: a server left in "error" opens on the retry screen. */
+export function initialPhase(existingServer: Pick<ExistingServer, "status"> | null): Phase {
+  if (!existingServer) return "form";
+  return existingServer.status === "error" ? "failed" : "ready";
 }
 
 function useElapsedTime(startTime: number | null) {
@@ -44,12 +67,17 @@ function useElapsedTime(startTime: number | null) {
 }
 
 export function StepServer({ existingServer, onReady, onBack }: StepServerProps) {
-  const [name, setName] = useState("my-mcp");
-  const [phase, setPhase] = useState<Phase>(existingServer ? "ready" : "form");
+  const [name, setName] = useState(existingServer?.name ?? "my-mcp");
+  const [phase, setPhase] = useState<Phase>(() => initialPhase(existingServer));
   const [error, setError] = useState("");
+  const [retrying, setRetrying] = useState(false);
   const [serverId, setServerId] = useState<string | null>(existingServer?.id ?? null);
   const [serverSlug, setServerSlug] = useState<string | null>(existingServer?.slug ?? null);
   const [startTime, setStartTime] = useState<number | null>(null);
+  // Called unconditionally (rules of hooks): calling it only inside the
+  // provisioning branch changed the hook count when the form submitted, and
+  // React threw "Rendered more hooks than during the previous render".
+  const elapsed = useElapsedTime(startTime);
 
   // Polling for provisioning status.
   useEffect(() => {
@@ -65,14 +93,16 @@ export function StepServer({ existingServer, onReady, onBack }: StepServerProps)
         const data = (await res.json()) as { status: string; endpointUrl: string | null };
         if (cancelled) return;
 
-        if (data.status === "running") {
+        const next = phaseForStatus(data.status);
+        if (next === "ready") {
           setPhase("ready");
           onReady({ id: serverId!, name, slug: serverSlug ?? "", endpointUrl: data.endpointUrl });
           return;
         }
-        if (data.status === "error") {
-          setPhase("stuck");
-          setError("Provisioning errored. You can retry or skip ahead.");
+        if (next === "failed") {
+          // A failed provision never recovers by itself: stop polling and
+          // offer a retry instead of a progress screen that spins forever.
+          setPhase("failed");
           return;
         }
 
@@ -126,6 +156,78 @@ export function StepServer({ existingServer, onReady, onBack }: StepServerProps)
     }
   }
 
+  // Retry a failed server: POST /start re-provisions a server in "error".
+  // Polling starts only once the request succeeds, so it cannot read the old
+  // "error" status before the server is back to "provisioning".
+  async function handleRetry() {
+    if (!serverId) return;
+    setError("");
+    setRetrying(true);
+    try {
+      const res = await fetch(`/api/v2/servers/${serverId}/start`, { method: "POST" });
+      if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { message?: string };
+        setError(data.message ?? "The retry failed. Try again in a moment.");
+        return;
+      }
+      setStartTime(Date.now());
+      setPhase("provisioning");
+    } catch (err) {
+      console.error("[onboarding retry server]", err);
+      setError("Network error — check your connection and retry.");
+    } finally {
+      setRetrying(false);
+    }
+  }
+
+  if (phase === "failed") {
+    return (
+      <div className="space-y-8">
+        <div>
+          <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+            Your server didn&apos;t start.
+          </h2>
+          <p className="mt-2 text-base text-muted-foreground">
+            Provisioning failed on our side, so{" "}
+            <span className="font-mono text-foreground">{name}</span> has no runtime yet. Try again;
+            if it keeps failing, contact support.
+          </p>
+        </div>
+
+        <div className="flex items-center gap-4 rounded-xl border border-destructive/30 bg-destructive/5 p-4">
+          <span
+            aria-hidden
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-card text-destructive shadow-sm"
+          >
+            <AlertCircle className="h-4 w-4" />
+          </span>
+          <span className="min-w-0 flex-1 truncate font-mono text-sm text-foreground">{name}</span>
+          <Badge variant="destructive">error</Badge>
+        </div>
+
+        {error && (
+          <p
+            role="alert"
+            className="flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive"
+          >
+            <AlertCircle aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />
+            {error}
+          </p>
+        )}
+
+        <div className="flex items-center justify-between border-t border-border pt-6">
+          <Button variant="ghost" onClick={onBack} disabled={retrying}>
+            Back
+          </Button>
+          <Button size="lg" onClick={handleRetry} disabled={retrying || !serverId}>
+            {retrying ? <Loader2 aria-hidden className="animate-spin" /> : null}
+            Try again
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
   if (phase === "ready" && existingServer) {
     return (
       <div className="space-y-8">
@@ -149,7 +251,11 @@ export function StepServer({ existingServer, onReady, onBack }: StepServerProps)
           <span className="min-w-0 flex-1 truncate font-mono text-sm text-foreground">
             {existingServer.name}
           </span>
-          <Badge variant="success">running</Badge>
+          {existingServer.status === "provisioning" ? (
+            <Badge variant="warning">provisioning</Badge>
+          ) : (
+            <Badge variant="success">running</Badge>
+          )}
         </div>
         <div className="flex items-center justify-between border-t border-border pt-6">
           <Button variant="ghost" onClick={onBack}>
@@ -165,13 +271,13 @@ export function StepServer({ existingServer, onReady, onBack }: StepServerProps)
   }
 
   if (phase === "provisioning" || phase === "stuck") {
-    const elapsed = useElapsedTime(startTime);
     const progress = Math.min((elapsed / PROVISIONING_TIMEOUT_MS) * 100, 95);
     const steps = [
       { label: "Allocating micro-VM", done: elapsed > 2000 },
       { label: "Installing TwinMCP Docs MCP", done: elapsed > 8000 },
       { label: "Assigning endpoint", done: elapsed > 15000 },
-      { label: "Health checks passing", done: phase === "ready" },
+      // This screen only renders before the server is ready.
+      { label: "Health checks passing", done: false },
     ];
 
     return (
@@ -183,7 +289,7 @@ export function StepServer({ existingServer, onReady, onBack }: StepServerProps)
           <p className="mt-2 text-base text-muted-foreground">
             {phase === "stuck"
               ? "Upstash Box is taking longer than usual. You can move on — your server will keep provisioning in the background."
-              : "This usually takes 15-30 seconds. You&apos;ll see each step complete below."}
+              : "This usually takes 15-30 seconds. You’ll see each step complete below."}
           </p>
         </div>
 

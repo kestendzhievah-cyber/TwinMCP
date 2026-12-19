@@ -11,7 +11,7 @@ import {
   usageMetrics,
 } from "@/db/schema";
 import { notFound } from "@/lib/errors";
-import { requireAdmin } from "@/lib/admin/prospects-lib";
+import { requireAdmin } from "@/lib/admin";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

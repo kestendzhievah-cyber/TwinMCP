@@ -6,8 +6,8 @@ import { breadcrumbListSchema, faqPageSchema } from "@/lib/seo/schema";
 import { trackPageServed } from "@/lib/analytics/server";
 import { DEMO_PATHS, parseDemoBundle, parseDemoTopic } from "@/lib/sales/demo-request";
 import { demoPackSummary } from "@/lib/solutions/data";
+import { SITE_URL } from "@/lib/site-url";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
 const PATH = DEMO_PATHS.fr;
 
 const TITLE = "Installation accompagnée : nous installons vos serveurs MCP";

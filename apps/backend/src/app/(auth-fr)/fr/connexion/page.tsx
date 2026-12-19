@@ -17,12 +17,12 @@ export const metadata: Metadata = {
 };
 
 export default async function FrSignInPage() {
-  // The Google button shows once the provider is enabled in Supabase.
-  const { google } = await getOAuthProviders();
+  // The Google / GitHub buttons show once the provider is enabled in Supabase.
+  const oauth = await getOAuthProviders();
   return (
     <AuthShell locale="fr">
       <Suspense>
-        <SignInForm locale="fr" googleEnabled={google} />
+        <SignInForm locale="fr" oauth={oauth} />
       </Suspense>
     </AuthShell>
   );

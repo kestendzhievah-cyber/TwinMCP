@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { publicOrigin } from "@/lib/site-url";
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { createClient } from "@/utils/supabase/server";
 import {
@@ -61,7 +62,7 @@ export async function GET(req: NextRequest) {
           returnTo: returnTo !== DEFAULT_RETURN_TO && type !== "recovery" ? returnTo : null,
           intentQuery: intent ? proIntentQuery(intent) : "",
         }),
-        url.origin
+        publicOrigin(req)
       ),
       303
     );
@@ -80,5 +81,5 @@ export async function GET(req: NextRequest) {
     state,
     freeIntent: readFreeIntent(url.searchParams),
   });
-  return NextResponse.redirect(new URL(destination, url.origin), 303);
+  return NextResponse.redirect(new URL(destination, publicOrigin(req)), 303);
 }

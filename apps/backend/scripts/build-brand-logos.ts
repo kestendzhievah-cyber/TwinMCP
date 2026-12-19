@@ -102,6 +102,33 @@ const LOGOS: Record<string, LogoSpec> = {
   wikipedia: { si: "wikipedia", hex: null },
   arxiv: { si: "arxiv" },
   blender: { si: "blender" },
+  mapbox: { si: "mapbox", hex: null }, // black mark
+  resend: { si: "resend", hex: null }, // black mark
+  contentful: { si: "contentful" },
+  postman: { si: "postman" },
+  mysql: { si: "mysql" },
+  atlassian: { si: "atlassian" },
+  odoo: { si: "odoo" },
+  meilisearch: { si: "meilisearch" },
+  huggingface: { si: "huggingface" },
+  mailgun: { si: "mailgun" },
+  circleci: { si: "circleci", hex: null },
+  datadog: { si: "datadog" },
+  influxdb: { si: "influxdb" },
+  paddle: { si: "paddle", hex: null },
+  xero: { si: "xero" },
+  argocd: { si: "argo" },
+  cloudinary: { si: "cloudinary" },
+  bitbucket: { si: "bitbucket" },
+  mailtrap: { si: "mailtrap" },
+  rollbar: { si: "rollbar" },
+  pagerduty: { si: "pagerduty" },
+  couchbase: { si: "couchbase" },
+  opensearch: { si: "opensearch" },
+  appwrite: { si: "appwrite" },
+  zotero: { si: "zotero" },
+  jupyter: { si: "jupyter" },
+  grafana: { si: "grafana" },
 };
 
 interface SiEntry {

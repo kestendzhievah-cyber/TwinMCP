@@ -10,7 +10,7 @@
 //   landing URL onto the sign-up / pricing / onboarding links.
 // - lib/analytics/funnel.ts: first-touch properties of pre-consent events.
 // - lib/analytics/server.ts: page_served (utm_* and gclid presence).
-// - lib/billing/checkout.ts: Stripe session + subscription metadata.
+// - lib/billing/checkout-helpers.ts: Stripe Checkout session metadata.
 
 export const ATTRIBUTION_KEYS = [
   "utm_source",

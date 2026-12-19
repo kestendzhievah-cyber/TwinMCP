@@ -6,7 +6,7 @@ import { FR_SERVER_CLIENT_GUIDE_SLUGS } from "@/lib/i18n/locales";
 import { MATRIX_CLIENTS } from "@/lib/mcp/client-config";
 import { INDEXED_CLIENT_GUIDE_SLUGS, serverPageParams } from "@/lib/seo/server-pages";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
+import { SITE_URL as SITE } from "@/lib/site-url";
 
 describe("sitemap", () => {
   const entries = sitemap();

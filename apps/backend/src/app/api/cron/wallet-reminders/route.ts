@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { requireAdmin } from "@/lib/admin/prospects-lib";
+import { cronRoute } from "@/lib/cron-route";
 import { runWalletReminders } from "@/lib/billing/nudge-job";
 import { expirePromos } from "@/lib/wallet/ledger";
 import { serverError } from "@/lib/errors";
@@ -16,28 +16,15 @@ export const dynamic = "force-dynamic";
 // Before the reminders, promo credit past its expiry is written off
 // (lib/wallet/ledger.ts expirePromos, batched, safe to re-run); `?expire=0`
 // skips that step. `?dryRun=1` returns the decisions without sending or
-// expiring anything — open it as an admin to check.
+// expiring anything (admins: POST it while signed in).
 //
 // Schedule it once a day (e.g. 08:00 UTC) with `Authorization: Bearer $CRON_SECRET`.
-
-// Same dual auth as the other crons: Bearer CRON_SECRET (scheduled) or an
-// admin session (manual test from the browser).
-async function authorize(req: NextRequest): Promise<null | NextResponse> {
-  const secret = process.env.CRON_SECRET;
-  const auth = req.headers.get("authorization");
-  if (secret && auth === `Bearer ${secret}`) return null;
-  const admin = await requireAdmin(req);
-  return admin instanceof NextResponse ? admin : null;
-}
 
 function flag(req: NextRequest, name: string): string | null {
   return req.nextUrl.searchParams.get(name);
 }
 
 async function run(req: NextRequest) {
-  const denied = await authorize(req);
-  if (denied) return denied;
-
   const dryRun = flag(req, "dryRun") === "1" || flag(req, "dryRun") === "true";
   const expire = !dryRun && flag(req, "expire") !== "0";
   try {
@@ -75,9 +62,4 @@ async function run(req: NextRequest) {
   }
 }
 
-export async function POST(req: NextRequest) {
-  return run(req);
-}
-export async function GET(req: NextRequest) {
-  return run(req);
-}
+export const { GET, POST } = cronRoute(run);

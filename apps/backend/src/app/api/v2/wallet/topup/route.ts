@@ -2,7 +2,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { returnOrigin } from "@/lib/billing/origin";
 import { badRequest, jsonError } from "@/lib/errors";
-import { refuseApiKeySession, requireManagementUser } from "@/lib/session";
+import { requireHumanUser } from "@/lib/session";
 import { createTopupCheckout, parseTopupAmount } from "@/lib/wallet/topup";
 
 export const runtime = "nodejs";
@@ -21,10 +21,11 @@ const schema = z.object({
 // The credit itself is written by the Stripe webhook once the payment is
 // confirmed (checkout.session.completed / async_payment_succeeded), never here.
 export async function POST(req: NextRequest) {
-  const session = await requireManagementUser(req);
+  const session = await requireHumanUser(
+    req,
+    "Use the dashboard to change billing: API keys cannot move money."
+  );
   if (session instanceof NextResponse) return session;
-  const keyRefusal = refuseApiKeySession(session);
-  if (keyRefusal) return keyRefusal;
 
   let body: unknown;
   try {

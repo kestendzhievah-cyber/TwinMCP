@@ -18,7 +18,8 @@ import {
   AuthStatusIcon,
 } from "@/components/auth/auth-ui";
 import { OfferBadge } from "@/components/marketing/offer-badge";
-import { AuthDivider, GoogleButton } from "@/components/auth/google-button";
+import { AuthDivider, OAuthButton } from "@/components/auth/oauth-buttons";
+import type { OAuthProviders } from "@/lib/auth/oauth-providers";
 import { FREE_MCP_LIMIT } from "@/components/pricing/pricing-data";
 import { SIGNUP_OFFER, walletFacts } from "@/components/pricing/wallet-copy";
 import { createClient } from "@/utils/supabase/client";
@@ -166,11 +167,11 @@ const COPY = {
 
 export function SignUpForm({
   locale = "en",
-  googleEnabled = false,
+  oauth = { google: false, github: false },
 }: {
   locale?: Locale;
-  /** Render "Continue with Google" (the page checks the Supabase provider). */
-  googleEnabled?: boolean;
+  /** The "Continue with …" buttons to render (the page checks the Supabase providers). */
+  oauth?: OAuthProviders;
 }) {
   const t = COPY[locale];
   const searchParams = useSearchParams();
@@ -429,9 +430,26 @@ export function SignUpForm({
         )}
       </div>
 
-      {googleEnabled && (
+      {(oauth.google || oauth.github) && (
         <>
-          <GoogleButton locale={locale} callbackUrl={emailRedirectTo} onError={setError} />
+          <div className="flex flex-col gap-3">
+            {oauth.google && (
+              <OAuthButton
+                provider="google"
+                locale={locale}
+                callbackUrl={emailRedirectTo}
+                onError={setError}
+              />
+            )}
+            {oauth.github && (
+              <OAuthButton
+                provider="github"
+                locale={locale}
+                callbackUrl={emailRedirectTo}
+                onError={setError}
+              />
+            )}
+          </div>
           <AuthDivider locale={locale} />
         </>
       )}

@@ -3,7 +3,8 @@ import { eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import { prospects } from "@/db/schema";
 import { badRequest, jsonError, notFound } from "@/lib/errors";
-import { requireAdmin, logActivity } from "@/lib/admin/prospects-lib";
+import { requireAdmin } from "@/lib/admin";
+import { logActivity } from "@/lib/admin/prospects-lib";
 import { isWhatsappConfigured, sendProspectingTemplate } from "@/lib/whatsapp";
 
 export const runtime = "nodejs";

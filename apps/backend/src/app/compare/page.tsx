@@ -3,8 +3,8 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { CompareHub } from "./_components/compare-view";
 import { COMPARISONS, compareLanguages, comparePath } from "@/lib/compare/data";
 import { breadcrumbListSchema, itemListSchema } from "@/lib/seo/schema";
+import { SITE_URL } from "@/lib/site-url";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
 const PATH = comparePath("en");
 
 const TITLE = "Compare TwinMCP with Composio, Smithery and self-hosting";

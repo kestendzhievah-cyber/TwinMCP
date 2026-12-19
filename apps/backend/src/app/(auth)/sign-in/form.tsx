@@ -4,7 +4,8 @@ import Link from "next/link";
 import type { Route } from "next";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { AuthDivider, GoogleButton } from "@/components/auth/google-button";
+import { AuthDivider, OAuthButton } from "@/components/auth/oauth-buttons";
+import type { OAuthProviders } from "@/lib/auth/oauth-providers";
 import { Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -90,11 +91,11 @@ const COPY = {
 
 export function SignInForm({
   locale = "en",
-  googleEnabled = false,
+  oauth = { google: false, github: false },
 }: {
   locale?: Locale;
-  /** Render "Continue with Google" (the page checks the Supabase provider). */
-  googleEnabled?: boolean;
+  /** The "Continue with …" buttons to render (the page checks the Supabase providers). */
+  oauth?: OAuthProviders;
 }) {
   const t = COPY[locale];
   const router = useRouter();
@@ -186,16 +187,11 @@ export function SignInForm({
         setLoading(false);
         return;
       }
-      // A password sign-in never goes through /auth/callback, which is where
-      // unfinished accounts are sent to the wizard. Route the default landing
-      // through /onboarding instead: it redirects straight to /dashboard once
-      // onboarding is complete, so finished accounts only pay one redirect.
+      // Onboarding is offered at sign-up only: a sign-in lands on the requested
+      // page. The dashboard gate still sends an account that never opened the
+      // wizard there (lib/auth/return-to.ts needsOnboarding).
       // A Pro intent goes to Billing, which opens the checkout for a Free account.
-      const destination = proIntent
-        ? `/dashboard/billing?${intentQuery}`
-        : returnTo === "/dashboard"
-          ? "/onboarding"
-          : returnTo;
+      const destination = proIntent ? `/dashboard/billing?${intentQuery}` : returnTo;
       // /oauth/authorize is a route handler (sets a CSRF cookie, redirects to
       // the consent page): it needs a full page load, not a client navigation.
       if (destination.startsWith("/oauth/")) {
@@ -290,9 +286,26 @@ export function SignInForm({
         <p className="mt-2 text-sm text-muted-foreground">{t.subtitle}</p>
       </div>
 
-      {googleEnabled && (
+      {(oauth.google || oauth.github) && (
         <>
-          <GoogleButton locale={locale} callbackUrl={callbackUrl} onError={setError} />
+          <div className="flex flex-col gap-3">
+            {oauth.google && (
+              <OAuthButton
+                provider="google"
+                locale={locale}
+                callbackUrl={callbackUrl}
+                onError={setError}
+              />
+            )}
+            {oauth.github && (
+              <OAuthButton
+                provider="github"
+                locale={locale}
+                callbackUrl={callbackUrl}
+                onError={setError}
+              />
+            )}
+          </div>
           <AuthDivider locale={locale} />
         </>
       )}

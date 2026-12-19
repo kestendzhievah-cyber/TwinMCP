@@ -9,6 +9,7 @@ import {
   type WalletBucket,
 } from "@/db/schema/wallet";
 import { afterBalanceChange } from "./after-debit";
+import { effectivePromoMicros, isPromoExpired, totalMicrosOf } from "./promo";
 
 // Prepaid wallet ledger (contract W1). Money is integer micro-euros.
 //
@@ -79,25 +80,6 @@ export function emptyWalletState(): WalletState {
     fundedAt: null,
     zeroBalanceAt: null,
   };
-}
-
-/** A promo with no expiry date never expires; otherwise it is dead at expires_at. */
-export function isPromoExpired(s: Pick<WalletState, "promoExpiresAt">, now: Date): boolean {
-  return s.promoExpiresAt !== null && s.promoExpiresAt.getTime() <= now.getTime();
-}
-
-export function effectivePromoMicros(
-  s: Pick<WalletState, "promoMicros" | "promoExpiresAt">,
-  now: Date
-): number {
-  return isPromoExpired(s, now) ? 0 : Math.max(0, s.promoMicros);
-}
-
-export function totalMicrosOf(
-  s: Pick<WalletState, "paidMicros" | "promoMicros" | "promoExpiresAt">,
-  now: Date
-): number {
-  return s.paidMicros + effectivePromoMicros(s, now);
 }
 
 function assertAmount(amountMicros: number): void {

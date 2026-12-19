@@ -4,7 +4,7 @@ import { eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import { servers, users, mcpServers, userServers } from "@/db/schema";
 import { badRequest, creditRequired, notFound, serverError } from "@/lib/errors";
-import { requireAdmin } from "@/lib/admin/prospects-lib";
+import { requireAdmin } from "@/lib/admin";
 import { createServerSchema, slugify } from "@/lib/validation/platform";
 import {
   TWINMCP_DOCS_SLUG,

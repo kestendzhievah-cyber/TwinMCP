@@ -4,7 +4,7 @@ import { and, count, eq, ne } from "drizzle-orm";
 import { getDb } from "@/db";
 import { servers, mcpServers, userServers } from "@/db/schema";
 import { badRequest, forbidden, notFound, serverError } from "@/lib/errors";
-import { requireAdmin } from "@/lib/admin/prospects-lib";
+import { requireAdmin } from "@/lib/admin";
 import {
   installMcpSchema,
   configSchemaShape,
@@ -53,6 +53,13 @@ export async function POST(
       .where(eq(mcpServers.id, parsed.data.mcpServerId))
       .limit(1);
     if (!mcp) return notFound("MCP absent du catalogue");
+    // A user-published MCP runs its author's own install/start commands: it
+    // only ever runs in its author's box until reviewed and made public
+    // (POST /api/v2/mcp-servers). Installing it for another client would run
+    // unreviewed code next to that client's secrets.
+    if (!mcp.isPublic && mcp.publishedByUserId !== clientId) {
+      return notFound("MCP absent du catalogue");
+    }
 
     const isLocal = server.hostType === "local_agent";
     if (isLocal !== (mcp.hostMode === "local")) {

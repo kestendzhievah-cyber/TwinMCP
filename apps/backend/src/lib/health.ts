@@ -4,13 +4,7 @@ import { getDb } from "@/db";
 import { servers } from "@/db/schema/platform";
 import { getBoxClient } from "@/lib/upstash/box-client";
 import { emitWebhookEvent } from "@/lib/webhooks/emit";
-
-// Box statuses that mean "gone for good" → the server should flip to `error`.
-// getStatus() THROWS ("Box has been deleted") when a box is reaped, which we
-// also treat as errored. Everything else — running / idle / paused — is a
-// HEALTHY resume-on-demand box (idle boxes pause when not in use; that's
-// normal, NOT an error), so we must not flag those.
-const DEAD_STATUSES = new Set(["deleted", "stopped", "terminated", "failed"]);
+import { isRuntimeGone } from "@/lib/server-lifecycle";
 
 // A server stuck in `provisioning` past this cutoff is treated as failed: its
 // provisioning job died mid-flight (common in inline queue mode, which has no
@@ -54,11 +48,13 @@ export async function reconcileServerHealth(): Promise<{
   for (let i = 0; i < withBox.length; i += CONCURRENCY) {
     const results = await Promise.all(
       withBox.slice(i, i + CONCURRENCY).map(async (s) => {
+        // Same rule as the lifecycle: only a status or error that proves the
+        // box is gone flips the server. A paused/stopped box resumes on demand,
+        // and a flaky status call must not mark a healthy server as errored.
         try {
-          return { id: s.id, dead: DEAD_STATUSES.has(await client.getStatus(s.boxId)) };
-        } catch {
-          // Thrown = the box no longer exists (deleted/reaped).
-          return { id: s.id, dead: true };
+          return { id: s.id, dead: isRuntimeGone(await client.getStatus(s.boxId)) };
+        } catch (err) {
+          return { id: s.id, dead: isRuntimeGone(err) };
         }
       })
     );

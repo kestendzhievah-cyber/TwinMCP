@@ -9,6 +9,7 @@ import { offerCopy } from "@/components/marketing/offer-badge";
 import { MIGRATION_PATHS } from "@/components/marketing/smithery-migration";
 import { SmitheryMigrator } from "@/components/marketing/smithery-migrator";
 import type { Locale } from "@/lib/i18n/locales";
+import { SITE_URL } from "@/lib/site-url";
 
 // The Smithery migration assistant page body (EN /migrate, FR /fr/migrer): a
 // short hero and the paste-and-plan tool. Short URLs on purpose, so they can be
@@ -20,7 +21,6 @@ import type { Locale } from "@/lib/i18n/locales";
 
 export { ASSISTANT_PATHS } from "@/lib/migrate/paths";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
 const CATALOGUE = migrationCatalogue(OFFICIAL_MCPS, PROMO_EXCLUDED_MCP_SLUGS);
 
 export const ASSISTANT_COPY = {

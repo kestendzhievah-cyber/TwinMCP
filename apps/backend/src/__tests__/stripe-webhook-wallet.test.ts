@@ -154,6 +154,16 @@ describe("stripe webhook — wallet routing", () => {
     await deliver("charge.dispute.closed", { id: "dp_1", charge: "ch_1", status: "won" });
     expect(mocks.applyDisputeClosed).toHaveBeenCalledTimes(1);
   });
+
+  it("still claws back a refund whose customer no longer maps to a user", async () => {
+    // A deleted Stripe customer: the handler resolves the owner from the ledger.
+    await deliver("charge.refunded", { id: "ch_2", customer: null, payment_intent: "pi_2" });
+    expect(mocks.applyChargeRefund).toHaveBeenLastCalledWith(
+      null,
+      expect.anything(),
+      expect.any(String)
+    );
+  });
 });
 
 describe("stripe webhook — idempotency", () => {

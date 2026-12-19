@@ -1,12 +1,15 @@
-// Admin allowlist. An email is an admin if it appears in ADMIN_EMAILS
-// (comma-separated, case-insensitive). If ADMIN_EMAILS is unset we fall back to
-// the founder's email so the admin analytics dashboard works out of the box —
-// override it in production by setting ADMIN_EMAILS in Dokploy.
-//
-// This is the SINGLE source of truth for "who can see platform-wide stats".
-// It's enforced server-side on both the /dashboard/admin page and the
-// /api/v2/admin/* API — never trust the hidden nav link alone.
+import { type NextRequest, NextResponse } from "next/server";
+import { redirect } from "next/navigation";
+import { forbidden } from "@/lib/errors";
+import { requireManagementUser, type SessionUser } from "@/lib/session";
+import { createClient } from "@/utils/supabase/server";
 
+// Who may use the admin console (/dashboard/admin, /api/v2/admin/*, manual
+// cron runs). Enforced server-side on every one of those; never trust the
+// hidden nav link.
+//
+// ADMIN_EMAILS (comma-separated, case-insensitive) fully replaces the default
+// list, so access can be restricted or handed off without touching code.
 const DEFAULT_ADMIN_EMAILS = ["kestendzhievah@gmail.com", "akestendzhiev@gmail.com"];
 
 /** The current admin allowlist, lowercased + trimmed. */
@@ -15,12 +18,43 @@ export function adminEmails(): string[] {
     .split(",")
     .map((e) => e.trim().toLowerCase())
     .filter(Boolean);
-  // An explicit ADMIN_EMAILS fully replaces the default (so you can restrict or
-  // hand off admin access without touching code).
   return fromEnv.length > 0 ? fromEnv : DEFAULT_ADMIN_EMAILS;
 }
 
-export function isAdminEmail(email?: string | null): boolean {
-  if (!email) return false;
-  return adminEmails().includes(email.trim().toLowerCase());
+export interface AdminIdentity {
+  email?: string | null;
+  /** Supabase's email_confirmed_at: an unconfirmed address proves nothing. */
+  email_confirmed_at?: string | null;
+}
+
+/**
+ * An admin is someone whose CONFIRMED email is on the allowlist: an address
+ * nobody proved they own must not open the console. This only protects while
+ * Supabase "Confirm email" is on; with it off, sign-up confirms instantly.
+ */
+export function isAdmin(identity: AdminIdentity | null | undefined): boolean {
+  const email = identity?.email?.trim().toLowerCase();
+  if (!email || !identity?.email_confirmed_at) return false;
+  return adminEmails().includes(email);
+}
+
+/**
+ * API gate: a signed-in admin, never an API key (a leaked key must not reach
+ * platform-wide data or mint credit). Returns the session or a ready response.
+ */
+export async function requireAdmin(req: NextRequest): Promise<SessionUser | NextResponse> {
+  const session = await requireManagementUser(req);
+  if (session instanceof NextResponse) return session;
+  if (session.apiKey || !isAdmin(session)) return forbidden("Admins only");
+  return session;
+}
+
+/** Page gate for /dashboard/admin/*: redirects anyone who is not an admin. */
+export async function requireAdminPage(returnTo: string): Promise<void> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) redirect(`/sign-in?returnTo=${encodeURIComponent(returnTo)}`);
+  if (!isAdmin(user)) redirect("/dashboard");
 }

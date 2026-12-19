@@ -1,7 +1,8 @@
 import type { BoxSize } from "@/db/schema/platform";
 
 // Wallet price list (contract W1). Every price is the REAL cost to TwinMCP
-// times PRICING.multiplier, converted to integer micro-euros (€1 = 1_000_000).
+// times PRICING.multiplier (tool calls) or PRICING.computeMultiplier (compute),
+// converted to integer micro-euros (€1 = 1_000_000).
 // Pure module: no DB, no I/O, safe to import from client components.
 
 export const MICROS_PER_EUR = 1_000_000;
@@ -25,8 +26,15 @@ export const UPSTASH_CPU_HOUR_USD: Readonly<Record<BoxSize, number>> = {
 export const UPSTASH_CORE_HOUR_USD = UPSTASH_CPU_HOUR_USD.small;
 
 export interface Pricing {
-  /** Price = real cost × multiplier. */
+  /** Tool-call price = real cost × multiplier. */
   multiplier: number;
+  /**
+   * Compute price = real Upstash cost (EUR) × computeMultiplier. Derived from
+   * the public small-box CPU-hour price (WALLET_CPU_HOUR_EUR, default €0.99)
+   * so that price holds whatever the exchange rate; medium/large boxes, billed
+   * from the cost their box reports, follow the same ratio.
+   */
+  computeMultiplier: number;
   /** EUR per USD, applied to Upstash's USD costs. */
   usdToEur: number;
   /** REAL cost (EUR) of relaying 1,000 tool calls, before the multiplier. */
@@ -39,12 +47,11 @@ export interface Pricing {
   /** How far below zero metered compute may run before boxes are stopped. */
   overdraftEur: number;
   /**
-   * REAL-cost caps (EUR, before the multiplier) on compute paid with
+   * REAL-cost caps (EUR, before the compute multiplier) on compute paid with
    * promotional credit only. They must sit below what the promo is worth in
-   * real cost (signupCreditEur / multiplier), or the kill switch could only
-   * trip after the credit is already gone: by default 20% of it per UTC day
-   * and 90% in total (with €10 and ×10: €0.20 and €0.90 of real cost, i.e.
-   * €2 and €9 of billed compute). Overridable with WALLET_PROMO_DAILY_COST_CAP_EUR
+   * real cost (signupCreditEur / computeMultiplier), or the kill switch could
+   * only trip after the credit is already gone: by default 20% of it per UTC
+   * day and 90% in total (i.e. €2 and €9 of billed compute on €10). Overridable with WALLET_PROMO_DAILY_COST_CAP_EUR
    * and WALLET_PROMO_TOTAL_COST_CAP_EUR (real-cost euros; see loadPricing).
    */
   promoDailyCostCapEur: number;
@@ -61,13 +68,19 @@ function envNumber(name: string, fallback: number, min = 0): number {
 /** Built from the environment; exported for tests and for a fresh read after env changes. */
 export function loadPricing(): Pricing {
   const multiplier = envNumber("WALLET_COST_MULTIPLIER", 10, 1);
+  const usdToEur = envNumber("WALLET_USD_EUR", 0.92);
+  // Public price of one active CPU-hour on a small box, never below real cost.
+  const realCpuHourEur = UPSTASH_CORE_HOUR_USD * usdToEur;
+  const cpuHourEur = Math.max(envNumber("WALLET_CPU_HOUR_EUR", 0.99), realCpuHourEur);
+  const computeMultiplier = realCpuHourEur > 0 ? cpuHourEur / realCpuHourEur : multiplier;
   const signupCreditEur = 10;
-  // What the sign-up credit is worth in real cost; the promo caps are shares of it.
-  const promoRealEur = signupCreditEur / multiplier;
+  // What the sign-up credit is worth in real compute cost; the promo caps are shares of it.
+  const promoRealEur = signupCreditEur / computeMultiplier;
   return {
     multiplier,
-    usdToEur: envNumber("WALLET_USD_EUR", 0.92),
-    callCostEurPer1000: envNumber("WALLET_CALL_COST_EUR_PER_1000", 0.01),
+    computeMultiplier,
+    usdToEur,
+    callCostEurPer1000: envNumber("WALLET_CALL_COST_EUR_PER_1000", 0.04),
     signupCreditEur,
     signupCreditDays: 30,
     minTopupEur: 10,
@@ -126,13 +139,13 @@ export function priceToolCallsMicros(calls: number, p: Pricing = PRICING): numbe
 
 /**
  * Price of `costUsd` of real Upstash compute, in micro-euros:
- * costUsd × usdToEur × multiplier. Negative or non-finite input costs 0.
+ * costUsd × usdToEur × computeMultiplier. Negative or non-finite input costs 0.
  * Callers metering cumulative counters should price the cumulative total and
  * diff the priced values, so per-sample rounding cannot accumulate.
  */
 export function priceComputeMicros(costUsd: number, p: Pricing = PRICING): number {
   if (!Number.isFinite(costUsd) || costUsd <= 0) return 0;
-  return Math.round(costUsd * p.usdToEur * p.multiplier * MICROS_PER_EUR);
+  return Math.round(costUsd * p.usdToEur * p.computeMultiplier * MICROS_PER_EUR);
 }
 
 /** Decimal places that show a price without hiding it: 2 normally, more below one cent. */
@@ -198,7 +211,8 @@ export interface PublicPriceTable {
 }
 
 export function publicPriceTable(p: Pricing = PRICING): PublicPriceTable {
-  const cpu = (size: BoxSize) => round4(UPSTASH_CPU_HOUR_USD[size] * p.usdToEur * p.multiplier);
+  const cpu = (size: BoxSize) =>
+    round4(UPSTASH_CPU_HOUR_USD[size] * p.usdToEur * p.computeMultiplier);
   const signup = {
     en: formatEur(eurToMicros(p.signupCreditEur), "en"),
     fr: formatEur(eurToMicros(p.signupCreditEur), "fr"),

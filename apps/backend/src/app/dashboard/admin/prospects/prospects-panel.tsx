@@ -659,7 +659,6 @@ export function ProspectsPanel() {
               )}
             </TabsContent>
 
-            {/* Kanban */}
             <TabsContent value="kanban">
               {items.length === 0 ? (
                 <EmptyNote>Ajoutez des prospects pour utiliser le tableau Kanban.</EmptyNote>
@@ -679,7 +678,6 @@ export function ProspectsPanel() {
               )}
             </TabsContent>
 
-            {/* Analytics */}
             <TabsContent value="analytics">
               <ProspectsAnalytics items={items} />
             </TabsContent>

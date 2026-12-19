@@ -9,8 +9,7 @@ import {
   getComparisonByFrSlug,
 } from "@/lib/compare/data";
 import { breadcrumbListSchema, faqPageSchema } from "@/lib/seo/schema";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
+import { SITE_URL } from "@/lib/site-url";
 
 type Params = Promise<{ slug: string }>;
 

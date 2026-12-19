@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import type { Locale } from "@/lib/i18n/locales";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
+import { SITE_URL } from "@/lib/site-url";
 
 /** Page metadata for the catalogue pages: absolute title (already ≤ 60 chars,
  *  brand included), canonical, hreflang alternates and Open Graph. */

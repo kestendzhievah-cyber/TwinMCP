@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SolutionView } from "../_components/solution-view";
 import { getSolutionBySlug, solutionAlternates, solutionSlugs } from "@/lib/solutions/data";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
+import { SITE_URL } from "@/lib/site-url";
 
 type Params = Promise<{ bundle: string }>;
 

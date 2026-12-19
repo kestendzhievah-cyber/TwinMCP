@@ -11,8 +11,9 @@ import {
   walletAccounts,
 } from "@/db/schema";
 import type { Plan } from "@/db/schema";
-import { requireAdmin } from "@/lib/admin/prospects-lib";
+import { requireAdmin } from "@/lib/admin";
 import { computeClientHealth } from "@/lib/admin/health";
+import { totalMicrosOf } from "@/lib/wallet/promo";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -106,11 +107,17 @@ export async function GET(req: NextRequest) {
   const healthByUser = new Map(health.map((h) => [h.userId, h.status]));
   const topupEurByUser = new Map(topupAgg.map((r) => [r.userId, Number(r.micros) / 1_000_000]));
   // Wallet balance (paid + unexpired promo), in euros. No row = empty wallet.
-  const nowMs = Date.now();
+  const now = new Date();
   const balanceEurByUser = new Map(
     walletRows.map((w) => {
-      const promoLive = !w.promoExpiresAt || w.promoExpiresAt.getTime() > nowMs;
-      const micros = Number(w.paid) + (promoLive ? Number(w.promo) : 0);
+      const micros = totalMicrosOf(
+        {
+          paidMicros: Number(w.paid),
+          promoMicros: Number(w.promo),
+          promoExpiresAt: w.promoExpiresAt,
+        },
+        now
+      );
       return [w.userId, micros / 1_000_000];
     })
   );

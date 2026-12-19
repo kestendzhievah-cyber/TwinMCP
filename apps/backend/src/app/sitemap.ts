@@ -11,8 +11,7 @@ import {
 import { latestChangelogDate } from "@/lib/marketing/changelog";
 import { compareTwinPairs } from "@/lib/compare/data";
 import { SOLUTIONS, SOLUTIONS_INDEX_PATHS, solutionPath } from "@/lib/solutions/data";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
+import { SITE_URL } from "@/lib/site-url";
 
 // A real date, not `new Date()`: a lastModified that changes on every build
 // tells crawlers every page changed every deploy, so they learn to ignore it.

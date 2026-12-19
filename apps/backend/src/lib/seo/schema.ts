@@ -3,8 +3,7 @@
 // <script type="application/ld+json"> tag (use the JsonLd component).
 
 import { SOCIAL_LINKS, sameAsList } from "@/lib/site-links";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
+import { SITE_URL } from "@/lib/site-url";
 
 const ORG_NAME = "TwinMCP";
 const ORG_LOGO = `${SITE_URL}/icon-512.png`;

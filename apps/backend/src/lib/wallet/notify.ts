@@ -19,6 +19,7 @@ import {
 } from "@/lib/email";
 import { trackServer } from "@/lib/analytics/server";
 import type { WalletNotifyEvent } from "./after-debit";
+import { effectivePromoMicros } from "@/lib/wallet/promo";
 
 /**
  * Wallet emails (contract W5): `notifyWalletState(userId, event, data?)`.
@@ -446,7 +447,6 @@ const liveDeps: NotifyDeps = {
     ]);
     if (!user) return null;
     const expiresAt = wallet?.promoExpiresAt ?? null;
-    const promoLive = !expiresAt || expiresAt.getTime() > now.getTime();
     return {
       email: user.email,
       metadata: user.metadata,
@@ -454,7 +454,10 @@ const liveDeps: NotifyDeps = {
       // users.plan: a trial that never paid can still carry plan='pro'.
       funded: isFundedAccount(wallet?.fundedAt ?? null, user.subscriptionStatus),
       paidMicros: Number(wallet?.paidMicros ?? 0),
-      promoMicros: promoLive ? Number(wallet?.promoMicros ?? 0) : 0,
+      promoMicros: effectivePromoMicros(
+        { promoMicros: Number(wallet?.promoMicros ?? 0), promoExpiresAt: expiresAt },
+        now
+      ),
       promoExpiresAt: expiresAt,
       zeroBalanceAt: wallet?.zeroBalanceAt ?? null,
       autoRechargeEnabled: Boolean(wallet?.autoRechargeEnabled),

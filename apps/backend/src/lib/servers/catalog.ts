@@ -306,6 +306,58 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Pilotez Blender depuis votre LLM : créer et modifier scènes 3D, objets et matériaux, exécuter du Python dans Blender. S’exécute en local via l’agent TwinMCP ; nécessite l’add-on BlenderMCP installé et actif dans Blender.",
   revit:
     "Interrogez votre maquette BIM Revit depuis votre LLM : requêtes sur les éléments, quantitatifs et métrés, contrôles de résistance au feu et d’accessibilité. S’exécute en local via l’agent TwinMCP : votre maquette ne quitte pas votre machine. Livré avec une maquette de démonstration intégrée ; définissez REVIT_MCP_MODE=live pour connecter un vrai Revit via l’écouteur pyRevit.",
+  mapbox:
+    "Outils de localisation Mapbox : géocodage et géocodage inverse, itinéraires et temps de trajet, isochrones, points d’intérêt et cartes statiques. Nécessite un jeton d’accès Mapbox.",
+  resend:
+    "Envoie et programme des e-mails avec Resend, et gère contacts, audiences, campagnes et domaines d’envoi. Nécessite une clé API Resend.",
+  contentful:
+    "Gère le contenu Contentful : lire et modifier types de contenu, entrées et assets, et les publier, dans un espace et un environnement. Nécessite un jeton de gestion Contentful.",
+  postman:
+    "Travaille avec Postman depuis le modèle : lister et modifier espaces de travail, collections, requêtes et environnements via l’API Postman. Nécessite une clé API Postman.",
+  mysql:
+    "Interroge une base MySQL : inspecter les schémas et exécuter du SQL en lecture seule (écritures désactivées). Nécessite un hôte MySQL joignable par la box et un utilisateur de la base.",
+  atlassian:
+    "Jira et Confluence d’Atlassian : rechercher, créer et modifier des tickets Jira, et rechercher, lire et modifier des pages Confluence. Nécessite un jeton API Atlassian.",
+  odoo: "Travaille avec les enregistrements Odoo : rechercher et lire clients, produits, factures et tout autre modèle, et créer ou modifier des enregistrements. Nécessite une URL Odoo et une clé API.",
+  meilisearch:
+    "Recherche et gère une instance Meilisearch : créer des index, ajouter et rechercher des documents, ajuster les réglages et les clés API. Nécessite une URL Meilisearch joignable par la box.",
+  huggingface:
+    "Recherche sur le Hub Hugging Face : modèles, datasets, Spaces et articles ; lit les fiches de modèles et de datasets et cherche dans la doc Hugging Face. Un jeton relève les limites et ouvre les dépôts privés.",
+  mailgun:
+    "Envoie des e-mails via Mailgun et lit les données d’envoi : domaines, événements, journaux, rebonds et statistiques. Nécessite une clé API Mailgun.",
+  circleci:
+    "Travaille avec les pipelines CircleCI : comprendre pourquoi un build a échoué à partir des logs, repérer les tests instables, suivre l’état des pipelines et relancer des workflows. Nécessite un jeton API personnel CircleCI.",
+  datadog:
+    "Interroge Datadog : incidents, moniteurs, logs, métriques, traces, tableaux de bord et hôtes. Nécessite une clé API et une clé d’application Datadog.",
+  influxdb:
+    "Interroge et gère InfluxDB 3 : exécuter du SQL sur des séries temporelles, lister bases et mesures, écrire des données. Nécessite l’URL et un jeton d’une instance InfluxDB 3 Core ou Enterprise.",
+  paddle:
+    "Gère Paddle Billing : produits, prix, clients, abonnements, transactions et rapports (sans outils destructifs). Nécessite une clé API Paddle et l’environnement auquel elle appartient.",
+  xero: "Travaille avec la comptabilité Xero : contacts, factures, devis, paiements, transactions bancaires, comptes et rapports comme le compte de résultat. Nécessite une Custom Connection Xero.",
+  argocd:
+    "Gère les applications Argo CD : lister et inspecter les apps, voir leurs ressources, événements et logs, et les synchroniser. Nécessite l’URL et un jeton API Argo CD.",
+  cloudinary:
+    "Gère les médias Cloudinary : envoyer, rechercher, étiqueter, renommer et supprimer images et vidéos, et organiser les dossiers. Nécessite le cloud name, la clé API et le secret API Cloudinary.",
+  bitbucket:
+    "Travaille avec Bitbucket Cloud : parcourir espaces de travail et dépôts, lire le code et les diffs, relire, commenter et créer des pull requests. Nécessite un jeton API Atlassian.",
+  mailtrap:
+    "Envoie des e-mails via Mailtrap, les teste dans une boîte sandbox, et gère modèles, domaines d’envoi et statistiques. Nécessite un jeton API Mailtrap.",
+  rollbar:
+    "Analyse les erreurs dans Rollbar : lister les principaux items, lire les occurrences avec leur stack trace, suivre les déploiements et changer le statut d’un item. Nécessite un jeton d’accès Rollbar.",
+  pagerduty:
+    "Consulte PagerDuty : incidents, services, plannings d’astreinte, politiques d’escalade et équipes (lecture seule). Nécessite un jeton API utilisateur PagerDuty.",
+  couchbase:
+    "Interroge un cluster Couchbase : lister buckets, scopes et collections, lire des documents et exécuter des requêtes SQL++. Nécessite une chaîne de connexion et des identifiants de base.",
+  opensearch:
+    "Recherche dans un cluster OpenSearch et l’inspecte : lister index et mappings, lancer des recherches, vérifier la santé du cluster et les shards. Nécessite une URL OpenSearch joignable par la box.",
+  appwrite:
+    "Gère un projet Appwrite : bases et documents, utilisateurs, équipes, stockage et fonctions. Nécessite l’ID du projet et une clé API Appwrite.",
+  zotero:
+    "Recherche dans votre bibliothèque Zotero : trouver des articles, lire métadonnées, notes, annotations et texte intégral, gérer collections et tags. Nécessite une clé API Zotero et l’ID de votre bibliothèque.",
+  jupyter:
+    "Pilote un serveur Jupyter : ouvrir des notebooks, lire et modifier des cellules, exécuter du code et lire les résultats. Nécessite l’URL d’un serveur Jupyter joignable par la box.",
+  grafana:
+    "Explore Grafana : rechercher des tableaux de bord, interroger les sources Prometheus et Loki, lire alertes et incidents, consulter les astreintes. Nécessite l’URL Grafana et un jeton de compte de service.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -414,6 +466,95 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
     '"demo" (maquette d’exemple intégrée, par défaut) ou "live" (un vrai Revit via l’écouteur pyRevit).',
   "revit.REVIT_HOST": "Hôte de l’écouteur Revit en mode live (par défaut 127.0.0.1).",
   "revit.REVIT_PORT": "Port de l’écouteur Revit en mode live (par défaut 8765).",
+  "mapbox.MAPBOX_ACCESS_TOKEN": "Jeton d’accès Mapbox (account.mapbox.com → Tokens).",
+  "resend.RESEND_API_KEY": "Clé API Resend (resend.com → API Keys), commence par re_.",
+  "contentful.CONTENTFUL_MANAGEMENT_ACCESS_TOKEN":
+    "Jeton d’accès personnel Contentful (Settings → CMA tokens).",
+  "contentful.SPACE_ID": "ID de l’espace Contentful (Settings → General settings).",
+  "contentful.ENVIRONMENT_ID": "Environnement de l’espace (par défaut : master).",
+  "postman.POSTMAN_API_KEY":
+    "Clé API Postman (postman.com → Settings → API keys), commence par PMAK-.",
+  "mysql.MYSQL_HOST": "Hôte de la base joignable depuis Internet, ex. db.example.com.",
+  "mysql.MYSQL_PORT": "Port (par défaut : 3306).",
+  "mysql.MYSQL_USER": "Utilisateur de la base (idéalement en lecture seule).",
+  "mysql.MYSQL_PASS": "Mot de passe de cet utilisateur.",
+  "mysql.MYSQL_DB": "Base à utiliser (toutes celles visibles par l’utilisateur si vide).",
+  "atlassian.JIRA_URL": "URL du site Jira, ex. https://votre-entreprise.atlassian.net.",
+  "atlassian.JIRA_USERNAME": "E-mail de votre compte Atlassian.",
+  "atlassian.JIRA_API_TOKEN": "Jeton API Atlassian (id.atlassian.com → Sécurité → Jetons d’API).",
+  "atlassian.CONFLUENCE_URL":
+    "URL de Confluence, ex. https://votre-entreprise.atlassian.net/wiki (vide pour Jira seul).",
+  "atlassian.CONFLUENCE_USERNAME": "E-mail de votre compte Atlassian (pour Confluence).",
+  "atlassian.CONFLUENCE_API_TOKEN": "Jeton API Atlassian pour Confluence (le même jeton convient).",
+  "odoo.ODOO_URL": "URL de l’instance Odoo, ex. https://votre-entreprise.odoo.com.",
+  "odoo.ODOO_API_KEY": "Clé API Odoo (Préférences → Sécurité du compte → Nouvelle clé API).",
+  "odoo.ODOO_USER":
+    "Identifiant de l’utilisateur à qui appartient la clé (nécessaire sans le module MCP Server).",
+  "odoo.ODOO_DB": "Nom de la base (seulement si l’instance en héberge plusieurs).",
+  "meilisearch.MEILI_HTTP_ADDR": "URL de Meilisearch, ex. https://ms-xxxx.meilisearch.io.",
+  "meilisearch.MEILI_MASTER_KEY": "Clé maître ou clé API admin (vide pour une instance sans clé).",
+  "huggingface.DEFAULT_HF_TOKEN":
+    "Jeton d’accès Hugging Face (huggingface.co → Settings → Access Tokens), la lecture suffit.",
+  "mailgun.MAILGUN_API_KEY": "Clé API Mailgun (Mailgun → API Security).",
+  "mailgun.MAILGUN_API_REGION": "us (par défaut) ou eu, selon où votre compte Mailgun est hébergé.",
+  "circleci.CIRCLECI_TOKEN": "Jeton API personnel CircleCI (User Settings → Personal API Tokens).",
+  "circleci.CIRCLECI_BASE_URL":
+    "Uniquement pour CircleCI server (auto-hébergé) : son URL. Vide pour circleci.com.",
+  "datadog.DATADOG_API_KEY": "Clé API Datadog (Organization Settings → API Keys).",
+  "datadog.DATADOG_APP_KEY":
+    "Clé d’application Datadog (Organization Settings → Application Keys).",
+  "datadog.DATADOG_SITE": "Votre site Datadog, ex. datadoghq.eu (par défaut : datadoghq.com).",
+  "influxdb.INFLUX_DB_INSTANCE_URL": "URL de l’instance InfluxDB 3, joignable depuis Internet.",
+  "influxdb.INFLUX_DB_TOKEN": "Jeton InfluxDB 3 (influxdb3 create token).",
+  "influxdb.INFLUX_DB_PRODUCT_TYPE": "core (par défaut) ou enterprise.",
+  "paddle.PADDLE_API_KEY": "Clé API Paddle (Paddle → Developer tools → Authentication).",
+  "paddle.PADDLE_ENVIRONMENT": "sandbox pour tester, production pour les vraies données.",
+  "xero.XERO_CLIENT_ID":
+    "Client ID de votre Custom Connection Xero (developer.xero.com → My Apps).",
+  "xero.XERO_CLIENT_SECRET": "Client secret de cette Custom Connection.",
+  "argocd.ARGOCD_BASE_URL":
+    "URL d’Argo CD joignable depuis Internet, ex. https://argocd.example.com.",
+  "argocd.ARGOCD_API_TOKEN": "Jeton API Argo CD (Settings → Accounts → Generate token).",
+  "cloudinary.CLOUDINARY_CLOUD_NAME": "Cloud name (console Cloudinary → Dashboard).",
+  "cloudinary.CLOUDINARY_API_KEY": "Clé API (Settings → API Keys).",
+  "cloudinary.CLOUDINARY_API_SECRET": "Secret API (Settings → API Keys).",
+  "bitbucket.ATLASSIAN_USER_EMAIL": "E-mail de votre compte Atlassian.",
+  "bitbucket.ATLASSIAN_API_TOKEN":
+    "Jeton API Atlassian avec les scopes Bitbucket (id.atlassian.com → Sécurité → Jetons d’API).",
+  "bitbucket.BITBUCKET_DEFAULT_WORKSPACE": "Espace de travail utilisé quand aucun n’est précisé.",
+  "mailtrap.MAILTRAP_API_TOKEN": "Jeton API Mailtrap (Settings → API Tokens).",
+  "mailtrap.DEFAULT_FROM_EMAIL":
+    "Adresse d’expéditeur par défaut, sur un domaine vérifié dans Mailtrap.",
+  "mailtrap.MAILTRAP_ACCOUNT_ID":
+    "ID du compte, nécessaire pour les modèles, statistiques, journaux et sandbox.",
+  "mailtrap.MAILTRAP_TEST_INBOX_ID": "ID de la boîte sandbox, pour envoyer des e-mails de test.",
+  "rollbar.ROLLBAR_ACCESS_TOKEN":
+    "Jeton d’accès de projet Rollbar avec le scope read (Project → Settings → Access Tokens).",
+  "pagerduty.PAGERDUTY_USER_API_KEY":
+    "Jeton API utilisateur PagerDuty (My Profile → User Settings → Create API User Token).",
+  "pagerduty.PAGERDUTY_API_HOST":
+    "https://api.eu.pagerduty.com pour un compte UE (par défaut : l’API US).",
+  "couchbase.CB_CONNECTION_STRING":
+    "Chaîne de connexion, ex. couchbases://cb.xxxx.cloud.couchbase.com.",
+  "couchbase.CB_USERNAME": "Identifiant d’accès à la base.",
+  "couchbase.CB_PASSWORD": "Mot de passe de cet utilisateur.",
+  "opensearch.OPENSEARCH_URL": "URL du cluster, ex. https://search.example.com:9200.",
+  "opensearch.OPENSEARCH_USERNAME": "Identifiant pour l’authentification basique.",
+  "opensearch.OPENSEARCH_PASSWORD": "Mot de passe pour l’authentification basique.",
+  "appwrite.APPWRITE_PROJECT_ID": "ID du projet (console Appwrite → projet → Settings).",
+  "appwrite.APPWRITE_API_KEY":
+    "Clé API du projet avec les scopes nécessaires (Overview → API Keys).",
+  "appwrite.APPWRITE_ENDPOINT":
+    "Endpoint de l’API, ex. https://fra.cloud.appwrite.io/v1 ou l’URL de votre instance.",
+  "zotero.ZOTERO_API_KEY": "Clé API Zotero (zotero.org/settings/security → Applications).",
+  "zotero.ZOTERO_LIBRARY_ID":
+    "Votre userID numérique, affiché sur la même page (ou l’ID d’un groupe).",
+  "zotero.ZOTERO_LIBRARY_TYPE": "user (par défaut) ou group.",
+  "jupyter.JUPYTER_URL": "URL du serveur Jupyter, ex. https://jupyter.example.com.",
+  "jupyter.JUPYTER_TOKEN": "Jeton du serveur Jupyter.",
+  "grafana.GRAFANA_URL": "URL de Grafana, ex. https://votre-stack.grafana.net.",
+  "grafana.GRAFANA_SERVICE_ACCOUNT_TOKEN":
+    "Jeton de compte de service (Administration → Service accounts).",
 };
 
 /** The server's description in a locale (French falls back to the seed's English). */

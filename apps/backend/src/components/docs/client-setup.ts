@@ -12,8 +12,7 @@ import {
   type IdeKey,
 } from "@/lib/mcp/client-config";
 import type { Locale } from "@/lib/i18n/locales";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
+import { SITE_URL } from "@/lib/site-url";
 
 /** Example slugs shown in the snippets; the URL shape is the real one. */
 export const DOCS_EXAMPLE = {

@@ -3,11 +3,10 @@ import Link from "next/link";
 import { FrPostLayout } from "@/components/blog/fr-post-layout";
 import { faqPageSchema } from "@/lib/seo/schema";
 import { walletFacts } from "@/components/pricing/wallet-copy";
+import { SITE_URL } from "@/lib/site-url";
 
 // Les prix TwinMCP cités viennent de la grille du portefeuille (lib/wallet/pricing.ts).
 const W = walletFacts("fr");
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
 
 const post = {
   slug: "mcp-server-hosting",

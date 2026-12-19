@@ -255,21 +255,22 @@ async function handleStripeEvent(event: Stripe.Event): Promise<void> {
     case "charge.refunded": {
       const charge = event.data.object as Stripe.Charge;
       const userId = await userForCustomer(charge.customer);
-      if (userId) await applyChargeRefund(userId, charge, event.id);
+      // The ledger knows the owner even when the customer no longer maps.
+      await applyChargeRefund(userId ?? null, charge, event.id);
       break;
     }
 
     case "charge.dispute.created": {
       const dispute = event.data.object as Stripe.Dispute;
       const userId = await userIdForDispute(dispute);
-      if (userId) await applyDisputeCreated(userId, dispute, event.id);
+      await applyDisputeCreated(userId ?? null, dispute, event.id);
       break;
     }
 
     case "charge.dispute.closed": {
       const dispute = event.data.object as Stripe.Dispute;
       const userId = await userIdForDispute(dispute);
-      if (userId) await applyDisputeClosed(userId, dispute, event.id);
+      await applyDisputeClosed(userId ?? null, dispute, event.id);
       break;
     }
 

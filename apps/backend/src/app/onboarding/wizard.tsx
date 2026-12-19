@@ -21,7 +21,13 @@ import { track } from "@/lib/analytics/funnel";
 const STEPS = ["IDE", "Server", "MCP", "Connect"] as const;
 const STEP_LABELS = ["Welcome", "Server", "MCP", "Connect"] as const;
 
-type WizardServer = { id: string; name: string; slug: string; endpointUrl: string | null };
+type WizardServer = {
+  id: string;
+  name: string;
+  slug: string;
+  endpointUrl: string | null;
+  status?: string;
+};
 
 interface WizardProps {
   catalog: CatalogMcp[];

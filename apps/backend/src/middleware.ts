@@ -2,6 +2,8 @@ import { type NextRequest, NextResponse } from "next/server";
 import { updateSession } from "@/utils/supabase/middleware";
 import { isApiHost, apiCorsHeaders } from "@/lib/api-host";
 
+const INTERNAL_HOSTS = new Set(["localhost", "127.0.0.1", "app"]);
+
 export async function middleware(request: NextRequest) {
   const rawHost = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
   const host = rawHost?.split(",")[0].trim();
@@ -12,17 +14,20 @@ export async function middleware(request: NextRequest) {
   // sets no such header) are left alone — no redirect loop, no broken probe.
   // HSTS (Strict-Transport-Security) is set in next.config.mjs for subsequent
   // visits; this handles the first/direct http hit.
-  // Skip in development (no TLS cert on localhost)
-  if (process.env.NODE_ENV !== "production") {
-    // In dev, allow HTTP without redirect
-  } else {
-    const proto = request.headers.get("x-forwarded-proto")?.split(",")[0].trim();
-    if (proto === "http" && host) {
-      return NextResponse.redirect(
-        `https://${host}${request.nextUrl.pathname}${request.nextUrl.search}`,
-        308
-      );
-    }
+  const proto = request.headers.get("x-forwarded-proto")?.split(",")[0].trim();
+
+  // Skip the redirect for the health probe and for the container's own
+  // internal names (compose service, loopback) — exact names only: the Host
+  // header is client-controlled, so a prefix/substring test would let any
+  // "app…" or "….internal" host opt out of HTTPS.
+  const isHealthCheck = request.nextUrl.pathname === "/api/health";
+  const isInternalHost = host !== undefined && INTERNAL_HOSTS.has(host.replace(/:\d+$/, ""));
+
+  if (proto === "http" && host && !isHealthCheck && !isInternalHost) {
+    return NextResponse.redirect(
+      `https://${host}${request.nextUrl.pathname}${request.nextUrl.search}`,
+      308
+    );
   }
 
   if (isApiHost(host)) return handleApiHost(request);

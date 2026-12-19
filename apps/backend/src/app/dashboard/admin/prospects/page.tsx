@@ -1,6 +1,4 @@
-import { redirect } from "next/navigation";
-import { createClient } from "@/utils/supabase/server";
-import { isAdminEmail } from "@/lib/admin";
+import { requireAdminPage } from "@/lib/admin";
 import { AdminPageHeader } from "../admin-ui";
 import { ProspectsPanel } from "./prospects-panel";
 
@@ -11,13 +9,7 @@ export const metadata = { title: "Prospection · TwinMCP" };
 export default async function ProspectsPage() {
   // Hard gate: only allowlisted admins reach the CRM. Non-admins are bounced to
   // their own dashboard (the API is gated server-side regardless of this check).
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) redirect("/sign-in?returnTo=/dashboard/admin/prospects");
-  if (!isAdminEmail(user.email)) redirect("/dashboard");
+  await requireAdminPage("/dashboard/admin/prospects");
 
   return (
     <div className="space-y-6 md:space-y-8">

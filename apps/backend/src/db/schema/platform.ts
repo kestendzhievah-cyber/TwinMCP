@@ -174,7 +174,7 @@ export const usageMetrics = pgTable(
 );
 
 // ─── Admin-only CRM (prospection) ───────────────────────────────────────────
-// Leads the founder is reaching out to. Gated to admins (isAdminEmail) at every
+// Leads the founder is reaching out to. Gated to admins (lib/admin.ts) at every
 // API route + page — never exposed to normal users.
 export const prospectStatuses = ["new", "contacted", "replied", "meeting", "won", "lost"] as const;
 export type ProspectStatus = (typeof prospectStatuses)[number];

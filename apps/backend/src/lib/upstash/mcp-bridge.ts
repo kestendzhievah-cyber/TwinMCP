@@ -49,11 +49,44 @@ function safeSlug(slug: string): string {
   return slug.replace(/[^a-z0-9_-]/gi, "_");
 }
 
+// Env names the launcher itself relies on, or that change which code the
+// shell / Node / Python / npm / uv load (PATH, LD_PRELOAD, NODE_OPTIONS, a
+// package-index override…). A config key with one of these names would not
+// configure the MCP, it would hijack or break the bridge: refused at the API
+// (lib/validation/platform.ts) and never exported here (rows saved before).
+const RESERVED_ENV_NAMES = new Set([
+  "PATH",
+  "HOME",
+  "SHELL",
+  "USER",
+  "IFS",
+  "ENV",
+  "BASH_ENV",
+  "PS4",
+  "NODE_OPTIONS",
+  "NODE_PATH",
+  "NODE_TLS_REJECT_UNAUTHORIZED",
+  "NODE_EXTRA_CA_CERTS",
+  "PYTHONPATH",
+  "PYTHONHOME",
+  "PYTHONSTARTUP",
+  "SSL_CERT_FILE",
+  "SSL_CERT_DIR",
+]);
+const RESERVED_ENV_PREFIXES = ["LD_", "DYLD_", "NPM_CONFIG_", "UV_", "PIP_"];
+
+/** True for an env name a user config may not set (case-insensitive). */
+export function isReservedEnvName(name: string): boolean {
+  const upper = name.toUpperCase();
+  return RESERVED_ENV_NAMES.has(upper) || RESERVED_ENV_PREFIXES.some((p) => upper.startsWith(p));
+}
+
 /** Emit `export KEY='value'` lines for env-safe keys only (UPPER_SNAKE). */
 function envExports(config: Record<string, unknown>): string {
   const lines: string[] = [];
   for (const [k, v] of Object.entries(config)) {
     if (!/^[A-Z_][A-Z0-9_]*$/.test(k)) continue;
+    if (isReservedEnvName(k)) continue;
     const escaped = String(v).replace(/'/g, "'\\''");
     lines.push(`export ${k}='${escaped}'`);
   }
@@ -95,10 +128,38 @@ export function buildLauncherScript(opts: {
   ].join("\n");
 }
 
-/** Command that stops a running MCP bridge by its recorded PID. */
-export function stopBridgeCommand(slug: string): string {
+/**
+ * Command that stops a running MCP bridge and everything it spawned.
+ *
+ * The recorded PID is the launcher's, and `startBridgeCommand` runs the
+ * launcher under `setsid`, so that PID is also the process group id: killing
+ * the group (`kill -SIG -PGID`) takes down npx, supergateway and the MCP
+ * server together. Killing the PID alone left supergateway running on the
+ * port with the old env, so a reconfigured MCP never came back with its new
+ * config (the relaunch failed on the busy port, and the healthcheck passed
+ * against the old process).
+ *
+ * With a port, any supergateway still listening on it is stopped too: bridges
+ * launched before `setsid` share their parent's group and cannot be killed
+ * through it.
+ */
+export function stopBridgeCommand(slug: string, port?: number | null): string {
   const pid = pidPath(slug);
-  return `kill "$(cat ${pid} 2>/dev/null)" 2>/dev/null; rm -f ${pid}; true`;
+  const sweep =
+    port != null && Number.isInteger(port)
+      ? (signal: string) =>
+          `for q in $(ps -eo pid=,args= 2>/dev/null | grep -E "[s]upergateway.* --port ${port}( |$)" | awk '{print $1}'); do kill -${signal} "$q" 2>/dev/null; done`
+      : null;
+  return [
+    `p="$(cat ${pid} 2>/dev/null)"`,
+    `if [ -n "$p" ]; then kill -TERM -"$p" 2>/dev/null || kill -TERM "$p" 2>/dev/null; fi`,
+    ...(sweep ? [sweep("TERM")] : []),
+    "sleep 1",
+    `if [ -n "$p" ]; then kill -KILL -"$p" 2>/dev/null; fi`,
+    ...(sweep ? [sweep("KILL")] : []),
+    `rm -f ${pid}`,
+    "true",
+  ].join("; ");
 }
 
 /**
@@ -108,7 +169,10 @@ export function stopBridgeCommand(slug: string): string {
  * launched it returns — the common reason an exec-launched process gets reaped.
  */
 export function startBridgeCommand(slug: string): string {
-  return `nohup sh ${launcherPath(slug)} < /dev/null > ${logFileForMcp(slug)} 2>&1 &`;
+  // `setsid` gives the launcher its own process group (pgid = its PID, the
+  // one it records), so stopBridgeCommand can kill the whole tree. Falls back
+  // to a plain launch on an image without setsid.
+  return `nohup $(command -v setsid) sh ${launcherPath(slug)} < /dev/null > ${logFileForMcp(slug)} 2>&1 &`;
 }
 
 /** Build the aggregate init script that (re)launches every MCP bridge in the background. */
