@@ -1,9 +1,7 @@
 import type { Route } from "next";
 import Link from "next/link";
 import {
-  ArrowRight,
   BookOpen,
-  ChevronRight,
   Code2,
   Database,
   Globe,
@@ -19,7 +17,7 @@ import type { CategoryKey } from "@/lib/servers/catalog";
 import type { ClientSnippetView } from "@/lib/seo/server-pages";
 import { BrandLogo, hasBrandLogo } from "@/components/brand/brand-logo";
 import { CodeSnippet } from "@/components/marketing/code-snippet";
-import { OfferBadge } from "@/components/marketing/offer-badge";
+import { ClosingBand } from "@/components/marketing/page-hero";
 import { TrustSignals } from "@/components/pricing/trust-signals";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
@@ -34,13 +32,13 @@ export interface Crumb {
 /** Breadcrumb line; the last crumb is the current page. */
 export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-8 text-sm text-muted-foreground">
-      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+    <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
+      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
         {crumbs.map((c, i) => {
           const last = i === crumbs.length - 1;
           return (
-            <li key={c.href} className="flex min-w-0 items-center gap-x-1.5">
-              {i > 0 && <ChevronRight aria-hidden className="h-3.5 w-3.5 shrink-0" />}
+            <li key={c.href} className="flex min-w-0 items-center gap-x-2">
+              {i > 0 && <span aria-hidden>/</span>}
               {last ? (
                 <span aria-current="page" className="line-clamp-1 font-medium text-foreground">
                   {c.name}
@@ -72,29 +70,45 @@ const CATEGORY_ICONS: Record<CategoryKey, LucideIcon> = {
 };
 
 /**
- * A catalogue MCP's mark on a white tile: its brand logo when it has one
- * (components/brand), otherwise its category's lucide icon in brand blue.
- * Logos are never tinted and always sit on the card colour.
+ * A catalogue MCP's mark: its brand logo when it has one (components/brand),
+ * otherwise its category's lucide icon in brand blue. `bare` draws it alone,
+ * for rows; otherwise it sits on a white tile. Logos are never tinted.
  */
 export function ServerMark({
   slug,
   category,
   size = "md",
+  bare = false,
   className,
 }: {
   slug: string;
   category: CategoryKey;
   size?: "md" | "lg";
+  bare?: boolean;
   className?: string;
 }) {
   const Icon = CATEGORY_ICONS[category] ?? Puzzle;
   const lg = size === "lg";
+  if (bare) {
+    return (
+      <span
+        aria-hidden
+        className={cn("inline-grid shrink-0 place-items-center self-start", className)}
+      >
+        {hasBrandLogo(slug) ? (
+          <BrandLogo slug={slug} size={lg ? 40 : 22} decorative />
+        ) : (
+          <Icon className={cn("text-brand", lg ? "h-9 w-9" : "h-5 w-5")} strokeWidth={1.75} />
+        )}
+      </span>
+    );
+  }
   return (
     <span
       aria-hidden
       className={cn(
         "grid shrink-0 place-items-center border border-border bg-card text-foreground",
-        lg ? "h-16 w-16 rounded-2xl shadow-sm" : "h-11 w-11 rounded-xl",
+        lg ? "h-16 w-16 rounded-2xl" : "h-11 w-11 rounded-xl",
         className
       )}
     >
@@ -123,10 +137,10 @@ export function SnippetTabs({
     <Tabs defaultValue={snippets[0]?.client} className="min-w-0">
       <TabsList
         aria-label={t.tabsLabel}
-        className="h-auto max-w-full flex-wrap justify-start gap-1"
+        className="scroll-fade-x h-auto max-w-full flex-nowrap justify-start gap-1 overflow-x-auto"
       >
         {snippets.map((s) => (
-          <TabsTrigger key={s.client} value={s.client} className="gap-2">
+          <TabsTrigger key={s.client} value={s.client} className="shrink-0 gap-2">
             {hasBrandLogo(s.client) && <BrandLogo slug={s.client} size={16} decorative />}
             {s.label}
           </TabsTrigger>
@@ -141,6 +155,8 @@ export function SnippetTabs({
               language={s.language}
               filename={s.filename}
               locale={locale}
+              tone="ink"
+              codeClassName="scroll-fade-x"
             />
             {href && (
               <p className="mt-3 text-sm">
@@ -160,16 +176,20 @@ export function SnippetTabs({
 }
 
 /**
- * The closing call to action: a strong-band panel with the offer pill, one
- * primary and one outline button, then the offer's terms line.
+ * The closing call to action: the site's closing band (full width, flush with
+ * the footer), one primary and one outline button, then the offer's terms.
+ * Render it last in the page, outside any container.
  */
 export function HostCta({
   name,
   title,
+  lead,
   locale,
   signUpHref,
   pricingHref,
 }: {
+  /** A sentence said before the offer (the catalogue's "not in the list"). */
+  lead?: React.ReactNode;
   name: string;
   /** Overrides the default "Host <name> on TwinMCP". */
   title?: string;
@@ -179,28 +199,51 @@ export function HostCta({
 }) {
   const t = COPY[locale];
   return (
-    <div
-      data-sticky-cta-hide
-      className="flex flex-col items-center rounded-3xl bg-surface-band px-5 py-10 text-center sm:px-8 md:px-12 md:py-12"
-    >
-      <OfferBadge locale={locale} />
-      <h2 className="mt-5 max-w-2xl text-balance font-display text-2xl font-bold tracking-tight md:text-3xl">
-        {title ?? t.ctaTitle(name)}
-      </h2>
-      <p className="mx-auto mt-3 max-w-xl text-base text-muted-foreground">{t.ctaText}</p>
-      <div className="mt-7 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
-        <Button asChild size="lg" className="w-full sm:w-auto">
-          <Link href={signUpHref as Route}>
-            {t.ctaPrimary}
-            <ArrowRight aria-hidden />
-          </Link>
-        </Button>
-        <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
-          <Link href={pricingHref as Route}>{t.ctaSecondary}</Link>
-        </Button>
-      </div>
-      <TrustSignals locale={locale} className="mt-6" />
-    </div>
+    <ClosingBand
+      title={title ?? t.ctaTitle(name)}
+      body={
+        lead ? (
+          <>
+            {lead} {t.ctaText}
+          </>
+        ) : (
+          t.ctaText
+        )
+      }
+      actions={
+        <>
+          <Button asChild size="xl" className="w-full sm:w-auto">
+            <Link href={signUpHref as Route}>{t.ctaPrimary}</Link>
+          </Button>
+          <Button asChild variant="outline" size="xl" className="w-full sm:w-auto">
+            <Link href={pricingHref as Route}>{t.ctaSecondary}</Link>
+          </Button>
+        </>
+      }
+      after={
+        <TrustSignals
+          locale={locale}
+          align="start"
+          className="grid grid-cols-1 justify-start gap-x-8 gap-y-2 sm:grid-cols-[repeat(2,max-content)]"
+        />
+      }
+    />
+  );
+}
+
+/** A ruled list of facts, one per row, set at display size (hero asides). */
+export function FactRows({ facts, className }: { facts: string[]; className?: string }) {
+  return (
+    <ul className={cn("border-t border-foreground/80", className)}>
+      {facts.map((f) => (
+        <li
+          key={f}
+          className="border-b border-input py-3.5 font-display text-2xl tracking-tight text-foreground tabular-nums"
+        >
+          {f.charAt(0).toUpperCase() + f.slice(1)}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -209,9 +252,60 @@ export function SectionTitle({ children, id }: { children: React.ReactNode; id?:
   return (
     <h2
       id={id}
-      className="mb-5 scroll-mt-24 font-display text-2xl font-bold tracking-tight md:text-3xl"
+      className="mb-6 scroll-mt-24 font-display text-3xl leading-tight tracking-tight text-foreground md:text-4xl"
     >
       {children}
     </h2>
+  );
+}
+
+/**
+ * One section of a catalogue page: the head on four of twelve columns
+ * (sticky from lg), the body on eight, under a hairline.
+ */
+export function CatalogSection({
+  title,
+  id,
+  lead,
+  tone,
+  children,
+}: {
+  title: React.ReactNode;
+  id?: string;
+  lead?: React.ReactNode;
+  tone?: "alt";
+  children: React.ReactNode;
+}) {
+  // A long head takes the full row, its body then starts on column five.
+  const wide = typeof title === "string" && title.length > 34;
+  return (
+    <section
+      id={id}
+      className={cn(
+        "w-full scroll-mt-20 border-t border-border py-16 md:py-20",
+        tone === "alt" && "bg-surface-alt"
+      )}
+    >
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-x-10">
+        <div className={cn("min-w-0", wide ? "lg:col-span-12" : "lg:col-span-4")}>
+          <div className={cn(!wide && "lg:sticky lg:top-28")}>
+            <h2
+              className={cn(
+                "font-display text-4xl leading-[1.05] tracking-tight text-foreground [overflow-wrap:break-word] md:text-5xl",
+                wide ? "max-w-[24ch]" : "max-w-[13ch]"
+              )}
+            >
+              {title}
+            </h2>
+            {lead && (
+              <p className="mt-4 max-w-[40ch] break-words text-base text-muted-foreground">
+                {lead}
+              </p>
+            )}
+          </div>
+        </div>
+        <div className={cn("min-w-0 lg:col-span-8", wide && "lg:col-start-5")}>{children}</div>
+      </div>
+    </section>
   );
 }

@@ -27,14 +27,14 @@ const FR = walletFacts("fr");
 // Spec §4.9. The credit amount comes from the wallet facts, never typed.
 const COPY = {
   en: {
-    closing: `Smithery is closing. Move your MCPs to TwinMCP in 2 minutes, with ${EN.signupCredit} on us.`,
-    closed: `Smithery has closed. Move your MCPs to TwinMCP in 2 minutes, with ${EN.signupCredit} on us.`,
+    closing: `Smithery is closing. Move your MCPs to TwinMCP in 2\u00a0minutes, with ${EN.signupCredit} on us.`,
+    closed: `Smithery has closed. Move your MCPs to TwinMCP in 2\u00a0minutes, with ${EN.signupCredit} on us.`,
     action: "Migrate",
     href: "/migrate-from-smithery",
   },
   fr: {
-    closing: `Smithery ferme. Migrez vos MCP vers TwinMCP en 2 minutes, ${FR.signupCredit} offerts.`,
-    closed: `Smithery a fermé. Migrez vos MCP vers TwinMCP en 2 minutes, ${FR.signupCredit} offerts.`,
+    closing: `Smithery ferme. Migrez vos MCP vers TwinMCP en 2\u00a0minutes, ${FR.signupCredit} offerts.`,
+    closed: `Smithery a fermé. Migrez vos MCP vers TwinMCP en 2\u00a0minutes, ${FR.signupCredit} offerts.`,
     action: "Migrer",
     href: "/fr/migrer-depuis-smithery",
   },
@@ -87,7 +87,7 @@ export function SmitheryNotice({
           <span suppressHydrationWarning>
             {t[phase]}{" "}
             <span className="whitespace-nowrap font-semibold underline underline-offset-4 group-hover:decoration-2 dark:text-foreground">
-              {t.action}&nbsp;<span aria-hidden>→</span>
+              {t.action}
             </span>
           </span>
         </Link>

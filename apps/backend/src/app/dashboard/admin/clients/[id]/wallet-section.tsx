@@ -181,7 +181,7 @@ export function WalletSection({ clientId }: { clientId: string }) {
                       <TableCell>
                         <span className="mr-2">{describeLedgerEntry(e)}</span>
                         <span className="font-mono text-xs text-muted-foreground">
-                          {e.kind} · {e.bucket}
+                          {e.kind}, {e.bucket}
                         </span>
                       </TableCell>
                       <TableCell
@@ -286,7 +286,7 @@ function Stat({ label, value, sub }: { label: string; value: string; sub?: strin
   return (
     <div className="rounded-xl border border-border p-4">
       <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
-      <dd className="mt-1 font-display text-xl font-bold tracking-tight">{value}</dd>
+      <dd className="mt-1 font-display text-xl">{value}</dd>
       {sub && <dd className="mt-0.5 text-xs text-muted-foreground">{sub}</dd>}
     </div>
   );
@@ -364,9 +364,7 @@ function AdjustForm({ clientId, onDone }: { clientId: string; onDone: () => void
 
   return (
     <form onSubmit={submit} className="space-y-3 border-t border-border pt-5" noValidate>
-      <p className="font-display text-base font-semibold tracking-tight">
-        Ajouter ou retirer du crédit
-      </p>
+      <p className="font-display text-base">Ajouter ou retirer du crédit</p>
       <div className="grid gap-3 sm:grid-cols-4">
         <div className="space-y-2">
           <Label htmlFor="adj-amount">Montant (€)</Label>

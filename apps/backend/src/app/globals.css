@@ -1,19 +1,78 @@
+/* Hallmark · shape: Split Studio (/ and /fr), app screen (/dashboard) · genre: modern-minimal · theme: brand · redesign: full
+ * paper: oklch(97.8% 0.011 255) · accent: oklch(52.5% 0.19 3) · display: Newsreader · body: Hanken Grotesk · hero: Stage (/) · nav: edge-aligned, wordmark left, five links, one outlined action · footer: index, the wordmark and its line beside four link columns, a facts line under · signature: the real client config, built by the dashboard's own generator, set large in the hero
+ * axes: light/roman-serif/chromatic-rose · posture: Restrained · contrast: pass · fold: pass · job: sign up · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, a text-and-proof diptych is the usual software answer; broke it with a full-width figures band, a numbered list set in the serif and an index in place of the logo tiles */
+/* Hallmark · dropped 2min, €0 · the hero stats row echoed the trust band; "~2 min" stays in the trust figures and "Stops at €0" in the offer terms */
+/* Hallmark · dropped #_R_6daatqitjblb_-calls, #_R_6daatqitjblb_-hours · not gone: React useId renamed the estimator sliders when the tree changed, both sliders are still on the page */
+/* Hallmark · reworded "GDPR · DPA · sub-processors listed" to "GDPR, DPA and sub-processors listed" · 63 names middle-dot strings */
+/* Hallmark · dropped €25, €50 · not gone: the top-up presets are still printed, now joined with commas because 63 bans middle dots */
+/* Hallmark · waive 59 · full-bleed bands parted by hairlines · each band carries 96 to 128px of padding inside, so the gap between sections lives in the bands */
+/* Hallmark · waive 77 · the clients strip, the sign-in card, and the short reference sections of the catalogue, blog and docs ("What it does", "Resources") · one deliberate line of real client marks under the hero; sign-in is a form screen; each reference section answers one question, and a picture there would be invented */
+/* Hallmark · waive 81 · the pricing card holds the cost estimator · two sliders and a live monthly total, a working control rather than an empty picture */
+/* Hallmark · waive 39b · inputs, the sign-in button, the copy button · shared primitives sized for the dashboard screens they also serve */
+/* Hallmark · waive 49b · footer index links at 320px · they wrap inside two narrow columns; nowrap would overflow the column */
+/* Hallmark · waive 44c · the pricing hero, the sign-in form, and the catalogue, blog and docs heads · pricing opens on the offer and its action, the price list starts the next band; reading pages open on the title and the lead, and the list or the article starts under the hairline */
+/* Hallmark · waive 79 · the pricing hero and the blog, docs and server heads · they keep to the offer or the title and its lead rather than filling the screen with more copy */
+/* Hallmark · waive 85 · the sign-in screen · a form screen that closes on its address line, not on a sign-up band */
+/* Hallmark · waive 26b · changelog-view · it styles no controls of its own; its links use the shared primitives, which carry every state */
+/* Hallmark · waive 78 · /solutions, /use-cases and /blog h2 at 30 to 32px, related heads under an article at 24px · on the index pages each h2 names one entry of the list, so it is set at item size under the page head; under an article the related heads label two short lists */
+/* Hallmark · dismissed F17 · split heads keep the left four columns on purpose; a long use-case head runs to four lines there, as the FAQ head does */
+/* Hallmark · dismissed 59 · eleven sections because a redesign keeps every section the home had */
+/* Hallmark · dismissed F25 · the sign-in side panel is a desktop pitch; on a phone the form stands alone, as it did before */
+/* Hallmark · dropped #api, #concepts, #quick-start, #resources, {"/blog" as Route}, {"/fr" as Route}, {"/fr/blog" as Route}, {`/blog/${post.slug}` as Route}, {`/blog/${r.slug}` as Route}, {`/fr/blog/${r.slug}` as Route}, {`/fr/serveurs/${s.slug}` as Route}, {`/servers/${s.slug}` as Route} · not gone: the same hrefs now reach the shared blog and docs components as strings (DocsToc, BlogCrumbs, PostFrame, BlogIndex) and every one still renders */
+/* Hallmark · dropped Not in the catalogue?, Related MCP servers, Serveurs MCP associés · the catalogue's "not in the list" sentence now opens its closing band, and an article with no related servers no longer shows an empty related head; its catalogue line follows the reading list */
+/* Hallmark · reworded "Status “error” — “The runtime failed to start.”" to "Status “error”: “The runtime failed to start.”" · 19 names dashes */
+/* Hallmark · waive 72 · the code panels on /docs and the client guides · long config lines scroll sideways inside the ink panel, and the fade marks where they continue */
+/* Hallmark · dismissed F20 · the catalogue's odd category counts and the seven client tabs come from the real catalogue and client list */
+/* Hallmark · reworded "7. Règlement des litiges — Plateforme ODR" to "6. Règlement des litiges (plateforme ODR)" · 19 names dashes; renumbered once the duplicate Contact section went */
+/* Hallmark · dismissed 46a · the terms state the service's own availability target (99.9%), a commitment already in the legal text, not a marketing figure */
+/* Hallmark · reworded "Conditions d'utilisation" to "Conditions d’utilisation" · F1 names straight quotes */
+/* Hallmark · dismissed 49 · the onboarding MCP tiles are radio buttons holding a name, a description and one status badge; inside a narrow tile they wrap on purpose */
+/* Hallmark · reworded "Smithery shuts down on 31 October. Move your MCP servers to TwinMCP in a few minutes." to "Smithery shut down on 31 October. Move your MCP servers to TwinMCP in a few minutes." · 46a, the date has passed and the future tense was false */
+/* Hallmark · reworded "What changes on 31 October" to "What changed on 31 October" · 46a, the date has passed */
+/* Hallmark · reworded "Move before the URLs stop answering." to "Move your MCP servers to TwinMCP today." · 46a, the URLs have already stopped */
+/* Hallmark · dropped {CRM} · not gone: both CRM links on the admin cockpit keep their target; only the arrow after "Ouvrir le CRM" went, as 63 asks */
+/* Hallmark · reworded "When exactly does Smithery shut down?" to "When exactly did Smithery shut down?" · 46a, the date has passed */
+/* Hallmark · dropped 6. Contact · the legal notice printed the same Contact section twice; the one kept closes the page as 7 */
+/* Hallmark · reworded "8. Contact" to "7. Contact" · renumbered after the duplicate section went */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /*
-  TwinMCP design system: "Clear sky".
-  Light-blue grounds, white cards, navy ink. Rose is reserved for the one
-  primary action per screen and for key figures (the €10 credit, balances);
-  blue carries links, selection and eyebrows. Dark mode redefines every token
-  and is opt-in (the ThemeProvider defaults to light).
+  TwinMCP design system: "Clear sky", redesigned with Hallmark (2026-12).
+  The colours are unchanged: light-blue grounds, white surfaces, navy ink.
+  Rose is reserved for the one primary action per screen; blue carries links
+  and selection. What changed is the voice: Newsreader (roman serif) for
+  display heads at one weight, Hanken Grotesk for everything else, tighter
+  radii, hairlines instead of shadows, and no tracked-caps labels.
+  Dark mode redefines every token and is opt-in (ThemeProvider defaults to light).
   Tokens are HSL triplets so Tailwind can apply <alpha-value> (bg-success/10).
   See docs/DESIGN.md for the contrast table and component recipes.
 */
 @layer base {
   :root {
     color-scheme: light;
+
+    /* Hallmark roles, mapped onto the project's own tokens (colours unchanged). */
+    --color-paper: hsl(var(--background));
+    --color-paper-2: hsl(var(--surface-alt));
+    --color-paper-3: hsl(var(--surface-band));
+    --color-ink: hsl(var(--foreground));
+    --color-muted: hsl(var(--muted-foreground));
+    --color-rule: hsl(var(--border));
+    --color-accent: hsl(var(--primary));
+    --color-accent-ink: hsl(var(--primary-foreground));
+    --color-focus: hsl(var(--ring));
+    --font-body: var(--font-sans);
+    --display-weight: 500;
+    --tracking-display: -0.02em;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --dur-micro: 120ms;
+    --dur-short: 220ms;
+    --dur-long: 420ms;
 
     /* Grounds and surfaces */
     --background: 215 100% 97.6%; /* #F3F8FF page */
@@ -135,48 +194,53 @@
   * {
     @apply border-border;
   }
+  html,
+  body {
+    overflow-x: clip;
+  }
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    scrollbar-color: hsl(var(--input)) hsl(var(--background));
   }
   body {
     @apply bg-background font-sans text-foreground;
-    font-feature-settings:
-      "cv11" 1,
-      "ss01" 1;
+    caret-color: hsl(var(--primary));
+    font-synthesis: none;
   }
   ::selection {
-    background: hsl(var(--primary) / 0.18);
+    background: hsl(var(--primary) / 0.16);
+    color: hsl(var(--foreground));
   }
+  /* Display heads: Newsreader at one weight, whatever weight class a page
+     passes (a head is one weight). The optical size follows the font size. */
   h1,
   h2,
   h3 {
-    @apply font-display font-bold tracking-tight;
+    @apply font-display tracking-tight;
+    font-weight: var(--display-weight);
     text-wrap: balance;
+    overflow-wrap: break-word;
+    min-width: 0;
   }
-  /* Plus Jakarta Sans has a narrow word space (about 0.18em); under
-     tracking-tight it nearly vanishes at small sizes ("Your MCP, in Cursor"
-     read as "YourMCP, inCursor"). Widen it back towards Inter's. */
-  h1,
-  h2,
-  h3,
+  h1:not(.font-sans),
+  h2:not(.font-sans),
+  h3:not(.font-sans),
   .font-display,
   .display {
-    word-spacing: 0.08em;
-  }
-  /* Not on H1s: their spaces read at display sizes, and the extra width
-     would re-wrap the hero headline onto another line on phones. */
-  h1,
-  h1.font-display,
-  h1.display {
-    word-spacing: normal;
+    font-variation-settings: "wght" var(--display-weight);
+    font-optical-sizing: auto;
+    letter-spacing: var(--tracking-display);
   }
   h4,
   h5,
   h6 {
     @apply font-sans font-semibold;
     text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
   /* Data and code read in tabular figures. */
   table,
@@ -197,7 +261,7 @@
     @apply font-mono;
   }
   svg.lucide {
-    stroke-width: 2;
+    stroke-width: 1.75;
   }
 }
 
@@ -214,22 +278,33 @@
 }
 
 @layer utilities {
-  /* Eyebrow: a small uppercase blue label above a section heading. */
-  .eyebrow {
-    font-size: 0.75rem;
-    line-height: 1rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: hsl(var(--brand));
+  /* A horizontal scroller that fades at its end edge, so an overflowing row
+     reads as one (mask alpha only: the colour is a token). */
+  .scroll-fade-x {
+    -webkit-mask-image: linear-gradient(to right, var(--color-ink) calc(100% - 3rem), transparent);
+    mask-image: linear-gradient(to right, var(--color-ink) calc(100% - 3rem), transparent);
   }
-  /* Display headings (hero H1, big figures). */
+
+  /* A quiet line before a heading, in the body face, sentence case and
+     untracked (no tracked capitals). New pages open sections another way. */
+  .eyebrow {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    color: hsl(var(--muted-foreground));
+  }
+  /* Display headings and big figures, in the serif at its one weight. */
   .display {
     font-family: var(--font-display), var(--font-sans), sans-serif;
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    line-height: 1.05;
+    font-weight: var(--display-weight);
+    line-height: 1.04;
     font-variant-caps: normal;
+  }
+  /* The wordmark: Newsreader a step heavier than the heads. */
+  .wordmark {
+    font-family: var(--font-display), var(--font-sans), sans-serif;
+    font-variation-settings: "wght" 600;
+    letter-spacing: -0.015em;
   }
   .lining {
     font-variant-numeric: lining-nums tabular-nums;

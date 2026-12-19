@@ -32,16 +32,16 @@ export const ABM_PAGES: Record<string, AbmPage> = {
     prospect: "IceWeb",
     title: "An AI workspace for every ",
     titleAccent: "IceWeb client",
-    lead: "You already sell AI-driven growth and AI-engine visibility. TwinMCP is the layer underneath: hosted MCP servers that connect Claude, Cursor or any MCP client to each client's analytics, search data, CMS and store — one URL, one key per analyst, a full audit trail.",
+    lead: "You already sell AI-driven growth and AI-engine visibility. TwinMCP is the layer underneath: hosted MCP servers that connect Claude, Cursor or any MCP client to each client's analytics, search data, CMS and store: one URL, one key per analyst, a full audit trail.",
     useCases: [
       {
         title: "SEO & reporting",
-        body: "Pull a client's Search Console quick wins, run GA4 core and realtime reports, and check live SERPs — from inside the model, in one conversation.",
+        body: "Pull a client's Search Console quick wins, run GA4 core and realtime reports, and check live SERPs, from inside the model, in one conversation.",
         mcps: ["Google Analytics", "Google Search Console", "DataForSEO"],
       },
       {
         title: "Content & CMS",
-        body: "Read, draft and update posts and pages on client WordPress sites with an application password — metas, rewrites and publishing without touching the admin.",
+        body: "Read, draft and update posts and pages on client WordPress sites with an application password: metas, rewrites and publishing without touching the admin.",
         mcps: ["WordPress", "Fetch", "DuckDuckGo"],
       },
       {
@@ -56,12 +56,12 @@ export const ABM_PAGES: Record<string, AbmPage> = {
       },
     ],
     asks: [
-      "Pull Search Console quick wins for acme.com — positions 4–20, over 100 impressions — and draft the action list.",
+      "Pull Search Console quick wins for acme.com (positions 4 to 20, over 100 impressions) and draft the action list.",
       "Compare GA4 sessions and conversions for the last two months. Where did paid traffic drop?",
       "Rewrite the meta descriptions of these twelve WordPress posts and update them.",
       "Which Shopify products had orders this week, and which of those customers are not in HubSpot yet?",
     ],
     sandboxNote:
-      "Your sandbox credentials — a live server URL and an API key — are in the email that brought you here. Paste them in and ask away.",
+      "Your sandbox credentials (a live server URL and an API key) are in the email that brought you here. Paste them in and ask away.",
   },
 };

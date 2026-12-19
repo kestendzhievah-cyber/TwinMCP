@@ -48,9 +48,9 @@ export default async function McpsPage() {
   return (
     <div className="space-y-6 md:space-y-8">
       <div>
-        <h1 className="font-display text-2xl font-bold tracking-tight">Publish an MCP</h1>
+        <h1 className="font-display text-2xl">Publish an MCP</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Package any stdio MCP server so you can install it on your boxes — and optionally list it
+          Package any stdio MCP server so you can install it on your boxes, and optionally list it
           in the marketplace for everyone.
         </p>
       </div>
@@ -76,8 +76,8 @@ export default async function McpsPage() {
                   <Lock className="h-5 w-5" />
                 </span>
                 <div className="min-w-0">
-                  <h2 className="font-display text-lg font-semibold tracking-tight">
-                    Publishing your own MCP unlocks with your first top-up
+                  <h2 className="font-display text-lg">
+                    Publishing your own MCP is available after your first top-up
                   </h2>
                   <p className="mt-1 text-sm text-muted-foreground">
                     Package your own MCP servers, install them on your boxes, and share them in the

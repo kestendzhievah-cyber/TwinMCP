@@ -224,7 +224,7 @@ export function ConnectPanel({
             </p>
             {mcps.length === 0 && (
               <p className="text-muted-foreground">
-                No local tool on this server yet —{" "}
+                No local tool on this server yet;{" "}
                 <Link
                   href={"/dashboard/marketplace" as Route}
                   className="font-medium text-brand underline-offset-4 hover:underline"
@@ -240,7 +240,7 @@ export function ConnectPanel({
           <p className="flex items-start gap-2 rounded-xl border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning">
             <AlertCircle aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />
             <span>
-              Your server is <strong>{status}</strong> — the connection details below start working
+              Your server is <strong>{status}</strong>. The connection details below start working
               once it reaches <strong>running</strong>.
             </span>
           </p>
@@ -401,12 +401,12 @@ export function ConnectPanel({
                 <>
                   A key&apos;s secret is shown <strong>only once</strong>, so reuse this
                   server&apos;s key by rotating it: you get a fresh secret here and the old one
-                  keeps working for 24 hours, then stops — update any client that still uses it.
+                  keeps working for 24 hours, then stops. Update any client that still uses it.
                 </>
               ) : (
                 <>
-                  Generate one below and it drops in — it&apos;s shown <strong>only once</strong>,
-                  so copy it right away.
+                  Generate one below and it drops in. It&apos;s shown <strong>only once</strong>, so
+                  copy it right away.
                 </>
               )}
             </span>
@@ -460,7 +460,7 @@ export function ConnectPanel({
             <div>
               <p className="text-sm font-semibold text-warning">Your API key</p>
               <p className="mt-1 text-xs text-warning">
-                Copy it now — it&apos;s shown only once (also embedded above). It can only call MCPs
+                Copy it now: it&apos;s shown only once (also embedded above). It can only call MCPs
                 on {label}.
               </p>
               {key.oldKeyExpiresAt && (

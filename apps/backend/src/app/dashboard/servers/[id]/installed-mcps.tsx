@@ -90,7 +90,7 @@ export function InstalledMcps({
           <div className="min-w-0 space-y-1.5">
             <CardTitle as="h2">Installed MCPs</CardTitle>
             <CardDescription>
-              <span className="tabular-nums">{items.length}</span> installed · clients call them at{" "}
+              <span className="tabular-nums">{items.length}</span> installed. Clients call them at{" "}
               <code className="break-all font-mono text-xs">
                 /api/mcp/{serverSlug}/&lt;slug&gt;
               </code>

@@ -143,7 +143,7 @@ export function ResultPanel({ response, title }: { response: TryResponse; title:
               <AlertTriangle aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />
               <div className="min-w-0">
                 <p>{response.error.message}</p>
-                <p className="mt-1 font-mono text-xs">code {response.error.code}</p>
+                <p className="mt-1 text-xs tabular-nums">Code {response.error.code}</p>
               </div>
             </div>
             {response.status === "no_credit" && (

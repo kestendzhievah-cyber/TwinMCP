@@ -144,7 +144,7 @@ export function ImportDialog({ onImported }: { onImported: () => void }) {
       const data = (await res.json()) as { inserted: number; skipped: number };
       toast.success(
         `${data.inserted} prospect${data.inserted > 1 ? "s" : ""} importé${data.inserted > 1 ? "s" : ""}` +
-          (data.skipped > 0 ? ` · ${data.skipped} ignoré(s)` : "")
+          (data.skipped > 0 ? `, ${data.skipped} ignoré(s)` : "")
       );
       setText("");
       setOpen(false);
@@ -174,7 +174,7 @@ export function ImportDialog({ onImported }: { onImported: () => void }) {
             <DialogTitle>Importer des prospects (CSV)</DialogTitle>
             <DialogDescription>
               Collez un CSV ou choisissez un fichier. Colonnes reconnues : entreprise, contact,
-              email, téléphone, rôle, source, valeur. Une ligne d'en-tête est optionnelle.
+              email, téléphone, rôle, source, valeur. Une ligne d’en-tête est optionnelle.
             </DialogDescription>
           </DialogHeader>
 

@@ -35,7 +35,7 @@ export function ServerHeader({
             Servers
           </Link>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <h1 className="break-words font-display text-2xl font-bold tracking-tight">{name}</h1>
+            <h1 className="break-words font-display text-2xl">{name}</h1>
             {status}
           </div>
           <p className="break-all font-mono text-xs text-muted-foreground">{slug}</p>

@@ -177,7 +177,7 @@ export function CustomersSection() {
               <Button asChild variant="outline">
                 <a href="/dashboard/billing">
                   <Lock className="h-4 w-4" />
-                  Download CSV · paid credit
+                  Download CSV (paid credit)
                 </a>
               </Button>
             ))}

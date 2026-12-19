@@ -1,9 +1,8 @@
 import Link from "next/link";
 import type { Route } from "next";
-import { ArrowRight, BarChart3, Globe, Package, Search, type LucideIcon } from "lucide-react";
+import { BarChart3, Globe, Package, Search, type LucideIcon } from "lucide-react";
 import type { Locale } from "@/lib/i18n/locales";
 import { SOLUTIONS_INDEX_PATHS, solutionForBundle, solutionPath } from "@/lib/solutions/data";
-import { Section } from "./section";
 
 // What can run on TwinMCP, phrased as capabilities, never as customer claims.
 // Each card links to the matching solution page (lib/solutions/data.ts, keyed
@@ -88,38 +87,42 @@ const COPY: Record<Locale, { eyebrow: string; title: string }> = {
   fr: { eyebrow: "Cas d’usage", title: "Ce que vous pouvez héberger" },
 };
 
+// Four capabilities across the container on the white surface, each under a
+// top hairline: a small inline icon with the title, one line, the link.
 export function UseCasesStrip({ locale = "en" }: { locale?: Locale }) {
   const t = COPY[locale];
   return (
-    <Section
+    <section
       id="use-cases"
-      eyebrow={t.eyebrow}
-      title={t.title}
-      className="scroll-mt-20 bg-surface-alt py-16 md:py-24"
-      containerClassName="px-4 sm:px-6"
+      aria-labelledby="use-cases-title"
+      className="scroll-mt-20 border-y border-border bg-card py-24 md:py-32"
     >
-      <ul className="grid gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-4">
-        {cards(locale).map(({ icon: Icon, title, body, href: to, cta }) => (
-          <li key={title}>
-            <Link
-              href={to as Route}
-              className="group flex h-full flex-col gap-3 rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:border-input hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:p-6"
-            >
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-secondary text-brand">
-                <Icon aria-hidden className="h-5 w-5" />
-              </span>
-              <h3 className="font-display text-lg font-semibold tracking-tight text-foreground">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <h2
+          id="use-cases-title"
+          className="max-w-[18ch] text-4xl leading-[1.05] text-foreground md:text-5xl"
+        >
+          {t.title}
+        </h2>
+        <ul className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {cards(locale).map(({ icon: Icon, title, body, href: to, cta }) => (
+            <li key={title} className="flex min-w-0 flex-col gap-3 border-t border-input pt-6">
+              <h3 className="flex items-center gap-2.5 text-2xl leading-snug text-foreground">
+                <Icon aria-hidden className="h-5 w-5 shrink-0 text-brand" />
                 {title}
               </h3>
-              <p className="flex-1 text-sm text-muted-foreground">{body}</p>
-              <span className="inline-flex items-center gap-1 text-sm font-medium text-brand group-hover:underline group-hover:underline-offset-4">
+              <p className="flex-1 text-base leading-relaxed text-muted-foreground">{body}</p>
+              <Link
+                href={to as Route}
+                aria-label={`${cta}: ${title}`}
+                className="self-start rounded-sm text-sm font-medium text-brand underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+              >
                 {cta}
-                <ArrowRight aria-hidden className="h-4 w-4" />
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </Section>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

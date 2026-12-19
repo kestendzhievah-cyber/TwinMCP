@@ -1,8 +1,7 @@
-import type { Metadata, Route } from "next";
-import Link from "next/link";
+import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbListSchema } from "@/lib/seo/schema";
-import { Badge } from "@/components/ui/badge";
+import { BlogIndex } from "@/components/blog/blog-index";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
 
@@ -95,75 +94,30 @@ export default function FrBlogIndexPage() {
         ]}
       />
 
-      <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 md:py-20">
-        <nav aria-label="Fil d'Ariane" className="mb-10 text-sm text-muted-foreground">
-          <ol className="flex items-center gap-2">
-            <li>
-              <Link href={"/fr" as Route} className="hover:text-foreground">
-                Accueil
-              </Link>
-            </li>
-            <li aria-hidden>/</li>
-            <li aria-current="page" className="font-medium text-foreground">
-              Blog
-            </li>
-          </ol>
-        </nav>
-
-        <header className="mb-10 max-w-2xl">
-          <p className="eyebrow">Notes de terrain</p>
-          <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Blog
-          </h1>
-          <p className="mt-4 text-lg text-muted-foreground md:text-xl">
-            Plongées techniques, tutoriels, et retours d&apos;expérience sur Model Context Protocol,
-            les agents de codage IA, et les runtimes qui les font tourner.
-          </p>
-        </header>
-
-        {/* Une carte par article : la date, puis le titre, le résumé et les tags. */}
-        <ul className="grid gap-4 md:gap-6">
-          {FR_POSTS.map((post) => {
-            const date = new Date(post.publishedAt).toLocaleDateString("fr-FR", {
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            });
-            return (
-              <li key={post.slug}>
-                <article className="group">
-                  <Link
-                    href={`/fr/blog/${post.slug}` as Route}
-                    className="block rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:border-input hover:shadow-md sm:p-6"
-                  >
-                    <p className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground sm:text-sm">
-                      <time dateTime={post.publishedAt}>{date}</time>
-                      <span aria-hidden>·</span>
-                      <span>
-                        <span className="tabular-nums">{post.readingTimeMinutes}</span> min de
-                        lecture
-                      </span>
-                    </p>
-                    <h2 className="mt-2 font-display text-xl font-semibold leading-snug tracking-tight group-hover:text-brand sm:text-2xl">
-                      {post.title}
-                    </h2>
-                    <p className="mt-2 text-base leading-7 text-muted-foreground">
-                      {post.description}
-                    </p>
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {post.tags.slice(0, 3).map((t) => (
-                        <Badge key={t} variant="secondary">
-                          {t}
-                        </Badge>
-                      ))}
-                    </div>
-                  </Link>
-                </article>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+      <BlogIndex
+        crumbsLabel="Fil d’Ariane"
+        crumbs={[{ label: "Accueil", href: "/fr" }, { label: "Blog" }]}
+        title="Blog"
+        lead="Plongées techniques, tutoriels, et retours d’expérience sur Model Context Protocol, les agents de codage IA, et les runtimes qui les font tourner."
+        posts={FR_POSTS.map((post) => ({
+          slug: post.slug,
+          href: `/fr/blog/${post.slug}`,
+          title: post.title,
+          description: post.description,
+          publishedAt: post.publishedAt,
+          date: new Date(post.publishedAt).toLocaleDateString("fr-FR", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          }),
+          minRead: (
+            <>
+              <span className="tabular-nums">{post.readingTimeMinutes}</span> min de lecture
+            </>
+          ),
+          tags: post.tags,
+        }))}
+      />
     </>
   );
 }

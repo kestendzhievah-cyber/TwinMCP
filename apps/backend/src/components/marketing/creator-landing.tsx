@@ -49,17 +49,15 @@ export function CreatorLanding({ creator, locale }: Props) {
         properties={{ creatorSlug: creator.slug, humanCode: creator.humanCode }}
       />
 
-      <Section eyebrow={hero.eyebrow} title={hero.title} description={hero.description}>
-        {/* The voucher is an offer card: eyebrow, the code in mono, the offer's
+      <Section title={hero.title} description={hero.description}>
+        {/* The voucher is an offer card: its label, the code in mono, the offer's
             terms on the right, the expiry as a footer line. */}
         <div className="mx-auto mb-12 max-w-2xl md:mb-16">
-          <div className="overflow-hidden rounded-2xl border border-offer-border bg-offer shadow-lg">
+          <div className="overflow-hidden rounded-lg border border-offer-border bg-offer">
             <div className="grid divide-y divide-offer-border md:grid-cols-2 md:divide-x md:divide-y-0">
               <div className="flex flex-col items-center p-6 text-center md:items-start md:p-8 md:text-left">
-                <p className="text-xs font-semibold uppercase tracking-wide text-offer-foreground">
-                  {t.promoCode}
-                </p>
-                <p className="mt-3 break-all font-mono text-3xl font-semibold tabular-nums text-primary">
+                <p className="text-sm font-medium text-offer-foreground">{t.promoCode}</p>
+                <p className="mt-3 break-all font-mono text-3xl tabular-nums text-foreground">
                   {creator.humanCode}
                 </p>
                 {creator.handle && (

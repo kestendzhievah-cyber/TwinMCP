@@ -265,8 +265,8 @@ export default async function ServerDetailPage({ params }: { params: Promise<{ i
                 >
                   <Zap aria-hidden className="h-4 w-4 shrink-0" />
                   <span>
-                    <span className="font-semibold">Add credit</span> for always-on servers — no
-                    cold start on the first request.
+                    <span className="font-semibold">Add credit</span> for always-on servers, no cold
+                    start on the first request.
                   </span>
                 </Link>
               )}

@@ -38,7 +38,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
             title={LOCALE_LABELS[loc]}
             aria-current={isActive ? "page" : undefined}
             className={cn(
-              "inline-flex min-h-7 min-w-8 items-center justify-center rounded-md px-2 uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "inline-flex min-h-9 min-w-9 items-center justify-center rounded-md px-2 uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
               isActive
                 ? "bg-brand/10 text-brand"
                 : "text-muted-foreground hover:bg-accent hover:text-foreground"

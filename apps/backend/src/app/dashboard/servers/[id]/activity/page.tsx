@@ -151,7 +151,7 @@ export default async function ServerActivityPage({
       <ServerHeader serverId={srv.id} name={srv.name} slug={srv.slug} />
 
       <div className="space-y-2">
-        <h2 className="font-display text-xl font-semibold tracking-tight">Activity</h2>
+        <h2 className="font-display text-xl">Activity</h2>
         <p className="text-sm text-muted-foreground">
           Every tool call through this server&apos;s MCP endpoints, newest first, kept{" "}
           <span className="tabular-nums">{retentionDays}</span> days on your account.
@@ -170,7 +170,7 @@ export default async function ServerActivityPage({
         </p>
         <p className="flex items-center gap-2 text-xs text-muted-foreground">
           <ShieldCheck aria-hidden className="h-3.5 w-3.5 shrink-0 text-success" />
-          Metadata only — arguments and results are never stored.
+          Metadata only: arguments and results are never stored.
         </p>
       </div>
 
@@ -237,7 +237,7 @@ export default async function ServerActivityPage({
             <option value="">All</option>
             {keys.map((k) => (
               <option key={k.id} value={k.id}>
-                {k.name ? `${k.name} · ${k.prefix}` : k.prefix}
+                {k.name ? `${k.name} (${k.prefix})` : k.prefix}
               </option>
             ))}
           </select>
@@ -277,8 +277,8 @@ export default async function ServerActivityPage({
           }
           description={
             filtered
-              ? "Try another status, MCP, tool or key — or clear the filters. Metadata only — arguments and results are never stored."
-              : "Each tool call through this server's endpoint appears here with its MCP, tool, status, latency and request id. Metadata only — arguments and results are never stored."
+              ? "Try another status, MCP, tool or key, or clear the filters. Metadata only: arguments and results are never stored."
+              : "Each tool call through this server's endpoint appears here with its MCP, tool, status, latency and request id. Metadata only: arguments and results are never stored."
           }
           primaryAction={
             filtered || !onFirstPage ? (
@@ -313,8 +313,12 @@ export default async function ServerActivityPage({
                   {TIME.format(new Date(r.createdAt))}
                 </TableCell>
                 <TableCell className="font-mono text-xs">{r.mcpSlug}</TableCell>
-                <TableCell className="break-all font-mono text-xs">
-                  {r.toolName ?? <span className="text-muted-foreground">—</span>}
+                <TableCell className="break-all text-xs">
+                  {r.toolName ? (
+                    <span className="font-mono">{r.toolName}</span>
+                  ) : (
+                    <span className="text-muted-foreground">none</span>
+                  )}
                 </TableCell>
                 <TableCell>
                   <span className="inline-flex items-center gap-2">
@@ -330,22 +334,19 @@ export default async function ServerActivityPage({
                 <TableCell className="whitespace-nowrap text-right text-muted-foreground">
                   {formatLatency(r.latencyMs)}
                 </TableCell>
-                <TableCell className="font-mono text-xs text-muted-foreground">
-                  {r.apiKeyPrefix ??
-                    (r.oauthClientName ? (
-                      <span className="font-sans" title={r.apiKeyId ?? undefined}>
-                        OAuth · {r.oauthClientName}
-                      </span>
-                    ) : r.apiKeyId ? (
-                      // Not one of your current keys (nor a live connector grant).
-                      <span className="font-sans" title={r.apiKeyId}>
-                        Deleted key
-                      </span>
-                    ) : (
-                      "—"
-                    ))}
+                <TableCell className="text-xs text-muted-foreground">
+                  {r.apiKeyPrefix != null ? (
+                    <span className="font-mono">{r.apiKeyPrefix}</span>
+                  ) : r.oauthClientName ? (
+                    <span title={r.apiKeyId ?? undefined}>OAuth: {r.oauthClientName}</span>
+                  ) : r.apiKeyId ? (
+                    // Not one of your current keys (nor a live connector grant).
+                    <span title={r.apiKeyId}>Deleted key</span>
+                  ) : (
+                    "—"
+                  )}
                   {r.externalUserId && (
-                    <span className="block break-all" title="External user">
+                    <span className="block break-all font-mono" title="External user">
                       {r.externalUserId}
                     </span>
                   )}

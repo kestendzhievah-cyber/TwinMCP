@@ -53,7 +53,7 @@ export function AdminCreateServerDialog({
         const e = (await res.json().catch(() => ({}))) as { message?: string };
         throw new Error(e.message);
       }
-      toast.success("Serveur créé — provisioning en cours.");
+      toast.success("Serveur créé, provisioning en cours.");
       setName("");
       setBoxSize("small");
       setOpen(false);
@@ -99,13 +99,13 @@ export function AdminCreateServerDialog({
                 <SelectContent>
                   {/* Capacities from lib/plan-features (never hand-typed). */}
                   <SelectItem value="small">
-                    Small — jusqu’à {maxMcpsForBoxSize("small")} MCPs
+                    Small, jusqu’à {maxMcpsForBoxSize("small")} MCPs
                   </SelectItem>
                   <SelectItem value="medium">
-                    Medium — jusqu’à {maxMcpsForBoxSize("medium")} MCPs
+                    Medium, jusqu’à {maxMcpsForBoxSize("medium")} MCPs
                   </SelectItem>
                   <SelectItem value="large">
-                    Large — jusqu’à {maxMcpsForBoxSize("large")} MCPs
+                    Large, jusqu’à {maxMcpsForBoxSize("large")} MCPs
                   </SelectItem>
                 </SelectContent>
               </Select>

@@ -54,7 +54,7 @@ function describe(a: Activity): { icon: React.ReactNode; text: string } {
     case "email":
       return {
         icon: <Mail className="h-4 w-4" />,
-        text: `Email envoyé${a.body ? ` · ${a.body}` : ""}`,
+        text: `Email envoyé${a.body ? ` : ${a.body}` : ""}`,
       };
     case "whatsapp":
       return { icon: <MessageCircle className="h-4 w-4" />, text: a.body || "WhatsApp envoyé" };
@@ -145,7 +145,7 @@ export function TimelineDialog({
         {/* The history: hairline-ruled entries, each led by its icon in a rounded
             tile, the time as a caption under the line. */}
         <div className="space-y-2">
-          <p className="eyebrow">Historique</p>
+          <p className="text-sm font-medium text-foreground">Historique</p>
           <div className="max-h-[45vh] divide-y divide-border overflow-y-auto pr-1">
             {loading && items.length === 0 ? (
               <p className="py-6 text-center text-sm text-muted-foreground">Chargement…</p>

@@ -132,8 +132,8 @@ export function LogsViewer({
                 {paused && <Badge variant="warning">Paused</Badge>}
               </div>
               <CardDescription className="tabular-nums">
-                Live tail · refreshes every {POLL_INTERVAL_MS / 1000}s
-                {lastFetch && <span> · last: {lastFetch}</span>}
+                Live tail, refreshes every {POLL_INTERVAL_MS / 1000}s
+                {lastFetch && <span>, last: {lastFetch}</span>}
               </CardDescription>
             </div>
           </div>
@@ -208,17 +208,17 @@ export function LogsViewer({
             edges and follows its bottom corners. */}
         <div
           ref={containerRef}
-          className="dark h-[480px] overflow-auto rounded-b-2xl bg-background p-4 font-mono text-xs text-foreground"
+          className="dark h-[480px] overflow-auto rounded-b-2xl bg-background p-4 text-xs text-foreground"
         >
           {loading && lines.length === 0 ? (
-            <div className="text-muted-foreground">Loading logs…</div>
+            <div className="text-sm text-muted-foreground">Loading logs…</div>
           ) : lines.length === 0 ? (
-            <div className="text-muted-foreground">No log lines yet.</div>
+            <div className="text-sm text-muted-foreground">No log lines yet.</div>
           ) : (
             lines.map((l, i) => {
               const level = detectLevel(l.message);
               return (
-                <div key={i} className="flex gap-3 leading-5">
+                <div key={i} className="flex gap-3 font-mono leading-5">
                   {l.ts && (
                     <span className="shrink-0 text-muted-foreground">{l.ts.slice(11, 19)}</span>
                   )}

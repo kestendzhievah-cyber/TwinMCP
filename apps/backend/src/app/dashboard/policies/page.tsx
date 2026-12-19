@@ -36,7 +36,7 @@ export default async function PoliciesPage() {
       return (
         <div className="space-y-6 md:space-y-8">
           <header>
-            <h1 className="font-display text-2xl font-bold tracking-tight">Policies</h1>
+            <h1 className="font-display text-2xl">Policies</h1>
           </header>
           <EmptyState
             icon={Shield}
@@ -49,12 +49,12 @@ export default async function PoliciesPage() {
     return (
       <div className="space-y-6 md:space-y-8">
         <header>
-          <h1 className="font-display text-2xl font-bold tracking-tight">Policies</h1>
+          <h1 className="font-display text-2xl">Policies</h1>
         </header>
         <EmptyState
           icon={Shield}
           title="No teamspace yet"
-          description="Policies apply per-teamspace — library filters, trust thresholds, member access. Create or join a teamspace to start configuring them."
+          description="Policies apply per teamspace: library filters, trust thresholds, member access. Create or join a teamspace to start configuring them."
           primaryAction={
             <Button asChild>
               <Link href={"/dashboard/team" as Route}>Go to Team</Link>
@@ -77,7 +77,7 @@ export default async function PoliciesPage() {
     <div className="space-y-6 md:space-y-8">
       {/* Page header: title, and the teamspace as the one-line description. */}
       <header>
-        <h1 className="font-display text-2xl font-bold tracking-tight">Policies</h1>
+        <h1 className="font-display text-2xl">Policies</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Teamspace: <strong className="font-semibold text-foreground">{ts?.name ?? tsId}</strong>
         </p>

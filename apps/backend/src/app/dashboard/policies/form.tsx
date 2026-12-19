@@ -48,7 +48,7 @@ export function PoliciesForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="space-y-2">
-        <Label htmlFor="trust">Minimum trust score (0–10)</Label>
+        <Label htmlFor="trust">Minimum trust score (0 to 10)</Label>
         <Input
           id="trust"
           type="number"

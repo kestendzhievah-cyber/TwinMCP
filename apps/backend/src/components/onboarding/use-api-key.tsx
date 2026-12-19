@@ -104,7 +104,7 @@ export function useApiKey({ keyName, preferNamePrefix, serverId, autoMint = fals
       setPhase("ready");
     } catch {
       if (!mounted.current) return;
-      setError("Network error — try again.");
+      setError("Network error. Try again.");
       setPhase("choose");
     }
   }, [serverId]);
@@ -143,7 +143,7 @@ export function useApiKey({ keyName, preferNamePrefix, serverId, autoMint = fals
       setPhase("ready");
     } catch {
       if (!mounted.current) return;
-      setError("Network error — try again.");
+      setError("Network error. Try again.");
       setPhase("choose");
     }
   }, []);

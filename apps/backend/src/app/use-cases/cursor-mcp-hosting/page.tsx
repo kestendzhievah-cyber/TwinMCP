@@ -1,6 +1,6 @@
 import type { Metadata, Route } from "next";
 import Link from "next/link";
-import { UseCaseLayout } from "@/components/use-cases/use-case-layout";
+import { UseCaseLayout, UseCaseSection } from "@/components/use-cases/use-case-layout";
 import { getUseCaseBySlug } from "@/lib/use-cases/registry";
 import { FUNDED_UNLOCKS, SIGNUP_OFFER, WALLET_SUMMARY } from "@/components/pricing/wallet-copy";
 
@@ -79,38 +79,26 @@ const faq = [
 export default function CursorMcpHostingPage() {
   return (
     <UseCaseLayout useCase={useCase} benefits={benefits} steps={steps} faq={faq}>
-      <section className="border-t border-border py-16 md:py-20">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow">Configuration</p>
-          <h2 className="mt-4 text-balance text-3xl font-display font-bold tracking-tight md:text-4xl">
-            The Cursor config snippet you actually paste
-          </h2>
-          <p className="mt-4 text-lg text-muted-foreground">
+      <UseCaseSection
+        title="The Cursor config snippet you actually paste"
+        description={
+          <>
             Every hosted MCP in your dashboard exposes a ready-to-copy snippet for{" "}
-            <code className="rounded-md bg-secondary px-1.5 py-0.5 font-mono text-[0.9em]">
-              ~/.cursor/mcp.json
-            </code>
-            . No path resolution, no{" "}
-            <code className="rounded-md bg-secondary px-1.5 py-0.5 font-mono text-[0.9em]">
-              command
-            </code>{" "}
-            and{" "}
-            <code className="rounded-md bg-secondary px-1.5 py-0.5 font-mono text-[0.9em]">
-              args
-            </code>{" "}
-            wrangling — just URL and token.
-          </p>
-        </div>
-        {/* Code block: a filename header over mono code. */}
-        <div className="mx-auto mt-12 max-w-2xl overflow-hidden rounded-xl border border-border bg-surface-alt">
-          <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-2">
-            <span className="text-xs font-medium text-muted-foreground">~/.cursor/mcp.json</span>
-            <span className="rounded-md border border-border bg-card px-1.5 font-mono text-xs leading-5 text-muted-foreground">
-              json
-            </span>
-          </div>
-          <pre className="overflow-x-auto p-4 text-sm leading-relaxed">
-            <code className="font-mono text-foreground">{`{
+            <code className="font-mono text-[0.9em] text-foreground">~/.cursor/mcp.json</code>. No
+            path resolution, no{" "}
+            <code className="font-mono text-[0.9em] text-foreground">command</code> and{" "}
+            <code className="font-mono text-[0.9em] text-foreground">args</code> wrangling, just URL
+            and token.
+          </>
+        }
+      >
+        {/* The file as it sits on disk: its path over the code, on ink. */}
+        <figure className="min-w-0 overflow-hidden rounded-lg bg-foreground text-background">
+          <figcaption className="flex items-center justify-between gap-3 border-b border-background/15 px-4 py-2.5">
+            <span className="font-mono text-sm text-background/70">~/.cursor/mcp.json</span>
+          </figcaption>
+          <pre className="overflow-x-auto p-5 text-sm leading-relaxed">
+            <code className="font-mono">{`{
   "mcpServers": {
     "gitlab": {
       "url": "https://twinmcp.fr/api/mcp/your-server/gitlab",
@@ -121,8 +109,8 @@ export default function CursorMcpHostingPage() {
   }
 }`}</code>
           </pre>
-        </div>
-        <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-muted-foreground">
+        </figure>
+        <p className="mt-8 max-w-[68ch] text-sm leading-relaxed text-muted-foreground">
           Need a deeper walk-through of Cursor&apos;s MCP config?{" "}
           <Link
             href={"/blog/cursor-mcp-setup" as Route}
@@ -132,7 +120,7 @@ export default function CursorMcpHostingPage() {
           </Link>
           .
         </p>
-      </section>
+      </UseCaseSection>
     </UseCaseLayout>
   );
 }

@@ -72,7 +72,7 @@ export async function CostSection({ userId }: { userId: string }) {
           >
             <Euro className="h-4 w-4" />
           </span>
-          Cost per day · {DAYS}d
+          Cost per day ({DAYS}d)
         </CardTitle>
         <CardDescription className="sm:pl-12">
           What your usage took from your credit each day (UTC): tool calls and server CPU time.
@@ -136,7 +136,7 @@ function CostBody({ days, eur }: { days: DailyCost[]; eur: (m: number) => string
     <>
       <div className="space-y-5 p-5 sm:p-6">
         <div className="grid gap-3 sm:grid-cols-3">
-          <StatTile label={`Spent · ${days.length} days`} value={eur(sum)} accent />
+          <StatTile label={`Spent in ${days.length} days`} value={eur(sum)} accent />
           <StatTile label="Tool calls" value={eur(calls)} />
           <StatTile label="Compute" value={eur(compute)} />
         </div>
