@@ -20,7 +20,7 @@ import { epochToDate, toBoxUsage } from "@/lib/upstash/box-client";
 // Compute metering and wallet enforcement are money logic: every decision is a
 // pure function, tested here against a fixed price list (×10, 0.92 EUR/USD).
 
-const P: Pricing = { ...loadPricing(), multiplier: 10, usdToEur: 0.92 };
+const P: Pricing = { ...loadPricing(), multiplier: 10, computeMultiplier: 10, usdToEur: 0.92 };
 const HOUR = 3_600_000;
 const DAY = 86_400_000;
 const T0 = new Date("2026-11-01T10:00:00.000Z");

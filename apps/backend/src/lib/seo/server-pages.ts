@@ -212,7 +212,7 @@ export interface PlanFacts {
   signupDays: number;
   /** "€10": the smallest top-up. */
   minTopup: string;
-  /** "€0.10": price of 1,000 tool calls. */
+  /** "€0.40": price of 1,000 tool calls. */
   per1000Calls: string;
   /** Price of one active CPU-hour on a small box. */
   cpuHourSmall: string;
