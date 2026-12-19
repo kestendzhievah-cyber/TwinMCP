@@ -39,6 +39,7 @@ import {
   ListChecks,
   LayoutGrid,
   LogOut,
+  Megaphone,
   Menu,
   ScrollText,
   Settings,
@@ -186,6 +187,7 @@ export function DashboardNav({
           icon: Target,
           badge: prospectsDue,
         },
+        { href: "/dashboard/admin/social", label: "Social", icon: Megaphone },
       ]
     : [];
   const router = useRouter();
