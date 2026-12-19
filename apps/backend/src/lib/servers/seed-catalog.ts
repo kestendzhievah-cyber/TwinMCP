@@ -1742,6 +1742,258 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
       },
     },
   },
+  // ── Added 2026-12-19: vendor-maintained servers with a brand mark ──
+  {
+    // Node server (npm: @mapbox/mcp-server, official Mapbox). Geocoding,
+    // directions, isochrones, POI search and static maps over the Mapbox APIs.
+    slug: "mapbox",
+    name: "Mapbox",
+    description:
+      "Location tools from Mapbox — geocoding and reverse geocoding, directions and travel times, isochrones, points of interest and static map images. Requires a Mapbox access token.",
+    repoUrl: "https://github.com/mapbox/mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @mapbox/mcp-server@0.20.0",
+    version: "0.20.0",
+    configSchema: {
+      properties: {
+        MAPBOX_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Mapbox access token (account.mapbox.com → Tokens).",
+        },
+      },
+    },
+  },
+  {
+    // Node server (npm: resend-mcp, official Resend). Send and schedule emails,
+    // manage contacts, audiences and domains.
+    slug: "resend",
+    name: "Resend",
+    description:
+      "Send and schedule emails with Resend, and manage contacts, audiences, broadcasts and sending domains. Requires a Resend API key.",
+    repoUrl: "https://github.com/resend/resend-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y resend-mcp@2.39.1",
+    version: "2.39.1",
+    configSchema: {
+      properties: {
+        RESEND_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Resend API key (resend.com → API Keys), starts with re_.",
+        },
+      },
+    },
+  },
+  {
+    // Node server (npm: @contentful/mcp-server, official Contentful). Content
+    // types, entries and assets of a space, through the Management API.
+    slug: "contentful",
+    name: "Contentful",
+    description:
+      "Manage Contentful content — read and edit content types, entries and assets, and publish them, in one space and environment. Requires a Contentful management token.",
+    repoUrl: "https://github.com/contentful/contentful-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @contentful/mcp-server@1.24.11",
+    version: "1.24.11",
+    configSchema: {
+      properties: {
+        CONTENTFUL_MANAGEMENT_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Contentful personal access token (Settings → CMA tokens).",
+        },
+        SPACE_ID: {
+          type: "string",
+          required: true,
+          description: "Contentful space ID (Settings → General settings).",
+        },
+        ENVIRONMENT_ID: {
+          type: "string",
+          description: "Environment within the space (default: master).",
+        },
+      },
+    },
+  },
+  {
+    // Node server (npm: @postman/postman-mcp-server, official Postman).
+    // Workspaces, collections, environments and APIs through the Postman API.
+    slug: "postman",
+    name: "Postman",
+    description:
+      "Work with Postman from the model — list and edit workspaces, collections, requests and environments through the Postman API. Requires a Postman API key.",
+    repoUrl: "https://github.com/postmanlabs/postman-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @postman/postman-mcp-server@2.15.0",
+    version: "2.15.0",
+    configSchema: {
+      properties: {
+        POSTMAN_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Postman API key (postman.com → Settings → API keys), starts with PMAK-.",
+        },
+      },
+    },
+  },
+  {
+    // Node server (npm: @benborla29/mcp-server-mysql). Read-only SQL by
+    // default: write operations stay off unless ALLOW_*_OPERATION is set.
+    slug: "mysql",
+    name: "MySQL",
+    description:
+      "Query a MySQL database — inspect schemas and run read-only SQL (writes are disabled). Requires a MySQL host the box can reach and a database user.",
+    repoUrl: "https://github.com/benborla/mcp-server-mysql",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @benborla29/mcp-server-mysql@2.0.9",
+    version: "2.0.9",
+    configSchema: {
+      properties: {
+        MYSQL_HOST: {
+          type: "string",
+          required: true,
+          description: "Database host reachable from the internet, e.g. db.example.com.",
+        },
+        MYSQL_PORT: { type: "string", description: "Port (default: 3306)." },
+        MYSQL_USER: {
+          type: "string",
+          required: true,
+          description: "Database user (a read-only user is best).",
+        },
+        MYSQL_PASS: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Password of that database user.",
+        },
+        MYSQL_DB: {
+          type: "string",
+          description: "Database to use (all databases the user can see when empty).",
+        },
+      },
+    },
+  },
+  {
+    // Python server (PyPI: mcp-atlassian), run via uvx. Jira and Confluence,
+    // Cloud or Server/Data Center; Confluence is enabled only when configured.
+    slug: "atlassian",
+    name: "Jira & Confluence",
+    description:
+      "Atlassian Jira and Confluence — search, create and update Jira issues, and search, read and edit Confluence pages. Requires an Atlassian API token.",
+    repoUrl: "https://github.com/sooperset/mcp-atlassian",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mcp-atlassian@0.24.10",
+    version: "0.24.10",
+    configSchema: {
+      properties: {
+        JIRA_URL: {
+          type: "string",
+          required: true,
+          description: "Jira site URL, e.g. https://your-company.atlassian.net.",
+        },
+        JIRA_USERNAME: {
+          type: "string",
+          required: true,
+          description: "Email of your Atlassian account.",
+        },
+        JIRA_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Atlassian API token (id.atlassian.com → Security → API tokens).",
+        },
+        CONFLUENCE_URL: {
+          type: "string",
+          description:
+            "Confluence URL, e.g. https://your-company.atlassian.net/wiki (leave empty for Jira only).",
+        },
+        CONFLUENCE_USERNAME: {
+          type: "string",
+          description: "Email of your Atlassian account (for Confluence).",
+        },
+        CONFLUENCE_API_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "Atlassian API token for Confluence (the same token works).",
+        },
+      },
+    },
+  },
+  {
+    // Python server (PyPI: mcp-server-odoo), run via uvx. Search, read, create
+    // and update Odoo records over XML-RPC; works on a standard Odoo instance,
+    // the "MCP Server" Odoo module adds per-model access control.
+    slug: "odoo",
+    name: "Odoo",
+    description:
+      "Work with Odoo records — search and read customers, products, invoices and any other model, and create or update records. Requires an Odoo URL and an API key.",
+    repoUrl: "https://github.com/ivnvxd/mcp-server-odoo",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mcp-server-odoo@0.9.0",
+    version: "0.9.0",
+    configSchema: {
+      properties: {
+        ODOO_URL: {
+          type: "string",
+          required: true,
+          description: "Odoo instance URL, e.g. https://your-company.odoo.com.",
+        },
+        ODOO_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Odoo API key (Preferences → Account Security → New API Key).",
+        },
+        ODOO_USER: {
+          type: "string",
+          description:
+            "Login of the user the API key belongs to (needed without the MCP Server module).",
+        },
+        ODOO_DB: {
+          type: "string",
+          description: "Database name (only when the instance hosts several).",
+        },
+      },
+    },
+  },
+  {
+    // Python server (PyPI: meilisearch-mcp, official Meilisearch), run via uvx.
+    // Indexes, documents, search and settings of a Meilisearch instance.
+    slug: "meilisearch",
+    name: "Meilisearch",
+    description:
+      "Search and manage a Meilisearch instance — create indexes, add and search documents, and adjust settings and API keys. Requires a Meilisearch URL the box can reach.",
+    repoUrl: "https://github.com/meilisearch/meilisearch-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx meilisearch-mcp@0.7.0",
+    version: "0.7.0",
+    configSchema: {
+      properties: {
+        MEILI_HTTP_ADDR: {
+          type: "string",
+          required: true,
+          description: "Meilisearch URL, e.g. https://ms-xxxx.meilisearch.io.",
+        },
+        MEILI_MASTER_KEY: {
+          type: "string",
+          secret: true,
+          description: "Master or admin API key (empty for an instance without a key).",
+        },
+      },
+    },
+  },
 ];
 
 // Servers with no viable runtime in a Node box: github (Go/Docker-only) and the
@@ -1831,4 +2083,13 @@ export const CATEGORY: Record<string, string> = {
   "google-analytics": "data",
   "search-console": "web",
   dataforseo: "web",
+  // Added 2026-12-19
+  mapbox: "web",
+  resend: "productivity",
+  contentful: "productivity",
+  postman: "dev",
+  mysql: "data",
+  atlassian: "productivity",
+  odoo: "productivity",
+  meilisearch: "data",
 };

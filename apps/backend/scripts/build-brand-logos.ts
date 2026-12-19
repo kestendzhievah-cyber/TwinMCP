@@ -102,6 +102,14 @@ const LOGOS: Record<string, LogoSpec> = {
   wikipedia: { si: "wikipedia", hex: null },
   arxiv: { si: "arxiv" },
   blender: { si: "blender" },
+  mapbox: { si: "mapbox", hex: null }, // black mark
+  resend: { si: "resend", hex: null }, // black mark
+  contentful: { si: "contentful" },
+  postman: { si: "postman" },
+  mysql: { si: "mysql" },
+  atlassian: { si: "atlassian" },
+  odoo: { si: "odoo" },
+  meilisearch: { si: "meilisearch" },
 };
 
 interface SiEntry {

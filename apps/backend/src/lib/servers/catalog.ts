@@ -306,6 +306,21 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Pilotez Blender depuis votre LLM : créer et modifier scènes 3D, objets et matériaux, exécuter du Python dans Blender. S’exécute en local via l’agent TwinMCP ; nécessite l’add-on BlenderMCP installé et actif dans Blender.",
   revit:
     "Interrogez votre maquette BIM Revit depuis votre LLM : requêtes sur les éléments, quantitatifs et métrés, contrôles de résistance au feu et d’accessibilité. S’exécute en local via l’agent TwinMCP : votre maquette ne quitte pas votre machine. Livré avec une maquette de démonstration intégrée ; définissez REVIT_MCP_MODE=live pour connecter un vrai Revit via l’écouteur pyRevit.",
+  mapbox:
+    "Outils de localisation Mapbox : géocodage et géocodage inverse, itinéraires et temps de trajet, isochrones, points d’intérêt et cartes statiques. Nécessite un jeton d’accès Mapbox.",
+  resend:
+    "Envoie et programme des e-mails avec Resend, et gère contacts, audiences, campagnes et domaines d’envoi. Nécessite une clé API Resend.",
+  contentful:
+    "Gère le contenu Contentful : lire et modifier types de contenu, entrées et assets, et les publier, dans un espace et un environnement. Nécessite un jeton de gestion Contentful.",
+  postman:
+    "Travaille avec Postman depuis le modèle : lister et modifier espaces de travail, collections, requêtes et environnements via l’API Postman. Nécessite une clé API Postman.",
+  mysql:
+    "Interroge une base MySQL : inspecter les schémas et exécuter du SQL en lecture seule (écritures désactivées). Nécessite un hôte MySQL joignable par la box et un utilisateur de la base.",
+  atlassian:
+    "Jira et Confluence d’Atlassian : rechercher, créer et modifier des tickets Jira, et rechercher, lire et modifier des pages Confluence. Nécessite un jeton API Atlassian.",
+  odoo: "Travaille avec les enregistrements Odoo : rechercher et lire clients, produits, factures et tout autre modèle, et créer ou modifier des enregistrements. Nécessite une URL Odoo et une clé API.",
+  meilisearch:
+    "Recherche et gère une instance Meilisearch : créer des index, ajouter et rechercher des documents, ajuster les réglages et les clés API. Nécessite une URL Meilisearch joignable par la box.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -414,6 +429,33 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
     '"demo" (maquette d’exemple intégrée, par défaut) ou "live" (un vrai Revit via l’écouteur pyRevit).',
   "revit.REVIT_HOST": "Hôte de l’écouteur Revit en mode live (par défaut 127.0.0.1).",
   "revit.REVIT_PORT": "Port de l’écouteur Revit en mode live (par défaut 8765).",
+  "mapbox.MAPBOX_ACCESS_TOKEN": "Jeton d’accès Mapbox (account.mapbox.com → Tokens).",
+  "resend.RESEND_API_KEY": "Clé API Resend (resend.com → API Keys), commence par re_.",
+  "contentful.CONTENTFUL_MANAGEMENT_ACCESS_TOKEN":
+    "Jeton d’accès personnel Contentful (Settings → CMA tokens).",
+  "contentful.SPACE_ID": "ID de l’espace Contentful (Settings → General settings).",
+  "contentful.ENVIRONMENT_ID": "Environnement de l’espace (par défaut : master).",
+  "postman.POSTMAN_API_KEY":
+    "Clé API Postman (postman.com → Settings → API keys), commence par PMAK-.",
+  "mysql.MYSQL_HOST": "Hôte de la base joignable depuis Internet, ex. db.example.com.",
+  "mysql.MYSQL_PORT": "Port (par défaut : 3306).",
+  "mysql.MYSQL_USER": "Utilisateur de la base (idéalement en lecture seule).",
+  "mysql.MYSQL_PASS": "Mot de passe de cet utilisateur.",
+  "mysql.MYSQL_DB": "Base à utiliser (toutes celles visibles par l’utilisateur si vide).",
+  "atlassian.JIRA_URL": "URL du site Jira, ex. https://votre-entreprise.atlassian.net.",
+  "atlassian.JIRA_USERNAME": "E-mail de votre compte Atlassian.",
+  "atlassian.JIRA_API_TOKEN": "Jeton API Atlassian (id.atlassian.com → Sécurité → Jetons d’API).",
+  "atlassian.CONFLUENCE_URL":
+    "URL de Confluence, ex. https://votre-entreprise.atlassian.net/wiki (vide pour Jira seul).",
+  "atlassian.CONFLUENCE_USERNAME": "E-mail de votre compte Atlassian (pour Confluence).",
+  "atlassian.CONFLUENCE_API_TOKEN": "Jeton API Atlassian pour Confluence (le même jeton convient).",
+  "odoo.ODOO_URL": "URL de l’instance Odoo, ex. https://votre-entreprise.odoo.com.",
+  "odoo.ODOO_API_KEY": "Clé API Odoo (Préférences → Sécurité du compte → Nouvelle clé API).",
+  "odoo.ODOO_USER":
+    "Identifiant de l’utilisateur à qui appartient la clé (nécessaire sans le module MCP Server).",
+  "odoo.ODOO_DB": "Nom de la base (seulement si l’instance en héberge plusieurs).",
+  "meilisearch.MEILI_HTTP_ADDR": "URL de Meilisearch, ex. https://ms-xxxx.meilisearch.io.",
+  "meilisearch.MEILI_MASTER_KEY": "Clé maître ou clé API admin (vide pour une instance sans clé).",
 };
 
 /** The server's description in a locale (French falls back to the seed's English). */
