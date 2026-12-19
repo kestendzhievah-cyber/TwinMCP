@@ -21,7 +21,7 @@ export default async function CockpitPage() {
     <div className="space-y-6 md:space-y-8">
       <AdminPageHeader
         title="À traiter"
-        description="Votre cockpit du jour — uniquement ce qui demande une action. Visible par les admins uniquement."
+        description="Votre cockpit du jour : uniquement ce qui demande une action. Visible par les admins uniquement."
       />
       <CockpitPanel />
     </div>

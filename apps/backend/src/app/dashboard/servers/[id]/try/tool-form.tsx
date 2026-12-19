@@ -132,11 +132,10 @@ function SubFieldList({ fields }: { fields: SubField[] }) {
         <li key={s.name} className="break-words">
           <span className="font-mono text-foreground">{s.name}</span>{" "}
           <span className="font-mono">{s.type}</span>
-          {s.required && <span> · required</span>}
+          {s.required && <span>, required</span>}
           {s.enumValues && (
             <span>
-              {" "}
-              · one of{" "}
+              , one of{" "}
               <span className="font-mono">{s.enumValues.map((v) => enumLabel(v)).join(", ")}</span>
             </span>
           )}

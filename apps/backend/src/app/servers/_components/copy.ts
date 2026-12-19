@@ -21,14 +21,17 @@ export const COPY = {
     indexMetaTitle: "MCP server catalogue: host any MCP · TwinMCP",
     indexMetaDescription: (n: number) =>
       `${n} MCP servers you can host on TwinMCP: what each one does, the keys it needs, and copy-paste config for Cursor, Claude, VS Code, Windsurf, Cline and Zed.`,
-    countLine: (n: number, cats: number, clients: number) =>
-      `${n} MCP servers · ${cats} categories · ${clients} clients`,
+    countFacts: (n: number, cats: number, clients: number) => [
+      `${n} MCP servers`,
+      `${cats} categories`,
+      `${clients} clients`,
+    ],
     serverCount: (n: number) => `${n} server${n === 1 ? "" : "s"}`,
     noKey: "No API key",
     needsKey: "API key",
     needsSetting: "Setting required",
     local: "Runs locally",
-    guide: "Hosting guide →",
+    guide: "Hosting guide",
     indexCtaTitle: "Host any of these MCP servers",
     jumpTo: "Jump to a category",
     unlocks: "Unlocks with first top-up",
@@ -62,7 +65,7 @@ export const COPY = {
     connectLead: (url: string) =>
       `Replace my-server with your server's slug and the placeholder with your API key. Per-MCP URL: ${url}`,
     tabsLabel: "MCP client",
-    clientGuide: (client: string) => `Full ${client} guide →`,
+    clientGuide: (client: string) => `Full ${client} guide`,
     serverUrlNote: (url: string) =>
       `Several MCPs on one server? Connect them all at once with the server URL ${url}: tools are prefixed with the MCP slug, and ?mode=router lists three meta-tools instead of every tool.`,
     faqTitle: "FAQ",
@@ -81,7 +84,7 @@ export const COPY = {
     aboutClientTitle: (client: string, name: string) => `${name} in ${client}: what to know`,
     clientStepsTitle: "Step by step",
     troubleshootingTitle: "Troubleshooting",
-    troubleshootingMore: "All errors and fixes in the docs →",
+    troubleshootingMore: "All errors and fixes in the docs",
     otherClients: (name: string) => `${name} in other clients`,
     sameClient: (client: string) => `Other MCP servers in ${client}`,
     fullGuide: (name: string) => `${name}: hosting guide`,
@@ -97,14 +100,17 @@ export const COPY = {
     indexMetaTitle: "Catalogue de serveurs MCP à héberger · TwinMCP",
     indexMetaDescription: (n: number) =>
       `${n} serveurs MCP à héberger sur TwinMCP : ce que fait chacun, les clés à fournir et la configuration pour Cursor, Claude, VS Code, Windsurf, Cline et Zed.`,
-    countLine: (n: number, cats: number, clients: number) =>
-      `${n} serveurs MCP · ${cats} catégories · ${clients} clients`,
+    countFacts: (n: number, cats: number, clients: number) => [
+      `${n} serveurs MCP`,
+      `${cats} catégories`,
+      `${clients} clients`,
+    ],
     serverCount: (n: number) => `${n} serveur${n > 1 ? "s" : ""}`,
     noKey: "Sans clé API",
     needsKey: "Clé API",
     needsSetting: "Réglage requis",
     local: "En local",
-    guide: "Guide d’hébergement →",
+    guide: "Guide d’hébergement",
     indexCtaTitle: "Hébergez n’importe lequel de ces serveurs MCP",
     jumpTo: "Aller à une catégorie",
     unlocks: "Débloqué à la première recharge",
@@ -138,7 +144,7 @@ export const COPY = {
     connectLead: (url: string) =>
       `Remplacez mon-serveur par le slug de votre serveur et le modèle par votre clé API. URL du MCP : ${url}`,
     tabsLabel: "Client MCP",
-    clientGuide: (client: string) => `Guide complet ${client} →`,
+    clientGuide: (client: string) => `Guide complet ${client}`,
     serverUrlNote: (url: string) =>
       `Plusieurs MCP sur un même serveur ? Connectez-les tous d’un coup avec l’URL du serveur ${url} : les outils sont préfixés par le slug du MCP, et ?mode=router n’expose que trois méta-outils au lieu de tous les outils.`,
     faqTitle: "Questions fréquentes",
@@ -156,7 +162,7 @@ export const COPY = {
     aboutClientTitle: (client: string, name: string) => `${name} dans ${client} : l’essentiel`,
     clientStepsTitle: "Pas à pas",
     troubleshootingTitle: "Dépannage",
-    troubleshootingMore: "Toutes les erreurs et leurs solutions dans la doc →",
+    troubleshootingMore: "Toutes les erreurs et leurs solutions dans la doc",
     otherClients: (name: string) => `${name} dans les autres clients`,
     sameClient: (client: string) => `Autres serveurs MCP dans ${client}`,
     fullGuide: (name: string) => `${name} : guide d’hébergement`,

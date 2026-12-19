@@ -1,6 +1,8 @@
 import type { Metadata, Route } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/seo/json-ld";
+import { PageHero } from "@/components/marketing/page-hero";
+import { DocSection, DocsToc } from "@/components/docs/doc-section";
 import { breadcrumbListSchema, articleSchema } from "@/lib/seo/schema";
 import { ClientSetupList } from "@/components/docs/client-setup-list";
 import { DocsCodeBlock } from "@/components/docs/docs-code-block";
@@ -47,11 +49,7 @@ const LINK =
 
 // Numbered steps: the number in a brand-blue circle, as on the home page.
 const STEP =
-  "flex gap-4 [counter-increment:step] before:grid before:h-9 before:w-9 before:shrink-0 before:place-items-center before:rounded-full before:bg-brand before:text-sm before:font-semibold before:tabular-nums before:text-brand-foreground before:content-[counter(step)]";
-
-// "On this page" chips under the header.
-const TOC_LINK =
-  "inline-flex items-center rounded-full border border-border bg-card px-3 py-1 text-sm font-medium text-foreground transition-colors hover:border-input hover:text-brand";
+  "grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-4 border-b border-input py-5 text-base leading-7 [counter-increment:step] before:font-display before:text-4xl before:leading-[0.95] before:tabular-nums before:text-foreground before:content-[counter(step)]";
 
 // Account facts from lib/plan-features.ts, prices from lib/wallet/pricing.ts
 // (via wallet-copy.ts); key rules from lib/auth/key-scope.ts. Never hand-typed.
@@ -110,93 +108,60 @@ export default function DocsPageFr() {
         ]}
       />
 
-      <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6 md:py-24 [&_code]:rounded-md [&_code]:bg-secondary [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.875em] [&_strong]:font-semibold">
-        <nav aria-label="Fil d'Ariane" className="mb-8 text-sm text-muted-foreground">
-          <ol className="flex flex-wrap items-center gap-2">
-            <li>
-              <Link href={"/fr" as Route} className="transition-colors hover:text-foreground">
-                Accueil
-              </Link>
-            </li>
-            <li aria-hidden>·</li>
-            <li aria-current="page" className="font-medium text-foreground">
-              Documentation
-            </li>
-          </ol>
-        </nav>
+      <article className="[&_code]:rounded-md [&_code]:bg-secondary [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.875em] [&_samp]:font-mono [&_samp]:text-[0.875em] [&_strong]:font-medium">
+        <PageHero
+          breadcrumbs={
+            <nav aria-label="Fil d’Ariane" className="text-sm text-muted-foreground">
+              <ol className="flex flex-wrap items-center gap-2">
+                <li>
+                  <Link
+                    href={"/fr" as Route}
+                    className="rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  >
+                    Accueil
+                  </Link>
+                </li>
+                <li aria-hidden>/</li>
+                <li aria-current="page" className="text-foreground">
+                  Documentation
+                </li>
+              </ol>
+            </nav>
+          }
+          title="Documentation TwinMCP"
+          lead="Créez un serveur MCP dans un environnement isolé, installez des connecteurs depuis le catalogue, et branchez Cursor, Claude Code, VS Code ou tout autre client MCP en deux minutes."
+          after={
+            <p className="max-w-[56ch] border-l-2 border-info pl-4 text-sm leading-6 text-foreground">
+              Le tableau de bord est en anglais ; les noms de boutons et les messages d&apos;erreur
+              sont donc cités tels quels, avec l&apos;explication en français.
+            </p>
+          }
+          aside={
+            <DocsToc
+              label="Sur cette page"
+              items={[
+                { href: "#demarrage", label: "Démarrage rapide" },
+                { href: "#concepts", label: "Concepts" },
+                { href: "#connecter-ide", label: "Connecter votre IDE" },
+                { href: "#cles-api", label: "Clés API" },
+                { href: "#cycle-de-vie", label: "Cycle de vie" },
+                { href: "#credit", label: "Crédit et tarifs" },
+                { href: "#depannage", label: "Dépannage" },
+                { href: "#ressources", label: "Ressources" },
+              ]}
+            />
+          }
+        />
 
-        <header className="mb-12">
-          <p className="eyebrow">Guide de référence</p>
-          <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Documentation TwinMCP
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg text-muted-foreground md:text-xl">
-            Créez un serveur MCP dans un environnement isolé, installez des connecteurs depuis le
-            catalogue, et branchez Cursor, Claude Code, VS Code ou tout autre client MCP en deux
-            minutes.
-          </p>
-          <p className="mt-4 max-w-2xl rounded-xl border border-info/30 bg-info/10 px-4 py-3 text-sm text-foreground">
-            Le tableau de bord est en anglais ; les noms de boutons et les messages d&apos;erreur
-            sont donc cités tels quels, avec l&apos;explication en français.
-          </p>
-          <nav aria-label="Sur cette page" className="mt-8">
-            <ul className="flex flex-wrap gap-2">
-              <li>
-                <a href="#demarrage" className={TOC_LINK}>
-                  Démarrage rapide
-                </a>
-              </li>
-              <li>
-                <a href="#concepts" className={TOC_LINK}>
-                  Concepts
-                </a>
-              </li>
-              <li>
-                <a href="#connecter-ide" className={TOC_LINK}>
-                  Connecter votre IDE
-                </a>
-              </li>
-              <li>
-                <a href="#cles-api" className={TOC_LINK}>
-                  Clés API
-                </a>
-              </li>
-              <li>
-                <a href="#cycle-de-vie" className={TOC_LINK}>
-                  Cycle de vie
-                </a>
-              </li>
-              <li>
-                <a href="#credit" className={TOC_LINK}>
-                  Crédit et tarifs
-                </a>
-              </li>
-              <li>
-                <a href="#depannage" className={TOC_LINK}>
-                  Dépannage
-                </a>
-              </li>
-              <li>
-                <a href="#ressources" className={TOC_LINK}>
-                  Ressources
-                </a>
-              </li>
-            </ul>
-          </nav>
-        </header>
-
-        <div className="divide-y divide-border border-t border-border">
-          <section id="demarrage" className="scroll-mt-24 py-12">
-            <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">
-              Démarrage rapide
-            </h2>
-            <ol role="list" className="mt-6 list-none space-y-5 [counter-reset:step]">
+        <div>
+          <DocSection id="demarrage" title="Démarrage rapide">
+            <ol role="list" className="list-none border-t border-input [counter-reset:step]">
               <li className={STEP}>
                 <span className="pt-1.5">
                   <Link href={"/fr/inscription?plan=free" as Route} className={LINK}>
                     Créez un compte gratuit
-                  </Link>{" "}
-                  — sans carte bancaire.
+                  </Link>
+                  . Aucune carte bancaire ne vous sera demandée.
                 </span>
               </li>
               <li className={STEP}>
@@ -215,7 +180,7 @@ export default function DocsPageFr() {
                 <span className="pt-1.5">
                   Copiez l&apos;URL du connecteur et une clé API (préfixe <code>ctx7sk_</code>)
                   depuis le panneau <strong>Connect</strong> du serveur, puis collez-les dans la
-                  configuration MCP de votre client —{" "}
+                  configuration MCP de votre client ;{" "}
                   <a href="#connecter-ide" className={LINK}>
                     tous les clients pris en charge
                   </a>{" "}
@@ -223,16 +188,12 @@ export default function DocsPageFr() {
                 </span>
               </li>
             </ol>
-          </section>
+          </DocSection>
 
-          <section id="concepts" className="scroll-mt-24 py-12">
-            <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">
-              Les concepts en bref
-            </h2>
-
-            <div className="mt-6 divide-y divide-border">
-              <div className="py-5 first:pt-0">
-                <h3 className="font-display text-xl font-semibold tracking-tight">Serveur MCP</h3>
+          <DocSection id="concepts" title="Les concepts en bref">
+            <div className="mt-8 divide-y divide-input border-y border-input">
+              <div className="py-5">
+                <h3 className="font-display text-2xl leading-snug text-foreground">Serveur MCP</h3>
                 <p className="mt-2 text-base leading-7">
                   Un environnement d&apos;exécution isolé qui héberge vos connecteurs MCP. Chaque
                   serveur tourne dans sa propre sandbox, avec ses secrets (chiffrés) et son système
@@ -241,7 +202,7 @@ export default function DocsPageFr() {
               </div>
 
               <div className="py-5">
-                <h3 className="font-display text-xl font-semibold tracking-tight">
+                <h3 className="font-display text-2xl leading-snug text-foreground">
                   Connecteurs (MCPs)
                 </h3>
                 <p className="mt-2 text-base leading-7">
@@ -252,26 +213,23 @@ export default function DocsPageFr() {
                 </p>
               </div>
 
-              <div className="py-5 last:pb-0">
-                <h3 className="font-display text-xl font-semibold tracking-tight">
+              <div className="py-5">
+                <h3 className="font-display text-2xl leading-snug text-foreground">
                   Votre propre MCP
                 </h3>
                 <p className="mt-2 text-base leading-7">
                   Une fois votre compte alimenté (après une première recharge), la page{" "}
-                  <strong>Publish an MCP</strong> empaquette n&apos;importe quel serveur MCP stdio —
+                  <strong>Publish an MCP</strong> empaquette n&apos;importe quel serveur MCP stdio (
                   un paquet npm lancé avec <code>npx</code> ou un paquet PyPI lancé avec{" "}
-                  <code>uvx</code> — pour l&apos;installer sur vos serveurs comme un connecteur du
+                  <code>uvx</code>) pour l&apos;installer sur vos serveurs comme un connecteur du
                   catalogue. Il est joignable par la même URL Streamable HTTP que les autres.
                 </p>
               </div>
             </div>
-          </section>
+          </DocSection>
 
-          <section id="connecter-ide" className="scroll-mt-24 py-12">
-            <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">
-              Connecter votre IDE
-            </h2>
-            <p className="mt-3 text-base leading-7 text-muted-foreground">
+          <DocSection id="connecter-ide" title="Connecter votre IDE">
+            <p className="text-base leading-7 text-muted-foreground">
               TwinMCP expose un point d&apos;accès Streamable HTTP standard par connecteur. Voici le
               bloc exact pour chaque client pris en charge, avec une URL d&apos;exemple et la clé
               fictive <code>{API_KEY_PLACEHOLDER}</code>. Le panneau <strong>Connect</strong> du
@@ -284,20 +242,19 @@ export default function DocsPageFr() {
               limité au stdio peut passer par <code>npx -y mcp-remote</code>, comme dans le bloc
               Claude Desktop.
             </p>
-          </section>
+          </DocSection>
 
-          <section id="cles-api" className="scroll-mt-24 py-12">
-            <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">Clés API</h2>
-            <p className="mt-3 text-base leading-7 text-muted-foreground">
+          <DocSection id="cles-api" title="Clés API">
+            <p className="text-base leading-7 text-muted-foreground">
               Chaque requête MCP porte une clé TwinMCP (préfixe <code>ctx7sk_</code>) dans
               l&apos;en-tête <code>Authorization: Bearer</code>. Les clés se créent dans{" "}
               <strong>Dashboard → API keys</strong> : {n(FACTS.freeKeys)} clés avant votre première
               recharge, {n(FACTS.proKeys)} ensuite.
             </p>
 
-            <div className="mt-6 divide-y divide-border">
-              <div className="py-5 first:pt-0">
-                <h3 className="font-display text-xl font-semibold tracking-tight">
+            <div className="mt-8 divide-y divide-input border-y border-input">
+              <div className="py-5">
+                <h3 className="font-display text-2xl leading-snug text-foreground">
                   Clés à accès complet
                 </h3>
                 <p className="mt-2 text-base leading-7">
@@ -308,7 +265,7 @@ export default function DocsPageFr() {
               </div>
 
               <div className="py-5">
-                <h3 className="font-display text-xl font-semibold tracking-tight">
+                <h3 className="font-display text-2xl leading-snug text-foreground">
                   Clés proxy MCP
                 </h3>
                 <p className="mt-2 text-base leading-7">
@@ -322,8 +279,8 @@ export default function DocsPageFr() {
                 </p>
               </div>
 
-              <div className="py-5 last:pb-0">
-                <h3 className="font-display text-xl font-semibold tracking-tight">
+              <div className="py-5">
+                <h3 className="font-display text-2xl leading-snug text-foreground">
                   Rotation, expiration et révocation
                 </h3>
                 <p className="mt-2 text-base leading-7">
@@ -338,21 +295,17 @@ export default function DocsPageFr() {
                 </p>
               </div>
             </div>
-          </section>
+          </DocSection>
 
-          <section id="cycle-de-vie" className="scroll-mt-24 py-12">
-            <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">
-              Cycle de vie d&apos;un serveur
-            </h2>
-
-            <div className="mt-6 divide-y divide-border">
-              <div className="py-5 first:pt-0">
-                <h3 className="font-display text-xl font-semibold tracking-tight">Pause</h3>
+          <DocSection id="cycle-de-vie" title={<>Cycle de vie d&apos;un serveur</>}>
+            <div className="mt-8 divide-y divide-input border-y border-input">
+              <div className="py-5">
+                <h3 className="font-display text-2xl leading-snug text-foreground">Pause</h3>
                 <p className="mt-2 text-base leading-7">
                   Le bouton <strong>Pause</strong> met en pause la sandbox du serveur et conserve
                   son disque : connecteurs installés, configuration, secrets et données sont
-                  conservés. La requête MCP suivante — ou le bouton <strong>Resume</strong> sur la
-                  page du serveur — le relance ; cette première requête peut prendre un peu plus de
+                  conservés. La requête MCP suivante (ou le bouton <strong>Resume</strong> sur la
+                  page du serveur) le relance ; cette première requête peut prendre un peu plus de
                   temps, le temps du réveil (voir{" "}
                   <a href="#depannage" className={LINK}>
                     réveil en cours
@@ -363,7 +316,7 @@ export default function DocsPageFr() {
               </div>
 
               <div className="py-5">
-                <h3 className="font-display text-xl font-semibold tracking-tight">
+                <h3 className="font-display text-2xl leading-snug text-foreground">
                   Suppression de l&apos;environnement
                 </h3>
                 <p className="mt-2 text-base leading-7">
@@ -374,8 +327,8 @@ export default function DocsPageFr() {
                 </p>
               </div>
 
-              <div className="py-5 last:pb-0">
-                <h3 className="font-display text-xl font-semibold tracking-tight">Redémarrage</h3>
+              <div className="py-5">
+                <h3 className="font-display text-2xl leading-snug text-foreground">Redémarrage</h3>
                 <p className="mt-2 text-base leading-7">
                   Le bouton <strong>Restart</strong> recrée l&apos;environnement : la sandbox
                   actuelle est supprimée et une nouvelle est créée, qui réinstalle chaque connecteur
@@ -384,18 +337,15 @@ export default function DocsPageFr() {
                 </p>
               </div>
             </div>
-          </section>
+          </DocSection>
 
           <CreditDocsSection locale="fr" />
 
-          <section id="depannage" className="scroll-mt-24 py-12">
+          <DocSection id="depannage" title="Dépannage">
             {/* Same anchor as the English page, which the proxy's error.data.docsUrl
                 targets, so /fr/docs#troubleshooting lands here too. */}
-            <span id={TROUBLESHOOTING_ANCHOR} aria-hidden className="block" />
-            <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">
-              Dépannage
-            </h2>
-            <p className="mt-3 text-base leading-7 text-muted-foreground">
+            <span id={TROUBLESHOOTING_ANCHOR} aria-hidden className="block scroll-mt-28" />
+            <p className="text-base leading-7 text-muted-foreground">
               Chaque entrée cite le message exact affiché par le produit (en anglais), pour le
               retrouver par Ctrl+F. Les erreurs d&apos;un point d&apos;accès MCP sont des erreurs
               JSON-RPC dont le champ <code>error.data</code> contient un <code>requestId</code> et
@@ -403,22 +353,22 @@ export default function DocsPageFr() {
             </p>
             <DocsCodeBlock code={ERROR_EXAMPLE} language="json" locale="fr" className="mt-4" />
 
-            <div className="mt-6 divide-y divide-border">
-              <div className="py-6 first:pt-0">
-                <h3 className="font-display text-xl font-semibold tracking-tight">
+            <div className="mt-8 divide-y divide-input border-y border-input">
+              <div className="py-6">
+                <h3 className="font-display text-2xl leading-snug text-foreground">
                   Serveur bloqué sur « provisioning »
                 </h3>
                 <p className="mt-2 text-base leading-7">
                   Le démarrage prend normalement ~30 secondes. Au-delà de quelques minutes,
                   rechargez la page : la plateforme bascule automatiquement en <code>error</code>{" "}
                   tout serveur bloqué plus de 15 minutes, et le bouton <strong>Start</strong>{" "}
-                  réapparaît alors — cliquez-le pour relancer. Si le problème persiste, contactez le
+                  réapparaît alors : cliquez-le pour relancer. Si le problème persiste, contactez le
                   support (ci-dessous) avec le slug du serveur.
                 </p>
               </div>
 
               <div id="erreur-401" className="py-6">
-                <h3 className="font-display text-xl font-semibold tracking-tight">
+                <h3 className="font-display text-2xl leading-snug text-foreground">
                   « Invalid API key » (HTTP 401)
                 </h3>
                 <p className="mt-2 text-base leading-7">
@@ -426,7 +376,7 @@ export default function DocsPageFr() {
                   ancienne clé {OVERLAP_HOURS} heures après une rotation), ou c&apos;est encore la
                   clé fictive <code>{API_KEY_PLACEHOLDER}</code>. Le bouton{" "}
                   <strong>Test connection</strong> du tableau de bord l&apos;affiche ainsi :
-                  « Unauthorized — check your API key. » Ouvrez{" "}
+                  <samp>Unauthorized — check your API key.</samp> Ouvrez{" "}
                   <strong>Dashboard → API keys</strong>, créez ou copiez une clé (préfixe{" "}
                   <code>ctx7sk_</code>), collez-la dans l&apos;en-tête{" "}
                   <code>Authorization: Bearer …</code>, puis redémarrez votre client pour qu&apos;il
@@ -435,7 +385,7 @@ export default function DocsPageFr() {
               </div>
 
               <div id="erreur-403" className="py-6">
-                <h3 className="font-display text-xl font-semibold tracking-tight">
+                <h3 className="font-display text-2xl leading-snug text-foreground">
                   « {SERVER_SCOPE_MESSAGE} » (HTTP 403, JSON-RPC {RPC_CODES.wrongServer})
                 </h3>
                 <p className="mt-2 text-base leading-7">
@@ -443,21 +393,21 @@ export default function DocsPageFr() {
                   <a href="#cles-api" className={LINK}>
                     clé proxy MCP
                   </a>{" "}
-                  liée à un autre serveur. Utilisez une clé liée à ce serveur — le panneau{" "}
-                  <strong>Connect</strong> du serveur en choisit ou en crée une — ou une clé proxy
+                  liée à un autre serveur. Utilisez une clé liée à ce serveur (le panneau{" "}
+                  <strong>Connect</strong> du serveur en choisit ou en crée une) ou une clé proxy
                   qui n&apos;est liée à aucun serveur. La même clé utilisée sur l&apos;API REST
                   reçoit une erreur HTTP 403 « {MANAGEMENT_SCOPE_MESSAGE} ».
                 </p>
               </div>
 
               <div id="erreur-402" className="py-6">
-                <h3 className="font-display text-xl font-semibold tracking-tight">
+                <h3 className="font-display text-2xl leading-snug text-foreground">
                   « Your TwinMCP credit is used up » (HTTP 402, JSON-RPC {CREDIT_RPC_CODE})
                 </h3>
                 <p className="mt-2 text-base leading-7">
                   Votre solde est à zéro : l&apos;appel d&apos;outil a été refusé avant
                   d&apos;atteindre le MCP, et il n&apos;est pas facturé. Seuls les{" "}
-                  <code>tools/call</code> sont refusés — <code>initialize</code>,{" "}
+                  <code>tools/call</code> sont refusés : <code>initialize</code>,{" "}
                   <code>tools/list</code>, les notifications et les pings répondent toujours.
                   Rechargez à partir de {WALLET.minTopup} dans <strong>Dashboard → Billing</strong>{" "}
                   (le champ <code>error.data.topupUrl</code> de l&apos;erreur y mène), puis
@@ -470,7 +420,7 @@ export default function DocsPageFr() {
               </div>
 
               <div id="erreur-429" className="py-6">
-                <h3 className="font-display text-xl font-semibold tracking-tight">
+                <h3 className="font-display text-2xl leading-snug text-foreground">
                   « Too many requests » (HTTP 429)
                 </h3>
                 <p className="mt-2 text-base leading-7">
@@ -483,7 +433,7 @@ export default function DocsPageFr() {
               </div>
 
               <div id="erreur-503" className="py-6">
-                <h3 className="font-display text-xl font-semibold tracking-tight">
+                <h3 className="font-display text-2xl leading-snug text-foreground">
                   « Waking up » ou « still installing » (HTTP 503, JSON-RPC {RPC_CODES.notReady})
                 </h3>
                 <p className="mt-2 text-base leading-7">
@@ -493,19 +443,19 @@ export default function DocsPageFr() {
                   serveur en pause peut prendre jusqu&apos;à 30 secondes environ. La requête
                   n&apos;a pas atteint le connecteur : réessayez après le délai indiqué par{" "}
                   <code>Retry-After</code>. Le bouton <strong>Test connection</strong> du tableau de
-                  bord affiche « … is still installing — this takes about a minute. »
+                  bord affiche <samp>… is still installing — this takes about a minute.</samp>
                 </p>
               </div>
 
               <div id="en-pause" className="py-6">
-                <h3 className="font-display text-xl font-semibold tracking-tight">
+                <h3 className="font-display text-2xl leading-snug text-foreground">
                   Le serveur est en pause
                 </h3>
                 <p className="mt-2 text-base leading-7">
-                  Un serveur en pause redémarre à sa prochaine requête MCP — le proxy réveille la
+                  Un serveur en pause redémarre à sa prochaine requête MCP : le proxy réveille la
                   sandbox et répond en général à cette requête, un peu plus lentement ; si le réveil
                   échoue ou n&apos;est pas terminé, vous recevez l&apos;erreur 503 ci-dessus :
-                  réessayez — ou cliquez <strong>Resume</strong> sur la page du serveur. Rien
+                  réessayez, ou cliquez <strong>Resume</strong> sur la page du serveur. Rien
                   n&apos;a été supprimé : voir{" "}
                   <a href="#cycle-de-vie" className={LINK}>
                     Cycle de vie d&apos;un serveur
@@ -516,7 +466,7 @@ export default function DocsPageFr() {
               </div>
 
               <div id="erreur-504" className="py-6">
-                <h3 className="font-display text-xl font-semibold tracking-tight">
+                <h3 className="font-display text-2xl leading-snug text-foreground">
                   « The MCP server did not answer in time. » (HTTP 504, JSON-RPC{" "}
                   {RPC_CODES.uncertain})
                 </h3>
@@ -529,7 +479,7 @@ export default function DocsPageFr() {
               </div>
 
               <div id="outil-bloque" className="py-6">
-                <h3 className="font-display text-xl font-semibold tracking-tight">
+                <h3 className="font-display text-2xl leading-snug text-foreground">
                   « Tool … is blocked by this MCP&apos;s tool access policy » (HTTP 200, JSON-RPC{" "}
                   {TOOL_POLICY_DENIED_CODE})
                 </h3>
@@ -544,8 +494,8 @@ export default function DocsPageFr() {
               </div>
 
               <div className="py-6">
-                <h3 className="font-display text-xl font-semibold tracking-tight">
-                  Statut « error » — « The runtime failed to start. »
+                <h3 className="font-display text-2xl leading-snug text-foreground">
+                  Statut « error » : « The runtime failed to start. »
                 </h3>
                 <p className="mt-2 text-base leading-7">
                   Ouvrez l&apos;onglet <strong>Logs</strong> du serveur. La cause la plus fréquente
@@ -556,7 +506,7 @@ export default function DocsPageFr() {
               </div>
 
               <div className="py-6">
-                <h3 className="font-display text-xl font-semibold tracking-tight">
+                <h3 className="font-display text-2xl leading-snug text-foreground">
                   Claude Desktop / Zed ne se connecte pas (pont mcp-remote)
                 </h3>
                 <p className="mt-2 text-base leading-7">
@@ -564,12 +514,12 @@ export default function DocsPageFr() {
                   il faut Node.js 18+ sur le poste, le premier lancement peut prendre une minute, et
                   le client doit être complètement redémarré après modification de son fichier de
                   configuration. Le bouton <strong>Test connection</strong> du panneau Connect
-                  vérifie le serveur lui-même — s&apos;il passe, le problème est côté client.
+                  vérifie le serveur lui-même ; s&apos;il passe, le problème est côté client.
                 </p>
               </div>
 
-              <div id="support" className="py-6 last:pb-0">
-                <h3 className="font-display text-xl font-semibold tracking-tight">
+              <div id="support" className="py-6">
+                <h3 className="font-display text-2xl leading-snug text-foreground">
                   Toujours bloqué ? Contactez le support
                 </h3>
                 <p className="mt-2 text-base leading-7">
@@ -594,30 +544,24 @@ export default function DocsPageFr() {
                 />
               </div>
             </div>
-          </section>
+          </DocSection>
 
-          <section id="ressources" className="scroll-mt-24 py-12 last:pb-0">
-            <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">
-              Ressources
-            </h2>
-            <ul
-              role="list"
-              className="mt-6 divide-y divide-border rounded-xl border border-border bg-card px-4"
-            >
+          <DocSection id="ressources" title="Ressources">
+            <ul role="list" className="border-y border-input divide-y divide-input">
               <li className="py-3 leading-7">
                 <Link href={"/fr/tarifs" as Route} className={LINK}>
                   Tarifs
-                </Link>{" "}
+                </Link>
                 <span className="text-muted-foreground">
-                  — la grille tarifaire, ce que permettent {WALLET.signupCredit} et un estimateur.
+                   : la grille tarifaire, ce que permettent {WALLET.signupCredit} et un estimateur.
                 </span>
               </li>
               <li className="py-3 leading-7">
                 <Link href={"/docs/api-reference" as Route} className={LINK}>
                   Référence API interactive
-                </Link>{" "}
+                </Link>
                 <span className="text-muted-foreground">
-                  — l&apos;API REST complète du plan de contrôle (en anglais), avec une clé à accès
+                   : l&apos;API REST complète du plan de contrôle (en anglais), avec une clé à accès
                   complet.
                 </span>
               </li>
@@ -632,7 +576,7 @@ export default function DocsPageFr() {
                 </a>
               </li>
             </ul>
-          </section>
+          </DocSection>
         </div>
       </article>
     </>

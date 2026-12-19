@@ -10,7 +10,7 @@ import { BrandLogo, hasBrandLogo } from "@/components/brand/brand-logo";
 import { PROMO_EXCLUDED_MCP_SLUGS } from "@/lib/wallet/eligibility";
 import { cn } from "@/lib/utils";
 
-const TITLE = "font-display text-2xl font-bold tracking-tight sm:text-3xl";
+const TITLE = "font-display text-3xl leading-tight text-foreground sm:text-4xl";
 
 export interface CatalogMcp {
   id: string;
@@ -113,7 +113,7 @@ export function StepMcp({ catalog, serverId, onInstalled, onSkip, onBack }: Step
       onInstalled(current.slug);
     } catch (err) {
       console.error("[onboarding install mcp]", err);
-      setError("Network error — try again.");
+      setError("Network error. Try again.");
       setInstalling(false);
     }
   }
@@ -181,7 +181,7 @@ export function StepMcp({ catalog, serverId, onInstalled, onSkip, onBack }: Step
                       "relative flex min-w-0 flex-col items-start gap-2 rounded-xl border bg-card p-3.5 text-left transition-[border-color,box-shadow,background-color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:p-4",
                       active
                         ? "border-brand bg-brand/5 ring-1 ring-brand"
-                        : "border-border hover:border-input hover:shadow-md"
+                        : "border-border hover:border-foreground/40"
                     )}
                   >
                     {hasBrandLogo(mcp.slug) ? (
@@ -207,7 +207,7 @@ export function StepMcp({ catalog, serverId, onInstalled, onSkip, onBack }: Step
                     {locked && (
                       <Badge variant="offer" className="mt-auto max-w-full whitespace-normal">
                         <Lock aria-hidden className="h-3 w-3" />
-                        Unlocks with first top-up
+                        Needs a first top-up
                       </Badge>
                     )}
                     {active && (
@@ -241,7 +241,7 @@ export function StepMcp({ catalog, serverId, onInstalled, onSkip, onBack }: Step
 
         {propertyKeys.length > 0 && (
           <div className="mt-5 space-y-4 border-t border-border pt-5">
-            <p className="eyebrow">Configuration</p>
+            <p className="text-base font-medium text-foreground">Configuration</p>
             {propertyKeys.map((key) => {
               const def = properties[key];
               const value = config[key];

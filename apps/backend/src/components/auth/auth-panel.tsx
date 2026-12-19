@@ -95,12 +95,12 @@ export function AuthWorksWith({
   const label = COPY[locale].worksWith;
   return (
     <div className={className}>
-      <p className="eyebrow">{label}</p>
+      <p className="text-sm font-medium text-muted-foreground">{label}</p>
       <ul aria-label={label} className="mt-3 flex flex-wrap gap-2">
         {CLIENTS.map(({ key, label: name }) => (
           <li
             key={name.en}
-            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-xs font-semibold text-foreground"
+            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-xs font-medium text-foreground"
           >
             {key && <BrandLogo slug={key} size={14} decorative />}
             <span>{name[locale]}</span>
@@ -127,8 +127,8 @@ export function AuthPanel({
       {variant === "offer" ? (
         <div className="max-w-md">
           <OfferBadge locale={locale} tone="solid" />
-          <h2 className="mt-6 text-balance font-display text-3xl font-bold tracking-tight xl:text-4xl">
-            <span className="text-primary">{t.offerHeading.figure}</span>
+          <h2 className="mt-6 text-balance font-display text-4xl leading-[1.05] tracking-tight xl:text-5xl">
+            <span>{t.offerHeading.figure}</span>
             {t.offerHeading.after}
           </h2>
           <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-base font-medium text-foreground">
@@ -149,7 +149,7 @@ export function AuthPanel({
         </div>
       ) : (
         <div className="max-w-md">
-          <h2 className="text-balance font-display text-3xl font-bold tracking-tight">
+          <h2 className="text-balance font-display text-4xl leading-[1.05] tracking-tight">
             {t.heading}
           </h2>
           <ul className="mt-8 space-y-5">
@@ -157,14 +157,11 @@ export function AuthPanel({
               const Icon = ICONS[i];
               return (
                 <li key={title} className="flex items-start gap-4">
-                  <span
-                    aria-hidden
-                    className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-card text-brand shadow-sm"
-                  >
+                  <span aria-hidden className="mt-1 shrink-0 text-brand">
                     <Icon className="h-5 w-5" />
                   </span>
                   <div>
-                    <h3 className="text-base font-semibold">{title}</h3>
+                    <h3 className="text-xl leading-snug">{title}</h3>
                     <p className="mt-1 text-sm text-muted-foreground">{body}</p>
                   </div>
                 </li>

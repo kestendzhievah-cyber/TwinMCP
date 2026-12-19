@@ -97,7 +97,7 @@ export function SettingsPanel({
   return (
     <div className="space-y-6 md:space-y-8">
       <header>
-        <h1 className="font-display text-2xl font-bold tracking-tight">Settings</h1>
+        <h1 className="font-display text-2xl">Settings</h1>
         <p className="mt-1 text-sm text-muted-foreground">Your account and preferences.</p>
       </header>
 

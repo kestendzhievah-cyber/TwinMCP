@@ -148,7 +148,7 @@ export function StepConnect({
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+        <h2 className="font-display text-3xl leading-tight text-foreground sm:text-4xl">
           Connect your AI client.
         </h2>
         <p className="mt-2 text-base text-muted-foreground">
@@ -292,7 +292,7 @@ export function StepConnect({
                 className={cn(
                   "inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-sm font-medium transition-[background-color,color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   active
-                    ? "bg-card text-foreground shadow-sm"
+                    ? "bg-card text-foreground ring-1 ring-border"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
@@ -370,7 +370,7 @@ export function StepConnect({
             >
               <CheckCircle2 className="h-9 w-9" />
             </span>
-            <p className="mt-4 font-display text-xl font-bold tracking-tight">
+            <p className="mt-4 font-display text-2xl text-foreground">
               Connection works, you&apos;re live!
             </p>
             <p className="mt-1 text-sm text-success">{test.message}</p>

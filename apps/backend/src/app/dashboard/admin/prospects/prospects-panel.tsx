@@ -470,7 +470,7 @@ export function ProspectsPanel() {
             <TabsContent value="list">
               {items.length === 0 ? (
                 <EmptyNote icon={<Users />} className="py-12">
-                  <p className="font-display text-lg font-semibold tracking-tight text-foreground">
+                  <p className="font-display text-lg text-foreground">
                     Aucun prospect pour l’instant
                   </p>
                   <p className="mt-1">
@@ -525,16 +525,16 @@ export function ProspectsPanel() {
                                   {/* Role in plain text; email and phone in mono, as in the cockpit's follow-up list. */}
                                   <div className="text-xs text-muted-foreground">
                                     {p.role}
-                                    {p.role && (p.email || p.phone) ? " · " : null}
+                                    {p.role && (p.email || p.phone) ? ", " : null}
                                     {(p.email || p.phone) && (
                                       <span className="font-mono">
-                                        {[p.email, p.phone].filter(Boolean).join(" · ")}
+                                        {[p.email, p.phone].filter(Boolean).join(", ")}
                                       </span>
                                     )}
                                   </div>
                                 </div>
                               ) : (
-                                <span className="text-sm text-muted-foreground">—</span>
+                                <span className="text-sm text-muted-foreground">Aucun</span>
                               )}
                             </TableCell>
                             <TableCell>
@@ -578,7 +578,7 @@ export function ProspectsPanel() {
                                   {shortDate.format(new Date(p.nextActionAt))}
                                 </span>
                               ) : (
-                                <span className="text-sm text-muted-foreground">—</span>
+                                <span className="text-sm text-muted-foreground">Aucun</span>
                               )}
                             </TableCell>
                             <TableCell className="pr-6">

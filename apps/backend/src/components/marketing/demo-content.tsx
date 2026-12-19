@@ -1,9 +1,9 @@
 import Link from "next/link";
 import type { Route } from "next";
-import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Section } from "@/components/marketing/section";
 import { Faq } from "@/components/marketing/faq";
+import { PageHero } from "@/components/marketing/page-hero";
 import { DemoRequestForm, type DemoPack } from "@/components/marketing/demo-request-form";
 import { walletFacts } from "@/components/pricing/wallet-copy";
 import { BrandLogo, hasBrandLogo } from "@/components/brand/brand-logo";
@@ -104,6 +104,11 @@ function copy(locale: Locale) {
         eyebrow: "Prix",
         title: "Votre usage, prépayé + des frais d’installation uniques, chiffrés après l’appel",
         body: `Sans abonnement : votre compte paie à l’usage depuis un solde prépayé, rechargé à partir de ${FR.minTopup}. Les appels d’outils coûtent ${FR.per1000Calls} les 1 000 et le calcul ${FR.cpuHour.small} par heure de CPU actif sur un petit serveur. Un compte alimenté a droit à ${pro.servers} serveurs, toutes les tailles de box et ${pro.apiKeys} clés API. Les frais d’installation dépendent de ce qu’il y a à connecter : nous vous les indiquons après l’appel.`,
+        figures: [
+          { label: "Crédit à l’inscription", value: FR.signupCredit },
+          { label: "Les 1 000 appels d’outils", value: FR.per1000Calls },
+          { label: "L’heure de CPU actif, petit serveur", value: FR.cpuHour.small },
+        ],
         freeNote: `Pour un seul serveur, le crédit offert peut suffire au départ : ${FR.signupCredit} à l’inscription, valables ${FR.signupDays} jours, ${free.servers} petit serveur, ${free.apiKeys} clés API.`,
       },
       form: {
@@ -174,6 +179,11 @@ function copy(locale: Locale) {
       eyebrow: "Cost",
       title: "Prepaid usage + a one-time setup fee quoted after the call",
       body: `No subscription: your account pays as it goes from a prepaid balance, topped up from ${EN.minTopup}. Tool calls cost ${EN.per1000Calls} per 1,000 and compute ${EN.cpuHour.small} per active CPU-hour on a small server. A funded account gets ${pro.servers} servers, every box size and ${pro.apiKeys} API keys. The setup fee depends on what there is to connect: we quote it after the call.`,
+      figures: [
+        { label: "Sign-up credit", value: EN.signupCredit },
+        { label: "Per 1,000 tool calls", value: EN.per1000Calls },
+        { label: "Per active CPU-hour, small server", value: EN.cpuHour.small },
+      ],
       freeNote: `For a single server, the free credit may be enough to start: ${EN.signupCredit} at sign-up, valid ${EN.signupDays} days, ${free.servers} small server, ${free.apiKeys} API keys.`,
     },
     form: {
@@ -232,14 +242,13 @@ export const DEMO_FAQ: Record<Locale, { q: string; a: string }[]> = {
 
 // ─── Sections ────────────────────────────────────────────────────────────────
 
-const LINK = "font-medium text-brand underline underline-offset-4 hover:decoration-2";
+const LINK =
+  "rounded-sm font-medium text-brand underline underline-offset-4 hover:decoration-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 
+/** A serif numeral, the site's step marker (no circle). */
 function Numeral({ n }: { n: number }) {
   return (
-    <span
-      aria-hidden
-      className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand text-sm font-semibold tabular-nums text-brand-foreground"
-    >
+    <span aria-hidden className="font-display text-5xl leading-[0.85] text-foreground tabular-nums">
       {n}
     </span>
   );
@@ -257,127 +266,124 @@ export function DemoContent({
   const t = copy(locale);
   return (
     <>
-      {/* Hero: eyebrow, H1, lead, one rose CTA (the request), the self-serve path. */}
-      <section className="w-full py-16 md:py-24">
-        <div className="mx-auto max-w-5xl px-4 text-center sm:px-6">
-          <p className="eyebrow">{t.hero.eyebrow}</p>
-          <h1 className="mx-auto mt-3 max-w-4xl text-balance font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-            {t.hero.title}
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">
-            {t.hero.lead}
-          </p>
-          <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-            <Button asChild size="lg">
+      {/* Hero: the promise and the request on seven columns; the starting
+          packs, with the real MCPs in each, on five. */}
+      <PageHero
+        title={t.hero.title}
+        lead={t.hero.lead}
+        actions={
+          <>
+            <Button asChild size="xl" className="w-full sm:w-auto">
               <a href="#request" data-cta-location="demo_hero">
                 {t.hero.primary}
-                <ArrowRight aria-hidden />
               </a>
             </Button>
-            <Button asChild size="lg" variant="ghost">
+            <Button asChild size="xl" variant="outline" className="w-full sm:w-auto">
               <Link href={SIGN_UP[locale] as Route} data-cta-location="demo_hero_self_serve">
                 {t.hero.secondary}
               </Link>
             </Button>
+          </>
+        }
+        aside={
+          <div>
+            <h2 className="text-xl text-foreground">{t.setup.packsTitle}</h2>
+            <dl className="mt-4 border-t border-foreground/80">
+              {MCP_BUNDLES.map((b) => (
+                <div key={b.id} className="border-b border-input py-3.5">
+                  <dt className="font-display text-xl leading-snug text-foreground">
+                    {bundleLabel(b.id, b.label, locale)}
+                  </dt>
+                  <dd className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted-foreground">
+                    {b.slugs.map((s) => (
+                      <span key={s} className="inline-flex items-center gap-1.5">
+                        {hasBrandLogo(s) ? <BrandLogo slug={s} size={14} decorative /> : null}
+                        <code className="font-mono text-[0.8125rem]">{s}</code>
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-4 text-sm leading-6 text-muted-foreground">{t.setup.packsNote}</p>
           </div>
-        </div>
-      </section>
+        }
+      />
 
-      <Section bordered eyebrow={t.setup.eyebrow} title={t.setup.title}>
-        <ol className="mx-auto grid max-w-5xl gap-4 md:grid-cols-2 md:gap-6">
+      {/* What we set up: four ruled rows, a serif numeral in the margin. */}
+      <Section split title={t.setup.title}>
+        <ol className="border-t border-input">
           {t.setup.items.map((item, i) => (
             <li
               key={item.name}
-              className="flex gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6"
+              className="grid grid-cols-[3rem_minmax(0,1fr)] gap-x-5 border-b border-input py-6 md:grid-cols-[4rem_minmax(0,1fr)]"
             >
               <Numeral n={i + 1} />
-              <div>
-                <h3 className="font-display text-lg font-semibold tracking-tight">{item.name}</h3>
-                <p className="mt-2 text-base text-muted-foreground">{item.body}</p>
+              <div className="min-w-0">
+                <h3 className="text-xl leading-snug text-foreground">{item.name}</h3>
+                <p className="mt-2 max-w-[62ch] text-base leading-7 text-muted-foreground">
+                  {item.body}
+                </p>
               </div>
             </li>
           ))}
         </ol>
-
-        <div className="mx-auto mt-14 max-w-5xl">
-          <h3 className="mb-4 font-display text-lg font-semibold tracking-tight">
-            {t.setup.packsTitle}
-          </h3>
-          <dl className="divide-y divide-border rounded-2xl border border-border bg-card shadow-sm">
-            {MCP_BUNDLES.map((b) => (
-              <div
-                key={b.id}
-                className="grid gap-2 px-5 py-4 sm:grid-cols-[minmax(0,10rem)_minmax(0,1fr)] sm:gap-8"
-              >
-                <dt className="text-base font-semibold">{bundleLabel(b.id, b.label, locale)}</dt>
-                <dd className="flex flex-wrap gap-2">
-                  {b.slugs.map((s) => (
-                    <code
-                      key={s}
-                      className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2 py-0.5 font-mono text-sm text-muted-foreground"
-                    >
-                      {hasBrandLogo(s) ? <BrandLogo slug={s} size={14} decorative /> : null}
-                      {s}
-                    </code>
-                  ))}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-4 text-sm text-muted-foreground">{t.setup.packsNote}</p>
-        </div>
       </Section>
 
-      <Section bordered eyebrow={t.how.eyebrow} title={t.how.title}>
-        <ol className="mx-auto grid max-w-5xl gap-4 md:grid-cols-3 md:gap-6">
+      {/* How it works: three columns under one rule, read left to right. */}
+      <Section bordered tone="alt" title={t.how.title}>
+        <ol className="grid gap-10 md:grid-cols-3 md:gap-10">
           {t.how.steps.map((step, i) => (
-            <li
-              key={step.name}
-              className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6"
-            >
-              <div className="flex items-center gap-3">
-                <Numeral n={i + 1} />
-                <h3 className="font-display text-lg font-semibold tracking-tight">{step.name}</h3>
-              </div>
-              <p className="mt-3 text-base text-muted-foreground">{step.body}</p>
+            <li key={step.name} className="min-w-0 border-t border-foreground/80 pt-5">
+              <Numeral n={i + 1} />
+              <h3 className="mt-5 text-xl leading-snug text-foreground">{step.name}</h3>
+              <p className="mt-2 text-base leading-7 text-muted-foreground">{step.body}</p>
             </li>
           ))}
         </ol>
       </Section>
 
-      <Section bordered eyebrow={t.cost.eyebrow}>
-        <div className="mx-auto max-w-3xl rounded-3xl bg-surface-band px-6 py-10 text-center sm:px-10">
-          <h2 className="text-balance font-display text-2xl font-bold tracking-tight md:text-3xl">
-            {t.cost.title}
-          </h2>
-          <p className="mt-5 text-base tabular-nums text-muted-foreground">{t.cost.body}</p>
-          <p className="mt-4 text-sm tabular-nums text-muted-foreground">{t.cost.freeNote}</p>
-        </div>
+      {/* Cost: the prepaid usage and the setup fee, said plainly. */}
+      <Section split bordered title={t.cost.title}>
+        <dl className="mb-8 grid grid-cols-1 border-t border-foreground/80 sm:grid-cols-3">
+          {t.cost.figures.map((f) => (
+            <div key={f.label} className="border-b border-input py-4 sm:border-b-0 sm:pr-6">
+              <dt className="text-sm text-muted-foreground">{f.label}</dt>
+              <dd className="mt-1 font-display text-4xl leading-none text-foreground tabular-nums">
+                {f.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p className="max-w-[62ch] text-lg leading-8 tabular-nums text-foreground">{t.cost.body}</p>
+        <p className="mt-5 max-w-[62ch] border-l-2 border-info pl-4 text-base leading-7 tabular-nums text-muted-foreground">
+          {t.cost.freeNote}
+        </p>
       </Section>
 
       <Section
+        split
         bordered
+        tone="alt"
         id="request"
-        eyebrow={t.form.eyebrow}
         title={t.form.title}
-        className="scroll-mt-16"
-      >
-        <div>
-          <DemoRequestForm locale={locale} initialTopic={initialTopic} initialPack={initialPack} />
-          <p className="mx-auto mt-6 max-w-2xl text-center text-sm text-muted-foreground">
+        description={
+          <>
             {t.form.security}{" "}
             <Link href={SECURITY[locale] as Route} className={LINK}>
               {t.form.securityLink}
             </Link>
-          </p>
-        </div>
+          </>
+        }
+        className="scroll-mt-16"
+      >
+        <DemoRequestForm locale={locale} initialTopic={initialTopic} initialPack={initialPack} />
       </Section>
 
       <div className="border-t border-border">
         <Faq
           locale={locale}
           items={DEMO_FAQ[locale]}
-          eyebrow={t.faq.eyebrow}
           title={t.faq.title}
           description={t.faq.description}
           id="demo-faq"

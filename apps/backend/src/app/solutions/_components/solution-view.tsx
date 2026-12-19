@@ -1,8 +1,10 @@
 import Link from "next/link";
 import type { Route } from "next";
-import { ArrowRight, Info } from "lucide-react";
+import { Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Section } from "@/components/marketing/section";
+import { PageHero } from "@/components/marketing/page-hero";
+import { cn } from "@/lib/utils";
 import { Faq } from "@/components/marketing/faq";
 import { JsonLd } from "@/components/seo/json-ld";
 import { FREE_MCP_LIMIT } from "@/components/pricing/pricing-data";
@@ -38,7 +40,9 @@ const PRICING_HREF: Record<Locale, string> = { en: "/plans", fr: "/fr/tarifs" };
 const EN = walletFacts("en");
 const FR = walletFacts("fr");
 
-const LINK = "font-medium text-brand underline-offset-4 hover:underline";
+const FOCUS =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+const LINK = `rounded-sm font-medium text-brand underline-offset-4 hover:underline ${FOCUS}`;
 
 const UI = {
   en: {
@@ -125,7 +129,7 @@ const UI = {
     bringEyebrow: "Avant de commencer",
     bringTitle: "Ce que vous apportez",
     bringNone:
-      "Rien d’autre que votre compte TwinMCP : chaque MCP de ce pack s’installe sans clé API ni paramètre.",
+      "Rien d’autre que votre compte TwinMCP : chaque MCP de ce pack s’installe sans clé API ni paramètre.",
     bringSome:
       "Les paramètres se saisissent à l’installation du MCP, depuis votre tableau de bord. Les valeurs secrètes sont chiffrées au repos en AES-256-GCM.",
     promptsEyebrow: "En pratique",
@@ -139,7 +143,7 @@ const UI = {
     diy: {
       name: "Vous-même",
       steps: [
-        `Créez votre compte TwinMCP : ${SIGNUP_OFFER.fr}.`,
+        `Créez votre compte TwinMCP : ${SIGNUP_OFFER.fr}.`,
         "Créez un serveur, puis installez chaque MCP du pack depuis le catalogue de votre tableau de bord.",
         "Copiez la configuration du panneau Connect du serveur dans votre client IA, avec votre clé API.",
       ],
@@ -150,7 +154,7 @@ const UI = {
       body: "Nous créons le serveur et installons ce pack sur votre compte, configurons les MCP qui demandent des paramètres et connectons votre client IA avec vous. Chacune de nos actions est inscrite dans votre journal d’audit.",
       cta: "Demander une installation",
     },
-    priceLine: "Paiement à l’usage ; installation accompagnée chiffrée après un court appel.",
+    priceLine: "Paiement à l’usage ; installation accompagnée chiffrée après un court appel.",
     planFacts: () => `${WALLET_SUMMARY.fr} ${FUNDED_UNLOCKS.fr}`,
     faqEyebrow: "FAQ",
     faqTitle: "Questions sur ce pack",
@@ -159,7 +163,7 @@ const UI = {
   },
 } as const;
 
-/** One line of facts under a hero or a card ("3 MCPs · No API key…"). */
+/** The pack facts ("3 MCPs", "No API key to bring"…), one per line. */
 function packFacts(solution: Solution, locale: Locale): string[] {
   const t = UI[locale];
   const mcps = solutionMcps(solution);
@@ -170,9 +174,21 @@ function packFacts(solution: Solution, locale: Locale): string[] {
   return facts;
 }
 
-function AddressLine({ items }: { items: string[] }) {
+/** "Label: value" with the French thin space before the colon. */
+function colon(locale: Locale) {
+  return locale === "fr" ? "\u202f: " : ": ";
+}
+
+/** The pack facts, one per line under a hairline. */
+function FactList({ items, className }: { items: string[]; className?: string }) {
   return (
-    <p className="text-xs tabular-nums text-muted-foreground sm:text-sm">{items.join(" · ")}</p>
+    <ul
+      className={cn("flex flex-col gap-1.5 text-sm tabular-nums text-muted-foreground", className)}
+    >
+      {items.map((f) => (
+        <li key={f}>{f}</li>
+      ))}
+    </ul>
   );
 }
 
@@ -194,66 +210,63 @@ export function SolutionsIndexView({ locale }: { locale: Locale }) {
           ),
         ]}
       />
+      <PageHero title={t.indexTitle} lead={t.indexLead} />
+
+      {/* The packs as an index: what it is and what is in it on seven columns,
+          who it is for and what it asks of you on the last four. */}
       <section className="w-full py-16 md:py-24">
-        <div className="mx-auto max-w-5xl px-4 text-center sm:px-6">
-          <p className="eyebrow">{t.indexEyebrow}</p>
-          <h1 className="mx-auto mt-3 max-w-4xl text-balance font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-            {t.indexTitle}
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">
-            {t.indexLead}
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <ul className="border-t border-input">
+            {SOLUTIONS.map((s) => {
+              const c = s[locale];
+              return (
+                <li
+                  key={s.bundleId}
+                  className="grid gap-6 border-b border-input py-10 md:py-12 lg:grid-cols-12 lg:gap-x-10"
+                >
+                  <div className="min-w-0 lg:col-span-7">
+                    <h2 className="max-w-[24ch] font-display text-3xl leading-tight tracking-tight">
+                      <Link
+                        href={solutionPath(s, locale) as Route}
+                        className={`rounded-sm hover:text-brand ${FOCUS}`}
+                      >
+                        {c.title}
+                      </Link>
+                    </h2>
+                    <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-muted-foreground md:text-lg">
+                      {c.lead}
+                    </p>
+                    <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+                      {solutionMcps(s).map((m) => (
+                        <li key={m.slug} className="inline-flex items-center gap-2">
+                          {hasBrandLogo(m.slug) ? (
+                            <BrandLogo slug={m.slug} size={16} decorative />
+                          ) : null}
+                          <code className="font-mono text-sm text-foreground">{m.slug}</code>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="flex min-w-0 flex-col gap-4 lg:col-span-4 lg:col-start-9 lg:pt-1.5">
+                    <p className="text-base font-medium text-foreground">{c.eyebrow}</p>
+                    <FactList items={packFacts(s, locale)} />
+                    <Link
+                      href={solutionPath(s, locale) as Route}
+                      className={`inline-flex min-h-10 w-fit items-center text-sm ${LINK}`}
+                      data-cta-location={`solutions_index_${s.bundleId}`}
+                    >
+                      {t.indexCta}
+                    </Link>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="mt-10 max-w-[68ch] text-sm tabular-nums text-muted-foreground">
+            {t.priceLine} {t.planFacts()}
           </p>
         </div>
       </section>
-
-      <Section bordered>
-        <ul className="mx-auto grid max-w-5xl gap-4 md:grid-cols-2 md:gap-6">
-          {SOLUTIONS.map((s) => {
-            const c = s[locale];
-            return (
-              <li
-                key={s.bundleId}
-                className="flex flex-col rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:border-input hover:shadow-md sm:p-6"
-              >
-                <p className="eyebrow">{c.eyebrow}</p>
-                <h2 className="mt-3 font-display text-xl font-bold tracking-tight">
-                  <Link href={solutionPath(s, locale) as Route} className="hover:text-brand">
-                    {c.title}
-                  </Link>
-                </h2>
-                <p className="mt-3 flex-1 text-base text-muted-foreground">{c.lead}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {solutionMcps(s).map((m) => (
-                    <code
-                      key={m.slug}
-                      className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2 py-0.5 font-mono text-sm text-muted-foreground"
-                    >
-                      {hasBrandLogo(m.slug) ? (
-                        <BrandLogo slug={m.slug} size={14} decorative />
-                      ) : null}
-                      {m.slug}
-                    </code>
-                  ))}
-                </div>
-                <div className="mt-4">
-                  <AddressLine items={packFacts(s, locale)} />
-                </div>
-                <Link
-                  href={solutionPath(s, locale) as Route}
-                  className={`mt-5 inline-flex min-h-10 items-center gap-2 text-sm ${LINK}`}
-                  data-cta-location={`solutions_index_${s.bundleId}`}
-                >
-                  {t.indexCta}
-                  <ArrowRight className="h-4 w-4" aria-hidden />
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-        <p className="mx-auto mt-12 max-w-3xl text-center text-sm tabular-nums text-muted-foreground">
-          {t.priceLine} {t.planFacts()}
-        </p>
-      </Section>
     </>
   );
 }
@@ -282,27 +295,22 @@ export function SolutionView({ solution, locale }: { solution: Solution; locale:
         ]}
       />
 
-      {/* Hero: eyebrow, H1, lead, one rose CTA, the guided path, the pack facts. */}
-      <section className="w-full py-16 md:py-24">
-        <div className="mx-auto max-w-5xl px-4 text-center sm:px-6">
-          <p className="eyebrow">{c.eyebrow}</p>
-          <h1 className="mx-auto mt-3 max-w-4xl text-balance font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-            {c.title}
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">
-            {c.lead}
-          </p>
-          <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-            <Button asChild size="lg">
+      {/* Hero: the pack's promise and its one action on seven columns; the
+          pack itself (who it is for, its MCPs, what it asks) on five. */}
+      <PageHero
+        title={c.title}
+        lead={c.lead}
+        actions={
+          <>
+            <Button asChild size="xl" className="w-full sm:w-auto">
               <Link
                 href={signUpHref(locale, "free") as Route}
                 data-cta-location={`solution_hero_${solution.bundleId}`}
               >
                 {t.startFree}
-                <ArrowRight aria-hidden />
               </Link>
             </Button>
-            <Button asChild size="lg" variant="ghost">
+            <Button asChild size="xl" variant="outline" className="w-full sm:w-auto">
               <Link
                 href={demoHref as Route}
                 data-cta-location={`solution_hero_guided_${solution.bundleId}`}
@@ -310,145 +318,165 @@ export function SolutionView({ solution, locale }: { solution: Solution; locale:
                 {t.requestSetup}
               </Link>
             </Button>
-          </div>
-          <div className="mt-8">
-            <AddressLine items={packFacts(solution, locale)} />
-          </div>
-        </div>
-      </section>
-
-      <Section bordered eyebrow={t.problemEyebrow} title={t.problemTitle}>
-        <div className="mx-auto max-w-3xl">
-          {c.problem.map((p) => (
-            <p key={p} className="mt-4 text-lg text-muted-foreground first:mt-0">
-              {p}
-            </p>
-          ))}
-          <div className="mt-10 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
-            <h3 className="font-display text-base font-semibold tracking-tight">{t.forWhom}</h3>
-            <p className="mt-2 text-base text-muted-foreground">{c.audience}</p>
-          </div>
-        </div>
-      </Section>
-
-      <Section bordered eyebrow={t.packEyebrow} title={t.packTitle}>
-        <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
-          <div
-            aria-hidden
-            className="hidden border-b border-border bg-surface-alt px-5 py-2.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground sm:grid sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)] sm:gap-8"
-          >
-            <span>{t.packHead[0]}</span>
-            <span>{t.packHead[1]}</span>
-          </div>
-          <ul className="divide-y divide-border">
-            {mcps.map((m) => {
-              // Link to the catalogue page when one exists (EN content only).
-              const detail = locale === "en" && getServerBySlug(m.slug);
-              return (
+          </>
+        }
+        aside={
+          <div className="border-t border-foreground/80 pt-4">
+            <p className="text-base font-medium text-foreground">{c.eyebrow}</p>
+            <ul className="mt-4 border-t border-input">
+              {mcps.map((m) => (
                 <li
                   key={m.slug}
-                  className="grid gap-2 px-5 py-5 sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)] sm:gap-8"
+                  className="flex min-w-0 items-center gap-3 border-b border-input py-3"
                 >
-                  <div>
-                    <span className="flex items-center gap-2">
-                      {hasBrandLogo(m.slug) ? (
-                        <BrandLogo slug={m.slug} size={18} decorative />
-                      ) : null}
-                      <strong className="text-base font-semibold">{m.name}</strong>
-                    </span>
-                    <code className="mt-1 block font-mono text-sm text-muted-foreground">
-                      {m.slug}
-                    </code>
-                  </div>
-                  <div>
-                    <p className="text-base text-muted-foreground">{m.description[locale]}</p>
-                    <p className="mt-2 text-sm">
-                      <span className="text-xs font-semibold text-muted-foreground">
-                        {t.youBring} ·{" "}
-                      </span>
-                      <span className={m.needs ? "text-foreground" : "text-muted-foreground"}>
-                        {m.needs ? m.needs[locale] : t.nothing}
-                      </span>
-                      {detail && (
-                        <>
-                          {" "}
-                          <span className="text-muted-foreground">·</span>{" "}
-                          <Link href={`/servers/${m.slug}` as Route} className={LINK}>
-                            {t.catalogLink}
-                          </Link>
-                        </>
-                      )}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </Section>
-
-      <Section bordered eyebrow={t.bringEyebrow} title={t.bringTitle}>
-        <div className="mx-auto max-w-3xl">
-          {needing.length === 0 ? (
-            <p className="text-lg text-muted-foreground">{t.bringNone}</p>
-          ) : (
-            <>
-              <ul className="divide-y divide-border rounded-2xl border border-border bg-card shadow-sm">
-                {needing.map((m) => (
-                  <li key={m.slug} className="px-5 py-4">
-                    <span className="font-semibold">{m.name}</span>
-                    <span className="text-muted-foreground"> · {m.needs?.[locale]}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-4 text-base text-muted-foreground">{t.bringSome}</p>
-            </>
-          )}
-          {c.notes.length > 0 && (
-            <ul className="mt-8 space-y-3">
-              {c.notes.map((n) => (
-                <li
-                  key={n}
-                  className="flex gap-3 rounded-xl border border-info/30 bg-info/10 px-4 py-3 text-sm text-info"
-                >
-                  <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-                  <span>{n}</span>
+                  {hasBrandLogo(m.slug) ? <BrandLogo slug={m.slug} size={20} decorative /> : null}
+                  <span className="truncate text-base text-foreground">{m.name}</span>
+                  <code className="ml-auto shrink-0 font-mono text-sm text-muted-foreground">
+                    {m.slug}
+                  </code>
                 </li>
               ))}
             </ul>
-          )}
+            <FactList items={packFacts(solution, locale)} className="mt-4" />
+          </div>
+        }
+      />
+
+      <Section split title={t.problemTitle}>
+        {c.problem.map((p) => (
+          <p
+            key={p}
+            className="mt-5 max-w-[62ch] text-lg leading-relaxed text-muted-foreground first:mt-0"
+          >
+            {p}
+          </p>
+        ))}
+        <div className="mt-10 max-w-[62ch] border-t border-input pt-6">
+          <h3 className="font-sans text-base font-medium text-foreground">{t.forWhom}</h3>
+          <p className="mt-2 text-base leading-relaxed text-muted-foreground">{c.audience}</p>
         </div>
       </Section>
 
-      <Section
-        bordered
-        eyebrow={t.promptsEyebrow}
-        title={t.promptsTitle}
-        description={t.promptsLead}
-      >
-        <ul className="mx-auto grid max-w-4xl gap-4">
+      <Section split bordered tone="alt" title={t.packTitle}>
+        <div
+          aria-hidden
+          className="hidden pb-3 text-sm font-medium text-muted-foreground sm:grid sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] sm:gap-8"
+        >
+          <span>{t.packHead[0]}</span>
+          <span>{t.packHead[1]}</span>
+        </div>
+        <ul className="border-t border-input">
+          {mcps.map((m) => {
+            // Link to the catalogue page when one exists (EN content only).
+            const detail = locale === "en" && getServerBySlug(m.slug);
+            return (
+              <li
+                key={m.slug}
+                className="grid gap-3 border-b border-input py-6 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] sm:gap-8"
+              >
+                <div className="min-w-0">
+                  <span className="flex items-center gap-2">
+                    {hasBrandLogo(m.slug) ? <BrandLogo slug={m.slug} size={18} decorative /> : null}
+                    <strong className="text-base font-medium text-foreground">{m.name}</strong>
+                  </span>
+                  <code className="mt-1 block font-mono text-sm text-muted-foreground">
+                    {m.slug}
+                  </code>
+                </div>
+                <div className="min-w-0">
+                  <p className="text-base leading-relaxed text-muted-foreground">
+                    {m.description[locale]}
+                  </p>
+                  <p className="mt-3 text-sm">
+                    <span className="text-muted-foreground">
+                      {t.youBring}
+                      {colon(locale)}
+                    </span>
+                    <span className={m.needs ? "text-foreground" : "text-muted-foreground"}>
+                      {m.needs ? m.needs[locale] : t.nothing}
+                    </span>
+                  </p>
+                  {detail && (
+                    <Link
+                      href={`/servers/${m.slug}` as Route}
+                      className={`mt-1 inline-flex min-h-10 items-center text-sm ${LINK}`}
+                    >
+                      {t.catalogLink}
+                    </Link>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </Section>
+
+      <Section split bordered title={t.bringTitle}>
+        {needing.length === 0 ? (
+          <p className="max-w-[62ch] text-lg leading-relaxed text-muted-foreground">
+            {t.bringNone}
+          </p>
+        ) : (
+          <>
+            <ul className="border-t border-input">
+              {needing.map((m) => (
+                <li key={m.slug} className="border-b border-input py-4">
+                  <span className="block text-base font-medium text-foreground">{m.name}</span>
+                  <span className="mt-1 block text-base text-muted-foreground">
+                    {m.needs?.[locale]}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 max-w-[62ch] text-base text-muted-foreground">{t.bringSome}</p>
+          </>
+        )}
+        {c.notes.length > 0 && (
+          <ul className="mt-8 flex max-w-[62ch] flex-col gap-3">
+            {c.notes.map((n) => (
+              <li
+                key={n}
+                className="flex gap-3 border-t border-input pt-4 text-sm leading-relaxed text-muted-foreground"
+              >
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-info" aria-hidden />
+                <span>{n}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Section>
+
+      <Section split bordered tone="alt" title={t.promptsTitle} description={t.promptsLead}>
+        <ul className="border-t border-input">
           {c.prompts.map((p) => (
-            <li key={p.text} className="rounded-2xl border border-border bg-surface-alt p-5">
-              <p className="font-mono text-sm leading-relaxed text-foreground">{p.text}</p>
-              <p className="mt-3 text-xs text-muted-foreground">
-                {t.uses} · {p.uses.join(", ")}
-                {p.needsFiles ? ` · ${t.needsFiles}` : ""}
+            <li key={p.text} className="border-b border-input py-6">
+              <p className="max-w-[60ch] text-lg leading-relaxed text-foreground">
+                <q>{p.text}</q>
               </p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                {t.uses}
+                {colon(locale)}
+                <code className="font-mono text-sm">{p.uses.join(", ")}</code>
+              </p>
+              {p.needsFiles && <p className="mt-1 text-sm text-muted-foreground">{t.needsFiles}</p>}
             </li>
           ))}
         </ul>
       </Section>
 
-      <Section bordered eyebrow={t.pathsEyebrow} title={t.pathsTitle}>
-        <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-2 md:gap-6">
-          <div className="flex flex-col rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
-            <h3 className="font-display text-lg font-semibold tracking-tight">{t.diy.name}</h3>
-            <ol className="mt-4 flex-1 space-y-3">
+      <Section split bordered title={t.pathsTitle}>
+        <div className="grid gap-12 md:grid-cols-2 md:gap-0 md:divide-x md:divide-input">
+          <div className="flex min-w-0 flex-col md:pr-8">
+            <h3 className="text-2xl leading-snug text-foreground">{t.diy.name}</h3>
+            <ol className="mt-5 flex-1 border-t border-input">
               {t.diy.steps.map((step, i) => (
-                <li key={step} className="flex gap-3 text-base text-muted-foreground">
+                <li
+                  key={step}
+                  className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 border-b border-input py-4 text-base text-muted-foreground"
+                >
                   <span
                     aria-hidden
-                    className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand text-xs font-semibold tabular-nums text-brand-foreground"
+                    className="font-display text-2xl leading-none text-foreground tabular-nums"
                   >
                     {i + 1}
                   </span>
@@ -456,8 +484,8 @@ export function SolutionView({ solution, locale }: { solution: Solution; locale:
                 </li>
               ))}
             </ol>
-            <div className="mt-6 flex flex-col gap-2 sm:flex-row">
-              <Button asChild>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">
+              <Button asChild size="lg">
                 <Link
                   href={signUpHref(locale, "free") as Route}
                   data-cta-location={`solution_diy_free_${solution.bundleId}`}
@@ -465,7 +493,7 @@ export function SolutionView({ solution, locale }: { solution: Solution; locale:
                   {t.startFree}
                 </Link>
               </Button>
-              <Button asChild variant="outline">
+              <Button asChild size="lg" variant="outline">
                 <Link
                   href={PRICING_HREF[locale] as Route}
                   data-cta-location={`solution_diy_pricing_${solution.bundleId}`}
@@ -475,25 +503,28 @@ export function SolutionView({ solution, locale }: { solution: Solution; locale:
               </Button>
             </div>
           </div>
-          <div className="flex flex-col rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
-            <h3 className="font-display text-lg font-semibold tracking-tight">{t.guided.name}</h3>
-            <p className="mt-4 flex-1 text-base text-muted-foreground">{t.guided.body}</p>
+          <div className="flex min-w-0 flex-col md:pl-8">
+            <h3 className="text-2xl leading-snug text-foreground">{t.guided.name}</h3>
+            <p className="mt-5 flex-1 border-t border-input pt-4 text-base leading-relaxed text-muted-foreground">
+              {t.guided.body}
+            </p>
             <div className="mt-6">
-              <Button asChild variant="outline">
+              <Button asChild size="lg" variant="outline">
                 <Link
                   href={demoHref as Route}
                   data-cta-location={`solution_guided_${solution.bundleId}`}
                 >
                   {t.guided.cta}
-                  <ArrowRight aria-hidden />
                 </Link>
               </Button>
             </div>
           </div>
         </div>
-        <div className="mx-auto mt-10 max-w-3xl text-center">
-          <p className="text-lg font-semibold">{t.priceLine}</p>
-          <p className="mt-3 text-sm tabular-nums text-muted-foreground">{t.planFacts()}</p>
+        <div className="mt-12 border-t border-input pt-6">
+          <p className="text-lg font-medium text-foreground">{t.priceLine}</p>
+          <p className="mt-2 max-w-[68ch] text-sm tabular-nums text-muted-foreground">
+            {t.planFacts()}
+          </p>
         </div>
       </Section>
 
@@ -509,21 +540,20 @@ export function SolutionView({ solution, locale }: { solution: Solution; locale:
         />
       </div>
 
-      <Section bordered eyebrow={t.otherEyebrow} title={t.otherTitle}>
-        <ul className="mx-auto grid max-w-5xl gap-4 sm:grid-cols-2">
+      <Section split bordered tone="alt" title={t.otherTitle}>
+        <ul className="grid gap-x-10 sm:grid-cols-2">
           {others.map((s) => (
-            <li key={s.bundleId}>
+            <li key={s.bundleId} className="border-t border-input">
               <Link
                 href={solutionPath(s, locale) as Route}
-                className="group flex min-h-10 items-center justify-between gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:border-input hover:shadow-md"
+                className={`group block rounded-sm py-5 ${FOCUS}`}
               >
-                <span>
-                  <span className="eyebrow block">{s[locale].eyebrow}</span>
-                  <span className="mt-1 block font-display text-base font-semibold tracking-tight group-hover:text-brand">
-                    {s[locale].name}
-                  </span>
+                <span className="block font-display text-2xl leading-snug tracking-tight text-brand underline decoration-brand/30 underline-offset-[6px] group-hover:decoration-brand">
+                  {s[locale].name}
                 </span>
-                <ArrowRight className="h-4 w-4 shrink-0 text-brand" aria-hidden />
+                <span className="mt-1 block text-sm text-muted-foreground">
+                  {s[locale].eyebrow}
+                </span>
               </Link>
             </li>
           ))}

@@ -13,12 +13,12 @@
 // avant mise en prod. Puis commit + push.
 export const EDITEUR = {
   denomination: "[TwinMCP EOOD]", // 🔴 Sofia: dénomination exacte EOOD
-  formeJuridique: "EOOD (ЕООД) — société unipersonnelle à responsabilité limitée de droit bulgare",
-  adresse: "[ul. Vitosha 42, 1000 Sofia, Bulgarie]", // 🔴 Sofia: adresse siège Bulgarie
-  immatriculation: "[123456789]", // 🔴 Sofia: n° EIK (9-10 chiffres)
-  capital: "[10000 BGN]", // 🔴 Sofia: capital social (ex: 10000 BGN ≈ 5k€)
-  tva: "[BG123456789]", // 🔴 Sofia: n° TVA intracommunautaire BGxxxxxxxxx
-  directeurPublication: "[Sofia Kestendzhieva]", // 🔴 Sofia: nom gérant / directeur publication
+  formeJuridique: "EOOD (ЕООД), société unipersonnelle à responsabilité limitée de droit bulgare",
+  adresse: "ul. Vitosha 42, 1000 Sofia, Bulgarie", // 🔴 Sofia: adresse siège Bulgarie
+  immatriculation: "208963413", // 🔴 Sofia: n° EIK (9-10 chiffres)
+  capital: "1 EUR", // 🔴 Sofia: capital social (ex: 10000 BGN ≈ 5k€)
+  tva: "BG208963413", // 🔴 Sofia: n° TVA intracommunautaire BGxxxxxxxxx
+  directeurPublication: "Ahmed Kestendzhieva", // 🔴 Sofia: nom gérant / directeur publication
   email: "hello@twinmcp.fr",
 } as const;
 

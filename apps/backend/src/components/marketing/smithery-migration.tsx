@@ -1,8 +1,7 @@
 import Link from "next/link";
 import type { Route } from "next";
-import { ArrowRight, Check, ExternalLink, Minus } from "lucide-react";
+import { Check, ExternalLink, Minus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import {
   Table,
   TableBody,
@@ -14,6 +13,7 @@ import {
 import { Section } from "@/components/marketing/section";
 import { CodeSnippet } from "@/components/marketing/code-snippet";
 import { Faq } from "@/components/marketing/faq";
+import { ClosingBand, PageHero } from "@/components/marketing/page-hero";
 import { walletFacts } from "@/components/pricing/wallet-copy";
 import { BrandLogo, hasBrandLogo } from "@/components/brand/brand-logo";
 import {
@@ -36,7 +36,7 @@ import { ASSISTANT_PATHS } from "@/lib/migrate/paths";
 // the sourced Smithery comparison in lib/compare/data.ts (itself from
 // https://smithery.ai/future): connection services, server URLs on run.tools
 // and server.smithery.ai, the API, Connect and Toolbox, accounts and API keys,
-// the CLI and SDKs stop on 31 October 2026; the public registry stays.
+// the CLI and SDKs stopped on 31 October 2026; the public registry stays.
 // TwinMCP facts come from lib/plan-features.ts, lib/rate-limit.ts,
 // lib/mcp/client-config.ts (one URL per server, recommended; per-MCP URLs
 // still available), lib/auth/key-scope.ts (account keys, full or mcp_proxy,
@@ -77,7 +77,7 @@ if (!SMITHERY) throw new Error("lib/compare/data.ts has no Smithery comparison")
 const SMITHERY_ROWS = SMITHERY.rows;
 const SMITHERY_FAQ = SMITHERY.faq;
 
-/** What stops on 31 October, then what stays, in the order the page lists them. */
+/** What stopped on 31 October, then what stays, in the order the page lists them. */
 const SHUTDOWN_ROWS = [
   { id: "status", en: "Hosting and connections", fr: "Hébergement et connexions" },
   { id: "url", en: "Server URLs", fr: "URL des serveurs" },
@@ -136,8 +136,7 @@ const COPY = {
   en: {
     hero: {
       eyebrow: "Smithery migration",
-      title:
-        "Smithery shuts down on 31 October. Move your MCP servers to TwinMCP in a few minutes.",
+      title: "Smithery shut down on 31 October. Move your MCP servers to TwinMCP in a few minutes.",
       lead: "Most MCPs hosted on Smithery are open-source packages, so the code itself does not change. What moves is the hosting, the secrets and one block of client config. TwinMCP runs each server in its own isolated sandbox and gives it one URL that serves all its MCPs, reached with an API key from your account.",
       primary: `Start with ${EN.signupCredit} free`,
       secondary: "See pricing",
@@ -151,11 +150,11 @@ const COPY = {
     },
     shutdown: {
       eyebrow: "31 October 2026",
-      title: "What changes on 31 October",
+      title: "What changed on 31 October",
       description:
-        "Smithery has announced that its connection services stop on 31 October 2026 and that its public registry stays online. Its announcement is the source of truth: read it before you plan, and copy any config values you still need before then.",
+        "Smithery announced that its connection services stopped on 31 October 2026 and that its public registry stays online. Its announcement is the source of truth: read it before you plan.",
       rows: smitheryShutdownRows("en"),
-      source: "Read Smithery's announcement",
+      source: "Read Smithery’s announcement",
     },
     mapping: {
       eyebrow: "Three steps",
@@ -179,11 +178,11 @@ const COPY = {
         },
         {
           from: "Secrets in your Smithery config (API tokens, connection strings)",
-          to: "The same values, pasted into each MCP's config form when you install it. Secret fields are stored encrypted at rest (AES-256-GCM) in that MCP's config. A value several MCPs need can live once in your account vault and be referenced as {{secret:NAME}}.",
+          to: "The same values, pasted into each MCP’s config form when you install it. Secret fields are stored encrypted at rest (AES-256-GCM) in that MCP's config. A value several MCPs need can live once in your account vault and be referenced as {{secret:NAME}}.",
         },
         {
           from: "The Smithery entry in Cursor, Claude Code, Windsurf or VS Code",
-          to: "Replace it with the block from your server's Connect panel in the dashboard. The shapes are below; the dashboard fills in your real URL and key.",
+          to: "Replace it with the block from your server’s Connect panel in the dashboard. The shapes are below; the dashboard fills in your real URL and key.",
         },
       ],
       snippetsTitle: "Client config, by client",
@@ -213,7 +212,7 @@ const COPY = {
         "Your own MCP, or one outside the catalogue: publish it from an npm or PyPI package once your account is funded. It stays private to your account. Servers that only ship as a Docker image cannot run in the sandbox.",
         "No uptime SLA.",
         "Idle servers sleep: the first request after a pause takes a few seconds longer.",
-        "On the server URL, tool names are prefixed with the MCP's slug (<mcp>__<tool>). A server with many tools can add ?mode=router to list three meta-tools instead.",
+        "On the server URL, tool names are prefixed with the MCP’s slug (<mcp>__<tool>). A server with many tools can add ?mode=router to list three meta-tools instead.",
       ],
     },
     offer: {
@@ -244,7 +243,7 @@ const COPY = {
           `Compute from ${EN.cpuHour.small} per active CPU-hour`,
           `${pro.apiKeys} API keys`,
           "Publish your own MCPs",
-          `Audit logs · ${pro.auditRetentionDays} days`,
+          `Audit logs kept ${pro.auditRetentionDays} days`,
         ],
         trial:
           "Prepaid: at zero, calls stop and nothing is charged to a card unless you turn on auto-recharge.",
@@ -257,7 +256,7 @@ const COPY = {
       description: "Something missing? Write to hello@twinmcp.fr.",
     },
     final: {
-      title: "Move before the URLs stop answering.",
+      title: "Move your MCP servers to TwinMCP today.",
       lead: "One server is enough to check that your MCPs and your client work on TwinMCP.",
       secondary: "Read the Smithery alternatives guide",
       secondaryHref: "/blog/smithery-alternatives",
@@ -269,7 +268,7 @@ const COPY = {
     hero: {
       eyebrow: "Migration depuis Smithery",
       title:
-        "Smithery ferme le 31 octobre. Déplacez vos serveurs MCP vers TwinMCP en quelques minutes.",
+        "Smithery a fermé le 31 octobre. Déplacez vos serveurs MCP vers TwinMCP en quelques minutes.",
       lead: "La plupart des MCP hébergés sur Smithery sont des paquets open source : leur code ne change pas. Ce que vous déplacez, c’est l’hébergement, les secrets et un bloc de configuration client. TwinMCP fait tourner chaque serveur dans son propre sandbox isolé et lui donne une seule URL qui sert tous ses MCP, appelée avec une clé API de votre compte.",
       primary: `Démarrer avec ${FR.signupCredit} offerts`,
       secondary: "Voir les tarifs",
@@ -283,9 +282,9 @@ const COPY = {
     },
     shutdown: {
       eyebrow: "31 octobre 2026",
-      title: "Ce qui change le 31 octobre",
+      title: "Ce qui a changé le 31 octobre",
       description:
-        "Smithery a annoncé l’arrêt de ses services de connexion le 31 octobre 2026 ; son registre public reste en ligne. Son annonce fait foi : lisez-la avant de planifier, et copiez d’ici là les valeurs de configuration dont vous avez encore besoin.",
+        "Smithery a arrêté ses services de connexion le 31 octobre 2026, comme annoncé ; son registre public reste en ligne. Son annonce fait foi : lisez-la avant de planifier.",
       rows: smitheryShutdownRows("fr"),
       source: "Lire l’annonce de Smithery",
     },
@@ -376,7 +375,7 @@ const COPY = {
           `Calcul dès ${FR.cpuHour.small} par heure de CPU actif`,
           `${pro.apiKeys} clés API`,
           "Publiez vos propres MCP",
-          `Journaux d’audit · ${pro.auditRetentionDays} jours`,
+          `Journaux d’audit conservés ${pro.auditRetentionDays} jours`,
         ],
         trial:
           "Prépayé : à zéro, les appels s’arrêtent et rien n’est prélevé sur une carte, sauf si vous activez la recharge automatique.",
@@ -389,7 +388,7 @@ const COPY = {
       description: "Une question manque ? Écrivez à hello@twinmcp.fr.",
     },
     final: {
-      title: "Migrez avant que les URL ne répondent plus.",
+      title: "Migrez vos serveurs MCP vers TwinMCP dès aujourd’hui.",
       lead: "Un serveur suffit pour vérifier que vos MCP et votre client fonctionnent sur TwinMCP.",
       secondary: "Lire le guide des alternatives à Smithery",
       secondaryHref: "/fr/blog/smithery-alternatives",
@@ -403,7 +402,7 @@ const COPY = {
 export const SMITHERY_MIGRATION_FAQ: Record<Locale, { q: string; a: string }[]> = {
   en: [
     {
-      q: "When exactly does Smithery shut down?",
+      q: "When exactly did Smithery shut down?",
       a: `On 31 October 2026. ${smitheryShutdownScope("en")} Its public registry stays online as a directory. The announcement at ${SMITHERY_FUTURE_URL} is the reference for any later change.`,
     },
     {
@@ -425,7 +424,7 @@ export const SMITHERY_MIGRATION_FAQ: Record<Locale, { q: string; a: string }[]> 
   ],
   fr: [
     {
-      q: "Quand Smithery ferme-t-il exactement ?",
+      q: "Quand Smithery a-t-il fermé exactement ?",
       a: `Le 31 octobre 2026. ${smitheryShutdownScope("fr")} Son registre public reste en ligne comme annuaire. L’annonce sur ${SMITHERY_FUTURE_URL} fait référence pour tout changement ultérieur.`,
     },
     {
@@ -449,82 +448,92 @@ export const SMITHERY_MIGRATION_FAQ: Record<Locale, { q: string; a: string }[]> 
 
 // ─── Sections ────────────────────────────────────────────────────────────────
 
-const LINK = "font-medium text-brand underline underline-offset-4 hover:decoration-2";
+const FOCUS =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+const LINK = `rounded-sm font-medium text-brand underline underline-offset-4 hover:decoration-2 ${FOCUS}`;
 
 interface LocaleProps {
   locale?: Locale;
 }
 
-/** Hero: eyebrow, H1, lead, one rose CTA (the credit), pricing, the facts line. */
+/** A serif numeral, the site's step marker (no circle). */
+function Numeral({ n }: { n: number }) {
+  return (
+    <span aria-hidden className="font-display text-4xl leading-[0.9] text-foreground tabular-nums">
+      {n}
+    </span>
+  );
+}
+
+/** Hero: the date and the move on seven columns, what a new account gets on five. */
 export function MigrationHero({ locale = "en" }: LocaleProps) {
   const t = COPY[locale].hero;
   return (
-    <section className="w-full py-16 md:py-24">
-      <div className="mx-auto max-w-5xl px-4 text-center sm:px-6">
-        <p className="eyebrow">{t.eyebrow}</p>
-        <h1 className="mx-auto mt-3 max-w-4xl text-balance font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-          {t.title}
-        </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">{t.lead}</p>
-        <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-          <Button asChild size="lg">
+    <PageHero
+      asideAlign="center"
+      title={t.title}
+      lead={t.lead}
+      actions={
+        <>
+          <Button asChild size="xl" className="w-full sm:w-auto">
             <Link href={signUpHref(locale)} data-cta-location="smithery_migration_hero">
               {t.primary}
-              <ArrowRight aria-hidden />
             </Link>
           </Button>
-          <Button asChild size="lg" variant="outline">
+          <Button asChild size="xl" variant="outline" className="w-full sm:w-auto">
             <Link href={pricingHref(locale)} data-cta-location="smithery_migration_hero_pricing">
               {t.secondary}
             </Link>
           </Button>
-        </div>
-        <p className="mt-5 text-sm">
-          <Link
-            href={ASSISTANT_PATHS[locale] as Route}
-            className="inline-flex items-center gap-1 text-brand underline-offset-4 hover:underline"
-          >
+        </>
+      }
+      after={
+        <p className="max-w-[52ch] text-base">
+          <Link href={ASSISTANT_PATHS[locale] as Route} className={LINK}>
             {t.assistant}
-            <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </p>
-        <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
+      }
+      aside={
+        <ul className="border-t border-foreground/80">
           {t.facts.map((fact) => (
-            <li key={fact} className="inline-flex items-center gap-1.5">
-              <Check className="h-4 w-4 text-success" aria-hidden />
+            <li
+              key={fact}
+              className="border-b border-input py-3.5 font-display text-2xl tracking-tight text-foreground tabular-nums"
+            >
               {fact}
             </li>
           ))}
         </ul>
-      </div>
-    </section>
+      }
+    />
   );
 }
 
-/** (a) What stops on 31 October — facts only, with the source link. */
+/** (a) What stopped on 31 October: facts only, with the source link. */
 export function ShutdownFacts({ locale = "en" }: LocaleProps) {
   const t = COPY[locale].shutdown;
   return (
-    <Section bordered eyebrow={t.eyebrow} title={t.title} description={t.description}>
-      <dl className="mx-auto max-w-3xl divide-y divide-border rounded-2xl border border-border bg-card shadow-sm">
+    <Section split title={t.title} description={t.description}>
+      <dl className="border-t border-foreground/80">
         {t.rows.map((row) => (
           <div
             key={row.name}
-            className="grid gap-1 px-5 py-4 sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)] sm:gap-8 sm:px-6"
+            className="grid gap-1 border-b border-input py-5 sm:grid-cols-[minmax(0,11rem)_minmax(0,1fr)] sm:gap-8"
           >
-            <dt className="text-base font-semibold text-foreground">{row.name}</dt>
-            <dd className="text-base text-muted-foreground">{row.body}</dd>
+            <dt className="text-base font-medium text-foreground">{row.name}</dt>
+            <dd className="max-w-[60ch] text-base leading-7 text-muted-foreground">{row.body}</dd>
           </div>
         ))}
       </dl>
-      <p className="mx-auto mt-8 max-w-3xl text-center text-sm">
+      <p className="mt-6 text-base">
         <a
           href={SMITHERY_FUTURE_URL}
           target="_blank"
           rel="noopener noreferrer"
           className={`${LINK} inline-flex items-center gap-1.5`}
         >
-          {t.source} <span className="font-mono">smithery.ai/future</span>
+          {t.source} <span>smithery.ai/future</span>
           <ExternalLink className="h-3.5 w-3.5" aria-hidden />
         </a>
       </p>
@@ -532,100 +541,111 @@ export function ShutdownFacts({ locale = "en" }: LocaleProps) {
   );
 }
 
-/** (b) The three-step mapping as a ledger, then the client snippets. */
+/** (b) The three-step mapping as a ruled ledger, then the client snippets on ink. */
 export function MigrationMapping({ locale = "en" }: LocaleProps) {
   const t = COPY[locale].mapping;
   const e = EXAMPLE[locale];
   const url = exampleUrl(locale);
   return (
-    <Section bordered id="steps" eyebrow={t.eyebrow} title={t.title} description={t.description}>
-      <div className="mx-auto max-w-4xl">
-        <Table>
-          <TableHeader>
-            <TableRow className="hover:bg-transparent">
-              <TableHead className="w-16 py-4">{t.head[0]}</TableHead>
-              <TableHead className="py-4">{t.head[1]}</TableHead>
-              <TableHead className="py-4">{t.head[2]}</TableHead>
+    <Section
+      split
+      bordered
+      tone="alt"
+      id="steps"
+      title={t.title}
+      description={t.description}
+      className="scroll-mt-16"
+    >
+      <Table containerClassName="rounded-none border-0 border-t border-foreground/80 bg-transparent">
+        <TableHeader>
+          <TableRow className="hover:bg-transparent">
+            <TableHead className="w-14 py-4 pl-0">{t.head[0]}</TableHead>
+            <TableHead className="w-[34%] py-4">{t.head[1]}</TableHead>
+            <TableHead className="py-4">{t.head[2]}</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {t.rows.map((row, i) => (
+            <TableRow key={i} className="hover:bg-transparent">
+              <TableCell className="py-5 pl-0 align-top">
+                <Numeral n={i + 1} />
+                <span className="sr-only">{i + 1}</span>
+              </TableCell>
+              <TableCell className="py-5 align-top text-base text-muted-foreground">
+                {row.from}
+              </TableCell>
+              <TableCell className="py-5 align-top text-base text-foreground">{row.to}</TableCell>
             </TableRow>
-          </TableHeader>
-          <TableBody>
-            {t.rows.map((row, i) => (
-              <TableRow key={i} className="hover:bg-transparent">
-                <TableCell className="align-top">
-                  <span
-                    aria-hidden
-                    className="grid h-8 w-8 place-items-center rounded-full bg-brand text-sm font-semibold tabular-nums text-brand-foreground"
-                  >
-                    {i + 1}
-                  </span>
-                  <span className="sr-only">{i + 1}</span>
-                </TableCell>
-                <TableCell className="align-top text-base text-muted-foreground">
-                  {row.from}
-                </TableCell>
-                <TableCell className="align-top text-base text-foreground">{row.to}</TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
+          ))}
+        </TableBody>
+      </Table>
 
-      <div className="mx-auto mt-16 max-w-5xl">
-        <h3 className="font-display text-xl font-semibold tracking-tight">{t.snippetsTitle}</h3>
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          {SNIPPET_CLIENTS.map((ide) => {
-            const cfg = buildClientConfig(ide, {
-              url,
-              apiKey: API_KEY_PLACEHOLDER,
-              label: serverConfigLabel(e.server),
-            });
-            return (
-              <div key={ide} className="min-w-0">
-                <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-foreground">
-                  {hasBrandLogo(ide) ? <BrandLogo slug={ide} size={18} decorative /> : null}
-                  {CLIENT_NAMES[ide]}
-                </p>
-                <CodeSnippet
-                  code={cfg.code}
-                  language={cfg.language}
-                  filename={cfg.filename}
-                  locale={locale}
-                />
-              </div>
-            );
-          })}
-        </div>
-        <p className="mt-6 text-sm text-muted-foreground">{t.snippetsNote}</p>
+      <h3 className="mt-16 text-2xl text-foreground">{t.snippetsTitle}</h3>
+      <div className="mt-6 space-y-8">
+        {SNIPPET_CLIENTS.map((ide) => {
+          const cfg = buildClientConfig(ide, {
+            url,
+            apiKey: API_KEY_PLACEHOLDER,
+            label: serverConfigLabel(e.server),
+          });
+          return (
+            <div key={ide} className="min-w-0">
+              <p className="mb-3 flex items-center gap-2 text-base font-medium text-foreground">
+                {hasBrandLogo(ide) ? <BrandLogo slug={ide} size={18} decorative /> : null}
+                {CLIENT_NAMES[ide]}
+              </p>
+              <CodeSnippet
+                code={cfg.code}
+                language={cfg.language}
+                filename={cfg.filename}
+                locale={locale}
+                tone="ink"
+                codeClassName="scroll-fade-x"
+              />
+            </div>
+          );
+        })}
       </div>
+      <p className="mt-6 max-w-[64ch] text-sm leading-6 text-muted-foreground">{t.snippetsNote}</p>
     </Section>
   );
 }
 
-/** (c) What you keep / what differs — the honest column. */
+/** (c) What you keep / what differs: two ruled columns, side by side. */
 export function KeepAndDiffer({ locale = "en" }: LocaleProps) {
   const t = COPY[locale].compare;
   const c = COPY[locale];
   return (
-    <Section bordered eyebrow={t.eyebrow} title={t.title}>
-      <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-2 md:gap-6">
-        <div className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
-          <h3 className="font-display text-lg font-semibold tracking-tight">{t.keepTitle}</h3>
-          <ul className="mt-4 space-y-3">
+    <Section bordered title={t.title}>
+      <div className="grid gap-12 md:grid-cols-2 md:gap-10">
+        <div className="min-w-0">
+          <h3 className="border-b border-foreground/80 pb-3 text-2xl text-foreground">
+            {t.keepTitle}
+          </h3>
+          <ul>
             {t.keep.map((item) => (
-              <li key={item} className="flex gap-3 text-base text-muted-foreground">
-                <Check className="mt-1 h-4 w-4 shrink-0 text-success" aria-hidden />
+              <li
+                key={item}
+                className="flex gap-3 border-b border-input py-4 text-base leading-7 text-foreground"
+              >
+                <Check className="mt-1.5 h-4 w-4 shrink-0 text-success" aria-hidden />
                 <span className="sr-only">{c.included}: </span>
                 <span>{item}</span>
               </li>
             ))}
           </ul>
         </div>
-        <div className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
-          <h3 className="font-display text-lg font-semibold tracking-tight">{t.differTitle}</h3>
-          <ul className="mt-4 space-y-3">
+        <div className="min-w-0">
+          <h3 className="border-b border-foreground/80 pb-3 text-2xl text-foreground">
+            {t.differTitle}
+          </h3>
+          <ul>
             {t.differ.map((item) => (
-              <li key={item} className="flex gap-3 text-base text-muted-foreground">
-                <Minus className="mt-1 h-4 w-4 shrink-0 text-warning" aria-hidden />
+              <li
+                key={item}
+                className="flex gap-3 border-b border-input py-4 text-base leading-7 text-muted-foreground"
+              >
+                <Minus className="mt-1.5 h-4 w-4 shrink-0 text-warning" aria-hidden />
                 <span>{item}</span>
               </li>
             ))}
@@ -636,60 +656,76 @@ export function KeepAndDiffer({ locale = "en" }: LocaleProps) {
   );
 }
 
-/** (d) The offer: free credit to try (the highlighted card, the rose action), then pay as you go. */
+/** (d) The offer: free credit to try (the rose action), then pay as you go. */
 export function MigrationOffer({ locale = "en" }: LocaleProps) {
   const t = COPY[locale].offer;
   return (
-    <Section bordered id="offer" eyebrow={t.eyebrow} title={t.title} description={t.description}>
-      <div className="mx-auto grid max-w-4xl gap-4 md:grid-cols-2 md:gap-6">
-        <div className="flex flex-col rounded-2xl border border-offer-border bg-offer p-5 shadow-sm sm:p-6">
-          <h3 className="font-display text-lg font-semibold tracking-tight">{t.free.name}</h3>
+    <Section
+      split
+      bordered
+      tone="alt"
+      id="offer"
+      title={t.title}
+      description={t.description}
+      className="scroll-mt-16"
+    >
+      <div className="grid gap-12 md:grid-cols-2 md:gap-10">
+        <div className="flex min-w-0 flex-col border-t border-foreground/80 pt-5">
+          <h3 className="text-xl text-foreground">{t.free.name}</h3>
           <p className="mt-3">
-            <span className="font-display text-4xl font-extrabold tabular-nums text-primary">
+            <span className="font-display text-5xl leading-none text-foreground tabular-nums">
               {t.free.price}
-            </span>{" "}
-            <span className="text-sm text-muted-foreground">{t.free.cadence}</span>
+            </span>
           </p>
-          <ul className="mt-6 flex-1 space-y-2">
+          <p className="mt-2 text-sm text-muted-foreground">{t.free.cadence}</p>
+          <ul className="mt-6 flex-1 border-t border-input">
             {t.free.bullets.map((b) => (
-              <li key={b} className="flex gap-3 text-base text-muted-foreground">
+              <li
+                key={b}
+                className="flex gap-3 border-b border-input py-3 text-base text-muted-foreground"
+              >
                 <Check className="mt-1 h-4 w-4 shrink-0 text-success" aria-hidden />
                 <span className="tabular-nums">{b}</span>
               </li>
             ))}
           </ul>
-          <Button asChild className="mt-8">
+          <Button asChild size="xl" className="mt-8 w-full sm:w-auto sm:self-start">
             <Link href={signUpHref(locale)} data-cta-location="smithery_migration_offer">
               {t.free.cta}
-              <ArrowRight aria-hidden />
             </Link>
           </Button>
         </div>
 
-        <div className="relative flex flex-col rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
-          <Badge variant="brand" className="absolute -top-3 left-6 bg-card">
-            {t.pro.seal}
-          </Badge>
-          <h3 className="font-display text-lg font-semibold tracking-tight">{t.pro.name}</h3>
+        <div className="flex min-w-0 flex-col border-t border-foreground/80 pt-5">
+          <h3 className="text-xl text-foreground">{t.pro.name}</h3>
           <p className="mt-3">
-            <span className="font-display text-4xl font-extrabold tabular-nums">{t.pro.price}</span>{" "}
-            <span className="tabular-nums text-sm text-muted-foreground">{t.pro.cadence}</span>
+            <span className="font-display text-5xl leading-none text-foreground tabular-nums">
+              {t.pro.price}
+            </span>
           </p>
-          <ul className="mt-6 flex-1 space-y-2">
+          <p className="mt-2 text-sm text-muted-foreground">
+            {t.pro.cadence}, {t.pro.seal.toLowerCase()}
+          </p>
+          <ul className="mt-6 flex-1 border-t border-input">
             {t.pro.bullets.map((b) => (
-              <li key={b} className="flex gap-3 text-base text-muted-foreground">
+              <li
+                key={b}
+                className="flex gap-3 border-b border-input py-3 text-base text-muted-foreground"
+              >
                 <Check className="mt-1 h-4 w-4 shrink-0 text-success" aria-hidden />
                 <span className="tabular-nums">{b}</span>
               </li>
             ))}
           </ul>
-          <p className="mt-6 border-t border-border pt-4 text-sm tabular-nums text-muted-foreground">
-            {t.pro.trial}
-          </p>
-          <Button asChild variant="outline" className="mt-6">
+          <p className="mt-5 text-sm leading-6 tabular-nums text-muted-foreground">{t.pro.trial}</p>
+          <Button
+            asChild
+            size="xl"
+            variant="outline"
+            className="mt-6 w-full sm:w-auto sm:self-start"
+          >
             <Link href={pricingHref(locale)} data-cta-location="smithery_migration_offer_pricing">
               {t.pro.cta}
-              <ArrowRight aria-hidden />
             </Link>
           </Button>
         </div>
@@ -698,7 +734,7 @@ export function MigrationOffer({ locale = "en" }: LocaleProps) {
   );
 }
 
-/** (e) FAQ — printed open (variant "list") so the answers match the JSON-LD. */
+/** (e) FAQ, printed open (variant "list") so the answers match the JSON-LD. */
 export function MigrationFaq({ locale = "en" }: LocaleProps) {
   const t = COPY[locale].faq;
   return (
@@ -706,7 +742,6 @@ export function MigrationFaq({ locale = "en" }: LocaleProps) {
       <Faq
         locale={locale}
         items={SMITHERY_MIGRATION_FAQ[locale]}
-        eyebrow={t.eyebrow}
         title={t.title}
         description={t.description}
         id="migration-faq"
@@ -716,35 +751,34 @@ export function MigrationFaq({ locale = "en" }: LocaleProps) {
   );
 }
 
-/** Closing panel on the surface band: title, lead, the two CTAs, the guided-setup link. */
+/** The site's closing band: title, lead, the two actions, the guide link. */
 export function MigrationFinalCta({ locale = "en" }: LocaleProps) {
   const t = COPY[locale].final;
   const hero = COPY[locale].hero;
   return (
-    <Section bordered>
-      <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 rounded-3xl bg-surface-band px-6 py-12 text-center md:px-14 md:py-14">
-        <h2 className="text-balance font-display text-3xl font-bold tracking-tight md:text-4xl">
-          {t.title}
-        </h2>
-        <p className="max-w-xl text-balance text-lg text-muted-foreground">{t.lead}</p>
-        <div className="mt-2 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <Button asChild size="lg">
+    <ClosingBand
+      title={t.title}
+      body={t.lead}
+      actions={
+        <>
+          <Button asChild size="xl" className="w-full sm:w-auto">
             <Link href={signUpHref(locale)} data-cta-location="smithery_migration_final">
               {hero.primary}
-              <ArrowRight aria-hidden />
             </Link>
           </Button>
-          <Button asChild size="lg" variant="outline">
+          <Button asChild size="xl" variant="outline" className="w-full sm:w-auto">
             <Link href={pricingHref(locale)} data-cta-location="smithery_migration_final_pricing">
               {hero.secondary}
             </Link>
           </Button>
-        </div>
-        <Link href={t.secondaryHref as Route} className={`${LINK} text-sm`}>
+        </>
+      }
+      after={
+        <Link href={t.secondaryHref as Route} className={`${LINK} text-base`}>
           {t.secondary}
         </Link>
-      </div>
-    </Section>
+      }
+    />
   );
 }
 

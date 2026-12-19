@@ -73,12 +73,12 @@ export function StickyMobileCta({ locale = "en", triggerId = "hero-cta" }: Stick
     <div
       inert={!shown}
       className={cn(
-        "fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 shadow-lg backdrop-blur transition-[transform,visibility] duration-200 motion-reduce:transition-none md:hidden",
+        "fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 transition-[transform,visibility] duration-200 motion-reduce:transition-none md:hidden",
         shown ? "visible translate-y-0" : "invisible translate-y-full"
       )}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
-        <p className="min-w-0 text-sm font-semibold text-offer-foreground">{o.short}</p>
+        <p className="min-w-0 text-sm font-medium text-foreground">{o.short}</p>
         <Button asChild size="sm" className="shrink-0">
           <Link href={o.signUpHref as Route} data-cta-location="sticky_mobile">
             {LABEL[locale]}

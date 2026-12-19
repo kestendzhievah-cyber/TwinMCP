@@ -26,7 +26,7 @@ export function AdminPageHeader({
     <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <h1 className="break-words font-display text-2xl font-bold tracking-tight">{title}</h1>
+          <h1 className="break-words font-display text-2xl">{title}</h1>
           <Badge variant="secondary">Admin</Badge>
         </div>
         {description && (

@@ -177,9 +177,7 @@ export function TeamPanel({ userId, teamspace, members }: Props) {
           </form>
         )}
         <div>
-          <h3 className="px-[var(--card-padding)] pb-3 pt-5 font-display text-base font-semibold tracking-tight">
-            Members
-          </h3>
+          <h3 className="px-[var(--card-padding)] pb-3 pt-5 font-display text-base">Members</h3>
           {/* Members table, flush to the card edges (the card is the frame). */}
           <Table>
             <TableHeader>

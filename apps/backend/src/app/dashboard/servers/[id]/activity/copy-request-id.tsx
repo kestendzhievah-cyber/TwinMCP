@@ -15,7 +15,7 @@ export function CopyRequestId({ requestId }: { requestId: string }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
     } catch {
-      toast.error("Couldn't copy — select the id and copy it manually.");
+      toast.error("Couldn’t copy. Select the id and copy it manually.");
     }
   }
 

@@ -54,7 +54,7 @@ export function AuthShell({
           <Link
             href={t.homeHref as Route}
             aria-label={t.homeLabel}
-            className="inline-flex min-h-10 items-center rounded-lg"
+            className="inline-flex min-h-10 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Logo mark tagline={false} />
           </Link>
@@ -65,29 +65,25 @@ export function AuthShell({
           id="main-content"
           className="flex flex-1 items-start justify-center px-4 py-4 sm:items-center sm:px-6 sm:py-10 lg:px-10"
         >
-          <div className="w-full max-w-md rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-lg sm:p-8">
+          <div className="w-full max-w-md rounded-2xl border border-border bg-card p-5 text-card-foreground sm:p-8">
             {children}
           </div>
         </main>
-        {/* Address line: real facts only, items separated by a middle dot. */}
+        {/* Address line: real facts only, items parted by space (no middle dots). */}
         <footer className="border-t border-border px-4 py-2 sm:px-6 lg:px-10">
-          <p className="flex flex-wrap items-center justify-center gap-x-3 text-center text-xs text-muted-foreground">
+          <p className="flex flex-wrap items-center justify-center gap-x-5 text-center text-xs text-muted-foreground">
             <span>© {new Date().getFullYear()} TwinMCP</span>
-            <span aria-hidden>·</span>
             <Link href={t.homeHref as Route} className={FOOTER_LINK}>
               {t.home}
             </Link>
-            <span aria-hidden>·</span>
             <Link href={t.pricingHref as Route} className={FOOTER_LINK}>
               {t.pricing}
             </Link>
-            <span aria-hidden>·</span>
             <a href="mailto:hello@twinmcp.fr" className={FOOTER_LINK}>
               hello@twinmcp.fr
             </a>
             {STATUS_URL && (
               <>
-                <span aria-hidden>·</span>
                 <a
                   href={STATUS_URL}
                   target="_blank"

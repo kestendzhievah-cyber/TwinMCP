@@ -13,7 +13,7 @@ export function PriceTable({ table, buys }: { table: PublicPriceTable; buys: Wha
   const price = (eur: number) => formatCredit(eurToMicros(eur));
   const rows: Array<[string, string]> = [
     ["1,000 tool calls", price(table.per1000CallsEur)],
-    ["1 active CPU-hour · small box", price(table.cpuHourEur.small)],
+    ["1 active CPU-hour, small box", price(table.cpuHourEur.small)],
     ["Medium and large boxes", "the compute cost the box reports"],
   ];
   return (

@@ -63,7 +63,7 @@ export function ProspectsAnalytics({ items }: { items: ProspectRow[] }) {
         <StatTile
           label="Taux de closing"
           value={`${winRate}%`}
-          sub={`${won} gagné${won > 1 ? "s" : ""} · ${lost} perdu${lost > 1 ? "s" : ""}`}
+          sub={`${won} gagné${won > 1 ? "s" : ""}, ${lost} perdu${lost > 1 ? "s" : ""}`}
         />
         <StatTile
           label="Deals actifs"
@@ -77,7 +77,7 @@ export function ProspectsAnalytics({ items }: { items: ProspectRow[] }) {
         <CardHeader className="border-b border-border pb-4">
           <CardTitle className="text-base">Entonnoir de conversion</CardTitle>
           <CardDescription>
-            Prospects ayant atteint chaque étape, et taux de passage d'une étape à la suivante.
+            Prospects ayant atteint chaque étape, et taux de passage d’une étape à la suivante.
           </CardDescription>
         </CardHeader>
         <CardContent>

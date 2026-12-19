@@ -31,9 +31,9 @@ import { TopUpLink } from "@/components/billing/top-up-inline";
 import { cliCommand, localAgentCommand } from "@/lib/cli";
 
 const BOX_SIZES = [
-  { value: "small", label: "Small — 2 vCPU / 4 GB RAM" },
-  { value: "medium", label: "Medium — 4 vCPU / 8 GB RAM" },
-  { value: "large", label: "Large — 8 vCPU / 16 GB RAM" },
+  { value: "small", label: "Small, 2 vCPU / 4 GB RAM" },
+  { value: "medium", label: "Medium, 4 vCPU / 8 GB RAM" },
+  { value: "large", label: "Large, 8 vCPU / 16 GB RAM" },
 ] as const;
 
 type HostType = "upstash_box" | "local_agent";
@@ -72,8 +72,8 @@ export function CreateServerDialog({ plan, disabled, trigger }: CreateServerDial
       const data = await res.json();
       toast.success(
         isLocal
-          ? `Server "${name}" created — run ${localAgentCommand(data.slug)} to bring it online.`
-          : `Server "${name}" created — provisioning…`
+          ? `Server "${name}" created. Run ${localAgentCommand(data.slug)} to bring it online.`
+          : `Server “${name}” created, provisioning…`
       );
       setOpen(false);
       setName("");
@@ -101,7 +101,7 @@ export function CreateServerDialog({ plan, disabled, trigger }: CreateServerDial
           <DialogDescription>
             {isLocal ? (
               <>
-                A local server hosts tools that run on your own machine (e.g. Blender) — bring it
+                A local server hosts tools that run on your own machine (e.g. Blender); bring it
                 online with the TwinMCP local agent (
                 <code className="font-mono text-xs">{cliCommand("connect")}</code>).
               </>
@@ -118,9 +118,9 @@ export function CreateServerDialog({ plan, disabled, trigger }: CreateServerDial
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="upstash_box">Cloud box — hosted MCP runtime</SelectItem>
+                <SelectItem value="upstash_box">Cloud box: hosted MCP runtime</SelectItem>
                 <SelectItem value="local_agent">
-                  Local — tools on your machine (via agent)
+                  Local: tools on your machine (via agent)
                 </SelectItem>
               </SelectContent>
             </Select>
@@ -170,7 +170,7 @@ export function CreateServerDialog({ plan, disabled, trigger }: CreateServerDial
                 </Select>
                 {allowedBoxSizes(plan).length < BOX_SIZES.length && (
                   <p className="text-xs text-muted-foreground">
-                    Medium and large boxes unlock with your first top-up.{" "}
+                    Medium and large boxes are available after your first top-up.{" "}
                     <TopUpLink source="servers" level="offer" reason="box_size" label="Top up" />
                   </p>
                 )}

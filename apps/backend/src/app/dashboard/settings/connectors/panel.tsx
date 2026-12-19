@@ -101,7 +101,7 @@ export function ConnectorsPanel({
   return (
     <div className="space-y-6 md:space-y-8">
       <header>
-        <h1 className="font-display text-2xl font-bold tracking-tight">Connectors</h1>
+        <h1 className="font-display text-2xl">Connectors</h1>
         <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
           Apps you signed in to TwinMCP with OAuth. They can call the tools of your MCPs, never
           manage your account.

@@ -1,6 +1,6 @@
 import type { Metadata, Route } from "next";
 import Link from "next/link";
-import { UseCaseLayout } from "@/components/use-cases/use-case-layout";
+import { UseCaseLayout, UseCaseSection } from "@/components/use-cases/use-case-layout";
 import { getUseCaseBySlug } from "@/lib/use-cases/registry";
 
 const SLUG = "notion-mcp";
@@ -77,74 +77,62 @@ const faq = [
 
 // The tool catalogue is typeset as a ledger: mono slug, hairline rows (docs/DESIGN.md).
 const ledgerRow =
-  "grid gap-1 border-b border-border py-4 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] sm:gap-8";
-const ledgerName = "font-mono text-sm font-semibold text-foreground";
+  "grid gap-2 border-b border-input py-5 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] sm:gap-8";
+const ledgerHead =
+  "hidden pb-3 text-sm font-medium text-muted-foreground sm:grid sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] sm:gap-8";
+const ledgerName = "font-mono text-sm font-medium text-foreground";
 const ledgerBody = "text-base text-muted-foreground";
 
 export default function NotionMcpPage() {
   return (
     <UseCaseLayout useCase={useCase} benefits={benefits} steps={steps} faq={faq}>
-      <section className="border-t border-border py-16 md:py-20">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow">Tools</p>
-          <h2 className="mt-4 text-balance text-3xl font-display font-bold tracking-tight md:text-4xl">
-            What the model gets access to
-          </h2>
-          <p className="mt-4 text-lg text-muted-foreground">
-            The Notion MCP exposes a small, focused set of tools to your AI agent. Each one maps
-            cleanly to a Notion API endpoint, with a Zod-validated schema and explicit permission
-            boundaries.
-          </p>
+      <UseCaseSection
+        title="What the model gets access to"
+        description="The Notion MCP exposes a small, focused set of tools to your AI agent. Each one maps cleanly to a Notion API endpoint, with a Zod-validated schema and explicit permission boundaries."
+      >
+        <div aria-hidden className={ledgerHead}>
+          <span>Tool</span>
+          <span>What it does</span>
         </div>
-        <div className="mx-auto mt-12 max-w-3xl">
-          <div
-            aria-hidden
-            className="hidden border-b border-border pb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground sm:grid sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] sm:gap-8"
+        <ul className="border-t border-input">
+          <li className={ledgerRow}>
+            <code className={ledgerName}>search_pages</code>
+            <span className={ledgerBody}>
+              Full-text search across pages and databases the integration can see. Returns id,
+              title, URL.
+            </span>
+          </li>
+          <li className={ledgerRow}>
+            <code className={ledgerName}>read_page</code>
+            <span className={ledgerBody}>
+              Fetches the block content of a page by id. The model can quote, summarize, or rewrite
+              it.
+            </span>
+          </li>
+          <li className={ledgerRow}>
+            <code className={ledgerName}>create_page</code>
+            <span className={ledgerBody}>
+              Creates a page under a parent page or database with a title and optional content.
+            </span>
+          </li>
+          <li className={ledgerRow}>
+            <code className={ledgerName}>append_blocks</code>
+            <span className={ledgerBody}>
+              Adds blocks to an existing page (paragraphs, headings, bullets).
+            </span>
+          </li>
+        </ul>
+        <p className="mt-8 max-w-[68ch] text-sm leading-relaxed text-muted-foreground">
+          Want to build a tailored version with custom database queries?{" "}
+          <Link
+            href={"/blog/notion-mcp-server-tutorial" as Route}
+            className="text-brand underline underline-offset-4 hover:decoration-2"
           >
-            <span>Tool</span>
-            <span>What it does</span>
-          </div>
-          <ul className="border-t border-border sm:border-t-0">
-            <li className={ledgerRow}>
-              <strong className={ledgerName}>search_pages</strong>
-              <span className={ledgerBody}>
-                Full-text search across pages and databases the integration can see. Returns id,
-                title, URL.
-              </span>
-            </li>
-            <li className={ledgerRow}>
-              <strong className={ledgerName}>read_page</strong>
-              <span className={ledgerBody}>
-                Fetches the block content of a page by id. The model can quote, summarize, or
-                rewrite it.
-              </span>
-            </li>
-            <li className={ledgerRow}>
-              <strong className={ledgerName}>create_page</strong>
-              <span className={ledgerBody}>
-                Creates a page under a parent page or database with a title and optional content.
-              </span>
-            </li>
-            <li className={ledgerRow}>
-              <strong className={ledgerName}>append_blocks</strong>
-              <span className={ledgerBody}>
-                Adds blocks to an existing page (paragraphs, headings, bullets).
-              </span>
-            </li>
-          </ul>
-          <p className="mt-8 text-sm text-muted-foreground">
-            Want to build a tailored version with custom database queries?{" "}
-            <Link
-              href={"/blog/notion-mcp-server-tutorial" as Route}
-              className="text-brand underline underline-offset-4 hover:decoration-2"
-            >
-              Follow the Notion MCP server tutorial
-            </Link>{" "}
-            — it walks through the full TypeScript code, then shows how to deploy it back to
-            TwinMCP.
-          </p>
-        </div>
-      </section>
+            Follow the Notion MCP server tutorial
+          </Link>
+          : it walks through the full TypeScript code, then shows how to deploy it back to TwinMCP.
+        </p>
+      </UseCaseSection>
     </UseCaseLayout>
   );
 }

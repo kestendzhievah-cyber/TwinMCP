@@ -1,6 +1,6 @@
 import Link from "next/link";
+import { Check } from "lucide-react";
 import type { Route } from "next";
-import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbListSchema, faqPageSchema } from "@/lib/seo/schema";
@@ -8,6 +8,9 @@ import type { UseCase } from "@/lib/use-cases/registry";
 import { getServersBySlugs } from "@/lib/servers/catalog";
 import { getPostsBySlugs } from "@/lib/blog/posts";
 import { OfferTerms, offerCopy } from "@/components/marketing/offer-badge";
+import { Section } from "@/components/marketing/section";
+import { Faq } from "@/components/marketing/faq";
+import { ClosingBand, PageHero } from "@/components/marketing/page-hero";
 
 export interface BenefitBlock {
   title: string;
@@ -33,9 +36,24 @@ interface UseCaseLayoutProps {
   children?: React.ReactNode; // optional extra middle section
 }
 
-// "Clear sky" recipes (docs/DESIGN.md): plain eyebrow, display H2/H3.
-const H2 = "mt-3 text-balance font-display text-3xl font-bold tracking-tight md:text-4xl";
-const H3 = "font-display text-lg font-semibold tracking-tight";
+/** The page's own middle section: the same split head as the others. */
+export function UseCaseSection({
+  title,
+  description,
+  children,
+}: {
+  title: React.ReactNode;
+  description?: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  return (
+    <Section split bordered title={title} description={description}>
+      {children}
+    </Section>
+  );
+}
+
+const TERMS = "grid grid-cols-1 justify-start gap-x-8 gap-y-2 sm:grid-cols-[repeat(2,max-content)]";
 
 export function UseCaseLayout({
   useCase,
@@ -62,129 +80,130 @@ export function UseCaseLayout({
         ]}
       />
 
-      <div className="mx-auto max-w-5xl px-6 py-16">
-        <nav aria-label="Breadcrumb" className="mb-10 text-sm text-muted-foreground">
-          <ol className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <li>
-              <Link href="/" className="hover:text-foreground">
-                Home
-              </Link>
-            </li>
-            <li aria-hidden>/</li>
-            <li>
-              <Link href={"/use-cases" as Route} className="hover:text-foreground">
-                Use cases
-              </Link>
-            </li>
-            <li aria-hidden>/</li>
-            <li aria-current="page" className="text-foreground">
-              {useCase.title}
-            </li>
-          </ol>
-        </nav>
-
-        {/* Hero */}
-        <section className="pb-16 text-center md:pb-24">
-          <p className="eyebrow">{useCase.heroEyebrow}</p>
-          <h1 className="mt-3 text-balance font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-            {useCase.heroHeadline}
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">
-            {useCase.heroSubheadline}
-          </p>
-          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button asChild size="lg">
-              <Link href={"/sign-up?plan=free" as Route}>
-                {offer.cta}
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+      <PageHero
+        breadcrumbs={
+          <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
+            <ol className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <li>
+                <Link href="/" className="hover:text-foreground">
+                  Home
+                </Link>
+              </li>
+              <li aria-hidden>/</li>
+              <li>
+                <Link href={"/use-cases" as Route} className="hover:text-foreground">
+                  Use cases
+                </Link>
+              </li>
+              <li aria-hidden>/</li>
+              <li aria-current="page" className="font-medium text-foreground">
+                {useCase.title}
+              </li>
+            </ol>
+          </nav>
+        }
+        title={useCase.heroHeadline}
+        lead={useCase.heroSubheadline}
+        actions={
+          <>
+            <Button asChild size="xl" className="w-full sm:w-auto">
+              <Link href={"/sign-up?plan=free" as Route}>{offer.cta}</Link>
             </Button>
-            <Button asChild variant="outline" size="lg">
+            <Button asChild variant="outline" size="xl" className="w-full sm:w-auto">
               <Link href="/plans">See pricing</Link>
             </Button>
-          </div>
-          <OfferTerms className="mt-6" />
-        </section>
-
-        {/* Benefits */}
-        <section className="border-t border-border py-16 md:py-20">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="eyebrow">Benefits</p>
-            <h2 className={H2}>Why teams use TwinMCP for {useCase.title.toLowerCase()}</h2>
-          </div>
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {benefits.map((b, i) => (
-              <div
-                key={i}
-                className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6"
+          </>
+        }
+        aside={
+          <ul className="border-t border-foreground/80">
+            {offer.terms.map((term) => (
+              <li
+                key={term}
+                className="flex items-center gap-3 border-b border-input py-4 text-lg text-foreground"
               >
-                <h3 className={H3}>{b.title}</h3>
-                <p className="mt-2 text-base text-muted-foreground">{b.body}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* How it works — numbered ledger */}
-        <section className="border-t border-border py-16 md:py-20">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="eyebrow">How it works</p>
-            <h2 className={H2}>From signup to connected agent</h2>
-          </div>
-          <ol className="mx-auto mt-12 max-w-3xl divide-y divide-border border-y border-border">
-            {steps.map((s, i) => (
-              <li key={i} className="flex gap-6 py-6">
-                <span
-                  aria-hidden
-                  className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand text-sm font-semibold tabular-nums text-brand-foreground"
-                >
-                  {i + 1}
-                </span>
-                <div>
-                  <h3 className={H3}>{s.title}</h3>
-                  <p className="mt-1 text-base leading-relaxed text-muted-foreground">{s.body}</p>
-                </div>
+                <Check aria-hidden className="h-5 w-5 shrink-0 text-success" />
+                {term}
               </li>
             ))}
-          </ol>
-        </section>
+          </ul>
+        }
+      />
 
-        {/* Optional extra content from each page */}
-        {children}
+      {/* Benefits: one ruled row each, the claim beside its proof. */}
+      <Section split title={`Why teams use TwinMCP for ${useCase.title}`}>
+        <ul className="border-t border-input">
+          {benefits.map((b, i) => (
+            <li
+              key={i}
+              className="grid gap-2 border-b border-input py-6 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] md:gap-8"
+            >
+              <h3 className="text-xl leading-snug text-foreground">{b.title}</h3>
+              <p className="text-base leading-relaxed text-muted-foreground">{b.body}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
-        {/* FAQ */}
-        <section className="border-t border-border py-16 md:py-20">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="eyebrow">Questions</p>
-            <h2 className={H2}>Common questions about {useCase.title.toLowerCase()}</h2>
-          </div>
-          <dl className="mx-auto mt-12 max-w-3xl divide-y divide-border border-y border-border">
-            {faq.map((item, i) => (
-              <div key={i} className="py-6">
-                <dt className="text-lg font-semibold">{item.q}</dt>
-                <dd className="mt-2 text-base leading-relaxed text-muted-foreground">{item.a}</dd>
+      {/* How it works: the numbered ledger of the home page. */}
+      <Section split bordered tone="alt" title="From signup to connected agent">
+        <ol className="border-t border-input">
+          {steps.map((s, i) => (
+            <li
+              key={i}
+              className="grid min-w-0 grid-cols-[3rem_minmax(0,1fr)] gap-x-5 border-b border-input py-7 md:grid-cols-[4rem_minmax(0,1fr)]"
+            >
+              <span
+                aria-hidden
+                className="font-display text-5xl leading-[0.85] text-foreground tabular-nums"
+              >
+                {i + 1}
+              </span>
+              <div className="min-w-0">
+                <h3 className="text-xl leading-snug text-foreground">{s.title}</h3>
+                <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-muted-foreground">
+                  {s.body}
+                </p>
               </div>
-            ))}
-          </dl>
-        </section>
+            </li>
+          ))}
+        </ol>
+      </Section>
 
-        {/* Related MCP servers + reading (internal linking) */}
-        {(relatedServers.length > 0 || relatedPosts.length > 0) && (
-          <section className="grid gap-12 border-t border-border py-16 md:grid-cols-2 md:py-20">
+      {/* Optional extra content from each page */}
+      {children}
+
+      <div className="border-t border-border">
+        <Faq
+          id="use-case-faq"
+          variant="list"
+          items={faq}
+          title={`Common questions about ${useCase.title}`}
+          wideHead={`Common questions about ${useCase.title}`.length > 34}
+          description=""
+        />
+      </div>
+
+      {/* Related MCP servers + reading (internal linking) */}
+      {(relatedServers.length > 0 || relatedPosts.length > 0) && (
+        <section className="w-full border-t border-border bg-surface-alt py-16 md:py-24">
+          <div className="mx-auto grid max-w-6xl gap-14 px-4 sm:px-6 md:grid-cols-2 md:gap-10">
             {relatedServers.length > 0 && (
-              <div>
-                <div className="mb-6 flex items-baseline justify-between gap-4 border-b border-border pb-3">
-                  <h2 className={H3}>Related MCP servers</h2>
-                  <Link href={"/servers" as Route} className="text-sm text-brand hover:underline">
-                    All servers →
+              <div className="min-w-0">
+                <div className="flex items-baseline justify-between gap-4 border-b border-foreground/80 pb-3">
+                  <h2 className="text-2xl text-foreground">Related MCP servers</h2>
+                  <Link
+                    href={"/servers" as Route}
+                    className="inline-flex min-h-10 items-center text-sm font-medium text-brand underline-offset-4 hover:underline"
+                  >
+                    All servers
                   </Link>
                 </div>
-                <ul className="divide-y divide-border">
+                <ul>
                   {relatedServers.map((s) => (
-                    <li key={s.slug}>
+                    <li key={s.slug} className="border-b border-input">
                       <Link
                         href={`/servers/${s.slug}` as Route}
-                        className="group block py-4 transition-colors hover:text-brand"
+                        className="group block rounded-sm py-4 transition-colors hover:text-brand"
                       >
                         <span className="font-medium group-hover:underline">{s.name}</span>
                         <span className="mt-1 line-clamp-1 block text-sm text-muted-foreground">
@@ -197,19 +216,22 @@ export function UseCaseLayout({
               </div>
             )}
             {relatedPosts.length > 0 && (
-              <div>
-                <div className="mb-6 flex items-baseline justify-between gap-4 border-b border-border pb-3">
-                  <h2 className={H3}>Related reading</h2>
-                  <Link href={"/blog" as Route} className="text-sm text-brand hover:underline">
-                    All posts →
+              <div className="min-w-0">
+                <div className="flex items-baseline justify-between gap-4 border-b border-foreground/80 pb-3">
+                  <h2 className="text-2xl text-foreground">Related reading</h2>
+                  <Link
+                    href={"/blog" as Route}
+                    className="inline-flex min-h-10 items-center text-sm font-medium text-brand underline-offset-4 hover:underline"
+                  >
+                    All posts
                   </Link>
                 </div>
-                <ul className="divide-y divide-border">
+                <ul>
                   {relatedPosts.map((p) => (
-                    <li key={p.slug}>
+                    <li key={p.slug} className="border-b border-input">
                       <Link
                         href={`/blog/${p.slug}` as Route}
-                        className="group block py-4 transition-colors hover:text-brand"
+                        className="group block rounded-sm py-4 transition-colors hover:text-brand"
                       >
                         <span className="font-medium leading-snug group-hover:underline">
                           {p.title}
@@ -223,29 +245,24 @@ export function UseCaseLayout({
                 </ul>
               </div>
             )}
-          </section>
-        )}
-
-        {/* Final CTA — a band panel, never navy */}
-        <section className="mx-auto max-w-3xl rounded-3xl bg-surface-band p-8 text-center md:p-14">
-          <p className="eyebrow">Get started</p>
-          <h2 className="mt-3 text-balance font-display text-2xl font-bold tracking-tight md:text-3xl">
-            Ready to run {useCase.title.toLowerCase()} on TwinMCP?
-          </h2>
-          <p className="mt-3 text-muted-foreground">{offer.termsLine}</p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button asChild size="lg">
-              <Link href={"/sign-up?plan=free" as Route}>
-                {offer.cta}
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
-            <Button asChild variant="outline" size="lg">
-              <Link href={"/docs" as Route}>Read the docs</Link>
-            </Button>
           </div>
         </section>
-      </div>
+      )}
+
+      <ClosingBand
+        title={`Ready to run ${useCase.title} on TwinMCP?`}
+        actions={
+          <>
+            <Button asChild size="xl" className="w-full sm:w-auto">
+              <Link href={"/sign-up?plan=free" as Route}>{offer.cta}</Link>
+            </Button>
+            <Button asChild variant="outline" size="xl" className="w-full sm:w-auto">
+              <Link href={"/docs" as Route}>Read the docs</Link>
+            </Button>
+          </>
+        }
+        after={<OfferTerms className={TERMS} />}
+      />
     </>
   );
 }

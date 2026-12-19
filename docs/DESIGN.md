@@ -2,8 +2,8 @@
 
 Light-blue grounds, white cards, navy ink. **Rose** is the colour of the one thing we want
 you to do (claim the free credit, take the next activation step, top up). **Blue** is for
-links, selection and eyebrows. Sans-serif type, sentence case, soft corners, soft
-navy-tinted shadows, and the real logos of the tools people already use.
+links and selection. A serif display face over a grotesque body, sentence case, tight
+corners, hairlines in place of shadows, and the real logos of the tools people already use.
 
 This replaces the letterpress "card" system (EB Garamond small caps, bone paper, radius 0),
 retired on 2026-10-31.
@@ -11,6 +11,73 @@ retired on 2026-10-31.
 Everything below is encoded in `apps/backend/src/app/globals.css`,
 `apps/backend/tailwind.config.ts` and `apps/backend/src/components/ui/*`. Pages compose
 those primitives; this document says how. Paths below are relative to `apps/backend/`.
+
+## 0. Hallmark redesign, December 2026
+
+Redesigned with the Hallmark skill (`redesign`, full depth, brand colours kept). Where this
+section and the older sections below disagree, this section wins; the colour tokens (§2)
+and the rose budget (§3) are unchanged.
+
+- **Type.** Display: **Newsreader** (variable, `opsz` axis, one weight: 500, `-0.02em`).
+  Body and UI: **Hanken Grotesk**. Mono unchanged. Heads are one weight and one colour:
+  no rose word inside an H1, no `font-bold` on display heads (the base layer forces
+  `font-variation-settings: "wght" var(--display-weight)` on `h1`–`h3` and `.font-display`;
+  add `font-sans` to opt a head out).
+- **No eyebrows, no tracked capitals.** No page uses `.eyebrow` any more (the class is kept,
+  a quiet sentence-case line, so old branches still build; do not add new ones); `Section`
+  no longer draws its `eyebrow` prop. A label above fields in a dialog is
+  `text-sm font-medium text-foreground`. Labels, table heads and tags are the body
+  face, a step smaller, untracked.
+- **No middle dots, no arrows glued to link text.** Lists of facts are separate items with
+  space between; actions are plain labels.
+- **Hairlines over cards.** Sections are full-bleed bands (`bg-background`, `bg-card`,
+  `bg-surface-alt`, `bg-surface-band`) parted by `border-y`; content sits in hairline rows
+  (`border-t border-input`), not in shadowed cards. A card is kept for a working control
+  (the cost estimator, the sign-in form). Never a card inside a card.
+- **Layout.** Left-aligned heads at section size (`text-4xl md:text-5xl`, `leading-[1.05]`),
+  a 12-column grid in `max-w-6xl`: head on 4–5 columns, the content on 7–8.
+- **Interior pages.** Solutions, comparisons, security and use cases are built from three
+  shared pieces, so a new interior page should start from them:
+  `PageHero` (`components/marketing/page-hero.tsx`: breadcrumbs, a left-aligned H1 on 7 of
+  12 columns, the actions, an `after` slot for the offer terms or a facts line, and an
+  optional `aside` on the other 5 for something the page shows: a pack's MCPs, a
+  comparison's sources and date, the security limits), `Section split` (the head on 4
+  columns, sticky from `lg`, the content on 8) and `ClosingBand` (the home page's closing
+  band, flush with the footer through `data-final-cta`). Lists are ruled rows, steps carry
+  serif numerals, and code panels are ink (`bg-foreground text-background`).
+- **Catalogue, blog and docs.** The same pieces, plus three local ones. The server catalogue
+  (`app/servers/_components/parts.tsx`) has `CatalogSection` (head on 4 columns, a head over
+  34 characters takes the full row), `FactRows` (hero facts set in the serif) and `HostCta`,
+  which is a `ClosingBand` and must render last, outside any container; `ServerMark bare`
+  draws a logo without its tile for rows; `PageHero asideWidth="wide"` gives the aside 7
+  columns when it holds something to read whole (the client guide's config). The blog has `PostFrame` (the article: head on the
+  reading column, dateline and tags in the left margin, related servers and reading as ruled
+  rows) and `BlogIndex`, shared by `/blog` and `/fr/blog` and by both post layouts; `Prose`
+  sets code blocks on ink, quotes on a rule and tables ruled without a frame; `PostCta` is a
+  `ClosingBand`. The docs use `DocSection` and `DocsToc` (`components/docs/doc-section.tsx`):
+  the "On this page" list sits in the hero aside, each section keeps its anchor id. Quoted
+  product messages go in `<samp>` so they keep their exact wording.
+- **The rest of the site (2026-12-19).** Demo, the Smithery migration page and its
+  assistant, `/for/[slug]` and the creator landing use `PageHero`, `Section split` and
+  `ClosingBand`; `PageHero asideAlign="center"` centres the aside on a long head. The legal
+  pages are one document shape: the title in a band on top, the date and the language switch
+  in a sticky left column, the text on 8 columns at a 68ch measure, serif section numerals
+  (`w-12`), ledgers between hairlines. The 404 and the root error page have no card: logo,
+  head, two ways out, an address line on a hairline. Onboarding sits on the page under one
+  rule (the MCP and client tiles are the only boxes). The dashboard keeps its cards, with heads
+  at one weight, values in the body face (mono only on code: keys, slugs, log lines) and no
+  dashes, middle dots or arrows in its copy; an empty table cell reads "none" or "—" only as
+  a value, never as punctuation.
+- **Radius and depth.** `rounded-sm` 4, `rounded`/`md` 6, `lg` 8, `xl` 10, `2xl` 12,
+  `3xl` 16px. Shadows are faint and rarely used; `shadow-cta` is `none` (the rose button
+  does not glow).
+- **Buttons.** `font-medium`, instant focus ring (box-shadow is not transitioned), an
+  `active:` state on every variant; `lg` h-11, `xl` h-12.
+- **Logo.** See §6, "Brand logo". Vector and PNG files in `public/` and `src/app/icon.png`,
+  `apple-icon.png` are generated from the same drawing.
+- **Hallmark record.** The stamp, critique and every waiver are the first lines of
+  `src/app/globals.css`; before/after screenshots and `compare.html` live in
+  `apps/backend/.hallmark/` (git-ignored).
 
 ---
 
@@ -167,8 +234,8 @@ variable fonts, normal style only:
 
 | Role                                                | Font                           | Variable         | Tailwind       |
 | --------------------------------------------------- | ------------------------------ | ---------------- | -------------- |
-| UI and body                                         | Inter (`latin`, `latin-ext`)   | `--font-sans`    | `font-sans`    |
-| Display (H1–H3, `.display`, card and dialog titles) | Plus Jakarta Sans              | `--font-display` | `font-display` |
+| UI and body                                         | Hanken Grotesk                 | `--font-sans`    | `font-sans`    |
+| Display (H1–H3, `.display`, card and dialog titles) | Newsreader (`opsz` axis)       | `--font-display` | `font-display` |
 | Code, keys, slugs, logs                             | JetBrains Mono (not preloaded) | `--font-mono`    | `font-mono`    |
 
 Tailwind's default type scale, weights and tracking apply. There is no `font-serif`
@@ -185,16 +252,18 @@ stack any more (the guard test bans the class). `h1`–`h3` default to `font-dis
 | Body                 | `text-base`                                                                                  | 16px      |
 | UI / table           | `text-sm`                                                                                    | 14px      |
 | Caption / terms      | `text-xs sm:text-sm text-muted-foreground`                                                   | 12–14px   |
-| Eyebrow              | `.eyebrow` (12px, 600, 0.08em, uppercase, brand blue)                                        | 12px      |
+| Eyebrow (retired)    | `.eyebrow` (14px, 500, muted, sentence case); do not add new ones                            | 14px      |
 
 - Weights: body 400, UI labels 500, buttons and table headers 600, headings 700–800.
 - Numbers: `tabular-nums` for balances, tables and prices (tables, inputs, code and `<time>`
   get it by default).
-- Body features `"cv11" 1, "ss01" 1`. Lucide icons use `stroke-width: 2`.
+- Lucide icons use `stroke-width: 1.75`.
 - No `italic` in class names except on `<em>`, quotes and blog prose.
 - The Open Graph card (`src/app/opengraph-image.tsx`) cannot use `next/font`, so it reads
-  static OFL TTFs from `src/app/fonts/`: `Inter-SemiBold.ttf` and
-  `PlusJakartaSans-ExtraBold.ttf` (licences alongside). Nothing else lives there.
+  static OFL TTFs from `src/app/fonts/`: `HankenGrotesk-Medium.ttf`,
+  `Newsreader-Medium.ttf` (opsz 60, the headline) and `Newsreader-SemiBold.ttf` (opsz 24,
+  the wordmark), cut from the site's variable fonts (licences alongside). The older
+  `Inter-SemiBold.ttf` and `PlusJakartaSans-ExtraBold.ttf` are no longer read.
 
 ---
 
@@ -294,9 +363,14 @@ chevron rotates. **Separator.** 1px `bg-border`, horizontal or vertical. **Skele
 (sonner).** `rounded-xl border shadow-lg`; success / error / warning / info icons tinted
 with the status token.
 
-**Brand logo (TwinMCP).** A 28px `rounded-lg bg-foreground` square holding a white "T"
-(Plus Jakarta 800) with a 6px `bg-primary` dot at the top right; wordmark "TwinMCP" in
-`font-display font-extrabold tracking-tight`.
+**Brand logo (TwinMCP).** `LogoMark` in `components/marketing/logo.tsx`: a 32-unit
+`fill-foreground` tile (`rx` 8) holding a "T" drawn in two pieces, the left arm and the stem
+in `fill-background`, the right arm in `fill-primary`, split by a hairline gap: two parts of
+one letter, the twin. Fills are tokens, so the tile inverts in dark mode. The wordmark is
+Newsreader at `wght` 600, `-0.015em` (`.wordmark`), 22px beside a 28px mark. The files in
+`public/` (`logo*.svg`, `logo-mark*.svg`, `twinmcp-icon.svg`, `icon-*.png`) and
+`src/app/icon.png` / `apple-icon.png` are rendered from the same drawing, the wordmark as
+outlines.
 
 **Empty states.** `rounded-2xl border-2 border-dashed bg-card p-8 sm:p-10 text-center`, a
 48px `bg-secondary text-brand` icon circle, a `font-display text-lg font-semibold` title,
@@ -379,8 +453,9 @@ by `scripts/build-brand-logos.ts` (no runtime CDN call) and rendered by
   (U+202F) before `; : ! ? »`. The dashboard stays English.
 - Keep every existing `data-cta-location`; new ones only where the redesign spec names them
   (`offer_band`, `sticky_mobile`, `home_trust`).
-- Sentence case everywhere; no small caps, no ALL CAPS except the `.eyebrow` utility and
-  table headers.
+- Sentence case everywhere; no small caps, no ALL CAPS, no tracked labels (table heads
+  and the `.eyebrow` utility included). Language codes (EN, FR) and initials are the only
+  capitals.
 
 ---
 

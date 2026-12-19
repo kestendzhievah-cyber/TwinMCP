@@ -36,7 +36,7 @@ export function DemoModal({ children }: { children: React.ReactNode }) {
             <Button asChild size="lg">
               <Link href={"/sign-up" as Route}>
                 <Play aria-hidden />
-                {`Start with ${EN.signupCredit} free · no card`}
+                {`Start with ${EN.signupCredit} free, no card`}
               </Link>
             </Button>
             <Button asChild size="lg" variant="outline">

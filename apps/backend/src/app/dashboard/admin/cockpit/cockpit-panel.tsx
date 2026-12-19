@@ -192,7 +192,7 @@ export function CockpitPanel() {
             <span className="grid size-12 place-items-center rounded-full bg-success/10 text-success">
               <CheckCircle2 aria-hidden className="size-6" />
             </span>
-            <p className="font-display text-lg font-semibold tracking-tight">Tout est à jour</p>
+            <p className="font-display text-lg">Tout est à jour</p>
             <p className="text-sm text-muted-foreground">
               Aucune relance en retard, aucun serveur en erreur, aucun nouveau lead à traiter.
             </p>
@@ -208,7 +208,7 @@ export function CockpitPanel() {
           count={followUpsDue.length}
           action={
             <Link href={CRM} className={quietLink}>
-              Ouvrir le CRM →
+              Ouvrir le CRM
             </Link>
           }
         >
@@ -218,11 +218,11 @@ export function CockpitPanel() {
                 <span className="min-w-0">
                   <span className="font-medium">{p.company}</span>
                   {p.contactName && (
-                    <span className="text-muted-foreground"> · {p.contactName}</span>
+                    <span className="text-muted-foreground">, {p.contactName}</span>
                   )}
                   {(p.email || p.phone) && (
                     <span className="ml-2 font-mono text-xs text-muted-foreground">
-                      {[p.email, p.phone].filter(Boolean).join(" · ")}
+                      {[p.email, p.phone].filter(Boolean).join(", ")}
                     </span>
                   )}
                 </span>
@@ -239,11 +239,11 @@ export function CockpitPanel() {
       {newLeads.length > 0 && (
         <Section
           icon={<Sparkles className="h-4 w-4" />}
-          title="Nouveaux leads · 24 h"
+          title="Nouveaux leads (24 h)"
           count={newLeads.length}
           action={
             <Link href={CRM} className={quietLink}>
-              Ouvrir le CRM →
+              Ouvrir le CRM
             </Link>
           }
         >
@@ -252,7 +252,7 @@ export function CockpitPanel() {
               <li key={p.id} className="flex items-center justify-between gap-3 py-2.5">
                 <span className="min-w-0">
                   <span className="font-medium">{p.company}</span>
-                  {p.source && <span className="text-xs text-muted-foreground"> · {p.source}</span>}
+                  {p.source && <span className="text-xs text-muted-foreground">, {p.source}</span>}
                 </span>
                 <span className="tabular-nums shrink-0 text-xs text-muted-foreground">
                   {relTime(p.createdAt)}
@@ -278,7 +278,7 @@ export function CockpitPanel() {
                   <span className="ml-1 font-mono text-xs text-muted-foreground">· {s.email}</span>
                 </span>
                 <Link href={`/dashboard/admin/clients/${s.userId}` as Route} className={quietLink}>
-                  Voir le client →
+                  Voir le client
                 </Link>
               </li>
             ))}
@@ -290,7 +290,7 @@ export function CockpitPanel() {
       {stuckProvisioning.length > 0 && (
         <Section
           icon={<Loader2 className="h-4 w-4 text-destructive" />}
-          title="Provisioning bloqué > 15 min"
+          title={"Provisioning bloqué > 15 min"}
           count={stuckProvisioning.length}
         >
           <ul className="divide-y divide-border text-sm">
@@ -301,7 +301,7 @@ export function CockpitPanel() {
                   <span className="ml-1 font-mono text-xs text-muted-foreground">· {s.email}</span>
                 </span>
                 <Link href={`/dashboard/admin/clients/${s.userId}` as Route} className={quietLink}>
-                  Voir le client →
+                  Voir le client
                 </Link>
               </li>
             ))}
@@ -325,11 +325,11 @@ export function CockpitPanel() {
                   </Badge>
                   <span className="min-w-0">
                     <span className="font-mono text-xs">{c.email}</span>
-                    <span className="text-xs text-muted-foreground"> · {c.reason}</span>
+                    <span className="text-xs text-muted-foreground">, {c.reason}</span>
                   </span>
                 </span>
                 <Link href={`/dashboard/admin/clients/${c.userId}` as Route} className={quietLink}>
-                  Voir le client →
+                  Voir le client
                 </Link>
               </li>
             ))}
@@ -341,7 +341,7 @@ export function CockpitPanel() {
       {newSignups.length > 0 && (
         <Section
           icon={<UserPlus className="h-4 w-4" />}
-          title="Nouveaux inscrits · 24 h"
+          title="Nouveaux inscrits (24 h)"
           count={newSignups.length}
         >
           <ul className="divide-y divide-border text-sm">
