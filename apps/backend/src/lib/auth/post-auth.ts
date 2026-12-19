@@ -20,6 +20,7 @@
 // Server-only (database, Stripe-free).
 
 import * as Sentry from "@sentry/nextjs";
+import { wasOnboardingShown } from "@/lib/auth/return-to";
 import { and, eq, isNull, or, sql } from "drizzle-orm";
 import type { User } from "@supabase/supabase-js";
 import { getDb } from "@/db";
@@ -198,6 +199,7 @@ export async function completePostAuth(input: CompletePostAuthInput): Promise<Po
   }
 
   let onboardingCompleted: boolean | null = null;
+  let onboardingShown: boolean | null = null;
   let subscribed = false;
   let createdAt: Date | null = null;
   let rowExists = false;
@@ -205,6 +207,7 @@ export async function completePostAuth(input: CompletePostAuthInput): Promise<Po
     const [row] = await db
       .select({
         completedAt: users.onboardingCompletedAt,
+        metadata: users.metadata,
         subscriptionStatus: users.subscriptionStatus,
         stripeSubscriptionId: users.stripeSubscriptionId,
         createdAt: users.createdAt,
@@ -216,6 +219,7 @@ export async function completePostAuth(input: CompletePostAuthInput): Promise<Po
       rowExists = true;
       createdAt = row.createdAt;
       onboardingCompleted = Boolean(row.completedAt);
+      onboardingShown = wasOnboardingShown(row.metadata);
       subscribed =
         Boolean(row.stripeSubscriptionId) && SUBSCRIBED_STATUSES.has(row.subscriptionStatus ?? "");
     }
@@ -267,5 +271,5 @@ export async function completePostAuth(input: CompletePostAuthInput): Promise<Po
     }
   }
 
-  return { firstSession, onboardingCompleted, subscribed };
+  return { firstSession, onboardingCompleted, onboardingShown, subscribed };
 }

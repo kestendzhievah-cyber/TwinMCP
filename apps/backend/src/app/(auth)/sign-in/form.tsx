@@ -187,16 +187,11 @@ export function SignInForm({
         setLoading(false);
         return;
       }
-      // A password sign-in never goes through /auth/callback, which is where
-      // unfinished accounts are sent to the wizard. Route the default landing
-      // through /onboarding instead: it redirects straight to /dashboard once
-      // onboarding is complete, so finished accounts only pay one redirect.
+      // Onboarding is offered at sign-up only: a sign-in lands on the requested
+      // page. The dashboard gate still sends an account that never opened the
+      // wizard there (lib/auth/return-to.ts needsOnboarding).
       // A Pro intent goes to Billing, which opens the checkout for a Free account.
-      const destination = proIntent
-        ? `/dashboard/billing?${intentQuery}`
-        : returnTo === "/dashboard"
-          ? "/onboarding"
-          : returnTo;
+      const destination = proIntent ? `/dashboard/billing?${intentQuery}` : returnTo;
       // /oauth/authorize is a route handler (sets a CSRF cookie, redirects to
       // the consent page): it needs a full page load, not a client navigation.
       if (destination.startsWith("/oauth/")) {

@@ -1,6 +1,8 @@
 import { describe, it, expect } from "vitest";
 import {
   DEFAULT_RETURN_TO,
+  ONBOARDING_SHOWN_KEY,
+  wasOnboardingShown,
   checkoutStartPath,
   normalizeCadence,
   normalizePromo,
@@ -252,5 +254,47 @@ describe("onboarding gate", () => {
 
   it("matches whole path segments only", () => {
     expect(onboardingGateApplies("/dashboard/billingx")).toBe(true);
+  });
+});
+
+// Onboarding is offered at sign-up only: once the wizard was opened, sign-ins
+// and dashboard visits no longer send the account there.
+describe("onboarding at sign-up only", () => {
+  const state = (over: Partial<PostAuthState> = {}): PostAuthState => ({
+    firstSession: false,
+    onboardingCompleted: false,
+    subscribed: false,
+    ...over,
+  });
+
+  it("sends a new account to the wizard, not one that already opened it", () => {
+    expect(
+      postAuthRedirect({
+        returnTo: "/dashboard",
+        intent: null,
+        state: state({ onboardingShown: false }),
+      })
+    ).toBe("/onboarding");
+    expect(
+      postAuthRedirect({
+        returnTo: "/dashboard",
+        intent: null,
+        state: state({ onboardingShown: true }),
+      })
+    ).toBe("/dashboard");
+  });
+
+  it("does not gate the dashboard once the wizard was opened, or when unknown", () => {
+    const base = { isAdmin: false, onboardingCompleted: false, serverCount: 0 };
+    expect(needsOnboarding({ ...base, onboardingShown: false })).toBe(true);
+    expect(needsOnboarding({ ...base, onboardingShown: true })).toBe(false);
+    expect(needsOnboarding({ ...base, onboardingShown: null })).toBe(false);
+  });
+
+  it("reads the stamp from users.metadata", () => {
+    expect(wasOnboardingShown({ [ONBOARDING_SHOWN_KEY]: "2026-12-19T00:00:00.000Z" })).toBe(true);
+    expect(wasOnboardingShown({})).toBe(false);
+    expect(wasOnboardingShown(null)).toBe(false);
+    expect(wasOnboardingShown("x")).toBe(false);
   });
 });

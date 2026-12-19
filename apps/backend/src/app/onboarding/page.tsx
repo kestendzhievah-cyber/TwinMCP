@@ -1,7 +1,8 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import type { Route } from "next";
-import { and, desc, eq, inArray, or } from "drizzle-orm";
+import { and, desc, eq, inArray, or, sql } from "drizzle-orm";
+import { ONBOARDING_SHOWN_KEY, wasOnboardingShown } from "@/lib/auth/return-to";
 import { createClient } from "@/utils/supabase/server";
 import { getDb } from "@/db";
 import { mcpServers, servers, users } from "@/db/schema";
@@ -96,6 +97,22 @@ export default async function OnboardingPage({ searchParams }: OnboardingPagePro
       );
     }
     redirect("/dashboard");
+  }
+
+  // Onboarding is offered at sign-up only: stamp the first opening so later
+  // sign-ins and dashboard visits no longer send this account here (the
+  // gate and postAuthRedirect read it). The wizard itself, reloads and the
+  // checkout return to /onboarding keep working. Best effort.
+  if (!wasOnboardingShown(me?.metadata)) {
+    await db
+      .update(users)
+      .set({
+        metadata: sql`COALESCE(${users.metadata}, '{}'::jsonb) || ${JSON.stringify({ [ONBOARDING_SHOWN_KEY]: new Date().toISOString() })}::jsonb`,
+      })
+      .where(eq(users.id, user.id))
+      .catch((err: unknown) =>
+        console.warn("[onboarding] could not stamp the first opening:", err)
+      );
   }
 
   // Step 3 offers two groups: well-known apps the user recognises (they need

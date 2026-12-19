@@ -10,6 +10,7 @@ Cleanup and fixes:
 - Hosting: Upstash box names now carry a piece of the server id, so a reused slug can no longer fail provisioning with "Box name ... is already in use".
 - Marketplace: 19 more MCPs with their brand logo — Hugging Face, Mailgun, CircleCI, Datadog, InfluxDB, Paddle, Xero, Argo CD, Cloudinary, Bitbucket, Mailtrap, Rollbar, PagerDuty, Couchbase, OpenSearch, Appwrite, Zotero, Jupyter, Grafana. Jupyter (runs code) needs a funded wallet, like Shell.
 - Marketplace: 8 new MCPs with their brand logo — Mapbox, Resend, Contentful, Postman, MySQL, Jira & Confluence, Odoo, Meilisearch.
+- Onboarding: the wizard is offered at sign-up only; once opened, sign-ins and dashboard visits no longer send the account back to it (still reachable from the activation checklist).
 - Auth: redirects after sign-in (Google, GitHub, email links) and billing go to the public site, not the container bind address (0.0.0.0:3000).
 - Auth: "Continue with GitHub" next to Google; each button shows once its provider is enabled in Supabase.
 - Onboarding: a server whose provisioning failed now shows an error with a "Try again" button instead of spinning on "Health checks passing" forever.
