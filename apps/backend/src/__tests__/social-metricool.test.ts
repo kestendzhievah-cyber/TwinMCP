@@ -46,7 +46,7 @@ describe("MetricoolClient", () => {
   it("authenticates with X-Mc-Auth and sends userId, blogId and the range", async () => {
     const { fn, calls } = fakeFetch({ "/v2/analytics/posts/tiktok": { data: [] } });
     const client = new MetricoolClient(cfg, { fetch: fn });
-    await client.posts(8170651, "tiktok", "2026-12-01", "2026-12-19");
+    await client.posts(1234567, "tiktok", "2026-12-01", "2026-12-19");
     const { url, headers } = calls[0];
     expect(url.origin + url.pathname).toBe(
       "https://app.metricool.com/api/v2/analytics/posts/tiktok"
@@ -54,7 +54,7 @@ describe("MetricoolClient", () => {
     expect(headers["X-Mc-Auth"]).toBe(TOKEN);
     expect(Object.fromEntries(url.searchParams)).toEqual({
       userId: "6430083",
-      blogId: "8170651",
+      blogId: "1234567",
       from: "2026-12-01T00:00:00",
       to: "2026-12-19T23:59:59",
       timezone: "Europe/Paris",
@@ -78,7 +78,7 @@ describe("MetricoolClient", () => {
     const { fn } = fakeFetch({
       "/admin/simpleProfiles": [
         {
-          id: 8170651,
+          id: 1234567,
           label: "TwinMCP",
           instagram: "TwinMCP",
           tiktok: "@twinmcp",
@@ -89,7 +89,7 @@ describe("MetricoolClient", () => {
     });
     expect(await new MetricoolClient(cfg, { fetch: fn }).listBrands()).toEqual([
       {
-        blogId: 8170651,
+        blogId: 1234567,
         label: "TwinMCP",
         instagram: "twinmcp",
         tiktok: "twinmcp",

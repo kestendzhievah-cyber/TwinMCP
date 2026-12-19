@@ -36,9 +36,9 @@ describe("parseAccountInput", () => {
       platform: "tiktok",
       handle: "x",
       source: "metricool",
-      metricoolBlogId: "8170651",
+      metricoolBlogId: "1234567",
     });
-    expect(m.ok && m.value.metricoolBlogId).toBe(8170651);
+    expect(m.ok && m.value.metricoolBlogId).toBe(1234567);
     const h = parseAccountInput({
       platform: "tiktok",
       handle: "x",
