@@ -358,6 +358,45 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Pilote un serveur Jupyter : ouvrir des notebooks, lire et modifier des cellules, exécuter du code et lire les résultats. Nécessite l’URL d’un serveur Jupyter joignable par la box.",
   grafana:
     "Explore Grafana : rechercher des tableaux de bord, interroger les sources Prometheus et Loki, lire alertes et incidents, consulter les astreintes. Nécessite l’URL Grafana et un jeton de compte de service.",
+  ghost:
+    "Pilote une publication Ghost depuis le modèle : articles, pages, tags, membres, newsletters, offres d’abonnement et webhooks via l’API Admin de Ghost. Nécessite l’URL du site et une clé API Admin.",
+  directus:
+    "Lit et modifie le contenu d’un projet Directus : collections, éléments, fichiers, flows et modèle de données, avec les droits du jeton fourni. Nécessite l’URL et un jeton Directus.",
+  plausible:
+    "Interroge Plausible Analytics sur votre trafic : visiteurs, pages vues, sources, pages, pays, appareils et objectifs sur n’importe quelle période, pour Plausible Cloud ou une instance auto-hébergée. Nécessite une clé Stats API.",
+  deepl:
+    "Traduit et reformule du texte avec DeepL : langues source et cible, niveau de formalité et glossaires, et liste des langues prises en charge. Nécessite une clé API DeepL (Free ou Pro).",
+  webflow:
+    "Gère des sites Webflow : collections et éléments du CMS, pages et leurs réglages SEO, code personnalisé et publication. Nécessite un jeton API de site Webflow.",
+  plane:
+    "Travaille dans Plane, le gestionnaire de projets open source : projets, tickets, cycles, modules, labels, états et commentaires, sur Plane Cloud ou auto-hébergé. Nécessite une clé API Plane et l’identifiant de l’espace de travail.",
+  virustotal:
+    "Vérifie fichiers, URL, domaines et adresses IP auprès de VirusTotal : rapports de détection, relations, comportement en sandbox et contexte de menace. Nécessite une clé API VirusTotal.",
+  tmdb: "Recherche dans The Movie Database : films, séries et personnes, fiches détaillées, casting et équipe, tendances et recommandations. Nécessite un jeton de lecture TMDB gratuit.",
+  discogs:
+    "Recherche dans la base musicale Discogs et gère votre collection, votre liste d’envies et vos annonces sur la marketplace : sorties, artistes, labels et prix. Nécessite un jeton d’accès personnel Discogs.",
+  strava:
+    "Lit votre entraînement Strava : activités avec tours, flux de données et zones, segments, itinéraires, clubs et statistiques d’athlète. Nécessite une application API Strava et un jeton de rafraîchissement.",
+  "home-assistant":
+    "Pilote une maison Home Assistant : lire l’état des entités, allumer ou éteindre lumières et interrupteurs, lancer automatisations et scripts, chercher entités et historique. Nécessite l’URL de Home Assistant et un jeton longue durée.",
+  zendesk:
+    "Traite les tickets Zendesk Support : rechercher, lire, créer, mettre à jour et commenter des tickets, et consulter utilisateurs et organisations. Nécessite votre sous-domaine Zendesk, l’e-mail d’un agent et un jeton API.",
+  prismic:
+    "Construit des sites sur Prismic avec le modèle : conseils pour les slices et les modèles de contenu, documentation Prismic et code pour les projets Next.js, Nuxt et SvelteKit. Aucune clé API requise.",
+  musicbrainz:
+    "Consulte MusicBrainz, l’encyclopédie musicale ouverte : artistes, sorties, enregistrements, labels et œuvres, avec leurs identifiants et leurs liens. Aucune clé API requise.",
+  jellyfin:
+    "Parcourt et gère un serveur multimédia Jellyfin : recherche dans les bibliothèques, reprise de lecture, playlists, sessions, métadonnées manquantes et santé du serveur. Nécessite l’URL de Jellyfin et une clé API.",
+  anilist:
+    "Recherche sur AniList des animés, mangas, personnages et équipes, et lit les listes et l’activité des utilisateurs ; avec un jeton, met à jour vos propres listes. Aucune clé nécessaire pour lire.",
+  umami:
+    "Lit les statistiques web Umami : visiteurs, pages vues, référents, événements, sessions et données en temps réel de vos sites, en lecture seule. Fonctionne avec Umami Cloud (clé API) ou une instance auto-hébergée (URL et identifiants).",
+  steam:
+    "Explore une bibliothèque Steam : jeux possédés et récents, temps de jeu, succès, amis et fiches du magasin. Nécessite une clé Steam Web API et votre identifiant Steam.",
+  pulumi:
+    "Explore le registre Pulumi depuis le modèle : ressources et fonctions cloud de chaque fournisseur, avec leurs schémas et des exemples de code, pour écrire de l’infrastructure as code. Aucune clé API requise.",
+  wikidata:
+    "Interroge Wikidata, la base de connaissances libre : rechercher entités et propriétés, lire leurs déclarations et exécuter des requêtes SPARQL. Aucune clé API requise.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -555,6 +594,51 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "grafana.GRAFANA_URL": "URL de Grafana, ex. https://votre-stack.grafana.net.",
   "grafana.GRAFANA_SERVICE_ACCOUNT_TOKEN":
     "Jeton de compte de service (Administration → Service accounts).",
+  "ghost.GHOST_API_URL": "URL de votre site Ghost, ex. https://blog.example.com.",
+  "ghost.GHOST_ADMIN_API_KEY":
+    "Clé API Admin d’une intégration personnalisée (Ghost Admin → Settings → Integrations).",
+  "ghost.GHOST_API_VERSION": "Version de l’API Admin, ex. v5.0 (par défaut).",
+  "directus.DIRECTUS_URL": "URL de votre projet Directus, joignable depuis Internet.",
+  "directus.DIRECTUS_TOKEN":
+    "Jeton statique d’un utilisateur Directus (User Directory → utilisateur → Token).",
+  "plausible.PLAUSIBLE_API_KEY": "Clé Stats API (Plausible → Account settings → API Keys).",
+  "plausible.PLAUSIBLE_API_BASE":
+    "Uniquement pour un Plausible auto-hébergé : son URL. Vide pour plausible.io.",
+  "deepl.DEEPL_API_KEY": "Clé API DeepL (deepl.com → Compte → Clés API).",
+  "webflow.WEBFLOW_TOKEN":
+    "Jeton API du site (Webflow → Site settings → Apps & integrations → API access).",
+  "plane.PLANE_API_KEY": "Jeton API Plane (Workspace settings → API tokens).",
+  "plane.PLANE_WORKSPACE_SLUG":
+    "Identifiant de l’espace de travail, comme dans app.plane.so/<slug>/.",
+  "plane.PLANE_API_HOST_URL":
+    "Uniquement pour un Plane auto-hébergé : l’URL de son API. Par défaut https://api.plane.so/.",
+  "virustotal.VIRUSTOTAL_API_KEY": "Clé API VirusTotal (virustotal.com → votre profil → API key).",
+  "tmdb.TMDB_ACCESS_TOKEN": "Jeton d’accès en lecture à l’API (themoviedb.org → Settings → API).",
+  "discogs.DISCOGS_PERSONAL_ACCESS_TOKEN":
+    "Jeton d’accès personnel (discogs.com → Settings → Developers).",
+  "strava.STRAVA_CLIENT_ID": "Client ID de votre application API Strava (strava.com/settings/api).",
+  "strava.STRAVA_CLIENT_SECRET": "Client secret de cette application.",
+  "strava.STRAVA_REFRESH_TOKEN": "Jeton de rafraîchissement OAuth avec le scope activity:read_all.",
+  "strava.STRAVA_ACCESS_TOKEN":
+    "Jeton d’accès actuel (facultatif, renouvelé à partir du jeton de rafraîchissement).",
+  "home-assistant.HA_URL":
+    "URL de Home Assistant joignable depuis Internet, ex. https://home.example.com.",
+  "home-assistant.HA_TOKEN":
+    "Jeton d’accès longue durée (votre profil → Sécurité → Jetons d’accès longue durée).",
+  "zendesk.ZENDESK_SUBDOMAIN": "Votre sous-domaine Zendesk : mycompany pour mycompany.zendesk.com.",
+  "zendesk.ZENDESK_EMAIL": "E-mail de l’agent à qui appartient le jeton.",
+  "zendesk.ZENDESK_API_TOKEN":
+    "Jeton API Zendesk (Admin Center → Apps and integrations → Zendesk API).",
+  "jellyfin.JELLYFIN_URL":
+    "URL de Jellyfin joignable depuis Internet, ex. https://jellyfin.example.com.",
+  "jellyfin.JELLYFIN_API_KEY": "Clé API (Tableau de bord Jellyfin → Clés API).",
+  "anilist.ANILIST_TOKEN": "Jeton API AniList, seulement pour modifier vos propres listes.",
+  "umami.UMAMI_API_KEY": "Clé API Umami Cloud (Settings → API Keys).",
+  "umami.UMAMI_URL": "Auto-hébergé uniquement : l’URL de votre Umami.",
+  "umami.UMAMI_USERNAME": "Auto-hébergé uniquement : identifiant de connexion.",
+  "umami.UMAMI_PASSWORD": "Auto-hébergé uniquement : mot de passe de connexion.",
+  "steam.STEAM_API_KEY": "Clé Steam Web API (steamcommunity.com/dev/apikey).",
+  "steam.STEAM_ID": "Votre Steam ID 64 bits ou le nom personnalisé de l’URL de votre profil.",
 };
 
 /** The server's description in a locale (French falls back to the seed's English). */

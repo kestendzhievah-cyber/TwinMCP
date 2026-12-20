@@ -3,7 +3,8 @@
 // docs/DESIGN.md "Logos and trademark rules").
 //
 // Source: simple-icons@16.35.0 (published 2026-10-11), pinned. The drawings are
-// CC0-1.0 except Git (CC-BY-3.0, credit Jason Long). The trademarks remain the
+// CC0-1.0 except Git (CC-BY-3.0, credit Jason Long) and Umami (MIT, credit
+// Umami Software). The trademarks remain the
 // property of their owners. There is NO npm dependency and NO runtime/CI CDN
 // call: this script is run by hand and its output file is committed.
 //
@@ -129,6 +130,31 @@ const LOGOS: Record<string, LogoSpec> = {
   zotero: { si: "zotero" },
   jupyter: { si: "jupyter" },
   grafana: { si: "grafana" },
+  ghost: { si: "ghost", hex: null },
+  directus: { si: "directus", hex: null },
+  plausible: { si: "plausibleanalytics" },
+  deepl: { si: "deepl", hex: null },
+  webflow: { si: "webflow" },
+  plane: { si: "plane", hex: null },
+  virustotal: { si: "virustotal" },
+  tmdb: { si: "themoviedatabase" },
+  discogs: { si: "discogs", hex: null },
+  strava: { si: "strava" },
+  "home-assistant": { si: "homeassistant" },
+  zendesk: { si: "zendesk", hex: null },
+  prismic: { si: "prismic" },
+  musicbrainz: { si: "musicbrainz" },
+  jellyfin: { si: "jellyfin" },
+  anilist: { si: "anilist" },
+  umami: {
+    si: "umami",
+    hex: null,
+    credit:
+      "Umami logo by Umami Software, licensed under MIT (https://github.com/umami-software/umami)",
+  },
+  steam: { si: "steam", hex: null },
+  pulumi: { si: "pulumi" },
+  wikidata: { si: "wikidata" },
 };
 
 interface SiEntry {

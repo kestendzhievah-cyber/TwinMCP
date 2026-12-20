@@ -2525,6 +2525,489 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
       },
     },
   },
+  // ── Added 2026-12-20 (niche batch) ──
+  {
+    // npm: @fanyangmeng/ghost-mcp, Ghost Admin API.
+    slug: "ghost",
+    name: "Ghost",
+    description:
+      "Run a Ghost publication from the model — posts, pages, tags, members, newsletters, tiers, offers and webhooks through the Ghost Admin API. Requires your site URL and an Admin API key.",
+    repoUrl: "https://www.npmjs.com/package/@fanyangmeng/ghost-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @fanyangmeng/ghost-mcp@0.2.0",
+    version: "0.2.0",
+    configSchema: {
+      properties: {
+        GHOST_API_URL: {
+          type: "string",
+          required: true,
+          description: "Your Ghost site URL, e.g. https://blog.example.com.",
+        },
+        GHOST_ADMIN_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description:
+            "Admin API key of a custom integration (Ghost Admin → Settings → Integrations).",
+        },
+        GHOST_API_VERSION: {
+          type: "string",
+          description: "Admin API version, e.g. v5.0 (default).",
+        },
+      },
+    },
+  },
+  {
+    // npm: @directus/content-mcp, official Directus.
+    slug: "directus",
+    name: "Directus",
+    description:
+      "Read and edit the content of a Directus project — collections, items, files, flows and the data model — with the permissions of the token you give it. Requires a Directus URL and token.",
+    repoUrl: "https://github.com/directus/mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @directus/content-mcp@0.1.0",
+    version: "0.1.0",
+    configSchema: {
+      properties: {
+        DIRECTUS_URL: {
+          type: "string",
+          required: true,
+          description: "URL of your Directus project, reachable from the internet.",
+        },
+        DIRECTUS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Static token of a Directus user (User Directory → user → Token).",
+        },
+      },
+    },
+  },
+  {
+    // npm: plausible-mcp-server.
+    slug: "plausible",
+    name: "Plausible Analytics",
+    description:
+      "Ask Plausible Analytics about your traffic — visitors, pageviews, sources, pages, countries, devices and goals over any period, for Plausible Cloud or a self-hosted instance. Requires a Stats API key.",
+    repoUrl: "https://github.com/friendlygeorge/plausible-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y plausible-mcp-server@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        PLAUSIBLE_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Stats API key (Plausible → Account settings → API Keys).",
+        },
+        PLAUSIBLE_API_BASE: {
+          type: "string",
+          description: "Only for a self-hosted Plausible: its URL. Leave empty for plausible.io.",
+        },
+      },
+    },
+  },
+  {
+    // npm: deepl-mcp-server, official DeepL.
+    slug: "deepl",
+    name: "DeepL",
+    description:
+      "Translate and rephrase text with DeepL — choose source and target languages, formality and glossaries, and list supported languages. Requires a DeepL API key (Free or Pro).",
+    repoUrl: "https://github.com/DeepL/deepl-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y deepl-mcp-server@1.3.16",
+    version: "1.3.16",
+    configSchema: {
+      properties: {
+        DEEPL_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "DeepL API key (deepl.com → Account → API Keys).",
+        },
+      },
+    },
+  },
+  {
+    // npm: webflow-mcp-server, official Webflow.
+    slug: "webflow",
+    name: "Webflow",
+    description:
+      "Manage Webflow sites — CMS collections and items, pages and their SEO settings, custom code and publishing. Requires a Webflow site API token.",
+    repoUrl: "https://github.com/webflow/mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y webflow-mcp-server@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        WEBFLOW_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description:
+            "Site API token (Webflow → Site settings → Apps & integrations → API access).",
+        },
+      },
+    },
+  },
+  {
+    // npm: @makeplane/plane-mcp-server, official Plane.
+    slug: "plane",
+    name: "Plane",
+    description:
+      "Work in Plane, the open-source project tracker — projects, work items, cycles, modules, labels, states and comments, on Plane Cloud or self-hosted. Requires a Plane API key and workspace slug.",
+    repoUrl: "https://github.com/makeplane/plane-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @makeplane/plane-mcp-server@0.1.5",
+    version: "0.1.5",
+    configSchema: {
+      properties: {
+        PLANE_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Plane API token (Workspace settings → API tokens).",
+        },
+        PLANE_WORKSPACE_SLUG: {
+          type: "string",
+          required: true,
+          description: "Workspace slug, as in app.plane.so/<slug>/.",
+        },
+        PLANE_API_HOST_URL: {
+          type: "string",
+          description: "Only for a self-hosted Plane: its API URL. Default https://api.plane.so/.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @burtthecoder/mcp-virustotal.
+    slug: "virustotal",
+    name: "VirusTotal",
+    description:
+      "Check files, URLs, domains and IP addresses against VirusTotal — detection reports, relationships, sandbox behaviour and threat context. Requires a VirusTotal API key.",
+    repoUrl: "https://github.com/w0h1v/mcp-virustotal",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @burtthecoder/mcp-virustotal@1.0.42",
+    version: "1.0.42",
+    configSchema: {
+      properties: {
+        VIRUSTOTAL_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "VirusTotal API key (virustotal.com → your profile → API key).",
+        },
+      },
+    },
+  },
+  {
+    // npm: tmdb-mcp-server.
+    slug: "tmdb",
+    name: "TMDB",
+    description:
+      "Search The Movie Database — films, TV shows and people, details, cast and crew, trending titles and recommendations. Requires a free TMDB read access token.",
+    repoUrl: "https://github.com/tcehjaava/tmdb-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y tmdb-mcp-server@0.1.1",
+    version: "0.1.1",
+    configSchema: {
+      properties: {
+        TMDB_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API read access token (themoviedb.org → Settings → API).",
+        },
+      },
+    },
+  },
+  {
+    // npm: discogs-mcp-server.
+    slug: "discogs",
+    name: "Discogs",
+    description:
+      "Search the Discogs music database and manage your collection, wantlist and marketplace listings — releases, artists, labels and prices. Requires a Discogs personal access token.",
+    repoUrl: "https://github.com/cswkim/discogs-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y discogs-mcp-server@0.6.0",
+    version: "0.6.0",
+    configSchema: {
+      properties: {
+        DISCOGS_PERSONAL_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Personal access token (discogs.com → Settings → Developers).",
+        },
+      },
+    },
+  },
+  {
+    // npm: strava-mcp-server.
+    slug: "strava",
+    name: "Strava",
+    description:
+      "Read your Strava training — activities with laps, streams and zones, segments, routes, clubs and athlete stats. Requires a Strava API application and a refresh token.",
+    repoUrl: "https://github.com/r-huijts/strava-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y strava-mcp-server@1.2.0",
+    version: "1.2.0",
+    configSchema: {
+      properties: {
+        STRAVA_CLIENT_ID: {
+          type: "string",
+          required: true,
+          description: "Client ID of your Strava API application (strava.com/settings/api).",
+        },
+        STRAVA_CLIENT_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Client secret of that application.",
+        },
+        STRAVA_REFRESH_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "OAuth refresh token with activity:read_all scope.",
+        },
+        STRAVA_ACCESS_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "Current access token (optional, renewed from the refresh token).",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: hass-mcp.
+    slug: "home-assistant",
+    name: "Home Assistant",
+    description:
+      "Control a Home Assistant home — read entity states, turn lights and switches on or off, run automations and scripts, and search entities and history. Requires your Home Assistant URL and a long-lived token.",
+    repoUrl: "https://github.com/voska/hass-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx hass-mcp@0.6.4",
+    version: "0.6.4",
+    configSchema: {
+      properties: {
+        HA_URL: {
+          type: "string",
+          required: true,
+          description:
+            "Home Assistant URL reachable from the internet, e.g. https://home.example.com.",
+        },
+        HA_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description:
+            "Long-lived access token (your profile → Security → Long-lived access tokens).",
+        },
+      },
+    },
+  },
+  {
+    // npm: zendesk-mcp-server.
+    slug: "zendesk",
+    name: "Zendesk",
+    description:
+      "Work Zendesk Support tickets — search, read, create, update and comment on tickets, and look up users and organisations. Requires your Zendesk subdomain, an agent email and an API token.",
+    repoUrl: "https://github.com/markusvankempen/zendesk-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y zendesk-mcp-server@1.2.2",
+    version: "1.2.2",
+    configSchema: {
+      properties: {
+        ZENDESK_SUBDOMAIN: {
+          type: "string",
+          required: true,
+          description: "Your Zendesk subdomain: mycompany for mycompany.zendesk.com.",
+        },
+        ZENDESK_EMAIL: {
+          type: "string",
+          required: true,
+          description: "Email of the agent the token belongs to.",
+        },
+        ZENDESK_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Zendesk API token (Admin Center → Apps and integrations → Zendesk API).",
+        },
+      },
+    },
+  },
+  {
+    // npm: @prismicio/mcp-server, official Prismic.
+    slug: "prismic",
+    name: "Prismic",
+    description:
+      "Build websites on Prismic with the model — slice and content-model guidance, Prismic documentation and code for Next.js, Nuxt and SvelteKit projects. No API key required.",
+    repoUrl: "https://github.com/prismicio/prismic-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @prismicio/mcp-server@0.0.20",
+    version: "0.0.20",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: musicbrainz-mcp.
+    slug: "musicbrainz",
+    name: "MusicBrainz",
+    description:
+      "Look things up in MusicBrainz, the open music encyclopedia — artists, releases, recordings, labels and works, with their identifiers and links. No API key required.",
+    repoUrl: "https://github.com/chrischall/musicbrainz-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y musicbrainz-mcp@1.3.0",
+    version: "1.3.0",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: jellyfin-mcp.
+    slug: "jellyfin",
+    name: "Jellyfin",
+    description:
+      "Browse and manage a Jellyfin media server — search the libraries, continue watching, playlists, sessions, missing metadata and server health. Requires your Jellyfin URL and an API key.",
+    repoUrl: "https://github.com/lidless-labs/jellyctrl",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y jellyfin-mcp@0.5.2",
+    version: "0.5.2",
+    configSchema: {
+      properties: {
+        JELLYFIN_URL: {
+          type: "string",
+          required: true,
+          description:
+            "Jellyfin URL reachable from the internet, e.g. https://jellyfin.example.com.",
+        },
+        JELLYFIN_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key (Jellyfin Dashboard → API Keys).",
+        },
+      },
+    },
+  },
+  {
+    // npm: anilist-mcp.
+    slug: "anilist",
+    name: "AniList",
+    description:
+      "Search AniList for anime, manga, characters and staff, and read user lists and activity; with a token, update your own lists. No API key needed to read.",
+    repoUrl: "https://github.com/yuna0x0/anilist-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y anilist-mcp@1.4.0",
+    version: "1.4.0",
+    configSchema: {
+      properties: {
+        ANILIST_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "AniList API token, only to change your own lists.",
+        },
+      },
+    },
+  },
+  {
+    // npm: umami-mcp-server.
+    slug: "umami",
+    name: "Umami",
+    description:
+      "Read Umami web analytics — visitors, pageviews, referrers, events, sessions and realtime data for your websites, read-only. Works with Umami Cloud (API key) or a self-hosted instance (URL and login).",
+    repoUrl: "https://github.com/frontedu/umami-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y umami-mcp-server@2.0.0",
+    version: "2.0.0",
+    configSchema: {
+      properties: {
+        UMAMI_API_KEY: {
+          type: "string",
+          secret: true,
+          description: "Umami Cloud API key (Settings → API Keys).",
+        },
+        UMAMI_URL: { type: "string", description: "Self-hosted only: your Umami URL." },
+        UMAMI_USERNAME: { type: "string", description: "Self-hosted only: login username." },
+        UMAMI_PASSWORD: {
+          type: "string",
+          secret: true,
+          description: "Self-hosted only: login password.",
+        },
+      },
+    },
+  },
+  {
+    // npm: steam-mcp.
+    slug: "steam",
+    name: "Steam",
+    description:
+      "Explore a Steam library — owned and recently played games, playtime, achievements, friends and store details. Requires a Steam Web API key and your Steam ID.",
+    repoUrl: "https://github.com/jkiley129/steam-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y steam-mcp@0.2.0",
+    version: "0.2.0",
+    configSchema: {
+      properties: {
+        STEAM_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Steam Web API key (steamcommunity.com/dev/apikey).",
+        },
+        STEAM_ID: {
+          type: "string",
+          required: true,
+          description: "Your 64-bit Steam ID or the vanity name in your profile URL.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @pulumi/mcp-server, official Pulumi.
+    slug: "pulumi",
+    name: "Pulumi",
+    description:
+      "Search the Pulumi Registry from the model — cloud resources and functions for every provider, with their schemas and code examples, to write infrastructure as code. No API key required.",
+    repoUrl: "https://github.com/pulumi/mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @pulumi/mcp-server@0.2.0 stdio",
+    version: "0.2.0",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: wikidata-mcp.
+    slug: "wikidata",
+    name: "Wikidata",
+    description:
+      "Query Wikidata, the free knowledge graph — search entities and properties, read their statements and run SPARQL queries. No API key required.",
+    repoUrl: "https://www.npmjs.com/package/wikidata-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y wikidata-mcp@1.0.1",
+    version: "1.0.1",
+    configSchema: { properties: {} },
+  },
 ];
 
 // Servers with no viable runtime in a Node box: github (Go/Docker-only) and the
@@ -2645,4 +3128,25 @@ export const CATEGORY: Record<string, string> = {
   zotero: "productivity",
   jupyter: "data",
   grafana: "dev",
+  // Added 2026-12-20 (niche batch)
+  ghost: "web",
+  directus: "data",
+  plausible: "data",
+  deepl: "ai",
+  webflow: "web",
+  plane: "productivity",
+  virustotal: "dev",
+  tmdb: "creative",
+  discogs: "creative",
+  strava: "utility",
+  "home-assistant": "utility",
+  zendesk: "productivity",
+  prismic: "web",
+  musicbrainz: "creative",
+  jellyfin: "creative",
+  anilist: "creative",
+  umami: "data",
+  steam: "utility",
+  pulumi: "dev",
+  wikidata: "data",
 };
