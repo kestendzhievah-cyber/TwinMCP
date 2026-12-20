@@ -214,3 +214,6 @@ setup-*.mjs
 
 # Sentry
 .sentryclirc
+
+# Local installers (multi-GB binaries, never in the repo)
+OllamaSetup.exe

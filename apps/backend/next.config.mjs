@@ -76,6 +76,9 @@ const nextConfig = {
             "font-src 'self' https://fonts.gstatic.com",
           ].join("; "),
         },
+        // HSTS stays on behind Cloudflare: the browser only ever talks to
+        // Cloudflare over TLS, and this header tells it never to try plain
+        // http (no SSL-strip of the dashboard session or API keys).
         {
           key: "Strict-Transport-Security",
           value: "max-age=63072000; includeSubDomains; preload",
