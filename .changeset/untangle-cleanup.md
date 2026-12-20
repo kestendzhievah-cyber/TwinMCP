@@ -8,7 +8,7 @@ Cleanup and fixes:
 - Hosting: transient box-status errors no longer flip healthy servers to error; the TwinMCP Docs logs tab shows real calls; the playground caps request bodies.
 - Hosting: changing an MCP's config (a new API key) now restarts it with the new env: each bridge runs in its own process group and stopping it kills the whole group, plus any old bridge still on its port.
 - Hosting: Upstash box names now carry a piece of the server id, so a reused slug can no longer fail provisioning with "Box name ... is already in use".
-- Marketplace: 19 niche MCPs (Ghost, Directus, Plausible, DeepL, Webflow, Plane, VirusTotal, TMDB, Discogs, Strava, Home Assistant, Zendesk, Prismic, MusicBrainz, Jellyfin, AniList, Umami, Steam, Pulumi) with their logos.
+- Marketplace: 20 niche MCPs (Ghost, Directus, Plausible, DeepL, Webflow, Plane, VirusTotal, TMDB, Discogs, Strava, Home Assistant, Zendesk, Prismic, MusicBrainz, Jellyfin, AniList, Umami, Steam, Pulumi, Karakeep) with their logos.
 - Marketplace: 19 more MCPs with their brand logo — Hugging Face, Mailgun, CircleCI, Datadog, InfluxDB, Paddle, Xero, Argo CD, Cloudinary, Bitbucket, Mailtrap, Rollbar, PagerDuty, Couchbase, OpenSearch, Appwrite, Zotero, Jupyter, Grafana. Jupyter (runs code) needs a funded wallet, like Shell.
 - Marketplace: 8 new MCPs with their brand logo — Mapbox, Resend, Contentful, Postman, MySQL, Jira & Confluence, Odoo, Meilisearch.
 - Pricing: tool calls €0.40 per 1,000 (was €0.10), small-box CPU-hour €0.99 (was €0.92); compute has its own multiplier, set by WALLET_CPU_HOUR_EUR.

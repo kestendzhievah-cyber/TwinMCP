@@ -154,6 +154,7 @@ const LOGOS: Record<string, LogoSpec> = {
   },
   steam: { si: "steam", hex: null },
   pulumi: { si: "pulumi" },
+  karakeep: { si: "karakeep", hex: null },
 };
 
 interface SiEntry {

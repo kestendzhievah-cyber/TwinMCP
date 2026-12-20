@@ -395,6 +395,8 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Explore une bibliothèque Steam : jeux possédés et récents, temps de jeu, succès, amis et fiches du magasin. Nécessite une clé Steam Web API et votre identifiant Steam.",
   pulumi:
     "Explore le registre Pulumi depuis le modèle : ressources et fonctions cloud de chaque fournisseur, avec leurs schémas et des exemples de code, pour écrire de l’infrastructure as code. Aucune clé API requise.",
+  karakeep:
+    "Recherche et range une bibliothèque de favoris Karakeep : trouver, lire, créer, étiqueter et supprimer des favoris, gérer listes et surlignages, sur votre propre instance Karakeep. Nécessite l’URL de Karakeep et une clé API.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -637,6 +639,9 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "umami.UMAMI_PASSWORD": "Auto-hébergé uniquement : mot de passe de connexion.",
   "steam.STEAM_API_KEY": "Clé Steam Web API (steamcommunity.com/dev/apikey).",
   "steam.STEAM_ID": "Votre Steam ID 64 bits ou le nom personnalisé de l’URL de votre profil.",
+  "karakeep.KARAKEEP_API_ADDR":
+    "URL de votre Karakeep, joignable depuis Internet, ex. https://karakeep.example.com.",
+  "karakeep.KARAKEEP_API_KEY": "Clé API Karakeep (Paramètres utilisateur → API Keys).",
 };
 
 /** The server's description in a locale (French falls back to the seed's English). */

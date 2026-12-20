@@ -2995,6 +2995,34 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     version: "0.2.0",
     configSchema: { properties: {} },
   },
+  {
+    // npm: @karakeep/mcp, official Karakeep (replaces wikidata-mcp, a remote wrapper).
+    slug: "karakeep",
+    name: "Karakeep",
+    description:
+      "Search and organise a Karakeep bookmark library — find, read, create, tag and delete bookmarks, manage lists and highlights, on your own Karakeep instance. Requires your Karakeep URL and an API key.",
+    repoUrl: "https://github.com/karakeep-app/karakeep",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @karakeep/mcp@0.36.0",
+    version: "0.36.0",
+    configSchema: {
+      properties: {
+        KARAKEEP_API_ADDR: {
+          type: "string",
+          required: true,
+          description:
+            "Your Karakeep URL, reachable from the internet, e.g. https://karakeep.example.com.",
+        },
+        KARAKEEP_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Karakeep API key (User settings → API Keys).",
+        },
+      },
+    },
+  },
 ];
 
 // Servers with no viable runtime in a Node box: github (Go/Docker-only) and the
@@ -3135,4 +3163,5 @@ export const CATEGORY: Record<string, string> = {
   umami: "data",
   steam: "utility",
   pulumi: "dev",
+  karakeep: "productivity",
 };
