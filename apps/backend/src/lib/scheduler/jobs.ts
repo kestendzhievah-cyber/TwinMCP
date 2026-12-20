@@ -151,6 +151,18 @@ async function repairInstalls(): Promise<JobOutcome> {
   };
 }
 
+// Admin social tracking: follower curve and post stats from Metricool.
+async function socialSync(): Promise<JobOutcome> {
+  const { syncMetricoolAccounts } = await import("@/lib/social/sync");
+  const r = await syncMetricoolAccounts(new Date());
+  if (!r.configured)
+    return { summary: "skipped: METRICOOL_USER_TOKEN / METRICOOL_USER_ID not set" };
+  return {
+    ok: r.failed === 0,
+    summary: `${r.synced}/${r.accounts} account(s), ${r.snapshots} day(s), ${r.posts} post(s), ${r.failed} failed`,
+  };
+}
+
 export const JOBS: readonly JobDef[] = [
   // Compute billing: a stopped meter means compute is used without being billed.
   {
@@ -203,6 +215,13 @@ export const JOBS: readonly JobDef[] = [
     schedule: { kind: "daily", hour: 9, minute: 0 },
     timeoutMs: 15 * MIN,
     run: nudges,
+  },
+  // Before the digest; Metricool's daily numbers have settled by then.
+  {
+    name: "social-sync",
+    schedule: { kind: "daily", hour: 5, minute: 40 },
+    timeoutMs: 5 * MIN,
+    run: socialSync,
   },
   // A lost install leaves an MCP on "still installing" for ever.
   {
