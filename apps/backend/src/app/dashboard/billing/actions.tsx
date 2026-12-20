@@ -304,12 +304,10 @@ function BalanceCard({
               <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full bg-primary" />
               Free credit
             </dt>
-            <dd className="font-display text-xl font-bold tabular-nums">
-              {eur(wallet.promoMicros)}
-            </dd>
+            <dd className="font-display text-xl tabular-nums">{eur(wallet.promoMicros)}</dd>
             {expiresAt && wallet.promoMicros > 0 && (
               <dd className="text-xs tabular-nums text-muted-foreground">
-                Expires {expiryCountdown(expiresAt, now)} · {formatDate(expiresAt)}
+                Expires {expiryCountdown(expiresAt, now)} ({formatDate(expiresAt)})
               </dd>
             )}
             {wallet.promoExpired && <dd className="text-xs text-muted-foreground">Expired</dd>}
@@ -319,9 +317,7 @@ function BalanceCard({
               <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full bg-brand" />
               Paid credit
             </dt>
-            <dd className="font-display text-xl font-bold tabular-nums">
-              {eur(wallet.paidMicros)}
-            </dd>
+            <dd className="font-display text-xl tabular-nums">{eur(wallet.paidMicros)}</dd>
           </div>
         </dl>
         <p className="text-xs text-muted-foreground">

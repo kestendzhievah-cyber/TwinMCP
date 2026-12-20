@@ -1,6 +1,5 @@
 import type { Locale } from "@/lib/i18n/locales";
 import { offerCopy } from "./offer-badge";
-import { Section } from "./section";
 
 // Three steps from sign-up to a connected client. Keep the HowTo JSON-LD of
 // app/(marketing)/page.tsx and app/fr/page.tsx (PT2M) in step with this list.
@@ -11,7 +10,7 @@ const FR = offerCopy("fr");
 const COPY = {
   en: {
     eyebrow: "How it works",
-    title: "Live in about 2 minutes",
+    title: "Live in about 2\u00a0minutes",
     steps: [
       {
         title: `Sign up, ${EN.credit} credited.`,
@@ -29,7 +28,7 @@ const COPY = {
   },
   fr: {
     eyebrow: "Comment ça marche",
-    title: "En ligne en 2 minutes environ",
+    title: "En ligne en 2\u00a0minutes environ",
     steps: [
       {
         title: `Inscrivez-vous, ${FR.credit} crédités.`,
@@ -47,39 +46,49 @@ const COPY = {
   },
 } as const;
 
+// Steps, as a real ordered list: the head held on the left, the three stages
+// on the right, each under a hairline with its numeral set large in the serif.
 export function HowItWorks({ locale = "en" }: { locale?: Locale }) {
   const t = COPY[locale];
   return (
-    <Section
+    <section
       id="how-it-works"
-      eyebrow={t.eyebrow}
-      title={t.title}
-      className="scroll-mt-20 bg-surface-alt py-16 md:py-24"
-      containerClassName="px-4 sm:px-6"
+      aria-labelledby="how-it-works-title"
+      className="scroll-mt-20 border-y border-border bg-surface-alt py-24 md:py-32"
     >
-      <ol className="relative grid gap-4 md:grid-cols-3 md:gap-6">
-        {/* Connector between the step numbers; the white cards cover it, so it
-            only shows in the gaps (≥md, where the cards sit side by side). */}
-        <span
-          aria-hidden
-          className="absolute inset-x-[16%] top-[2.625rem] hidden h-px bg-input md:block"
-        />
-        {t.steps.map((s, i) => (
-          <li
-            key={s.title}
-            className="relative flex min-w-0 flex-col gap-3 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6"
+      <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-x-10">
+        <div className="lg:col-span-5">
+          <h2
+            id="how-it-works-title"
+            className="max-w-[14ch] text-4xl leading-[1.05] text-foreground md:text-5xl lg:sticky lg:top-28"
           >
-            <span
-              aria-hidden
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand font-display text-base font-bold text-brand-foreground tabular-nums"
+            {t.title}
+          </h2>
+        </div>
+        <ol className="border-t border-input lg:col-span-7">
+          {t.steps.map((s, i) => (
+            <li
+              key={s.title}
+              className="grid min-w-0 grid-cols-[3.5rem_minmax(0,1fr)] gap-x-6 border-b border-input py-8 md:grid-cols-[5rem_minmax(0,1fr)] md:py-10"
             >
-              {i + 1}
-            </span>
-            <h3 className="font-display text-lg font-semibold tracking-tight">{s.title}</h3>
-            <p className="text-base text-muted-foreground">{s.body}</p>
-          </li>
-        ))}
-      </ol>
-    </Section>
+              <span
+                aria-hidden
+                className="font-display text-6xl leading-[0.85] text-foreground tabular-nums md:text-7xl"
+              >
+                {i + 1}
+              </span>
+              <div className="min-w-0">
+                <h3 className="text-2xl leading-snug text-foreground md:text-[1.625rem]">
+                  {s.title}
+                </h3>
+                <p className="mt-3 max-w-[46ch] text-base leading-relaxed text-muted-foreground">
+                  {s.body}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
   );
 }

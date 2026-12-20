@@ -334,7 +334,7 @@ export default async function DashboardPage() {
               <CardTitle as="h2">Servers</CardTitle>
               <CardDescription className="tabular-nums">
                 {serverCount} of {serverLimitLabel} in use
-                {atServerLimit && ` · up to ${PLAN_CAPABILITIES.pro.servers} with paid credit · `}
+                {atServerLimit && ` (up to ${PLAN_CAPABILITIES.pro.servers} with paid credit) `}
                 {atServerLimit && (
                   <TopUpLink
                     source="overview"
@@ -508,14 +508,14 @@ function CreditCard({
             {promo && (
               <p className="text-sm tabular-nums text-offer-foreground">
                 of {FACTS.signupCredit}
-                {days && ` · ${days}`}
-                {nudge.promoExpiresAt && ` · until ${formatDate(nudge.promoExpiresAt)}`}
-                {paidMicros > 0 && ` · balance ${eur(total)}`}
+                {days && `, ${days}`}
+                {nudge.promoExpiresAt && `, until ${formatDate(nudge.promoExpiresAt)}`}
+                {paidMicros > 0 && `, balance ${eur(total)}`}
               </p>
             )}
             {tone === "neutral" && promoMicros > 0 && nudge.promoDaysLeft !== null && (
               <p className="text-sm tabular-nums text-muted-foreground">
-                Includes {eur(promoMicros)} of free credit · {days}
+                Includes {eur(promoMicros)} of free credit, {days}
               </p>
             )}
           </div>

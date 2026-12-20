@@ -1,12 +1,10 @@
 import Link from "next/link";
 import type { Route } from "next";
-import { ArrowRight } from "lucide-react";
 import { BrandLogo } from "@/components/brand/brand-logo";
 import type { Locale } from "@/lib/i18n/locales";
-import { SERVERS, getServerBySlug } from "@/lib/servers/catalog";
-import { Section } from "./section";
+import { SERVERS, categoryLabel, getServerBySlug } from "@/lib/servers/catalog";
 
-// A logo grid of well-known catalogue MCPs. Read from the public catalogue
+// An index of well-known catalogue MCPs. Read from the public catalogue
 // (lib/servers/catalog.ts, built from the seed: retired and internal slugs are
 // already out), so a slug that leaves the catalogue drops from the grid and the
 // "+N more" tile follows the real count (catalogue size − logos shown). No
@@ -27,8 +25,8 @@ const FEATURED = [
   "brave-search",
 ] as const;
 
-/** Grid cells, the "+N more" tile included. */
-const TILES = 12;
+/** Index rows, the "+N more" link included: ten named rows fill two columns. */
+const TILES = 13;
 
 const COPY = {
   en: {
@@ -51,54 +49,63 @@ const COPY = {
   },
 } as const;
 
-const TILE =
-  "flex h-full min-h-[6.5rem] flex-col items-center justify-center gap-2 rounded-2xl border border-border p-4 text-center transition hover:border-input hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
-
+// The catalogue as an index: the head, its line and the link to the rest on
+// the left, eleven well-known MCPs on the right in two columns of rows (logo,
+// name, category), each row a link to the MCP's page.
 export function MarketplacePreview({ locale = "en" }: { locale?: Locale }) {
   const t = COPY[locale];
-  // One tile is the "+N more" link, so the grid shows TILES − 1 logos: twelve
-  // cells fill rows of 3, 4 and 6 exactly.
+  // TILES − 1 named rows plus the "+N more" link, which follows the real count.
   const shown = FEATURED.map((slug) => getServerBySlug(slug))
     .filter((s): s is NonNullable<typeof s> => s !== undefined)
     .slice(0, TILES - 1);
   const more = Math.max(0, SERVERS.length - shown.length);
 
   return (
-    <Section
+    <section
       id="marketplace"
-      eyebrow={t.eyebrow}
-      title={t.title}
-      description={t.description}
-      className="scroll-mt-20 bg-background py-16 md:py-24"
-      containerClassName="px-4 sm:px-6"
+      aria-labelledby="marketplace-title"
+      className="scroll-mt-20 bg-background py-24 md:py-32"
     >
-      <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:gap-4 lg:grid-cols-6">
-        {shown.map((s) => (
-          <li key={s.slug}>
-            <Link href={`${t.base}/${s.slug}` as Route} className={`${TILE} bg-card`}>
-              <BrandLogo slug={s.slug} size={32} decorative />
-              {/* text-xs on phones: a 10-letter name (PostgreSQL) fits a third of
-                  a 375px row without breaking mid-word. */}
-              <span className="w-full break-words text-xs font-medium leading-tight text-foreground sm:text-sm">
-                {s.name}
-              </span>
-            </Link>
-          </li>
-        ))}
-        <li>
+      <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-x-10">
+        <div className="flex flex-col gap-6 lg:col-span-4">
+          <h2
+            id="marketplace-title"
+            className="max-w-[12ch] text-4xl leading-[1.05] text-foreground md:text-5xl"
+          >
+            {t.title}
+          </h2>
+          <p className="max-w-[34ch] text-lg leading-relaxed text-muted-foreground">
+            {t.description}
+          </p>
           <Link
             href={t.base as Route}
             data-cta-location="marketplace_catalog"
             aria-label={t.moreLabel(more)}
-            className={`${TILE} bg-secondary`}
+            className="self-start rounded-sm text-base font-medium text-brand underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
-            <span className="font-display text-xl font-bold tracking-tight text-foreground tabular-nums">
-              {t.more(more)}
-            </span>
-            <ArrowRight aria-hidden className="h-4 w-4 text-brand" />
+            {t.more(more)}
           </Link>
-        </li>
-      </ul>
-    </Section>
+        </div>
+
+        <ul className="grid border-t border-border sm:grid-cols-2 sm:gap-x-10 lg:col-span-8">
+          {shown.map((s) => (
+            <li key={s.slug} className="border-b border-border">
+              <Link
+                href={`${t.base}/${s.slug}` as Route}
+                className="group flex min-h-16 items-center gap-4 rounded-sm py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                <BrandLogo slug={s.slug} size={24} decorative className="shrink-0" />
+                <span className="min-w-0 flex-1 truncate text-base font-medium text-foreground group-hover:text-brand">
+                  {s.name}
+                </span>
+                <span className="shrink-0 text-sm text-muted-foreground">
+                  {categoryLabel(s.categoryKey, locale)}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

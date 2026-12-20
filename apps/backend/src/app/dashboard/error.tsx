@@ -25,7 +25,7 @@ export default function DashboardError({
         icon={AlertTriangle}
         tone="destructive"
         title="Something went wrong"
-        description="This section failed to load. You can retry — if it keeps happening, contact support."
+        description="This section failed to load. You can retry; if it keeps happening, contact support."
         className="mx-auto max-w-lg"
         primaryAction={
           <Button asChild className="w-full sm:w-auto">

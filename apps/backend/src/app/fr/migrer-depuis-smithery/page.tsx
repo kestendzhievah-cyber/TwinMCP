@@ -12,9 +12,9 @@ import { trackPageServed } from "@/lib/analytics/server";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
 const PATH = MIGRATION_PATHS.fr;
 
-const TITLE = "Migrer depuis Smithery avant le 31 octobre";
+const TITLE = "Migrer depuis Smithery vers TwinMCP";
 const DESCRIPTION =
-  "Le proxy hébergé, les URL, l’API et les comptes Smithery ferment le 31 octobre 2026. Déplacez vos serveurs MCP vers TwinMCP : mêmes paquets MCP, secrets chiffrés par serveur, une URL et une clé API par MCP. Offre gratuite, sans carte bancaire.";
+  "Le proxy hébergé, les URL, l’API et les comptes Smithery ont fermé le 31 octobre 2026. Déplacez vos serveurs MCP vers TwinMCP : mêmes paquets MCP, secrets chiffrés, une URL par serveur pour tous ses MCP. Crédit offert pour démarrer, sans carte bancaire.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -28,13 +28,13 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "TwinMCP",
     url: `${SITE_URL}${PATH}`,
-    title: "Smithery ferme le 31 octobre — déplacez vos serveurs MCP vers TwinMCP",
+    title: "Smithery a fermé le 31 octobre : déplacez vos serveurs MCP vers TwinMCP",
     description: DESCRIPTION,
     locale: "fr_FR",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Smithery ferme le 31 octobre — déplacez vos serveurs MCP vers TwinMCP",
+    title: "Smithery a fermé le 31 octobre : déplacez vos serveurs MCP vers TwinMCP",
     description: DESCRIPTION,
   },
 };

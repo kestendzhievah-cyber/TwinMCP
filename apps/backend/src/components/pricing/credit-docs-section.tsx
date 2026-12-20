@@ -4,6 +4,7 @@ import type { Locale } from "@/lib/i18n/locales";
 import { SERVERS } from "@/lib/servers/catalog";
 import { PROMO_EXCLUDED_MCP_SLUGS } from "@/lib/wallet/eligibility";
 import { RPC_CODES } from "@/components/docs/docs-facts";
+import { DocSection } from "@/components/docs/doc-section";
 import { CREDIT_DOCS_ANCHOR, PRICE_TABLE, walletFacts } from "./wallet-copy";
 
 // "Credits & pricing" on /docs and /fr/docs (anchor #credit). Prices from
@@ -31,28 +32,25 @@ export function CreditDocsSection({ locale = "en" }: { locale?: Locale }) {
   const notes = PRICE_TABLE.notes[locale];
 
   return (
-    <section id={CREDIT_DOCS_ANCHOR} className="scroll-mt-24 py-12">
-      <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">
-        {fr ? "Crédit et tarifs" : "Credits & pricing"}
-      </h2>
-      <p className="mt-3 text-base leading-7 text-muted-foreground">
+    <DocSection id={CREDIT_DOCS_ANCHOR} title={fr ? "Crédit et tarifs" : "Credits & pricing"}>
+      <p className="text-base leading-7 text-muted-foreground">
         {fr
           ? "TwinMCP n’a pas d’abonnement. Votre compte a un solde prépayé en euros, et chaque usage le fait baisser. Tant qu’il reste du crédit, tout fonctionne ; à zéro, tout s’arrête."
           : "TwinMCP has no subscription. Your account has a prepaid balance in euros, and every use draws it down. While there is credit, everything runs; at zero, everything stops."}
       </p>
 
-      <div className="mt-6 divide-y divide-border">
-        <div className="py-5 first:pt-0">
-          <h3 className="font-display text-xl font-semibold tracking-tight">
+      <div className="mt-8 divide-y divide-input border-y border-input">
+        <div className="py-5">
+          <h3 className="font-display text-2xl leading-snug text-foreground">
             {fr ? "Ce qui est facturé" : "What is charged"}
           </h3>
           <ul
             role="list"
-            className="mt-4 divide-y divide-border rounded-xl border border-border bg-card px-4 tabular-nums"
+            className="mt-4 divide-y divide-input border-y border-foreground/80 tabular-nums"
           >
             <li className="flex items-baseline justify-between gap-4 py-3">
               <span>{fr ? "Appels d’outils (tools/call)" : "Tool calls (tools/call)"}</span>
-              <span className="whitespace-nowrap font-semibold">
+              <span className="whitespace-nowrap font-display text-xl text-foreground">
                 {w.per1000Calls} {fr ? "les 1 000" : "per 1,000"}
               </span>
             </li>
@@ -62,7 +60,9 @@ export function CreditDocsSection({ locale = "en" }: { locale?: Locale }) {
                   ? "Calcul, box small (heure de CPU actif)"
                   : "Compute, small box (active CPU-hour)"}
               </span>
-              <span className="whitespace-nowrap font-semibold">{w.cpuHour.small}</span>
+              <span className="whitespace-nowrap font-display text-xl text-foreground">
+                {w.cpuHour.small}
+              </span>
             </li>
             <li className="flex items-baseline justify-between gap-4 py-3">
               <span>{fr ? "Calcul, box medium et large" : "Compute, medium and large boxes"}</span>
@@ -93,7 +93,7 @@ export function CreditDocsSection({ locale = "en" }: { locale?: Locale }) {
         </div>
 
         <div id="signup-credit" className="py-5">
-          <h3 className="font-display text-xl font-semibold tracking-tight">
+          <h3 className="font-display text-2xl leading-snug text-foreground">
             {fr
               ? `Le crédit d’inscription de ${w.signupCredit}`
               : `The ${w.signupCredit} sign-up credit`}
@@ -143,7 +143,7 @@ export function CreditDocsSection({ locale = "en" }: { locale?: Locale }) {
         </div>
 
         <div id="zero-balance" className="py-5">
-          <h3 className="font-display text-xl font-semibold tracking-tight">
+          <h3 className="font-display text-2xl leading-snug text-foreground">
             {fr ? "Quand le solde arrive à zéro" : "When the balance reaches zero"}
           </h3>
           <p className="mt-2 text-base leading-7">
@@ -176,7 +176,7 @@ export function CreditDocsSection({ locale = "en" }: { locale?: Locale }) {
         </div>
 
         <div id="top-ups" className="py-5">
-          <h3 className="font-display text-xl font-semibold tracking-tight">
+          <h3 className="font-display text-2xl leading-snug text-foreground">
             {fr ? "Recharges et recharge automatique" : "Top-ups and auto-recharge"}
           </h3>
           <p className="mt-2 text-base leading-7">
@@ -207,14 +207,14 @@ export function CreditDocsSection({ locale = "en" }: { locale?: Locale }) {
           <p className="mt-3 text-sm leading-6 text-muted-foreground">
             <Link href={billing as Route} className={LINK}>
               {fr ? "Ouvrir la facturation" : "Open billing"}
-            </Link>{" "}
-            ·{" "}
+            </Link>
+            <br />
             <Link href={pricing as Route} className={LINK}>
               {fr ? "Grille tarifaire et estimateur" : "Price list and estimator"}
             </Link>
           </p>
         </div>
       </div>
-    </section>
+    </DocSection>
   );
 }

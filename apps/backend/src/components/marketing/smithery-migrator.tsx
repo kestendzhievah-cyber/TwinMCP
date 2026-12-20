@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { Route } from "next";
-import { AlertTriangle, ArrowRight, Check, Mail } from "lucide-react";
+import { AlertTriangle, Check, Mail } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -189,10 +189,13 @@ function Steps({ items }: { items: readonly React.ReactNode[] }) {
     <ol className="mt-4 space-y-3">
       {items.map((item, i) => (
         <li key={i} className="flex gap-3 text-sm">
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs font-semibold text-brand">
+          <span
+            aria-hidden
+            className="w-6 shrink-0 font-display text-2xl leading-none text-foreground tabular-nums"
+          >
             {i + 1}
           </span>
-          <div className="min-w-0 flex-1 pt-0.5">{item}</div>
+          <div className="min-w-0 flex-1 pt-1">{item}</div>
         </li>
       ))}
     </ol>
@@ -203,12 +206,13 @@ function SignUp({ offer }: { offer: MigratorOffer }) {
   return (
     <div className="mt-3">
       <Button asChild size="lg">
-        <Link href={offer.signUpHref as Route}>
-          {offer.cta}
-          <ArrowRight aria-hidden />
-        </Link>
+        <Link href={offer.signUpHref as Route}>{offer.cta}</Link>
       </Button>
-      <p className="mt-2 text-xs text-muted-foreground sm:text-sm">{offer.termsLine}</p>
+      <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
+        {offer.termsLine.split(" · ").map((term) => (
+          <li key={term}>{term}</li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -224,20 +228,20 @@ function UrlSwap({
 }) {
   const t = COPY[locale];
   return (
-    <div className="mt-3 grid gap-2 sm:grid-cols-2">
-      <div className="rounded-lg border border-border bg-surface-alt p-3">
-        <p className="text-xs font-semibold text-muted-foreground">{t.url.before}</p>
+    <div className="mt-3 grid gap-x-6 sm:grid-cols-2">
+      <div className="min-w-0 border-t border-input py-3">
+        <p className="text-sm font-medium text-muted-foreground">{t.url.before}</p>
         <p className="mt-1 break-all font-mono text-xs text-muted-foreground line-through">
           {plan.smitheryUrl ?? t.smitheryUrl}
         </p>
       </div>
-      <div className="rounded-lg border border-success/30 bg-success/10 p-3">
-        <p className="text-xs font-semibold text-success">{t.url.after}</p>
+      <div className="min-w-0 border-t-2 border-success py-3">
+        <p className="text-sm font-medium text-foreground">{t.url.after}</p>
         <p className="mt-1 break-all font-mono text-xs text-foreground">
           {buildServerUrl(siteUrl, t.server)}
         </p>
       </div>
-      <p className="text-xs text-muted-foreground sm:col-span-2">{t.url.note}</p>
+      <p className="mt-1 text-sm text-muted-foreground sm:col-span-2">{t.url.note}</p>
     </div>
   );
 }
@@ -269,9 +273,7 @@ function Result({
   const t = COPY[locale];
   if (plan.route === "empty") {
     return (
-      <p className="rounded-2xl border-2 border-dashed border-border bg-card p-6 text-center text-sm text-muted-foreground">
-        {t.empty}
-      </p>
+      <p className="border-b border-input pb-10 pt-4 text-base text-muted-foreground">{t.empty}</p>
     );
   }
 
@@ -310,18 +312,20 @@ function Result({
               c.steps[1],
               <>
                 {c.steps[2](entry.name)}
-                <div className="mt-2 rounded-lg border border-border bg-surface-alt p-3">
+                <div className="mt-2 border-l-2 border-input pl-3">
                   {required.length === 0 ? (
                     <p className="text-xs text-muted-foreground">{c.noFields}</p>
                   ) : (
                     <>
-                      <p className="text-xs font-semibold text-muted-foreground">{c.fields}</p>
+                      <p className="text-sm font-medium text-muted-foreground">{c.fields}</p>
                       <ul className="mt-1 space-y-1">
                         {required.map((f) => (
-                          <li key={f.key} className="text-xs">
-                            <span className="font-mono font-semibold text-foreground">{f.key}</span>
+                          <li key={f.key} className="text-sm">
+                            <code className="font-mono text-[0.8125rem] text-foreground">
+                              {f.key}
+                            </code>
                             {f.description ? (
-                              <span className="text-muted-foreground"> · {f.description}</span>
+                              <span className="text-muted-foreground">: {f.description}</span>
                             ) : null}
                           </li>
                         ))}
@@ -359,13 +363,13 @@ function Result({
           <CardDescription>{p.lead}</CardDescription>
         </CardHeader>
         <CardContent>
-          <CodeSnippet code={fields} language="yaml" filename="Publish MCP" />
+          <CodeSnippet code={fields} language="yaml" filename="Publish MCP" tone="ink" />
           {plan.yamlKeys.length > 0 && (
             <p className="mt-2 text-xs text-muted-foreground">
               {p.yamlKeys(plan.yamlKeys.join(", "))}
             </p>
           )}
-          <p className="mt-3 rounded-lg border border-offer-border bg-offer p-3 text-sm text-offer-foreground">
+          <p className="mt-3 border-l-2 border-offer-border pl-3 text-sm text-foreground">
             {p.topUp(offer.minTopup)}
           </p>
           <Steps
@@ -422,7 +426,7 @@ export function SmitheryMigrator({
   const [input, setInput] = useState("");
   const plan = useMemo(() => planMigration(input, catalogue), [input, catalogue]);
   return (
-    <div className="mx-auto grid w-full max-w-5xl gap-6 text-left lg:grid-cols-2">
+    <div className="grid w-full gap-8 text-left">
       <div>
         <Label htmlFor="smithery-input">{t.label}</Label>
         <Textarea

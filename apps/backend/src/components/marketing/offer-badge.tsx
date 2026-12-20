@@ -22,9 +22,9 @@ export const SIGN_UP_PATH: Record<Locale, string> = {
 export interface OfferCopy {
   /** The sign-up credit: "€10" / "10 €". */
   credit: string;
-  /** Pill text: "€10 free credit · no card" / "10 € offerts · sans carte". */
+  /** Pill text: "€10 free credit, no card" / "10 € offerts, sans carte". */
   badge: string;
-  /** Short pill text for tight rows: "€10 free · no card" / "10 € offerts · sans carte". */
+  /** Short pill text for tight rows: "€10 free, no card" / "10 € offerts, sans carte". */
   short: string;
   /** The offer CTA label: "Claim my €10 credit" / "Récupérer mes 10 € offerts". */
   cta: string;
@@ -49,8 +49,8 @@ export function offerCopy(locale: Locale = "en"): OfferCopy {
     ];
     return {
       credit: w.signupCredit,
-      badge: `${w.signupCredit} offerts · sans carte`,
-      short: `${w.signupCredit} offerts · sans carte`,
+      badge: `${w.signupCredit} offerts, sans carte`,
+      short: `${w.signupCredit} offerts, sans carte`,
       cta: `Récupérer mes ${w.signupCredit} offerts`,
       terms,
       termsLine: terms.join(" · "),
@@ -65,8 +65,8 @@ export function offerCopy(locale: Locale = "en"): OfferCopy {
   ];
   return {
     credit: w.signupCredit,
-    badge: `${w.signupCredit} free credit · no card`,
-    short: `${w.signupCredit} free · no card`,
+    badge: `${w.signupCredit} free credit, no card`,
+    short: `${w.signupCredit} free, no card`,
     cta: `Claim my ${w.signupCredit} credit`,
     terms,
     termsLine: terms.join(" · "),
@@ -153,7 +153,7 @@ export interface OfferBadgeProps {
   className?: string;
 }
 
-/** The €10 pill: "€10 free credit · no card" with a gift icon. */
+/** The €10 pill: "€10 free credit, no card" with a gift icon. */
 export function OfferBadge({
   locale = "en",
   size = "md",

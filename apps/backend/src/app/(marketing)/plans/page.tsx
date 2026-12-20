@@ -1,12 +1,12 @@
 import Link from "next/link";
 import type { Metadata, Route } from "next";
-import { ArrowRight, Calculator } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Section } from "@/components/marketing/section";
-import { OfferBadge, offerCopy } from "@/components/marketing/offer-badge";
+import { offerCopy } from "@/components/marketing/offer-badge";
 import { StickyMobileCta } from "@/components/marketing/sticky-mobile-cta";
 import { Faq, type FaqItem } from "@/components/marketing/faq";
 import { PricingExperience } from "@/components/pricing/pricing-experience";
+import { SignupCreditCard } from "@/components/pricing/price-table";
 import { TrustSignals } from "@/components/pricing/trust-signals";
 import { ComparisonTable } from "@/components/pricing/comparison-table";
 import { TrackOnMount } from "@/components/analytics/track-event";
@@ -84,33 +84,35 @@ export default function PlansPage() {
       />
       <TrackOnMount name="pricing_view" />
 
-      {/* Hero: the offer first (pill, the € figure in the H1, the CTA label),
-          then the terms line, so the free credit is never oversold. */}
-      <section className="bg-background pb-14 pt-10 md:pb-20 md:pt-16">
-        <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
-          <OfferBadge />
-          <h1 className="mt-5 text-balance font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-            Pay as you go. <span className="text-primary">{W.signupCredit} free</span> to start.
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-balance text-lg text-muted-foreground md:text-xl">
-            No subscription. You top up a prepaid balance and pay only for what your servers use:
-            tool calls and active CPU time. At zero, everything stops: no surprise bills.
-          </p>
-          <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-            <Button asChild size="xl" className="w-full sm:w-auto">
-              <Link href={"/sign-up" as Route} id="hero-cta" data-cta-location="pricing_hero">
-                Get {W.signupCredit} of free credit
-                <ArrowRight aria-hidden />
-              </Link>
-            </Button>
-            <Button asChild size="xl" variant="outline" className="w-full sm:w-auto">
-              <a href="#estimator">
-                <Calculator aria-hidden />
-                Estimate your cost
-              </a>
-            </Button>
+      {/* Hero: the offer in the H1 and the action label, then the terms line,
+          so the free credit is never oversold. Left-aligned, one colour. */}
+      <section className="bg-background pb-16 pt-14 md:pb-24 md:pt-20">
+        <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-x-10">
+          <div className="min-w-0 lg:col-span-7">
+            <h1 className="max-w-[18ch] text-5xl leading-[1.02] text-foreground sm:text-6xl lg:text-[4rem]">
+              Pay as you go. <span className="whitespace-nowrap">{W.signupCredit} free</span> to
+              start.
+            </h1>
+            <p className="mt-6 max-w-[56ch] text-lg text-muted-foreground md:text-xl">
+              No subscription. You top up a prepaid balance and pay only for what your servers use:
+              tool calls and active CPU time. At zero, everything stops: no surprise bills.
+            </p>
+            <div className="mt-10 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+              <Button asChild size="xl" className="w-full sm:w-auto">
+                <Link href={"/sign-up" as Route} id="hero-cta" data-cta-location="pricing_hero">
+                  Get {W.signupCredit} of free credit
+                </Link>
+              </Button>
+              <Button asChild size="xl" variant="outline" className="w-full sm:w-auto">
+                <a href="#estimator">Estimate your cost</a>
+              </Button>
+            </div>
+            <TrustSignals
+              align="start"
+              className="mt-6 grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-[repeat(2,max-content)]"
+            />
           </div>
-          <TrustSignals className="mt-6" />
+          <SignupCreditCard className="lg:col-span-5" />
         </div>
       </section>
 
@@ -122,7 +124,7 @@ export default function PlansPage() {
         title="Pay only for what you use"
         description={`Two meters, both in euros: tool calls and active CPU time. Top up from ${W.minTopup} when you need more.`}
       >
-        <PricingExperience />
+        <PricingExperience showCredit={false} />
       </Section>
 
       {/* Before and after the first top-up */}
@@ -137,6 +139,7 @@ export default function PlansPage() {
       {/* FAQ on the alternate band */}
       <div className="bg-surface-alt">
         <Faq
+          variant="list"
           items={pricingFaq}
           eyebrow="Pricing FAQ"
           title="Pricing questions, answered"
@@ -145,29 +148,38 @@ export default function PlansPage() {
         />
       </div>
 
-      {/* Final CTA: a strong-band panel (never navy: a rose button on navy fails contrast). */}
-      <section id="final-cta" data-sticky-cta-hide className="bg-background py-16 md:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="mx-auto flex max-w-4xl flex-col items-center rounded-3xl bg-surface-band p-8 text-center md:p-14">
-            <OfferBadge />
-            <h2 className="mt-5 max-w-2xl text-balance font-display text-3xl font-bold tracking-tight md:text-4xl">
+      {/* Final CTA: the home's closing band, the statement left, the actions
+          right (never navy: a rose button on navy fails contrast). */}
+      <section
+        id="final-cta"
+        data-sticky-cta-hide
+        data-final-cta
+        className="border-t border-border bg-surface-band py-20 md:py-28"
+      >
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-x-10">
+          <div className="lg:col-span-7">
+            <h2 className="max-w-[20ch] text-4xl leading-[1.05] text-foreground md:text-5xl">
               Your first hosted MCP server, live in about 2 minutes.
             </h2>
-            <p className="mt-4 max-w-xl text-balance text-lg text-muted-foreground">
+            <p className="mt-5 max-w-[48ch] text-lg text-muted-foreground">
               Start with {W.signupCredit} on us. Top up only when you need more.
             </p>
-            <div className="mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
+          </div>
+          <div className="flex flex-col gap-6 lg:col-span-5">
+            <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
               <Button asChild size="xl" className="w-full sm:w-auto">
                 <Link href={"/sign-up" as Route} data-cta-location="pricing_final">
                   {offerCopy("en").cta}
-                  <ArrowRight aria-hidden />
                 </Link>
               </Button>
               <Button asChild size="xl" variant="outline" className="w-full sm:w-auto">
                 <Link href={"/docs#credit" as Route}>How credit works</Link>
               </Button>
             </div>
-            <TrustSignals className="mt-6" />
+            <TrustSignals
+              align="start"
+              className="grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-[repeat(2,max-content)]"
+            />
           </div>
         </div>
       </section>

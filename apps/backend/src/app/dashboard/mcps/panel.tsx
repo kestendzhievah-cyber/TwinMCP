@@ -38,8 +38,8 @@ import {
 // Mirrors mcpRuntimes in db/schema/platform.ts. Boxes run node + python today;
 // the others are accepted by the schema for forward-compatibility.
 const RUNTIMES = [
-  { value: "node", label: "Node.js — npx (supported)" },
-  { value: "python", label: "Python — uvx (supported)" },
+  { value: "node", label: "Node.js with npx (supported)" },
+  { value: "python", label: "Python with uvx (supported)" },
   { value: "node-alpine", label: "Node.js (alpine)" },
   { value: "python-alpine", label: "Python (alpine)" },
   { value: "go", label: "Go" },
@@ -203,7 +203,7 @@ export function PublishMcpPanel({
           <CardHeader className="border-b border-border">
             <CardTitle>New MCP</CardTitle>
             <CardDescription>
-              Wrap a stdio MCP server. TwinMCP bridges it to Streamable HTTP inside your box — just
+              Wrap a stdio MCP server. TwinMCP bridges it to Streamable HTTP inside your box: just
               give the commands to install and start it.
             </CardDescription>
           </CardHeader>
@@ -326,7 +326,7 @@ export function PublishMcpPanel({
               <div className="space-y-4 rounded-xl border border-border bg-surface-alt p-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="space-y-1">
-                    <p className="eyebrow">Configuration fields</p>
+                    <p className="text-sm font-medium text-foreground">Configuration fields</p>
                     <p className="text-xs text-muted-foreground">
                       Values the installer must supply (API keys, paths). Mark secrets so
                       they&apos;re write-only.
@@ -419,7 +419,7 @@ export function PublishMcpPanel({
 
               {/* A note, not a warning: the info tint. */}
               <p className="rounded-xl border border-info/30 bg-info/10 px-4 py-3 text-sm text-info">
-                Published MCPs are <span className="font-medium">private to your account</span> —
+                Published MCPs are <span className="font-medium">private to your account</span>:
                 only you can install them on your boxes. Listing an MCP in the public marketplace is
                 reviewed manually (it runs its install/start commands in other users&apos; boxes).
                 To request a public listing, email{" "}
@@ -454,8 +454,8 @@ export function PublishMcpPanel({
         <CardContent className={cn("pt-5 sm:pt-6", mcps.length > 0 && "p-0 sm:p-0")}>
           {mcps.length === 0 ? (
             <p className="rounded-xl border-2 border-dashed border-border px-4 py-8 text-center text-sm text-muted-foreground">
-              Publish your first MCP with the form above — it appears here and in the marketplace
-              (if public).
+              Publish your first MCP with the form above. It appears here and in the marketplace (if
+              public).
             </p>
           ) : (
             // Inside the card the table drops its own frame and runs edge to

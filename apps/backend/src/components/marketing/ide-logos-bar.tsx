@@ -15,42 +15,46 @@ const CLIENTS: { key: string; name: string; logo: string | null }[] = [
   { key: "zed", name: "Zed", logo: "zed" },
 ];
 
-const COPY: Record<Locale, { eyebrow: string; list: string; any: string }> = {
-  en: { eyebrow: "Works with", list: "Compatible MCP clients", any: "Any MCP client" },
-  fr: { eyebrow: "Compatible avec", list: "Clients MCP compatibles", any: "Tout client MCP" },
+const COPY: Record<Locale, { eyebrow: string; list: string; any: string; caption: string }> = {
+  en: {
+    eyebrow: "Works with",
+    list: "Compatible MCP clients",
+    any: "Any MCP client",
+    caption: "Works with these MCP clients: the dashboard writes the config for each one.",
+  },
+  fr: {
+    eyebrow: "Compatible avec",
+    list: "Clients MCP compatibles",
+    any: "Tout client MCP",
+    caption: "Compatible avec ces clients MCP : le tableau de bord écrit la config de chacun.",
+  },
 };
 
+// A white strip under the hero: the clients across the container, the caption
+// under them (it names what the row is, so no label sits above it).
 export function IdeLogosBar({ locale = "en" }: { locale?: Locale }) {
   const t = COPY[locale];
   const items = [...CLIENTS, { key: "other", name: t.any, logo: MCP_LOGO_KEY }];
   return (
-    <section aria-label={t.eyebrow} className="bg-surface-band py-8">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <p className="eyebrow text-center">{t.eyebrow}</p>
+    <section aria-label={t.eyebrow} className="border-y border-border bg-card">
+      <figure className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <ul
           aria-label={t.list}
-          className="mx-auto mt-5 grid max-w-sm grid-cols-2 gap-x-4 gap-y-4 sm:flex sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-8 md:gap-x-10"
+          className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4 lg:flex lg:items-center lg:justify-between lg:gap-x-8"
         >
           {items.map((c) => (
             <li
               key={c.key}
-              className="flex min-w-0 items-center gap-2 text-sm font-semibold text-foreground"
+              className="flex min-w-0 items-center gap-2.5 text-base font-medium text-foreground"
             >
-              {c.logo ? (
-                <>
-                  <BrandLogo slug={c.logo} size={24} decorative className="shrink-0" />
-                  <span className="truncate">{c.name}</span>
-                </>
-              ) : (
-                // Text only, styled as a word chip: no substitute mark.
-                <span className="truncate rounded-md border border-border bg-card px-2 py-0.5">
-                  {c.name}
-                </span>
-              )}
+              {c.logo && <BrandLogo slug={c.logo} size={22} decorative className="shrink-0" />}
+              {/* VS Code is text only: no substitute mark. */}
+              <span className="truncate">{c.name}</span>
             </li>
           ))}
         </ul>
-      </div>
+        <figcaption className="mt-6 text-sm text-muted-foreground">{t.caption}</figcaption>
+      </figure>
     </section>
   );
 }

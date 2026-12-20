@@ -13,12 +13,13 @@ import { serverPath, serversIndexPath } from "@/lib/seo/server-pages";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbListSchema, itemListSchema } from "@/lib/seo/schema";
 import { Lock } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { PROMO_EXCLUDED_MCP_SLUGS } from "@/lib/wallet/eligibility";
 import { COPY } from "./copy";
-import { OfferBadge } from "@/components/marketing/offer-badge";
+import { PageHero } from "@/components/marketing/page-hero";
 import { StickyMobileCta } from "@/components/marketing/sticky-mobile-cta";
-import { Breadcrumbs, HostCta, ServerMark } from "./parts";
+import { Breadcrumbs, FactRows, HostCta, ServerMark } from "./parts";
 
 const SIGN_UP: Record<Locale, string> = {
   en: "/sign-up",
@@ -26,17 +27,14 @@ const SIGN_UP: Record<Locale, string> = {
 };
 const PRICING: Record<Locale, string> = { en: "/plans", fr: "/fr/tarifs" };
 
-/** The one-word requirement stamp of a card, from the real config schema. */
-function requirement(
-  s: ServerEntry,
-  locale: Locale
-): { label: string; tone: "info" | "outline" | "secondary" } {
+/** The one-word requirement of a row, from the real config schema. */
+function requirement(s: ServerEntry, locale: Locale): { label: string } {
   const t = COPY[locale];
-  if (s.hostMode === "local") return { label: t.local, tone: "info" };
+  if (s.hostMode === "local") return { label: t.local };
   const props = Object.values(s.seed.configSchema.properties);
-  if (props.some((p) => p.required && p.secret)) return { label: t.needsKey, tone: "outline" };
-  if (props.some((p) => p.required)) return { label: t.needsSetting, tone: "outline" };
-  return { label: t.noKey, tone: "secondary" };
+  if (props.some((p) => p.required && p.secret)) return { label: t.needsKey };
+  if (props.some((p) => p.required)) return { label: t.needsSetting };
+  return { label: t.noKey };
 }
 
 export function ServersIndexView({ locale }: { locale: Locale }) {
@@ -56,115 +54,109 @@ export function ServersIndexView({ locale }: { locale: Locale }) {
         ]}
       />
 
-      <div className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 md:pb-24 md:pt-14">
-        <Breadcrumbs crumbs={crumbs} />
+      <PageHero
+        breadcrumbs={<Breadcrumbs crumbs={crumbs} />}
+        title={t.indexTitle}
+        lead={t.indexLead}
+        actions={
+          <Button asChild size="xl" className="w-full sm:w-auto">
+            <Link href={SIGN_UP[locale] as Route} data-cta-location="catalogue_hero">
+              {t.ctaPrimary}
+            </Link>
+          </Button>
+        }
+        aside={
+          <FactRows facts={t.countFacts(SERVERS.length, groups.length, MATRIX_CLIENTS.length)} />
+        }
+      />
 
-        <header className="mx-auto max-w-3xl pb-10 text-center md:pb-12">
-          <p className="eyebrow">{t.indexEyebrow}</p>
-          <h1 className="mt-3 text-balance font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-            {t.indexTitle}
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-balance text-lg text-muted-foreground md:text-xl">
-            {t.indexLead}
-          </p>
-          <p className="mt-5 text-sm font-medium tabular-nums text-muted-foreground">
-            {t.countLine(SERVERS.length, groups.length, MATRIX_CLIENTS.length)}
-          </p>
-          <div className="mt-6 flex justify-center">
-            <OfferBadge locale={locale} />
-          </div>
-        </header>
-
-        <nav aria-label={t.jumpTo} className="mb-12">
-          <ul className="flex flex-wrap justify-center gap-2">
-            {groups.map((g) => (
-              <li key={g.key}>
-                <a
-                  href={`#cat-${g.key}`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:border-input hover:text-brand"
-                >
-                  {categoryLabel(g.key, locale)}
-                  <span className="text-xs tabular-nums text-muted-foreground">
-                    {g.servers.length}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div className="space-y-14 md:space-y-16">
+      {/* The categories as a contents line, then one section each: the head
+          and its count held on the left, the servers as ruled rows. */}
+      <nav aria-label={t.jumpTo} className="border-b border-border">
+        <ul className="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-1 px-4 py-4 sm:px-6">
           {groups.map((g) => (
-            <section key={g.key} aria-labelledby={`cat-${g.key}`}>
-              <div className="mb-5 flex items-baseline justify-between gap-4 border-b border-border pb-3">
+            <li key={g.key}>
+              <a
+                href={`#cat-${g.key}`}
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-sm text-sm font-medium text-foreground transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
+                {categoryLabel(g.key, locale)}
+                <span className="tabular-nums text-muted-foreground">{g.servers.length}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {groups.map((g, gi) => (
+        <section
+          key={g.key}
+          aria-labelledby={`cat-${g.key}`}
+          className={cn(
+            "w-full py-14 md:py-20",
+            gi > 0 && "border-t border-border",
+            gi % 2 === 1 && "bg-surface-alt"
+          )}
+        >
+          <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-x-10">
+            <div className="min-w-0 lg:col-span-4">
+              <div className="lg:sticky lg:top-28">
                 <h2
                   id={`cat-${g.key}`}
-                  className="scroll-mt-24 font-display text-2xl font-bold tracking-tight"
+                  className="max-w-[12ch] scroll-mt-24 font-display text-4xl leading-[1.05] tracking-tight text-foreground md:text-5xl"
                 >
                   {categoryLabel(g.key, locale)}
                 </h2>
-                <span className="shrink-0 text-sm tabular-nums text-muted-foreground">
+                <p className="mt-3 text-base tabular-nums text-muted-foreground">
                   {t.serverCount(g.servers.length)}
-                </span>
+                </p>
               </div>
-              <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {g.servers.map((s) => {
-                  const req = requirement(s, locale);
-                  const locked = PROMO_EXCLUDED_MCP_SLUGS.includes(s.slug);
-                  return (
-                    <li key={s.slug} className="min-w-0">
-                      <Link
-                        href={serverPath(s.slug, locale) as Route}
-                        className="group flex h-full flex-col rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:border-input hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                      >
-                        <div className="flex items-start gap-3">
-                          <ServerMark slug={s.slug} category={s.categoryKey} />
-                          <div className="min-w-0 flex-1">
-                            <h3 className="truncate font-display text-lg font-semibold tracking-tight text-foreground group-hover:text-brand">
-                              {s.name}
-                            </h3>
-                            <div className="mt-1 flex flex-wrap gap-1.5">
-                              <Badge variant={req.tone}>{req.label}</Badge>
-                              {locked && (
-                                <Badge variant="offer">
-                                  <Lock className="h-3 w-3" aria-hidden />
-                                  {t.unlocks}
-                                </Badge>
-                              )}
-                            </div>
-                          </div>
+            </div>
+            <ul className="grid min-w-0 gap-x-10 border-t border-input sm:grid-cols-2 lg:col-span-8">
+              {g.servers.map((s) => {
+                const req = requirement(s, locale);
+                const locked = PROMO_EXCLUDED_MCP_SLUGS.includes(s.slug);
+                return (
+                  <li key={s.slug} className="min-w-0 border-b border-input">
+                    <Link
+                      href={serverPath(s.slug, locale) as Route}
+                      className="group grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-3 rounded-sm py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                    >
+                      <ServerMark slug={s.slug} category={s.categoryKey} bare className="mt-0.5" />
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                          <h3 className="text-base font-medium text-foreground underline-offset-4 group-hover:text-brand group-hover:underline">
+                            {s.name}
+                          </h3>
+                          <span className="text-sm text-muted-foreground">{req.label}</span>
+                          {locked && (
+                            <span className="inline-flex items-center gap-1 text-sm text-muted-foreground">
+                              <Lock className="h-3 w-3" aria-hidden />
+                              {t.unlocks}
+                            </span>
+                          )}
                         </div>
-                        <p className="mt-3 line-clamp-3 text-sm text-muted-foreground">
+                        <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
                           {localizedDescription(s, locale)}
-                        </p>
-                        <p className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-brand">
-                          {t.guide}
-                        </p>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          ))}
-        </div>
-
-        <section className="mt-16 border-t border-border pt-12 md:mt-20 md:pt-14">
-          <div className="mb-8 text-center">
-            <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">
-              {t.ownTitle}
-            </h2>
-            <p className="mx-auto mt-3 max-w-xl text-base text-muted-foreground">{t.ownText}</p>
+                        </span>
+                      </div>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
-          <HostCta
-            name="MCP"
-            title={t.indexCtaTitle}
-            locale={locale}
-            signUpHref={SIGN_UP[locale]}
-            pricingHref={PRICING[locale]}
-          />
         </section>
-      </div>
+      ))}
+
+      <HostCta
+        name="MCP"
+        title={t.indexCtaTitle}
+        lead={t.ownText}
+        locale={locale}
+        signUpHref={SIGN_UP[locale]}
+        pricingHref={PRICING[locale]}
+      />
       <StickyMobileCta locale={locale} />
     </>
   );

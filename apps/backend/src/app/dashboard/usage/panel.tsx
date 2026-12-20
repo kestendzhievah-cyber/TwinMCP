@@ -154,7 +154,7 @@ export function UsagePanel() {
           <Button asChild variant="outline">
             <a href="/dashboard/billing">
               <Lock className="h-4 w-4" />
-              Export CSV · paid credit
+              Export CSV (paid credit)
             </a>
           </Button>
         )}
@@ -170,13 +170,13 @@ export function UsagePanel() {
         />
         <StatCard
           icon={Activity}
-          label={`Tool calls · ${data.days}d`}
+          label={`Tool calls (${data.days}d)`}
           value={fmt(runtime.totals.requests)}
           note={`Across ${runtime.perMcp.length} MCP${runtime.perMcp.length === 1 ? "" : "s"}`}
         />
         <StatCard
           icon={AlertTriangle}
-          label={`Error rate · ${data.days}d`}
+          label={`Error rate (${data.days}d)`}
           value={`${errRate}%`}
           note={`${fmt(runtime.totals.errors)} failed of ${fmt(runtime.totals.requests)}`}
         />
@@ -223,7 +223,7 @@ export function UsagePanel() {
             >
               <Server className="h-4 w-4" />
             </span>
-            By MCP · {data.days}d
+            By MCP ({data.days}d)
           </CardTitle>
         </CardHeader>
         <CardContent className="p-0">
@@ -289,7 +289,7 @@ export function UsagePanel() {
             >
               <Gauge className="h-4 w-4" />
             </span>
-            API activity · last 24h
+            API activity (last 24h)
           </CardTitle>
           <CardDescription className="tabular-nums sm:pl-12">
             {fmt(data.last24h)} request{data.last24h === 1 ? "" : "s"} to the TwinMCP API (context &
@@ -356,7 +356,7 @@ function StatCard({
           <Icon aria-hidden className="h-4 w-4 text-brand" />
           {label}
         </p>
-        <p className="mt-2 font-display text-2xl font-bold tracking-tight tabular-nums">{value}</p>
+        <p className="mt-2 font-display text-2xl tabular-nums">{value}</p>
         <p className="mt-1 text-xs tabular-nums text-muted-foreground">{note}</p>
       </CardContent>
     </Card>

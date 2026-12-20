@@ -68,7 +68,7 @@ export default async function ServersPage() {
       <div className="space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
           <div className="min-w-0">
-            <h1 className="font-display text-2xl font-bold tracking-tight">Servers</h1>
+            <h1 className="font-display text-2xl">Servers</h1>
             <p className="mt-1 text-sm text-muted-foreground">
               <span className="tabular-nums">{active}</span> active ·{" "}
               <span className="tabular-nums">{remaining}</span> remaining ·{" "}
@@ -132,7 +132,6 @@ export default async function ServersPage() {
                     <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
                       <LifecycleBadge view={view} className="whitespace-normal" />
                       <span className="capitalize">{s.boxSize}</span>
-                      <span aria-hidden>·</span>
                       <span className="tabular-nums">{formatDate(s.createdAt)}</span>
                     </div>
                   </Link>

@@ -412,8 +412,8 @@ function factsFor(
 ): string[] {
   const fr = locale === "fr";
   const out = [categoryLabel(entry.categoryKey, locale)];
-  if (launch.runtime === "node") out.push(fr ? "Node.js · npm" : "Node.js · npm");
-  if (launch.runtime === "python") out.push(fr ? "Python · uvx" : "Python · uvx");
+  if (launch.runtime === "node") out.push(fr ? "Node.js et npm" : "Node.js with npm");
+  if (launch.runtime === "python") out.push(fr ? "Python et uvx" : "Python with uvx");
   if (launch.pinnedVersion) {
     out.push(fr ? `version ${launch.pinnedVersion} épinglée` : `pinned ${launch.pinnedVersion}`);
   } else if (launch.launcher) {

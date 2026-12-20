@@ -1,4 +1,4 @@
-import { Gift } from "lucide-react";
+import { cn } from "@/lib/utils";
 import type { Locale } from "@/lib/i18n/locales";
 import type { PublicPriceTable } from "@/lib/wallet/pricing";
 import { offerFacts } from "@/components/marketing/offer-badge";
@@ -68,41 +68,92 @@ function PriceRow({
 
 const FIGURE = "font-display text-xl font-bold tracking-tight text-foreground";
 const UNIT = "text-sm text-muted-foreground";
-const OFFER_FIGURE =
-  "block font-display text-3xl font-extrabold tracking-tight text-primary tabular-nums";
+const OFFER_FIGURE = "block font-display text-3xl tracking-tight text-foreground tabular-nums";
+
+/**
+ * What the sign-up credit buys, as a card: the shared offer copy (same cells
+ * and small print as the home page's offer band), rendered from the wallet
+ * facts. White surface, figures in ink: rose stays on the page's one action.
+ */
+export function SignupCreditCard({
+  locale = "en",
+  className,
+}: {
+  locale?: Locale;
+  className?: string;
+}) {
+  const buys = offerFacts(locale);
+  const [calls, cpu, server] = buys.cells;
+  const [or, included] = buys.joiners;
+  return (
+    <section
+      aria-labelledby="credit-buys-title"
+      className={cn(
+        "flex min-w-0 flex-col rounded-2xl border border-border bg-card p-5 sm:p-6 md:p-8",
+        className
+      )}
+    >
+      <h3 id="credit-buys-title" className="font-display text-2xl tracking-tight text-foreground">
+        {buys.title}
+      </h3>
+      <ul className="mt-5 flex flex-col">
+        <li className="border-t border-input py-4">
+          <span className={OFFER_FIGURE}>{calls.figure}</span>
+          <span className="mt-1 block text-sm text-muted-foreground">{calls.label}</span>
+        </li>
+        <li className="border-t border-input py-4">
+          <span aria-hidden className="block text-sm text-muted-foreground">
+            {or}
+          </span>
+          <span className={cn(OFFER_FIGURE, "mt-1")}>{cpu.figure}</span>
+          <span className="mt-1 block text-sm text-muted-foreground">{cpu.label}</span>
+        </li>
+        <li className="border-t border-input py-4">
+          <span className="block text-sm text-muted-foreground">{included}</span>
+          <span className="mt-1 block font-display text-2xl tracking-tight text-foreground tabular-nums">
+            {server.figure}
+          </span>
+          <span className="mt-0.5 block text-sm text-muted-foreground">{server.label}</span>
+        </li>
+      </ul>
+      <p className="mt-3 border-t border-input pt-4 text-xs leading-5 text-muted-foreground">
+        {buys.smallPrint}
+      </p>
+    </section>
+  );
+}
 
 /**
  * The public price list: every figure from lib/wallet/pricing.ts
  * (publicPriceTable, whatTenEuroBuys) through wallet-copy.ts, never typed by
- * hand. Left, a white card with the unit prices; right, the soft-pink offer
- * card with what the sign-up credit buys.
+ * hand. Left, a white card with the unit prices; right, the credit card
+ * (left out with showCredit={false} when the page shows it elsewhere).
  */
 export function PriceTable({
   locale = "en",
   table = PRICE_TABLE,
+  showCredit = true,
 }: {
   locale?: Locale;
   table?: PublicPriceTable;
+  showCredit?: boolean;
 }) {
   const t = COPY[locale];
   const f = walletFacts(locale, table);
-  const presets = f.presets.join(" · ");
-  // What the sign-up credit buys: the shared offer copy (same cells and small
-  // print as the home page's offer band), rendered from the wallet facts.
-  const buys = offerFacts(locale);
-  const [calls, cpu, server] = buys.cells;
-  const [or, included] = buys.joiners;
+  const presets = f.presets.join(", ");
 
   return (
-    <div className="mx-auto grid max-w-[960px] gap-4 md:grid-cols-[3fr_2fr] md:items-start md:gap-6">
+    <div
+      className={cn(
+        "grid gap-4 md:gap-6",
+        showCredit ? "md:grid-cols-[3fr_2fr] md:items-start" : "max-w-3xl"
+      )}
+    >
       <section
         aria-labelledby="price-list-title"
-        className="min-w-0 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6 md:p-8"
+        className="min-w-0 rounded-2xl border border-border bg-card p-5 sm:p-6 md:p-8"
       >
-        <h3
-          id="price-list-title"
-          className="font-display text-lg font-semibold tracking-tight text-foreground"
-        >
+        <h3 id="price-list-title" className="font-display text-2xl tracking-tight text-foreground">
           {t.caption}
         </h3>
         <p className="mt-1 text-sm text-muted-foreground">{t.lead}</p>
@@ -126,53 +177,14 @@ export function PriceTable({
             <span className={UNIT}>{t.topupFrom}</span> <span className={FIGURE}>{f.minTopup}</span>
           </PriceRow>
         </ul>
-        <ul className="mt-6 space-y-1.5 rounded-xl bg-secondary p-4 text-xs leading-5 text-muted-foreground">
+        <ul className="mt-6 space-y-1.5 border-t border-border pt-4 text-xs leading-5 text-muted-foreground">
           {table.notes[locale].map((note) => (
             <li key={note}>{note}</li>
           ))}
         </ul>
       </section>
 
-      <section
-        aria-labelledby="credit-buys-title"
-        className="flex min-w-0 flex-col rounded-2xl border border-offer-border bg-offer p-5 sm:p-6 md:p-8"
-      >
-        <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-offer-foreground">
-          <Gift className="h-4 w-4" aria-hidden />
-          {buys.eyebrow}
-        </p>
-        <h3
-          id="credit-buys-title"
-          className="mt-2 font-display text-xl font-bold tracking-tight text-foreground"
-        >
-          {buys.title}
-        </h3>
-        <ul className="mt-5 flex flex-col gap-3">
-          <li className="rounded-xl border border-offer-border bg-card p-4">
-            <span className={OFFER_FIGURE}>{calls.figure}</span>
-            <span className="mt-1 block text-sm text-muted-foreground">{calls.label}</span>
-          </li>
-          <li aria-hidden className="flex justify-center">
-            <span className="rounded-full bg-card px-2.5 py-0.5 text-xs font-semibold text-offer-foreground">
-              {or}
-            </span>
-          </li>
-          <li className="rounded-xl border border-offer-border bg-card p-4">
-            <span className={OFFER_FIGURE}>{cpu.figure}</span>
-            <span className="mt-1 block text-sm text-muted-foreground">{cpu.label}</span>
-          </li>
-          <li className="rounded-xl border border-offer-border bg-card p-4">
-            <span className="block text-xs font-semibold uppercase tracking-wide text-offer-foreground">
-              {included}
-            </span>
-            <span className="mt-1 block font-display text-xl font-bold tracking-tight text-foreground tabular-nums">
-              {server.figure}
-            </span>
-            <span className="mt-0.5 block text-sm text-muted-foreground">{server.label}</span>
-          </li>
-        </ul>
-        <p className="mt-5 text-xs leading-5 text-offer-foreground">{buys.smallPrint}</p>
-      </section>
+      {showCredit && <SignupCreditCard locale={locale} />}
     </div>
   );
 }

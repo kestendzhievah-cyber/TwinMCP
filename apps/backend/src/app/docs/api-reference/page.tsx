@@ -33,13 +33,13 @@ export default function ApiReferencePage() {
               Home
             </Link>
           </li>
-          <li aria-hidden>·</li>
+          <li aria-hidden>/</li>
           <li>
             <Link href={"/docs" as Route} className="transition-colors hover:text-foreground">
               Docs
             </Link>
           </li>
-          <li aria-hidden>·</li>
+          <li aria-hidden>/</li>
           <li aria-current="page" className="font-medium text-foreground">
             API Reference
           </li>

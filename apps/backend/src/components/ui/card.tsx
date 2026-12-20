@@ -1,8 +1,8 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-// A card is a white panel on the light-blue page: 16px radius, one hairline,
-// a soft navy shadow. Padding comes from --card-padding (20px on phones, 24px
+// A card is a white panel on the light-blue page: 12px radius and one
+// hairline, no shadow (an edge or elevation, never both). Padding comes from --card-padding (20px on phones, 24px
 // from sm) so a caller's `p-0` or `pt-6` still overrides it.
 // `data-slot="card"` lets nested primitives (Table) drop their own frame.
 // Recipes (className, not variants):
@@ -14,10 +14,7 @@ const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElemen
     <div
       ref={ref}
       data-slot="card"
-      className={cn(
-        "rounded-2xl border border-border bg-card text-card-foreground shadow-sm",
-        className
-      )}
+      className={cn("rounded-2xl border border-border bg-card text-card-foreground", className)}
       {...props}
     />
   )
@@ -45,7 +42,7 @@ const CardTitle = React.forwardRef<HTMLHeadingElement, CardTitleProps>(
   ({ className, as: Comp = "h3", ...props }, ref) => (
     <Comp
       ref={ref}
-      className={cn("font-display text-lg font-semibold leading-snug tracking-tight", className)}
+      className={cn("font-display text-xl leading-snug tracking-tight", className)}
       {...props}
     />
   )

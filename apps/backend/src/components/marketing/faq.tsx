@@ -11,7 +11,6 @@ import { walletFacts } from "@/components/pricing/wallet-copy";
 import { getServerBySlug } from "@/lib/servers/catalog";
 import { PROMO_EXCLUDED_MCP_SLUGS } from "@/lib/wallet/eligibility";
 import { cn } from "@/lib/utils";
-import { Section } from "./section";
 
 const EN = walletFacts("en");
 const FR = walletFacts("fr");
@@ -42,7 +41,7 @@ export const defaultFaqItems: { q: string; a: string }[] = [
   },
   {
     q: "Does connecting my IDE use up my credit?",
-    a: "No. Only tool calls are charged — the requests where your AI actually asks an MCP to do something. Connecting, listing tools, pings and session handshakes are free, so reconnecting a client or switching IDEs costs nothing.",
+    a: "No. Only tool calls are charged: the requests where your AI actually asks an MCP to do something. Connecting, listing tools, pings and session handshakes are free, so reconnecting a client or switching IDEs costs nothing.",
   },
   {
     q: "Can I get a surprise bill?",
@@ -78,11 +77,11 @@ export const defaultFaqItems: { q: string; a: string }[] = [
   },
   {
     q: "What is MCP, exactly?",
-    a: "Model Context Protocol — an open standard published by Anthropic in November 2024 that lets AI agents use external tools and data through one interface. An MCP server exposes tools (fetching a web page, querying a database, reading files…); your AI client calls them. TwinMCP is where those servers run.",
+    a: "Model Context Protocol, an open standard published by Anthropic in November 2024 that lets AI agents use external tools and data through one interface. An MCP server exposes tools (fetching a web page, querying a database, reading files…); your AI client calls them. TwinMCP is where those servers run.",
   },
   {
     q: "Why not run MCP servers locally?",
-    a: "Local stdio works for personal tools but doesn't travel: secrets live in your shell environment, there are no central logs, and every machine needs its own setup. Serving over HTTP fixes that, but then you manage containers, TLS and isolation yourself — which is exactly what TwinMCP does for you.",
+    a: "Local stdio works for personal tools but doesn't travel: secrets live in your shell environment, there are no central logs, and every machine needs its own setup. Serving over HTTP fixes that, but then you manage containers, TLS and isolation yourself, which is exactly what TwinMCP does for you.",
   },
 ];
 
@@ -141,7 +140,7 @@ const DEFAULTS: Record<Locale, { title: string; description: string; items: FaqI
   en: {
     title: "Questions that come up before signing up",
     description:
-      "If something’s missing, send it to hello@twinmcp.fr — answers feed back into this list.",
+      "If something’s missing, send it to hello@twinmcp.fr; answers feed back into this list.",
     items: defaultFaqItems,
   },
   fr: {
@@ -166,6 +165,8 @@ interface FaqProps {
    *  <details> rows (the first one open): collapsible without JavaScript, and
    *  every answer stays in the HTML that the FAQPage JSON-LD describes. */
   variant?: "accordion" | "list";
+  /** A long head runs across the row, above the questions on columns 5 to 12. */
+  wideHead?: boolean;
 }
 
 export function Faq({
@@ -177,49 +178,74 @@ export function Faq({
   id = "faq",
   className,
   variant = "accordion",
+  wideHead = false,
 }: FaqProps = {}) {
   const d = DEFAULTS[locale];
   const list = items ?? d.items;
+  // The eyebrow prop is kept for callers but not drawn (no line above the head).
+  void eyebrow;
+
+  // A two-column composition: the head held on the left, the questions as
+  // hairline rows on the right. "list" rows are native <details> (the first
+  // open); "accordion" rows are the Radix accordion.
   return (
-    <Section
+    <section
       id={id}
-      eyebrow={eyebrow}
-      title={title ?? d.title}
-      description={description ?? d.description}
-      className={cn("scroll-mt-20 py-16 md:py-24", className)}
-      containerClassName="px-4 sm:px-6"
+      aria-labelledby={`${id}-title`}
+      className={cn("scroll-mt-20 py-24 md:py-32", className)}
     >
-      {variant === "list" ? (
-        <div className="mx-auto grid max-w-3xl gap-3">
-          {list.map((item, i) => (
-            <details
-              key={i}
-              open={i === 0}
-              className="group rounded-2xl border border-border bg-card shadow-sm open:shadow-md"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl p-5 text-left font-semibold text-foreground transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [&::-webkit-details-marker]:hidden">
-                <span>{item.q}</span>
-                <ChevronDown
-                  aria-hidden
-                  className="h-5 w-5 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
-                />
-              </summary>
-              <div className="px-5 pb-5 text-base leading-7 text-muted-foreground">{item.a}</div>
-            </details>
-          ))}
+      <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-x-10">
+        <div className={cn("flex flex-col gap-5", wideHead ? "lg:col-span-12" : "lg:col-span-4")}>
+          <h2
+            id={`${id}-title`}
+            className={cn(
+              "text-4xl leading-[1.05] text-foreground md:text-5xl",
+              wideHead ? "max-w-[22ch]" : "max-w-[14ch]"
+            )}
+          >
+            {title ?? d.title}
+          </h2>
+          <p className="max-w-[34ch] text-base leading-relaxed text-muted-foreground">
+            {description ?? d.description}
+          </p>
         </div>
-      ) : (
-        <div className="mx-auto max-w-3xl">
-          <Accordion type="single" collapsible className="w-full">
+        {variant === "list" ? (
+          <div className={cn("border-t border-input lg:col-span-8", wideHead && "lg:col-start-5")}>
             {list.map((item, i) => (
-              <AccordionItem key={i} value={`item-${i}`}>
+              <details key={i} open={i === 0} className="group border-b border-input">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 rounded-sm py-6 text-left text-lg font-medium text-foreground transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [&::-webkit-details-marker]:hidden">
+                  <h3 className="font-sans text-lg font-medium leading-snug">{item.q}</h3>
+                  <ChevronDown
+                    aria-hidden
+                    className="mt-1 h-5 w-5 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
+                  />
+                </summary>
+                <div className="max-w-[62ch] pb-7 text-base leading-7 text-muted-foreground">
+                  {item.a}
+                </div>
+              </details>
+            ))}
+          </div>
+        ) : (
+          <Accordion
+            type="single"
+            collapsible
+            className={cn(
+              "w-full border-t border-input lg:col-span-8",
+              wideHead && "lg:col-start-5"
+            )}
+          >
+            {list.map((item, i) => (
+              <AccordionItem key={i} value={`item-${i}`} className="border-input">
                 <AccordionTrigger>{item.q}</AccordionTrigger>
-                <AccordionContent className="leading-relaxed">{item.a}</AccordionContent>
+                <AccordionContent className="max-w-[62ch] pb-6 leading-7">
+                  {item.a}
+                </AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
-        </div>
-      )}
-    </Section>
+        )}
+      </div>
+    </section>
   );
 }

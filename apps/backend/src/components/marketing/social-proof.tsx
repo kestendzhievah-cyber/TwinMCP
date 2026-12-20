@@ -1,9 +1,9 @@
 import Link from "next/link";
 import type { Route } from "next";
-import { ArrowRight, Box, FileCheck2, KeyRound, Wallet, type LucideIcon } from "lucide-react";
+import { Box, FileCheck2, KeyRound, Wallet, type LucideIcon } from "lucide-react";
 import type { Locale } from "@/lib/i18n/locales";
 import { MATRIX_CLIENTS } from "@/lib/mcp/client-config";
-import { Section } from "./section";
+import { cn } from "@/lib/utils";
 
 // Trust & security: verifiable product facts only. No testimonials, customer
 // logos, user counts, ratings, uptime figures, certifications or hosting
@@ -58,7 +58,7 @@ const COPY: Record<
       },
       {
         icon: FileCheck2,
-        title: "GDPR · DPA · sub-processors listed",
+        title: "GDPR, DPA and sub-processors listed",
         body: "Our sub-processors are listed on the security page, and the DPA is available on request.",
         link: { label: "Security & GDPR", href: "/security#dpa" },
       },
@@ -92,7 +92,7 @@ const COPY: Record<
       },
       {
         icon: FileCheck2,
-        title: "RGPD · DPA · sous-traitants listés",
+        title: "RGPD, DPA et sous-traitants listés",
         body: "Nos sous-traitants sont listés sur la page sécurité, et le DPA est disponible sur demande.",
         link: { label: "Sécurité et RGPD", href: "/fr/securite#dpa" },
       },
@@ -100,54 +100,66 @@ const COPY: Record<
   },
 };
 
+// Trust: the product's own figures across the container, parted by vertical
+// hairlines, then the four guarantees as two columns of hairline rows. Tinted
+// well (surface-alt), no cards.
 export function SocialProof({ locale = "en" }: { locale?: Locale }) {
   const t = COPY[locale];
   return (
-    <Section
+    <section
       id="trust"
-      eyebrow={t.eyebrow}
-      title={t.title}
-      className="scroll-mt-20 bg-surface-alt py-16 md:py-24"
-      containerClassName="px-4 sm:px-6"
+      aria-labelledby="trust-title"
+      className="scroll-mt-20 border-y border-border bg-surface-alt py-24 md:py-32"
     >
-      <dl className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
-        {t.stats.map((s) => (
-          <div
-            key={s.label}
-            className="flex flex-col-reverse items-center gap-1 rounded-2xl border border-border bg-card p-5 text-center shadow-sm"
-          >
-            <dt className="text-sm text-muted-foreground">{s.label}</dt>
-            <dd className="font-display text-3xl font-bold tracking-tight text-foreground tabular-nums">
-              {s.value}
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <h2
+          id="trust-title"
+          className="max-w-[20ch] text-4xl leading-[1.05] text-foreground md:text-5xl"
+        >
+          {t.title}
+        </h2>
 
-      <ul className="mt-6 grid gap-4 sm:grid-cols-2 md:mt-8 md:gap-6 lg:grid-cols-4">
-        {t.guarantees.map(({ icon: Icon, title, body, link }) => (
-          <li
-            key={title}
-            className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6"
-          >
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-secondary text-brand">
-              <Icon aria-hidden className="h-5 w-5" />
-            </span>
-            <h3 className="font-display text-lg font-semibold tracking-tight">{title}</h3>
-            <p className="flex-1 text-sm text-muted-foreground">{body}</p>
-            {link && (
-              <Link
-                href={link.href as Route}
-                data-cta-location="home_trust"
-                className="inline-flex items-center gap-1 text-sm font-medium text-brand underline-offset-4 hover:underline"
-              >
-                {link.label}
-                <ArrowRight aria-hidden className="h-4 w-4" />
-              </Link>
-            )}
-          </li>
-        ))}
-      </ul>
-    </Section>
+        <dl className="mt-14 grid grid-cols-2 gap-y-8 border-y border-input py-8 md:grid-cols-4">
+          {t.stats.map((s, i) => (
+            <div
+              key={s.label}
+              className={cn(
+                "flex flex-col-reverse justify-end gap-2 px-0 md:px-6",
+                i % 2 === 1 && "border-l border-input pl-6",
+                i > 0 && "md:border-l md:border-input",
+                i === 0 && "md:pl-0",
+                i === 2 && "md:pl-6"
+              )}
+            >
+              <dt className="text-sm text-muted-foreground">{s.label}</dt>
+              <dd className="font-display text-5xl leading-none tracking-tight text-foreground tabular-nums">
+                {s.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        <ul className="mt-14 grid gap-x-10 sm:grid-cols-2">
+          {t.guarantees.map(({ icon: Icon, title, body, link }) => (
+            <li key={title} className="flex min-w-0 flex-col gap-3 border-t border-input py-7">
+              <h3 className="flex items-center gap-2.5 text-2xl leading-snug text-foreground">
+                <Icon aria-hidden className="h-5 w-5 shrink-0 text-brand" />
+                {title}
+              </h3>
+              <p className="max-w-[52ch] text-base leading-relaxed text-muted-foreground">{body}</p>
+              {link && (
+                <Link
+                  href={link.href as Route}
+                  data-cta-location="home_trust"
+                  className="self-start rounded-sm text-sm font-medium text-brand underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface-alt"
+                >
+                  {link.label}
+                </Link>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

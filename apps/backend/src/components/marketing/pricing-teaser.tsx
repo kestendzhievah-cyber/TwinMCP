@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Route } from "next";
-import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import type { Locale } from "@/lib/i18n/locales";
@@ -13,7 +12,6 @@ import {
   walletFacts,
 } from "@/components/pricing/wallet-copy";
 import { OfferTerms, offerCopy } from "./offer-badge";
-import { Section } from "./section";
 
 // The price list and a compact estimator, side by side. Prices come from
 // lib/wallet/pricing.ts through wallet-copy.ts; the estimator reuses
@@ -39,7 +37,7 @@ const COPY = {
       },
     ],
     larger: `${sentence(EN.largerSizes)}.`,
-    topups: `Top up from ${EN.minTopup} (${EN.presets.join(" · ")}), up to ${EN.maxTopup}. No subscription.`,
+    topups: `Top up from ${EN.minTopup} (${EN.presets.join(", ")}), up to ${EN.maxTopup}. No subscription.`,
     unlocks: FUNDED_UNLOCKS.en,
     footnote: `At ${eurAmount(0, "en")}, tool calls stop and servers pause; metered compute may run up to ${EN.overdraft} below zero first. Nothing is charged to a card unless you turn on auto-recharge.`,
     funded: "Start, then top up",
@@ -58,7 +56,7 @@ const COPY = {
       },
     ],
     larger: `${sentence(FR.largerSizes)}.`,
-    topups: `Recharge dès ${FR.minTopup} (${PRICE_TABLE.topupPresetsEur.map((v) => count(v, "fr")).join(" · ")} €), jusqu’à ${FR.maxTopup}. Sans abonnement.`,
+    topups: `Recharge dès ${FR.minTopup} (${PRICE_TABLE.topupPresetsEur.map((v) => count(v, "fr")).join(", ")} €), jusqu’à ${FR.maxTopup}. Sans abonnement.`,
     unlocks: FUNDED_UNLOCKS.fr,
     footnote: `À ${eurAmount(0, "fr")}, les appels s’arrêtent et les serveurs se mettent en pause ; le calcul mesuré peut descendre jusqu’à ${FR.overdraft} sous zéro avant. Rien n’est prélevé sur une carte sauf si vous activez la recharge automatique.`,
     funded: "Commencer, puis recharger",
@@ -67,71 +65,75 @@ const COPY = {
   },
 } as const;
 
+// Price list on the left as hairline rows, the estimator on the right in the
+// one card of the section (it is a working control), its action under it.
 export function PricingTeaser({ locale = "en" }: { locale?: Locale }) {
   const t = COPY[locale];
   const o = offerCopy(locale);
   return (
-    <Section
+    <section
       id="pricing"
-      eyebrow={t.eyebrow}
-      title={t.title}
-      className="scroll-mt-20 bg-background py-16 md:py-24"
-      containerClassName="px-4 sm:px-6"
+      aria-labelledby="pricing-title"
+      className="scroll-mt-20 bg-background py-24 md:py-32"
     >
-      <div className="grid gap-4 md:grid-cols-2 md:gap-6">
-        {/* The price list. */}
-        <Card className="flex flex-col p-5 sm:p-6">
-          <h3 className="font-display text-lg font-semibold tracking-tight">{t.listLabel}</h3>
-          <dl className="mt-4 divide-y divide-border border-y border-border text-sm">
+      <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-x-10">
+        <div className="flex min-w-0 flex-col lg:col-span-5">
+          <h2
+            id="pricing-title"
+            className="max-w-[14ch] text-4xl leading-[1.05] text-foreground md:text-5xl"
+          >
+            {t.title}
+          </h2>
+          <h3 className="sr-only">{t.listLabel}</h3>
+          <dl className="mt-10 border-t border-input">
             {t.rows.map((r) => (
               <div
                 key={r.label}
-                className="flex flex-col gap-0.5 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+                className="flex flex-col gap-1 border-b border-input py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
               >
-                <dt className="text-muted-foreground">{r.label}</dt>
-                <dd className="font-semibold tabular-nums text-foreground sm:text-right">
+                <dt className="text-base text-muted-foreground">{r.label}</dt>
+                <dd className="text-base font-medium tabular-nums text-foreground sm:text-right">
                   {r.value}
                 </dd>
               </div>
             ))}
           </dl>
-          <p className="mt-3 text-xs text-muted-foreground">{t.larger}</p>
-          <p className="mt-4 text-sm tabular-nums text-foreground">{t.topups}</p>
-          <p className="mt-2 text-sm text-foreground">{t.unlocks}</p>
-          <p className="mt-4 flex-1 text-xs text-muted-foreground">{t.footnote}</p>
-          <div className="mt-6">
-            <Button asChild variant="outline" className="w-full sm:w-auto">
+          <p className="mt-4 text-sm text-muted-foreground">{t.larger}</p>
+          <p className="mt-6 text-base tabular-nums text-foreground">{t.topups}</p>
+          <p className="mt-2 text-base text-foreground">{t.unlocks}</p>
+          <p className="mt-6 text-sm leading-relaxed text-muted-foreground">{t.footnote}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Button asChild variant="outline" size="lg">
               <Link href={o.signUpHref as Route} data-cta-location="pricing_funded">
                 {t.funded}
               </Link>
             </Button>
+            <Link
+              href={t.pricing as Route}
+              className="rounded-sm text-base font-medium text-brand underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              {t.full}
+            </Link>
           </div>
-        </Card>
+        </div>
 
         {/* The estimator, then the one primary action of the block. */}
-        <Card data-sticky-cta-hide className="flex flex-col gap-6 p-5 sm:p-6">
+        <Card
+          data-sticky-cta-hide
+          className="flex min-w-0 flex-col gap-8 self-start p-6 sm:p-8 lg:col-span-7"
+        >
           <CostEstimator table={PRICE_TABLE} locale={locale} variant="compact" />
-          <div className="mt-auto">
+          <div className="border-t border-border pt-6">
             <Button asChild size="lg" className="w-full sm:w-auto">
               <Link href={o.signUpHref as Route} data-cta-location="pricing_credit">
                 {o.cta}
-                <ArrowRight aria-hidden />
               </Link>
             </Button>
             {/* The offer is never stated without its terms (docs/DESIGN.md). */}
-            <OfferTerms locale={locale} className="mt-3 justify-start gap-x-3 text-xs sm:text-sm" />
+            <OfferTerms locale={locale} className="mt-4 justify-start gap-x-4 text-sm" />
           </div>
         </Card>
       </div>
-
-      <div className="mt-8 flex justify-center">
-        <Button asChild variant="link">
-          <Link href={t.pricing as Route}>
-            {t.full}
-            <ArrowRight aria-hidden />
-          </Link>
-        </Button>
-      </div>
-    </Section>
+    </section>
   );
 }

@@ -214,7 +214,7 @@ export function ApiKeysPanel({
           : null
       );
       refresh();
-      toast.success("Key rotated — the old key works for 24 more hours");
+      toast.success("Key rotated. The old key works for 24 more hours");
     } else {
       const err = await res.json().catch(() => ({}));
       toast.error(err.message ?? "Failed to rotate key");
@@ -227,7 +227,7 @@ export function ApiKeysPanel({
       await navigator.clipboard.writeText(revealedKey);
       toast.success("Copied to clipboard");
     } catch {
-      toast.error("Couldn't copy — select the key and copy it manually.");
+      toast.error("Couldn’t copy. Select the key and copy it manually.");
     }
   }
 
@@ -277,7 +277,7 @@ export function ApiKeysPanel({
               <div className="rounded-xl border border-success/30 bg-success/10 p-3 text-sm">
                 <p className="mb-2 flex items-center gap-2 font-semibold text-success">
                   <CheckCircle2 className="h-4 w-4 shrink-0" />
-                  New key — copy now, it won&apos;t be shown again
+                  New key: copy it now, it won&apos;t be shown again
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
                   <code className="min-w-0 flex-1 break-all rounded-md border border-border bg-card px-2 py-1.5 font-mono text-xs">
@@ -332,9 +332,7 @@ export function ApiKeysPanel({
                 >
                   <Key className="h-5 w-5" />
                 </span>
-                <p className="font-display text-base font-semibold tracking-tight">
-                  No API keys yet
-                </p>
+                <p className="font-display text-base">No API keys yet</p>
                 <p className="max-w-sm text-sm text-muted-foreground">
                   Create one to connect the TwinMCP runtime from your IDE. Lost a key later? Rotate
                   it instead of revoking: you get a replacement without using a slot.
@@ -383,7 +381,7 @@ export function ApiKeysPanel({
                           {k.externalUserId}
                         </span>
                       ) : (
-                        <span>—</span>
+                        <span>none</span>
                       )}
                     </TableCell>
                     <TableCell className="whitespace-nowrap text-muted-foreground">
@@ -552,7 +550,7 @@ export function ApiKeysPanel({
               <code className="font-mono text-xs text-foreground">
                 {rotateTarget?.name ?? rotateTarget?.prefix}
               </code>
-              . The old key keeps working for 24 hours, then stops — revoke it instead if it leaked.
+              . The old key keeps working for 24 hours, then stops. Revoke it instead if it leaked.
               You&apos;ll see the new key once: paste it into every IDE or script that used the old
               one.
             </DialogDescription>

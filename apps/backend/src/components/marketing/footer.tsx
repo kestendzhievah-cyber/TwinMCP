@@ -1,4 +1,4 @@
-import { Github, Twitter, Linkedin, ActivitySquare, ArrowRight } from "lucide-react";
+import { Github, Twitter, Linkedin, ActivitySquare } from "lucide-react";
 import { Logo } from "./logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LanguageSwitcher } from "./language-switcher";
@@ -134,8 +134,9 @@ const LINK =
 const ICON_LINK =
   "grid h-9 w-9 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
-// "Clear sky" footer (spec §4.10): the alternate light-blue band, the logo and
-// pitch, four link columns, the trust line and the trademark line. When the
+// Footer (Hallmark redesign): a mast on the white surface, the wordmark large
+// over the pitch, four index columns (the site has a real sitemap), then the
+// trust facts, the contacts and the trademark line as plain rows, no dots. When the
 // page carries the sticky mobile CTA (`data-cta-location="sticky_mobile"`,
 // spec §5.12), phones get 6rem of extra bottom room so the fixed bar never
 // covers the last line (pure CSS :has, so every layout using this footer is
@@ -144,16 +145,16 @@ export function MarketingFooter({ locale = "en" }: { locale?: Locale }) {
   const columns = buildColumns(locale);
   const s = STRINGS[locale];
   return (
-    <footer className="mt-16 border-t border-border bg-surface-alt max-md:[body:has([data-cta-location^=sticky])_&]:pb-24">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
+    <footer className="mt-16 border-t border-border bg-card max-md:[body:has([data-cta-location^=sticky])_&]:pb-24 [main:has([data-final-cta])+&]:mt-0">
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.5fr_repeat(4,1fr)] md:gap-8">
-          <div className="col-span-2 flex flex-col gap-3 md:col-span-1">
-            <Logo />
-            <p className="max-w-xs text-sm text-muted-foreground">{s.tagline}</p>
+          <div className="col-span-2 flex flex-col gap-4 md:col-span-1">
+            <Logo size={36} className="[&_.wordmark]:text-[1.75rem]" />
+            <p className="max-w-xs text-base text-muted-foreground">{s.tagline}</p>
           </div>
           {columns.map((col) => (
             <div key={col.label}>
-              <h2 className="mb-3 font-sans text-sm font-semibold tracking-normal text-foreground">
+              <h2 className="mb-4 font-sans text-sm font-semibold tracking-normal text-foreground">
                 {col.label}
               </h2>
               <ul className="space-y-2.5">
@@ -176,29 +177,26 @@ export function MarketingFooter({ locale = "en" }: { locale?: Locale }) {
 
         <div className="mt-12 space-y-3 border-t border-border pt-6">
           {/* Trust line (spec §4.10): only claims the product backs today. */}
-          <ul className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
-            {s.trust.map((item, i) => (
-              <li key={item} className="inline-flex items-center gap-2">
-                {i > 0 && <span aria-hidden>·</span>}
-                {item}
-              </li>
+          <ul className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm text-muted-foreground">
+            {s.trust.map((item) => (
+              <li key={item}>{item}</li>
             ))}
-            <li className="inline-flex items-center gap-2">
-              <span aria-hidden>·</span>
+            <li>
               <a
                 href={s.trustHref}
-                className="inline-flex items-center gap-1 rounded-sm font-medium text-brand underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="rounded-sm font-medium text-brand underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {s.trustLink}
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden />
               </a>
             </li>
           </ul>
-          <p className="text-sm text-muted-foreground">
+          <ul className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm text-muted-foreground">
             {["twinmcp.fr", "hello@twinmcp.fr", "security@twinmcp.fr"]
               .concat(STATUS_URL ? [displayHost(STATUS_URL)] : [])
-              .join(" · ")}
-          </p>
+              .map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+          </ul>
           <p className="text-xs text-muted-foreground">{s.trademark}</p>
         </div>
 
@@ -255,7 +253,7 @@ export function MarketingFooter({ locale = "en" }: { locale?: Locale }) {
               </a>
             )}
             <ThemeToggle />
-            <span className="mx-1 h-4 w-px bg-border" aria-hidden />
+            <span className="mx-1 h-4 w-px bg-border last:hidden" aria-hidden />
             <LanguageSwitcher />
           </div>
         </div>

@@ -1,6 +1,6 @@
 import type { Metadata, Route } from "next";
 import Link from "next/link";
-import { UseCaseLayout } from "@/components/use-cases/use-case-layout";
+import { UseCaseLayout, UseCaseSection } from "@/components/use-cases/use-case-layout";
 import { getUseCaseBySlug } from "@/lib/use-cases/registry";
 
 const SLUG = "claude-mcp-hosting";
@@ -78,54 +78,41 @@ const faq = [
 export default function ClaudeMcpHostingPage() {
   return (
     <UseCaseLayout useCase={useCase} benefits={benefits} steps={steps} faq={faq}>
-      <section className="border-t border-border py-16 md:py-20">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow">Configuration</p>
-          <h2 className="mt-4 text-balance text-3xl font-display font-bold tracking-tight md:text-4xl">
-            The Claude config snippets, ready to paste
-          </h2>
-          <p className="mt-4 text-lg text-muted-foreground">
-            TwinMCP generates the right config for whichever Claude client you use. Pick the tab in
-            your dashboard, copy, paste. No path resolution, no environment-variable juggling.
+      <UseCaseSection
+        title="The Claude config snippets, ready to paste"
+        description="TwinMCP generates the right config for whichever Claude client you use. Pick the tab in your dashboard, copy, paste. No path resolution, no environment-variable juggling."
+      >
+        {/* Two clients, one under the other, each under its own rule. */}
+        <div className="border-t border-input pt-6">
+          <h3 className="text-xl leading-snug text-foreground">Claude Desktop</h3>
+          <p className="mt-3 max-w-[64ch] text-base leading-relaxed text-muted-foreground">
+            Claude Desktop does not read remote MCP URLs from{" "}
+            <code className="font-mono text-[0.9em] text-foreground">
+              claude_desktop_config.json
+            </code>
+            . Add the server through the UI instead:{" "}
+            <strong className="font-medium text-foreground">
+              Settings &rarr; Connectors &rarr; Add custom connector
+            </strong>
+            , paste the streamable-HTTP URL and bearer token from your TwinMCP dashboard. Claude
+            Desktop handles the connection lifecycle automatically.
           </p>
         </div>
-        {/* Two clients, side by side, split by a hairline. */}
-        <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-0 md:divide-x md:divide-border">
-          <div className="md:pr-10">
-            <h3 className="text-lg font-display font-semibold tracking-tight">Claude Desktop</h3>
-            <p className="mt-3 text-base text-muted-foreground">
-              Claude Desktop does not read remote MCP URLs from{" "}
-              <code className="rounded-md bg-secondary px-1.5 py-0.5 font-mono text-[0.9em]">
-                claude_desktop_config.json
-              </code>
-              . Add the server through the UI instead:{" "}
-              <strong className="font-semibold text-foreground">
-                Settings &rarr; Connectors &rarr; Add custom connector
-              </strong>
-              , paste the streamable-HTTP URL and bearer token from your TwinMCP dashboard. Claude
-              Desktop handles the connection lifecycle automatically.
-            </p>
-          </div>
-          <div className="md:pl-10">
-            <h3 className="text-lg font-display font-semibold tracking-tight">Claude Code</h3>
-            {/* Terminal block: a labelled header over mono code. */}
-            <div className="mt-3 overflow-hidden rounded-xl border border-border bg-surface-alt">
-              <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-2">
-                <span className="text-xs font-medium text-muted-foreground">Terminal</span>
-                <span className="rounded-md border border-border bg-card px-1.5 font-mono text-xs leading-5 text-muted-foreground">
-                  bash
-                </span>
-              </div>
-              <pre className="overflow-x-auto p-4 text-sm leading-relaxed">
-                <code className="font-mono text-foreground">{`claude mcp add gitlab \
-  --transport http \
-  https://twinmcp.fr/api/mcp/your-server/gitlab \
+        <div className="mt-10 min-w-0 border-t border-input pt-6">
+          <h3 className="text-xl leading-snug text-foreground">Claude Code</h3>
+          <figure className="mt-4 min-w-0 overflow-hidden rounded-lg bg-foreground text-background">
+            <figcaption className="flex items-center justify-between gap-3 border-b border-background/15 px-4 py-2.5">
+              <span className="text-sm text-background/70">Terminal</span>
+            </figcaption>
+            <pre className="overflow-x-auto p-5 text-sm leading-relaxed">
+              <code className="font-mono">{`claude mcp add gitlab \\
+  --transport http \\
+  https://twinmcp.fr/api/mcp/your-server/gitlab \\
   --header "Authorization: Bearer ctx7sk_YOUR_KEY_HERE"`}</code>
-              </pre>
-            </div>
-          </div>
+            </pre>
+          </figure>
         </div>
-        <p className="mt-8 text-sm text-muted-foreground">
+        <p className="mt-8 max-w-[68ch] text-sm leading-relaxed text-muted-foreground">
           For Claude Desktop quirks (path differences across OSes, why your config changes do not
           apply), read the full{" "}
           <Link
@@ -136,7 +123,7 @@ export default function ClaudeMcpHostingPage() {
           </Link>
           .
         </p>
-      </section>
+      </UseCaseSection>
     </UseCaseLayout>
   );
 }

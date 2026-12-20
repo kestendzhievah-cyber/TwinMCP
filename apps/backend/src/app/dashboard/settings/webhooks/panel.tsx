@@ -218,7 +218,7 @@ export function WebhooksPanel({
       await navigator.clipboard.writeText(secret);
       toast.success("Copied to clipboard");
     } catch {
-      toast.error("Couldn't copy — select the secret and copy it manually.");
+      toast.error("Couldn’t copy. Select the secret and copy it manually.");
     }
   }
 
@@ -227,7 +227,7 @@ export function WebhooksPanel({
       {/* Page header: title, one line, and the page's single primary action. */}
       <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
-          <h1 className="font-display text-2xl font-bold tracking-tight">Webhooks</h1>
+          <h1 className="font-display text-2xl">Webhooks</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Get an HTTPS request when something happens on your account.
           </p>
@@ -256,7 +256,7 @@ export function WebhooksPanel({
         <div className="rounded-xl border border-success/30 bg-success/10 p-4 text-sm">
           <p className="mb-2 flex items-center gap-2 font-medium text-success">
             <CheckCircle2 className="h-4 w-4 shrink-0" />
-            Signing secret — copy it now, it won&apos;t be shown again
+            Signing secret: copy it now, it won&apos;t be shown again
           </p>
           <div className="flex items-center gap-2">
             <code className="flex-1 break-all rounded-lg border border-border bg-card px-3 py-2 font-mono text-xs">
@@ -310,15 +310,13 @@ export function WebhooksPanel({
                       )}
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      {e.events.map(eventLabel).join(" · ")}
+                      {e.events.map(eventLabel).join(", ")}
                     </p>
                     <p className="text-xs tabular-nums text-muted-foreground">
                       Added {formatDateTime(e.createdAt)}
-                      {e.lastSuccessAt
-                        ? ` · last delivered ${formatDateTime(e.lastSuccessAt)}`
-                        : ""}
-                      {e.lastFailureAt ? ` · last failure ${formatDateTime(e.lastFailureAt)}` : ""}
-                      {e.failureCount > 0 ? ` · ${e.failureCount} failed in a row` : ""}
+                      {e.lastSuccessAt ? `, last delivered ${formatDateTime(e.lastSuccessAt)}` : ""}
+                      {e.lastFailureAt ? `, last failure ${formatDateTime(e.lastFailureAt)}` : ""}
+                      {e.failureCount > 0 ? `, ${e.failureCount} failed in a row` : ""}
                     </p>
                   </div>
                   <div className="flex shrink-0 flex-wrap gap-2">

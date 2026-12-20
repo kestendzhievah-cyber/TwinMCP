@@ -207,11 +207,11 @@ function CompactEstimator({ table, locale = "en" }: { table: PublicPriceTable; l
       <div aria-live="polite" className="grid gap-3">
         <div>
           <p className="text-sm text-muted-foreground">{t.total}</p>
-          <p className="font-display text-3xl font-bold tracking-tight text-primary tabular-nums">
+          <p className="font-display text-3xl tracking-tight text-foreground tabular-nums">
             {t.perMonth(formatMicrosEur(est.totalMicros, locale))}
           </p>
         </div>
-        <p className="w-fit rounded-full border border-offer-border bg-offer px-3 py-1 text-sm font-semibold text-offer-foreground">
+        <p className="w-fit rounded-full border border-input px-3 py-1 text-sm font-medium text-foreground">
           {lasts}
         </p>
       </div>
@@ -255,7 +255,7 @@ function FullEstimator({ table, locale = "en" }: { table: PublicPriceTable; loca
     );
 
   return (
-    <div className="mx-auto max-w-[960px] rounded-2xl border border-border bg-card shadow-sm">
+    <div className="rounded-2xl border border-border bg-card">
       <div className="grid md:grid-cols-[3fr_2fr]">
         <form
           className="grid gap-5 p-6 sm:grid-cols-2 md:p-8"
@@ -324,10 +324,8 @@ function FullEstimator({ table, locale = "en" }: { table: PublicPriceTable; loca
           className="flex flex-col border-t border-border p-6 md:border-l md:border-t-0 md:p-8"
           aria-live="polite"
         >
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            {t.total(ESTIMATE_DAYS)}
-          </p>
-          <p className="mt-2 font-display text-4xl font-bold tracking-tight text-primary tabular-nums">
+          <p className="text-sm font-medium text-muted-foreground">{t.total(ESTIMATE_DAYS)}</p>
+          <p className="mt-2 font-display text-4xl tracking-tight text-foreground tabular-nums">
             {formatMicrosEur(est.totalMicros, locale)}
           </p>
           <dl className="mt-5 divide-y divide-border border-y border-border text-sm tabular-nums">

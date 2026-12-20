@@ -109,7 +109,7 @@ export function GoogleButton({
 /** The "or" rule between the Google button and the email form. */
 export function AuthDivider({ locale = "en" }: { locale?: Locale }) {
   return (
-    <div className="my-6 flex items-center gap-3 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+    <div className="my-6 flex items-center gap-3 text-sm font-medium text-muted-foreground">
       <span aria-hidden className="h-px flex-1 bg-border" />
       {COPY[locale].or}
       <span aria-hidden className="h-px flex-1 bg-border" />

@@ -46,12 +46,12 @@ export function DocsCodeBlock({ code, language, locale = "en", className }: Docs
   }
 
   return (
-    <div className={cn("relative rounded-xl border border-border bg-secondary", className)}>
-      <span className="absolute left-4 top-3 font-mono text-xs font-medium uppercase tracking-wide text-muted-foreground">
+    <div className={cn("relative rounded-lg bg-foreground", className)}>
+      <span className="pointer-events-none absolute left-5 top-3.5 z-10 font-mono text-sm text-background/60">
         {language}
       </span>
-      <pre className="overflow-x-auto px-4 pb-4 pt-12 text-sm leading-relaxed">
-        <code className="!bg-transparent !p-0 font-mono text-foreground">{code}</code>
+      <pre className="scroll-fade-x overflow-x-auto px-5 pb-5 pt-12 text-sm leading-relaxed">
+        <code className="!bg-transparent !p-0 font-mono !text-background">{code}</code>
       </pre>
       <button
         type="button"
@@ -59,8 +59,8 @@ export function DocsCodeBlock({ code, language, locale = "en", className }: Docs
         aria-label={t.copy}
         title={t.copy}
         className={cn(
-          "absolute right-2 top-2 grid h-10 w-10 place-items-center rounded-lg border border-input bg-card text-muted-foreground shadow-sm transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-          copied && "border-success/40 bg-success/10 text-success"
+          "absolute right-2 top-2 grid h-10 w-10 place-items-center rounded-md border border-background/20 text-background/70 transition-colors hover:border-background/40 hover:text-background active:bg-background/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-foreground",
+          copied && "border-background/40 text-background"
         )}
       >
         {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}

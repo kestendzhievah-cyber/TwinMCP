@@ -125,7 +125,7 @@ export function StepServer({ existingServer, onReady, onBack }: StepServerProps)
       setServerSlug(data.slug);
     } catch (err) {
       console.error("[onboarding create server]", err);
-      setError("Network error — check your connection and retry.");
+      setError("Network error. Check your connection and retry.");
       setPhase("form");
     }
   }
@@ -134,7 +134,7 @@ export function StepServer({ existingServer, onReady, onBack }: StepServerProps)
     return (
       <div className="space-y-8">
         <div>
-          <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+          <h2 className="font-display text-3xl leading-tight text-foreground sm:text-4xl">
             You already have a server.
           </h2>
           <p className="mt-2 text-base text-muted-foreground">
@@ -146,7 +146,7 @@ export function StepServer({ existingServer, onReady, onBack }: StepServerProps)
         <div className="flex items-center gap-4 rounded-xl border border-border bg-surface-alt p-4">
           <span
             aria-hidden
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-card text-brand shadow-sm"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-border bg-card text-brand"
           >
             <Server className="h-4 w-4" />
           </span>
@@ -181,28 +181,24 @@ export function StepServer({ existingServer, onReady, onBack }: StepServerProps)
     return (
       <div className="space-y-8">
         <div>
-          <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+          <h2 className="font-display text-3xl leading-tight text-foreground sm:text-4xl">
             {phase === "stuck" ? "Still provisioning…" : "Spinning up your runtime…"}
           </h2>
           <p className="mt-2 text-base text-muted-foreground">
             {phase === "stuck"
-              ? "Upstash Box is taking longer than usual. You can move on — your server will keep provisioning in the background."
-              : "This usually takes 15-30 seconds. You&apos;ll see each step complete below."}
+              ? "Upstash Box is taking longer than usual. You can move on: your server will keep provisioning in the background."
+              : "This usually takes 15 to 30 seconds. You’ll see each step complete below."}
           </p>
         </div>
 
         {/* Animated progress steps */}
-        <div className="space-y-3" role="status" aria-live="polite">
+        <div className="border-t border-input" role="status" aria-live="polite">
           {steps.map((step, i) => (
             <div
               key={step.label}
               className={cn(
-                "flex items-center gap-3 rounded-xl border bg-card p-4 transition-all",
-                step.done
-                  ? "border-success/30 bg-success/5"
-                  : i === steps.findIndex((s) => !s.done)
-                    ? "border-brand/30 bg-brand/5 animate-pulse"
-                    : "border-border"
+                "flex items-center gap-3 border-b border-input py-3.5",
+                !step.done && i === steps.findIndex((s) => !s.done) && "animate-pulse"
               )}
             >
               <div
@@ -231,17 +227,15 @@ export function StepServer({ existingServer, onReady, onBack }: StepServerProps)
               >
                 {step.label}
               </span>
-              {step.done && (
-                <span className="ml-auto text-xs text-success font-mono tabular-nums">✓ Done</span>
-              )}
+              {step.done && <span className="ml-auto text-sm text-success">✓ Done</span>}
             </div>
           ))}
 
           {/* Overall progress bar */}
           <div className="mt-4 h-2 w-full rounded-full bg-secondary overflow-hidden">
             <div
-              className="h-full rounded-full bg-brand transition-all duration-500"
-              style={{ width: `${progress}%` }}
+              className="h-full w-full origin-left rounded-full bg-brand transition-transform duration-500"
+              style={{ transform: `scaleX(${progress / 100})` }}
               role="progressbar"
               aria-valuenow={Math.round(progress)}
               aria-valuemin={0}
@@ -250,7 +244,7 @@ export function StepServer({ existingServer, onReady, onBack }: StepServerProps)
             />
           </div>
 
-          <p className="text-center text-xs text-muted-foreground font-mono tabular-nums">
+          <p className="text-center text-sm text-muted-foreground tabular-nums">
             {phase === "stuck"
               ? "Taking longer than expected…"
               : `~${Math.max(0, Math.ceil((PROVISIONING_TIMEOUT_MS - elapsed) / 1000))}s remaining`}
@@ -285,7 +279,7 @@ export function StepServer({ existingServer, onReady, onBack }: StepServerProps)
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+        <h2 className="font-display text-3xl leading-tight text-foreground sm:text-4xl">
           Name your first server.
         </h2>
         <p className="mt-2 text-base text-muted-foreground">

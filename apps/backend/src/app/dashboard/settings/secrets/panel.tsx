@@ -184,7 +184,7 @@ export function SecretsPanel() {
       {/* Page header: title, one line, and the page's single primary action. */}
       <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
-          <h1 className="font-display text-2xl font-bold tracking-tight">Secrets</h1>
+          <h1 className="font-display text-2xl">Secrets</h1>
           <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
             Save an API token once and use it in any MCP config as{" "}
             <code className="rounded bg-secondary px-1 py-0.5 font-mono text-xs text-foreground">

@@ -31,40 +31,38 @@ export function ClientSetupList({ locale = "en" }: { locale?: Locale }) {
   const entries = docsClientEntries(locale);
 
   return (
-    <div className="mt-6 space-y-3">
+    <div className="mt-8 border-t border-foreground/80">
       {entries.map((e) => {
         const logo = e.ide;
         return (
           <details
             key={e.ide}
             id={`client-${e.ide}`}
-            className="group scroll-mt-24 rounded-xl border border-border bg-card shadow-sm open:shadow-md"
+            className="group scroll-mt-24 border-b border-input"
           >
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-4 py-3 transition-colors hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [&::-webkit-details-marker]:hidden">
+            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-sm py-3 transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [&::-webkit-details-marker]:hidden">
               <span className="flex min-w-0 items-center gap-3">
-                <span
-                  aria-hidden
-                  className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-border bg-card text-foreground"
-                >
+                <span aria-hidden className="grid w-5 shrink-0 place-items-center text-foreground">
                   {hasBrandLogo(logo) ? (
                     <BrandLogo slug={logo} size={18} decorative />
                   ) : (
-                    <span className="text-xs font-bold">{e.name.charAt(0)}</span>
+                    <span className="font-display text-lg leading-none">{e.name.charAt(0)}</span>
                   )}
                 </span>
-                <strong className="truncate font-semibold">{e.name}</strong>
+                <strong className="truncate text-base font-medium">{e.name}</strong>
               </span>
               <ChevronDown
                 aria-hidden
                 className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none"
               />
             </summary>
-            <div className="space-y-3 border-t border-border px-4 pb-5 pt-4">
+            <div className="space-y-3 pb-6 pl-8">
               <p className="break-words text-base leading-7">
-                <span className="text-sm font-semibold text-muted-foreground">
+                <span className="text-sm font-medium text-muted-foreground">
                   {e.command ? t.command : t.file}
-                </span>{" "}
-                — {e.command ? e.location : <code>{e.location}</code>}
+                </span>
+                {locale === "fr" ? "\u202f: " : ": "}
+                {e.command ? e.location : <code>{e.location}</code>}
               </p>
               <p className="text-sm leading-6 text-muted-foreground">
                 {e.bridged ? t.bridged : t.native}
