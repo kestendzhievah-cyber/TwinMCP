@@ -2,8 +2,7 @@ import type { Metadata, Route } from "next";
 import Link from "next/link";
 import { FrPostLayout } from "@/components/blog/fr-post-layout";
 import { faqPageSchema } from "@/lib/seo/schema";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
+import { SITE_URL } from "@/lib/site-url";
 
 const post = {
   slug: "managed-vs-self-hosted-mcp",

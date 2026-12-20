@@ -24,6 +24,7 @@ vi.mock("@/db", () => ({
   },
 }));
 
+import { effectivePromoMicros, totalMicrosOf } from "./promo";
 import {
   applyCredit,
   applyDebit,
@@ -32,14 +33,12 @@ import {
   capAtFloor,
   debitWith,
   decodeLedgerCursor,
-  effectivePromoMicros,
   emptyWalletState,
   encodeLedgerCursor,
   hasCredit,
   invalidateCreditCache,
   isUniqueViolation,
   ledgerRowsFor,
-  totalMicrosOf,
   walletViewFromRow,
   type NewLedgerRow,
   type WalletRunner,

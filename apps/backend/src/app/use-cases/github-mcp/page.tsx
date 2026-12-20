@@ -2,9 +2,9 @@ import type { Metadata, Route } from "next";
 import Link from "next/link";
 import { UseCaseLayout } from "@/components/use-cases/use-case-layout";
 import { getUseCaseBySlug, type UseCase } from "@/lib/use-cases/registry";
+import { SITE_URL } from "@/lib/site-url";
 
 const SLUG = "github-mcp";
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
 
 // Honesty note: TwinMCP does NOT host GitHub's MCP server. GitHub's official
 // github-mcp-server ships as a Go binary / Docker image, which has no viable

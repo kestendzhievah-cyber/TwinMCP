@@ -2,7 +2,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { returnOrigin } from "@/lib/billing/origin";
 import { badRequest, jsonError, serverError } from "@/lib/errors";
-import { refuseApiKeySession, requireManagementUser } from "@/lib/session";
+import { requireHumanUser, requireManagementUser } from "@/lib/session";
 import { getStripe } from "@/lib/stripe";
 import {
   AUTO_RECHARGE_LIMITS,
@@ -92,10 +92,11 @@ const patchSchema = z
 // returns { needsCard: true, url } to a setup-mode Checkout; the webhook
 // switches auto-recharge on once the card is saved.
 export async function PATCH(req: NextRequest) {
-  const session = await requireManagementUser(req);
+  const session = await requireHumanUser(
+    req,
+    "Use the dashboard to change billing: API keys cannot move money."
+  );
   if (session instanceof NextResponse) return session;
-  const keyRefusal = refuseApiKeySession(session);
-  if (keyRefusal) return keyRefusal;
 
   let body: unknown;
   try {

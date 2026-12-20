@@ -3,7 +3,8 @@ import { eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import { prospects, prospectStatuses, type ProspectStatus } from "@/db/schema";
 import { badRequest, notFound } from "@/lib/errors";
-import { requireAdmin, str, int, logActivity } from "@/lib/admin/prospects-lib";
+import { requireAdmin } from "@/lib/admin";
+import { str, int, logActivity } from "@/lib/admin/prospects-lib";
 import { autoOnboardWonProspect } from "@/lib/admin/onboard";
 
 export const runtime = "nodejs";

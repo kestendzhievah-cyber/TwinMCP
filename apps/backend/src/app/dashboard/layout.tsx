@@ -3,7 +3,7 @@ import { and, count, eq, ne, sql } from "drizzle-orm";
 import { createClient } from "@/utils/supabase/server";
 import { getDb } from "@/db";
 import { prospects, servers, teamspaceMembers, users } from "@/db/schema";
-import { isAdminEmail } from "@/lib/admin";
+import { isAdmin as isAdminUser } from "@/lib/admin";
 import { attentionCount } from "@/lib/admin/attention";
 import { computeWalletNudge } from "@/lib/billing/upgrade-state";
 import { loadWalletSignals } from "@/lib/billing/upgrade-signals";
@@ -12,7 +12,7 @@ import {
   BANNER_LEVELS,
   type SerializedWalletNudge,
 } from "@/components/billing/balance-banner";
-import { needsOnboarding } from "@/lib/auth/return-to";
+import { needsOnboarding, wasOnboardingShown } from "@/lib/auth/return-to";
 import { DashboardNav, type NavBalance } from "./nav";
 import { OnboardingGate } from "./onboarding-gate";
 
@@ -27,7 +27,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   if (!user) redirect("/sign-in?returnTo=/dashboard");
 
   const db = getDb();
-  const isAdmin = isAdminEmail(user.email);
+  const isAdmin = isAdminUser(user);
 
   // The wallet signals (lib/billing/upgrade-signals.ts) are loaded once per
   // request and shared with the overview page through React cache. The Team
@@ -48,7 +48,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
       ? Promise.resolve(null)
       : Promise.all([
           db
-            .select({ completedAt: users.onboardingCompletedAt })
+            .select({ completedAt: users.onboardingCompletedAt, metadata: users.metadata })
             .from(users)
             .where(eq(users.id, user.id))
             .limit(1),
@@ -59,6 +59,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         ])
           .then(([[me], [srv]]) => ({
             onboardingCompleted: me ? Boolean(me.completedAt) : null,
+            onboardingShown: me ? wasOnboardingShown(me.metadata) : null,
             serverCount: srv ? Number(srv.n) : null,
           }))
           .catch((err: unknown) => {
@@ -75,6 +76,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const gateActive = needsOnboarding({
     isAdmin,
     onboardingCompleted: gate?.onboardingCompleted ?? null,
+    onboardingShown: gate?.onboardingShown ?? null,
     serverCount: gate?.serverCount ?? null,
     teamMember: (teamRow?.n ?? 0) > 0,
   });

@@ -1,6 +1,5 @@
-import { createHash, timingSafeEqual } from "crypto";
-import { type NextRequest, NextResponse } from "next/server";
-import { requireAdmin } from "@/lib/admin/prospects-lib";
+import { NextResponse } from "next/server";
+import { cronRoute } from "@/lib/cron-route";
 import { serverError } from "@/lib/errors";
 import { expirePromos, promosExpiringBetween } from "@/lib/wallet/ledger";
 import { notifyWallet } from "@/lib/wallet/after-debit";
@@ -16,24 +15,8 @@ export const maxDuration = 60;
 //      rows). Batched: `truncated: true` means the next run continues.
 //   2. Sends the 7-day and 2-day reminders for live promo balances
 //      (notify.ts dedups, so repeated runs send each one once).
-//
-// Auth: Bearer CRON_SECRET (constant-time compare) on POST or GET; an admin
-// session on POST only (a state-changing GET with cookie auth could be
-// triggered by any link).
 
 const DAY_MS = 86_400_000;
-
-function safeEqual(a: string, b: string): boolean {
-  const ha = createHash("sha256").update(a).digest();
-  const hb = createHash("sha256").update(b).digest();
-  return timingSafeEqual(ha, hb);
-}
-
-function hasCronSecret(req: NextRequest): boolean {
-  const secret = process.env.CRON_SECRET;
-  if (!secret) return false;
-  return safeEqual(req.headers.get("authorization") ?? "", `Bearer ${secret}`);
-}
 
 async function run() {
   try {
@@ -70,20 +53,4 @@ async function run() {
   }
 }
 
-export async function POST(req: NextRequest) {
-  if (!hasCronSecret(req)) {
-    const admin = await requireAdmin(req);
-    if (admin instanceof NextResponse) return admin;
-  }
-  return run();
-}
-
-export async function GET(req: NextRequest) {
-  if (!hasCronSecret(req)) {
-    return NextResponse.json(
-      { message: "Bearer CRON_SECRET required (admins: use POST)." },
-      { status: 401 }
-    );
-  }
-  return run();
-}
+export const { GET, POST } = cronRoute(run);

@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { requireAdmin } from "@/lib/admin/prospects-lib";
+import { cronRoute } from "@/lib/cron-route";
 import { isEnforcementEnabled, runWalletEnforce } from "@/lib/wallet/compute-meter";
 import { serverError } from "@/lib/errors";
 import { retryDueAutoRecharges } from "@/lib/wallet/auto-recharge";
@@ -19,22 +19,12 @@ export const dynamic = "force-dynamic";
 // day-14 deletion run only when WALLET_ENFORCE_ENABLED=true. With ?dryRun=1
 // it returns the decisions without writing, pausing, emailing or deleting.
 
-async function authorize(req: NextRequest): Promise<null | NextResponse> {
-  const secret = process.env.CRON_SECRET;
-  const auth = req.headers.get("authorization");
-  if (secret && auth === `Bearer ${secret}`) return null;
-  const admin = await requireAdmin(req);
-  return admin instanceof NextResponse ? admin : null;
-}
-
 function wantsDryRun(req: NextRequest): boolean {
   const v = req.nextUrl.searchParams.get("dryRun");
   return v === "1" || v === "true";
 }
 
 async function run(req: NextRequest) {
-  const denied = await authorize(req);
-  if (denied) return denied;
   const dryRun = wantsDryRun(req);
   try {
     const r = await runWalletEnforce({ dryRun, destructive: isEnforcementEnabled() });
@@ -93,9 +83,4 @@ async function run(req: NextRequest) {
   }
 }
 
-export async function POST(req: NextRequest) {
-  return run(req);
-}
-export async function GET(req: NextRequest) {
-  return run(req);
-}
+export const { GET, POST } = cronRoute(run);

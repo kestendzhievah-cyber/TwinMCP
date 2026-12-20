@@ -1742,12 +1742,797 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
       },
     },
   },
+  // ── Added 2026-12-19: vendor-maintained servers with a brand mark ──
+  {
+    // Node server (npm: @mapbox/mcp-server, official Mapbox). Geocoding,
+    // directions, isochrones, POI search and static maps over the Mapbox APIs.
+    slug: "mapbox",
+    name: "Mapbox",
+    description:
+      "Location tools from Mapbox — geocoding and reverse geocoding, directions and travel times, isochrones, points of interest and static map images. Requires a Mapbox access token.",
+    repoUrl: "https://github.com/mapbox/mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @mapbox/mcp-server@0.20.0",
+    version: "0.20.0",
+    configSchema: {
+      properties: {
+        MAPBOX_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Mapbox access token (account.mapbox.com → Tokens).",
+        },
+      },
+    },
+  },
+  {
+    // Node server (npm: resend-mcp, official Resend). Send and schedule emails,
+    // manage contacts, audiences and domains.
+    slug: "resend",
+    name: "Resend",
+    description:
+      "Send and schedule emails with Resend, and manage contacts, audiences, broadcasts and sending domains. Requires a Resend API key.",
+    repoUrl: "https://github.com/resend/resend-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y resend-mcp@2.39.1",
+    version: "2.39.1",
+    configSchema: {
+      properties: {
+        RESEND_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Resend API key (resend.com → API Keys), starts with re_.",
+        },
+      },
+    },
+  },
+  {
+    // Node server (npm: @contentful/mcp-server, official Contentful). Content
+    // types, entries and assets of a space, through the Management API.
+    slug: "contentful",
+    name: "Contentful",
+    description:
+      "Manage Contentful content — read and edit content types, entries and assets, and publish them, in one space and environment. Requires a Contentful management token.",
+    repoUrl: "https://github.com/contentful/contentful-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @contentful/mcp-server@1.24.11",
+    version: "1.24.11",
+    configSchema: {
+      properties: {
+        CONTENTFUL_MANAGEMENT_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Contentful personal access token (Settings → CMA tokens).",
+        },
+        SPACE_ID: {
+          type: "string",
+          required: true,
+          description: "Contentful space ID (Settings → General settings).",
+        },
+        ENVIRONMENT_ID: {
+          type: "string",
+          description: "Environment within the space (default: master).",
+        },
+      },
+    },
+  },
+  {
+    // Node server (npm: @postman/postman-mcp-server, official Postman).
+    // Workspaces, collections, environments and APIs through the Postman API.
+    slug: "postman",
+    name: "Postman",
+    description:
+      "Work with Postman from the model — list and edit workspaces, collections, requests and environments through the Postman API. Requires a Postman API key.",
+    repoUrl: "https://github.com/postmanlabs/postman-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @postman/postman-mcp-server@2.15.0",
+    version: "2.15.0",
+    configSchema: {
+      properties: {
+        POSTMAN_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Postman API key (postman.com → Settings → API keys), starts with PMAK-.",
+        },
+      },
+    },
+  },
+  {
+    // Node server (npm: @benborla29/mcp-server-mysql). Read-only SQL by
+    // default: write operations stay off unless ALLOW_*_OPERATION is set.
+    slug: "mysql",
+    name: "MySQL",
+    description:
+      "Query a MySQL database — inspect schemas and run read-only SQL (writes are disabled). Requires a MySQL host the box can reach and a database user.",
+    repoUrl: "https://github.com/benborla/mcp-server-mysql",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @benborla29/mcp-server-mysql@2.0.9",
+    version: "2.0.9",
+    configSchema: {
+      properties: {
+        MYSQL_HOST: {
+          type: "string",
+          required: true,
+          description: "Database host reachable from the internet, e.g. db.example.com.",
+        },
+        MYSQL_PORT: { type: "string", description: "Port (default: 3306)." },
+        MYSQL_USER: {
+          type: "string",
+          required: true,
+          description: "Database user (a read-only user is best).",
+        },
+        MYSQL_PASS: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Password of that database user.",
+        },
+        MYSQL_DB: {
+          type: "string",
+          description: "Database to use (all databases the user can see when empty).",
+        },
+      },
+    },
+  },
+  {
+    // Python server (PyPI: mcp-atlassian), run via uvx. Jira and Confluence,
+    // Cloud or Server/Data Center; Confluence is enabled only when configured.
+    slug: "atlassian",
+    name: "Jira & Confluence",
+    description:
+      "Atlassian Jira and Confluence — search, create and update Jira issues, and search, read and edit Confluence pages. Requires an Atlassian API token.",
+    repoUrl: "https://github.com/sooperset/mcp-atlassian",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mcp-atlassian@0.24.10",
+    version: "0.24.10",
+    configSchema: {
+      properties: {
+        JIRA_URL: {
+          type: "string",
+          required: true,
+          description: "Jira site URL, e.g. https://your-company.atlassian.net.",
+        },
+        JIRA_USERNAME: {
+          type: "string",
+          required: true,
+          description: "Email of your Atlassian account.",
+        },
+        JIRA_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Atlassian API token (id.atlassian.com → Security → API tokens).",
+        },
+        CONFLUENCE_URL: {
+          type: "string",
+          description:
+            "Confluence URL, e.g. https://your-company.atlassian.net/wiki (leave empty for Jira only).",
+        },
+        CONFLUENCE_USERNAME: {
+          type: "string",
+          description: "Email of your Atlassian account (for Confluence).",
+        },
+        CONFLUENCE_API_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "Atlassian API token for Confluence (the same token works).",
+        },
+      },
+    },
+  },
+  {
+    // Python server (PyPI: mcp-server-odoo), run via uvx. Search, read, create
+    // and update Odoo records over XML-RPC; works on a standard Odoo instance,
+    // the "MCP Server" Odoo module adds per-model access control.
+    slug: "odoo",
+    name: "Odoo",
+    description:
+      "Work with Odoo records — search and read customers, products, invoices and any other model, and create or update records. Requires an Odoo URL and an API key.",
+    repoUrl: "https://github.com/ivnvxd/mcp-server-odoo",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mcp-server-odoo@0.9.0",
+    version: "0.9.0",
+    configSchema: {
+      properties: {
+        ODOO_URL: {
+          type: "string",
+          required: true,
+          description: "Odoo instance URL, e.g. https://your-company.odoo.com.",
+        },
+        ODOO_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Odoo API key (Preferences → Account Security → New API Key).",
+        },
+        ODOO_USER: {
+          type: "string",
+          description:
+            "Login of the user the API key belongs to (needed without the MCP Server module).",
+        },
+        ODOO_DB: {
+          type: "string",
+          description: "Database name (only when the instance hosts several).",
+        },
+      },
+    },
+  },
+  {
+    // Python server (PyPI: meilisearch-mcp, official Meilisearch), run via uvx.
+    // Indexes, documents, search and settings of a Meilisearch instance.
+    slug: "meilisearch",
+    name: "Meilisearch",
+    description:
+      "Search and manage a Meilisearch instance — create indexes, add and search documents, and adjust settings and API keys. Requires a Meilisearch URL the box can reach.",
+    repoUrl: "https://github.com/meilisearch/meilisearch-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx meilisearch-mcp@0.7.0",
+    version: "0.7.0",
+    configSchema: {
+      properties: {
+        MEILI_HTTP_ADDR: {
+          type: "string",
+          required: true,
+          description: "Meilisearch URL, e.g. https://ms-xxxx.meilisearch.io.",
+        },
+        MEILI_MASTER_KEY: {
+          type: "string",
+          secret: true,
+          description: "Master or admin API key (empty for an instance without a key).",
+        },
+      },
+    },
+  },
+  // ── Added 2026-12-19 (second batch) ──
+  {
+    // npm: @llmindset/hf-mcp-server, the Hugging Face team's server.
+    slug: "huggingface",
+    name: "Hugging Face",
+    description:
+      "Search the Hugging Face Hub — models, datasets, Spaces and papers — read model and dataset cards, and search the Hugging Face docs. A token raises rate limits and unlocks private repos.",
+    repoUrl: "https://github.com/evalstate/hf-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @llmindset/hf-mcp-server@0.5.8",
+    version: "0.5.8",
+    configSchema: {
+      properties: {
+        DEFAULT_HF_TOKEN: {
+          type: "string",
+          secret: true,
+          description:
+            "Hugging Face access token (huggingface.co → Settings → Access Tokens), read access is enough.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @mailgun/mcp-server, official Mailgun.
+    slug: "mailgun",
+    name: "Mailgun",
+    description:
+      "Send emails through Mailgun and read delivery data — domains, events, logs, bounces and sending statistics. Requires a Mailgun API key.",
+    repoUrl: "https://github.com/mailgun/mailgun-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @mailgun/mcp-server@2.5.0",
+    version: "2.5.0",
+    configSchema: {
+      properties: {
+        MAILGUN_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Mailgun API key (Mailgun → API Security).",
+        },
+        MAILGUN_API_REGION: {
+          type: "string",
+          description: "us (default) or eu, where your Mailgun account is hosted.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @circleci/mcp-server-circleci, official CircleCI.
+    slug: "circleci",
+    name: "CircleCI",
+    description:
+      "Work with CircleCI pipelines — find why a build failed from its logs, spot flaky tests, check pipeline status and rerun workflows. Requires a CircleCI personal API token.",
+    repoUrl: "https://github.com/CircleCI-Public/mcp-server-circleci",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @circleci/mcp-server-circleci@0.21.0",
+    version: "0.21.0",
+    configSchema: {
+      properties: {
+        CIRCLECI_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "CircleCI personal API token (User Settings → Personal API Tokens).",
+        },
+        CIRCLECI_BASE_URL: {
+          type: "string",
+          description:
+            "Only for CircleCI server (self-hosted): its URL. Leave empty for circleci.com.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @winor30/mcp-server-datadog.
+    slug: "datadog",
+    name: "Datadog",
+    description:
+      "Query Datadog — incidents, monitors, logs, metrics, traces, dashboards and hosts. Requires a Datadog API key and application key.",
+    repoUrl: "https://github.com/winor30/mcp-server-datadog",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @winor30/mcp-server-datadog@1.8.0",
+    version: "1.8.0",
+    configSchema: {
+      properties: {
+        DATADOG_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Datadog API key (Organization Settings → API Keys).",
+        },
+        DATADOG_APP_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Datadog application key (Organization Settings → Application Keys).",
+        },
+        DATADOG_SITE: {
+          type: "string",
+          description: "Your Datadog site, e.g. datadoghq.eu (default: datadoghq.com).",
+        },
+      },
+    },
+  },
+  {
+    // npm: @influxdata/influxdb3-mcp-server, official InfluxData.
+    slug: "influxdb",
+    name: "InfluxDB",
+    description:
+      "Query and manage InfluxDB 3 — run SQL over time series, list databases and measurements, and write data. Requires an InfluxDB 3 Core or Enterprise URL and token.",
+    repoUrl: "https://github.com/influxdata/influxdb3_mcp_server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd:
+      "INFLUX_DB_PRODUCT_TYPE=${INFLUX_DB_PRODUCT_TYPE:-core} npx -y @influxdata/influxdb3-mcp-server@2.1.0",
+    version: "2.1.0",
+    configSchema: {
+      properties: {
+        INFLUX_DB_INSTANCE_URL: {
+          type: "string",
+          required: true,
+          description: "URL of the InfluxDB 3 instance, reachable from the internet.",
+        },
+        INFLUX_DB_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "InfluxDB 3 token (influxdb3 create token).",
+        },
+        INFLUX_DB_PRODUCT_TYPE: { type: "string", description: "core (default) or enterprise." },
+      },
+    },
+  },
+  {
+    // npm: @paddle/paddle-mcp, official Paddle; destructive tools left out.
+    slug: "paddle",
+    name: "Paddle",
+    description:
+      "Manage Paddle Billing — products, prices, customers, subscriptions, transactions and reports (no destructive tools). Requires a Paddle API key and the environment it belongs to.",
+    repoUrl: "https://github.com/PaddleHQ/paddle-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @paddle/paddle-mcp@0.1.6 --tools=non-destructive",
+    version: "0.1.6",
+    configSchema: {
+      properties: {
+        PADDLE_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Paddle API key (Paddle → Developer tools → Authentication).",
+        },
+        PADDLE_ENVIRONMENT: {
+          type: "string",
+          required: true,
+          description: "sandbox to test, production for live data.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @xeroapi/xero-mcp-server, official Xero.
+    slug: "xero",
+    name: "Xero",
+    description:
+      "Work with Xero accounting — contacts, invoices, quotes, payments, bank transactions, accounts and reports such as profit and loss. Requires a Xero Custom Connection.",
+    repoUrl: "https://github.com/XeroAPI/xero-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @xeroapi/xero-mcp-server@0.0.18",
+    version: "0.0.18",
+    configSchema: {
+      properties: {
+        XERO_CLIENT_ID: {
+          type: "string",
+          required: true,
+          description: "Client ID of your Xero Custom Connection (developer.xero.com → My Apps).",
+        },
+        XERO_CLIENT_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Client secret of that Custom Connection.",
+        },
+      },
+    },
+  },
+  {
+    // npm: argocd-mcp, from argoproj-labs.
+    slug: "argocd",
+    name: "Argo CD",
+    description:
+      "Manage Argo CD applications — list and inspect apps, see their resources, events and logs, and sync them. Requires an Argo CD URL and API token.",
+    repoUrl: "https://github.com/argoproj-labs/mcp-for-argocd",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y argocd-mcp@0.9.0 stdio",
+    version: "0.9.0",
+    configSchema: {
+      properties: {
+        ARGOCD_BASE_URL: {
+          type: "string",
+          required: true,
+          description: "Argo CD URL reachable from the internet, e.g. https://argocd.example.com.",
+        },
+        ARGOCD_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Argo CD API token (Settings → Accounts → Generate token).",
+        },
+      },
+    },
+  },
+  {
+    // npm: @cloudinary/asset-management-mcp, official Cloudinary.
+    slug: "cloudinary",
+    name: "Cloudinary",
+    description:
+      "Manage Cloudinary media — upload, search, tag, rename and delete images and videos, and organise folders. Requires your Cloudinary cloud name, API key and API secret.",
+    repoUrl: "https://github.com/cloudinary/asset-management-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @cloudinary/asset-management-mcp@0.11.13 start",
+    version: "0.11.13",
+    configSchema: {
+      properties: {
+        CLOUDINARY_CLOUD_NAME: {
+          type: "string",
+          required: true,
+          description: "Cloud name (Cloudinary console → Dashboard).",
+        },
+        CLOUDINARY_API_KEY: {
+          type: "string",
+          required: true,
+          description: "API key (Settings → API Keys).",
+        },
+        CLOUDINARY_API_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API secret (Settings → API Keys).",
+        },
+      },
+    },
+  },
+  {
+    // npm: @aashari/mcp-server-atlassian-bitbucket.
+    slug: "bitbucket",
+    name: "Bitbucket",
+    description:
+      "Work with Bitbucket Cloud — browse workspaces and repositories, read code and diffs, and review, comment on and create pull requests. Requires an Atlassian API token.",
+    repoUrl: "https://github.com/aashari/mcp-server-atlassian-bitbucket",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @aashari/mcp-server-atlassian-bitbucket@3.1.0",
+    version: "3.1.0",
+    configSchema: {
+      properties: {
+        ATLASSIAN_USER_EMAIL: {
+          type: "string",
+          required: true,
+          description: "Email of your Atlassian account.",
+        },
+        ATLASSIAN_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description:
+            "Atlassian API token with Bitbucket scopes (id.atlassian.com → Security → API tokens).",
+        },
+        BITBUCKET_DEFAULT_WORKSPACE: {
+          type: "string",
+          description: "Workspace used when none is given.",
+        },
+      },
+    },
+  },
+  {
+    // npm: mcp-mailtrap, official Mailtrap.
+    slug: "mailtrap",
+    name: "Mailtrap",
+    description:
+      "Send emails through Mailtrap, test them in a sandbox inbox, and manage templates, sending domains and statistics. Requires a Mailtrap API token.",
+    repoUrl: "https://github.com/mailtrap/mailtrap-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y mcp-mailtrap@0.14.1",
+    version: "0.14.1",
+    configSchema: {
+      properties: {
+        MAILTRAP_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Mailtrap API token (Settings → API Tokens).",
+        },
+        DEFAULT_FROM_EMAIL: {
+          type: "string",
+          description: "Default sender address, on a domain verified in Mailtrap.",
+        },
+        MAILTRAP_ACCOUNT_ID: {
+          type: "string",
+          description: "Account ID, needed for templates, stats, logs and sandboxes.",
+        },
+        MAILTRAP_TEST_INBOX_ID: {
+          type: "string",
+          description: "Sandbox inbox ID, for sending test emails.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @rollbar/mcp-server, official Rollbar.
+    slug: "rollbar",
+    name: "Rollbar",
+    description:
+      "Investigate errors in Rollbar — list top items, read occurrences with stack traces, check deploys and update item status. Requires a Rollbar access token.",
+    repoUrl: "https://github.com/rollbar/rollbar-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @rollbar/mcp-server@0.10.0",
+    version: "0.10.0",
+    configSchema: {
+      properties: {
+        ROLLBAR_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description:
+            "Rollbar project access token with read scope (Project → Settings → Access Tokens).",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: pagerduty-mcp, official PagerDuty; read-only unless write tools are enabled.
+    slug: "pagerduty",
+    name: "PagerDuty",
+    description:
+      "Look into PagerDuty — incidents, services, on-call schedules, escalation policies and teams (read-only). Requires a PagerDuty user API token.",
+    repoUrl: "https://github.com/PagerDuty/pagerduty-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx pagerduty-mcp@1.1.0",
+    version: "1.1.0",
+    configSchema: {
+      properties: {
+        PAGERDUTY_USER_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description:
+            "PagerDuty user API token (My Profile → User Settings → Create API User Token).",
+        },
+        PAGERDUTY_API_HOST: {
+          type: "string",
+          description: "https://api.eu.pagerduty.com for an EU account (default: the US API).",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: couchbase-mcp-server, official Couchbase.
+    slug: "couchbase",
+    name: "Couchbase",
+    description:
+      "Query a Couchbase cluster — list buckets, scopes and collections, read documents and run SQL++ queries. Requires a connection string and database credentials.",
+    repoUrl: "https://github.com/couchbase/mcp-server-couchbase",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx couchbase-mcp-server@1.1.1",
+    version: "1.1.1",
+    configSchema: {
+      properties: {
+        CB_CONNECTION_STRING: {
+          type: "string",
+          required: true,
+          description: "Connection string, e.g. couchbases://cb.xxxx.cloud.couchbase.com.",
+        },
+        CB_USERNAME: { type: "string", required: true, description: "Database access username." },
+        CB_PASSWORD: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Password of that database user.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: opensearch-mcp-server-py, from the OpenSearch project.
+    slug: "opensearch",
+    name: "OpenSearch",
+    description:
+      "Search and inspect an OpenSearch cluster — list indices and mappings, run searches, and check cluster health and shards. Requires an OpenSearch URL the box can reach.",
+    repoUrl: "https://github.com/opensearch-project/opensearch-mcp-server-py",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx opensearch-mcp-server-py@0.12.0",
+    version: "0.12.0",
+    configSchema: {
+      properties: {
+        OPENSEARCH_URL: {
+          type: "string",
+          required: true,
+          description: "Cluster URL, e.g. https://search.example.com:9200.",
+        },
+        OPENSEARCH_USERNAME: { type: "string", description: "Username for basic auth." },
+        OPENSEARCH_PASSWORD: {
+          type: "string",
+          secret: true,
+          description: "Password for basic auth.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: mcp-server-appwrite, official Appwrite.
+    slug: "appwrite",
+    name: "Appwrite",
+    description:
+      "Manage an Appwrite project — databases and documents, users, teams, storage and functions. Requires an Appwrite project ID and API key.",
+    repoUrl: "https://github.com/appwrite/mcp-for-api",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mcp-server-appwrite@3.2.3",
+    version: "3.2.3",
+    configSchema: {
+      properties: {
+        APPWRITE_PROJECT_ID: {
+          type: "string",
+          required: true,
+          description: "Project ID (Appwrite console → project → Settings).",
+        },
+        APPWRITE_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Project API key with the scopes you need (Overview → API Keys).",
+        },
+        APPWRITE_ENDPOINT: {
+          type: "string",
+          description:
+            "API endpoint, e.g. https://fra.cloud.appwrite.io/v1 or your self-hosted URL.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: zotero-mcp-server, through the Zotero web API.
+    slug: "zotero",
+    name: "Zotero",
+    description:
+      "Search your Zotero library — find papers, read metadata, notes, annotations and full text, and manage collections and tags. Requires a Zotero API key and your library ID.",
+    repoUrl: "https://github.com/54yyyu/zotero-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx zotero-mcp-server@0.18.0 serve",
+    version: "0.18.0",
+    configSchema: {
+      properties: {
+        ZOTERO_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Zotero API key (zotero.org/settings/security → Applications).",
+        },
+        ZOTERO_LIBRARY_ID: {
+          type: "string",
+          required: true,
+          description: "Your numeric userID, shown on that same page (or a group ID).",
+        },
+        ZOTERO_LIBRARY_TYPE: { type: "string", description: "user (default) or group." },
+      },
+    },
+  },
+  {
+    // PyPI: jupyter-mcp-server, from Datalayer. 2.2.7 imports httpx without
+    // declaring it, hence --with httpx.
+    slug: "jupyter",
+    name: "Jupyter",
+    description:
+      "Drive a Jupyter server — open notebooks, read and edit cells, run code and read the outputs. Requires a Jupyter server URL the box can reach.",
+    repoUrl: "https://github.com/datalayer/jupyter-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --with httpx jupyter-mcp-server@2.2.7",
+    version: "2.2.7",
+    configSchema: {
+      properties: {
+        JUPYTER_URL: {
+          type: "string",
+          required: true,
+          description: "Jupyter server URL, e.g. https://jupyter.example.com.",
+        },
+        JUPYTER_TOKEN: { type: "string", secret: true, description: "Jupyter server token." },
+      },
+    },
+  },
+  {
+    // PyPI: mcp-grafana, official Grafana.
+    slug: "grafana",
+    name: "Grafana",
+    description:
+      "Explore Grafana — search dashboards, query Prometheus and Loki data sources, read alerts and incidents, and look at on-call schedules. Requires a Grafana URL and service account token.",
+    repoUrl: "https://github.com/grafana/mcp-grafana",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mcp-grafana@2.10.0",
+    version: "2.10.0",
+    configSchema: {
+      properties: {
+        GRAFANA_URL: {
+          type: "string",
+          required: true,
+          description: "Grafana URL, e.g. https://your-stack.grafana.net.",
+        },
+        GRAFANA_SERVICE_ACCOUNT_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Service account token (Administration → Service accounts).",
+        },
+      },
+    },
+  },
 ];
 
 // Servers with no viable runtime in a Node box: github (Go/Docker-only) and the
 // old postgres server (deprecated + Docker-only successor; no docker in the box).
+// n8n (n8n-mcp) was listed for a day: npm refuses the tarballs of its latest
+// versions (HTTP 403 since 2026-12-19), so it cannot install.
 // Unpublished (not deleted — installs keep their FK).
-export const RETIRED_SLUGS: string[] = ["github", "postgres-readonly"];
+export const RETIRED_SLUGS: string[] = ["github", "postgres-readonly", "n8n"];
 
 // Marketplace category per official slug (keeps the entries above uncluttered).
 export const CATEGORY: Record<string, string> = {
@@ -1831,4 +2616,33 @@ export const CATEGORY: Record<string, string> = {
   "google-analytics": "data",
   "search-console": "web",
   dataforseo: "web",
+  // Added 2026-12-19
+  mapbox: "web",
+  resend: "productivity",
+  contentful: "productivity",
+  postman: "dev",
+  mysql: "data",
+  atlassian: "productivity",
+  odoo: "productivity",
+  meilisearch: "data",
+  // Added 2026-12-19 (second batch)
+  huggingface: "ai",
+  mailgun: "productivity",
+  circleci: "dev",
+  datadog: "dev",
+  influxdb: "data",
+  paddle: "dev",
+  xero: "productivity",
+  argocd: "dev",
+  cloudinary: "creative",
+  bitbucket: "dev",
+  mailtrap: "dev",
+  rollbar: "dev",
+  pagerduty: "dev",
+  couchbase: "data",
+  opensearch: "data",
+  appwrite: "dev",
+  zotero: "productivity",
+  jupyter: "data",
+  grafana: "dev",
 };

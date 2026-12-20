@@ -25,7 +25,6 @@ import {
   readAuthorizeParams,
   redirectTargetLabel,
   redirectUriMatches,
-  safeEqual,
   validateRedirectUri,
   validateRegistration,
   verifyPkceS256,
@@ -33,6 +32,7 @@ import {
   wwwAuthenticateValue,
   type AuthorizeParams,
 } from "@/lib/oauth";
+import { safeEqual } from "@/lib/crypto/safe-equal";
 
 const ORIGINS = ["https://twinmcp.fr"];
 // RFC 7636 Appendix B test vector.

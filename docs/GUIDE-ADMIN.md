@@ -314,10 +314,11 @@ C'est un tableau de bord d'observation. Aucune action n'y est possible.
 
 ## 5. Les automatismes
 
-Deux tâches planifiables, chacune accessible en `GET` comme en `POST`, avec la
-**même double authentification**&nbsp;: soit un en-tête
-`Authorization: Bearer <CRON_SECRET>` (appel programmé), soit une session admin
-(déclenchement manuel depuis le navigateur).
+Deux tâches planifiables. Un appel programmé utilise `GET` ou `POST` avec
+l'en-tête `Authorization: Bearer <CRON_SECRET>`. Un admin connecté peut aussi
+les lancer à la main, mais **en `POST` uniquement** (bouton du cockpit, ou
+`fetch` depuis la console) : un `GET` authentifié par cookie pourrait être
+déclenché par n'importe quel lien.
 
 | Route | Ce qu'elle fait |
 | --- | --- |

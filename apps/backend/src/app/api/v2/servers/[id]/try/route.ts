@@ -98,6 +98,11 @@ import {
   type TryStatus,
 } from "@/app/dashboard/servers/[id]/try/protocol";
 import { localAgentCommand } from "@/lib/cli";
+import {
+  formatByteLimit,
+  MAX_MCP_REQUEST_BYTES,
+  readRequestTextCapped,
+} from "@/lib/net/request-body";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -149,9 +154,17 @@ export async function POST(req: NextRequest, { params }: RouteCtx) {
   if (session instanceof NextResponse) return session;
   const { id } = await params;
 
+  // Same cap as the MCP proxy: the playground forwards this to a tool call.
+  const raw = await readRequestTextCapped(req, MAX_MCP_REQUEST_BYTES);
+  if (raw.kind === "too_large") {
+    return NextResponse.json(
+      { message: `Body larger than ${formatByteLimit(raw.limit)}.` },
+      { status: 413 }
+    );
+  }
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = JSON.parse(raw.text);
   } catch {
     return NextResponse.json({ message: "Body must be JSON." }, { status: 400 });
   }

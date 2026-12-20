@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/json-ld";
 import { SECURITY_PATHS, SecurityContent } from "@/components/marketing/security-content";
 import { breadcrumbListSchema } from "@/lib/seo/schema";
+import { SITE_URL } from "@/lib/site-url";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
 const PATH = SECURITY_PATHS.fr;
 
 const TITLE = "Sécurité & RGPD";

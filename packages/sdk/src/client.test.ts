@@ -1,44 +1,40 @@
-import { describe, test, expect } from "vitest";
+import { describe, test, expect, vi } from "vitest";
 import { TwinMCP } from "./client";
 import { TwinMCPError } from "@error";
 
 const realApiKey = process.env.TWINMCP_API_KEY || process.env.API_KEY;
 const apiKey = realApiKey ?? "test-skip-placeholder";
 
-describe.skipIf(!realApiKey)("TwinMCP Client", () => {
-  describe("constructor", () => {
-    test("should create client with API key", () => {
-      const client = new TwinMCP({ apiKey });
-      expect(client).toBeDefined();
-    });
+// Pure constructor checks: no network, so they always run.
+describe("TwinMCP constructor", () => {
+  test("accepts an explicit API key", () => {
+    expect(new TwinMCP({ apiKey: "ctx7sk-test" })).toBeDefined();
+  });
 
-    test("should create client from environment variables", () => {
-      const client = new TwinMCP();
-      expect(client).toBeDefined();
-    });
+  test("reads the API key from the environment", () => {
+    vi.stubEnv("TWINMCP_API_KEY", "ctx7sk-from-env");
+    try {
+      expect(new TwinMCP()).toBeDefined();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
 
-    test("should throw error when API key is missing", () => {
-      const originalEnv = process.env.TWINMCP_API_KEY;
-      const originalApiKey = process.env.API_KEY;
-
-      delete process.env.TWINMCP_API_KEY;
-      delete process.env.API_KEY;
-
+  test("throws when no API key is available", () => {
+    vi.stubEnv("TWINMCP_API_KEY", "");
+    vi.stubEnv("API_KEY", "");
+    try {
       expect(() => new TwinMCP({ apiKey: "" })).toThrow(TwinMCPError);
       expect(() => new TwinMCP({})).toThrow(TwinMCPError);
       expect(() => new TwinMCP()).toThrow("API key is required");
-
-      if (originalEnv) process.env.TWINMCP_API_KEY = originalEnv;
-      if (originalApiKey) process.env.API_KEY = originalApiKey;
-    });
-
-    test("should prefer config API key over environment variable", () => {
-      const customApiKey = "ctx7sk-custom-key";
-      const client = new TwinMCP({ apiKey: customApiKey });
-      expect(client).toBeDefined();
-    });
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
+});
 
+// Live API checks: they run only when a real key is configured.
+describe.skipIf(!realApiKey)("TwinMCP Client (live API)", () => {
   describe("searchLibrary", () => {
     const client = new TwinMCP({ apiKey });
 

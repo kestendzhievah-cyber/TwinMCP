@@ -27,6 +27,7 @@ import { PLAN_CAPABILITIES } from "@/lib/plan-features";
 import { CATALOGUE_COUNT, getComparison } from "@/lib/compare/data";
 import type { Locale } from "@/lib/i18n/locales";
 import { ASSISTANT_PATHS } from "@/lib/migrate/paths";
+import { SITE_URL } from "@/lib/site-url";
 
 // The Smithery migration landing (EN /migrate-from-smithery, FR
 // /fr/migrer-depuis-smithery). Every section takes a `locale` prop; the page
@@ -44,7 +45,6 @@ import { ASSISTANT_PATHS } from "@/lib/migrate/paths";
 // and components/pricing/wallet-copy.ts (prices from lib/wallet/pricing.ts). No SLA, no region choice, no team
 // sharing, no always-on promise.
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
 export const SMITHERY_FUTURE_URL = "https://smithery.ai/future";
 
 export const MIGRATION_PATHS = {

@@ -5,6 +5,7 @@ import { users, servers, type Plan } from "@/db/schema";
 import { walletAccounts } from "@/db/schema/wallet";
 import type { WalletSignals } from "./upgrade-state";
 import { NOTIFIED_KEYS, isFunded, killSwitchActive } from "@/lib/wallet/compute-meter";
+import { effectivePromoMicros } from "@/lib/wallet/promo";
 
 /**
  * The inputs of computeWalletNudge() for a signed-in dashboard user, loaded
@@ -70,7 +71,6 @@ export const loadWalletSignals = cache(async (userId: string): Promise<LoadedWal
   const walletAvailable = walletRows !== null && userRows !== null;
   const w = walletRows?.[0];
   const promoExpiresAt = w?.promoExpiresAt ?? null;
-  const promoLive = promoExpiresAt ? promoExpiresAt.getTime() > now.getTime() : true;
   // Funded = a first paid top-up (funded_at) or a legacy subscription still
   // being paid; never users.plan alone (billing no longer downgrades it, so a
   // converted trial can keep 'pro' without having paid). Same rule as the
@@ -87,7 +87,10 @@ export const loadWalletSignals = cache(async (userId: string): Promise<LoadedWal
     plan,
     walletAvailable,
     paidMicros: Number(w?.paidMicros ?? 0),
-    promoMicros: promoLive ? Number(w?.promoMicros ?? 0) : 0,
+    promoMicros: effectivePromoMicros(
+      { promoMicros: Number(w?.promoMicros ?? 0), promoExpiresAt },
+      now
+    ),
     promoExpiresAt,
     funded,
     promoCap,

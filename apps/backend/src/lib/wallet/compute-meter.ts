@@ -15,6 +15,7 @@ import {
 } from "@/lib/wallet/pricing";
 import { debit, hasCredit } from "@/lib/wallet/ledger";
 import { afterBalanceChange } from "@/lib/wallet/after-debit";
+import { totalMicrosOf } from "@/lib/wallet/promo";
 import { isFundedAccount } from "@/lib/plan-features";
 
 // Compute metering and wallet enforcement (contract W1 compute side).
@@ -319,14 +320,12 @@ export function killSwitchActive(flag: unknown, now: Date, funded: boolean): boo
   return flag.reason === "daily" && flag.day === utcDay(now);
 }
 
-/** Total spendable balance: paid plus promo while unexpired (same rule as ledger.getWallet). */
+/** Total spendable balance (lib/wallet/promo.ts); no wallet row = 0. */
 export function effectiveTotalMicros(
   w: { paidMicros: number; promoMicros: number; promoExpiresAt: Date | null } | null,
   now: Date
 ): number {
-  if (!w) return 0;
-  const promoLive = !w.promoExpiresAt || w.promoExpiresAt.getTime() > now.getTime();
-  return w.paidMicros + (promoLive ? w.promoMicros : 0);
+  return w ? totalMicrosOf(w, now) : 0;
 }
 
 /**

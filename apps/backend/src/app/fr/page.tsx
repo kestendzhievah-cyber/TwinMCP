@@ -17,8 +17,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { softwareApplicationSchema, faqPageSchema, howToSchema } from "@/lib/seo/schema";
 import { marketingOffers } from "@/components/pricing/pricing-data";
 import { SIGNUP_OFFER, walletFacts } from "@/components/pricing/wallet-copy";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
+import { SITE_URL } from "@/lib/site-url";
 
 /** "10 €": the sign-up credit, from the wallet price list. */
 const FR_CREDIT = walletFacts("fr").signupCredit;

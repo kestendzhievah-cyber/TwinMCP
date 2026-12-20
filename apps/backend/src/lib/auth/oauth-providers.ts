@@ -1,7 +1,7 @@
 // Which OAuth providers are switched on in the Supabase project.
 //
-// The "Continue with Google" button only renders once the owner has enabled
-// the Google provider in Supabase (Authentication → Providers), so visitors
+// The "Continue with Google" / "Continue with GitHub" buttons only render once
+// the owner has enabled that provider in Supabase (Authentication → Providers), so visitors
 // never click a button that ends on a Supabase "provider is not enabled"
 // error page. Read from the public GoTrue settings endpoint, cached for five
 // minutes; any failure (network, missing env, unexpected shape) means "off".
@@ -9,16 +9,18 @@
 
 export interface OAuthProviders {
   google: boolean;
+  github: boolean;
 }
 
-const OFF: OAuthProviders = { google: false };
+const OFF: OAuthProviders = { google: false, github: false };
 
 /** Pure: the providers the GoTrue /auth/v1/settings payload reports as enabled. */
 export function parseProviderSettings(payload: unknown): OAuthProviders {
   if (!payload || typeof payload !== "object") return OFF;
   const external = (payload as { external?: unknown }).external;
   if (!external || typeof external !== "object") return OFF;
-  return { google: (external as Record<string, unknown>).google === true };
+  const on = external as Record<string, unknown>;
+  return { google: on.google === true, github: on.github === true };
 }
 
 export async function getOAuthProviders(): Promise<OAuthProviders> {

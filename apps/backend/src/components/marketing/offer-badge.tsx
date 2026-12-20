@@ -75,7 +75,7 @@ export function offerCopy(locale: Locale = "en"): OfferCopy {
 }
 
 export interface OfferFactCell {
-  /** The key figure: "≈100,000", "≈10.8 h", "1 server". */
+  /** The key figure: "≈25,000", "≈10.1 h", "1 server". */
   figure: string;
   /** What the figure means, with its unit price. */
   label: string;

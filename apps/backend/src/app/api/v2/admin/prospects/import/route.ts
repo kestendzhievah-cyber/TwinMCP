@@ -2,7 +2,8 @@ import { type NextRequest, NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { getDb } from "@/db";
 import { prospects } from "@/db/schema";
-import { requireAdmin, str, int } from "@/lib/admin/prospects-lib";
+import { requireAdmin } from "@/lib/admin";
+import { str, int } from "@/lib/admin/prospects-lib";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

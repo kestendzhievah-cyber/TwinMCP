@@ -8,8 +8,8 @@ import {
 } from "@/components/marketing/migrate-assistant";
 import { breadcrumbListSchema } from "@/lib/seo/schema";
 import { trackPageServed } from "@/lib/analytics/server";
+import { SITE_URL } from "@/lib/site-url";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
 const PATH = ASSISTANT_PATHS.en;
 const T = ASSISTANT_COPY.en;
 

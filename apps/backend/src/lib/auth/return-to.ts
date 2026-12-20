@@ -29,7 +29,7 @@ export type IntentCadence = "monthly" | "yearly";
 /** A paid intent carried through the email round trip in the URL. */
 export interface ProIntent {
   cadence: IntentCadence;
-  /** Creator landing slug (lib/promos/creators.ts) or a Stripe promo_… id. */
+  /** A promo slug or a Stripe promo_… id (carried through, never trusted). */
   promo?: string;
 }
 
@@ -85,16 +85,32 @@ export interface PostAuthState {
   firstSession: boolean;
   /** null when the lookup failed: callers then keep their default redirect. */
   onboardingCompleted: boolean | null;
+  /**
+   * The wizard was already opened once (wasOnboardingShown). Onboarding is
+   * offered at sign-up only: after that, sign-ins land on the dashboard even
+   * when it was never finished. Omitted = not shown.
+   */
+  onboardingShown?: boolean | null;
   subscribed: boolean;
 }
 
 /** The wizard, with the Free choice when the visitor already made it. */
 export const ONBOARDING_PATH = "/onboarding";
 
+/** users.metadata key stamped the first time the wizard is opened. */
+export const ONBOARDING_SHOWN_KEY = "onboarding_shown_at";
+
+/** Whether the wizard was already opened once, from users.metadata. */
+export function wasOnboardingShown(metadata: unknown): boolean {
+  if (!metadata || typeof metadata !== "object") return false;
+  return Boolean((metadata as Record<string, unknown>)[ONBOARDING_SHOWN_KEY]);
+}
+
 /**
  * Where a freshly authenticated user goes:
  *   1. a Pro intent and no subscription yet → Stripe Checkout (checkout/start);
- *   2. the default landing and onboarding not finished → the wizard, with
+ *   2. the default landing, onboarding not finished and the wizard never
+ *      opened (it is offered at sign-up only) → the wizard, with
  *      ?plan=free when the visitor chose Free (the wizard then skips its Plan
  *      step; a subscribed account skips it on its own);
  *   3. otherwise the requested page.
@@ -107,7 +123,11 @@ export function postAuthRedirect(opts: {
   freeIntent?: boolean;
 }): string {
   if (opts.intent && !opts.state.subscribed) return checkoutStartPath(opts.intent, "signup");
-  if (opts.returnTo === DEFAULT_RETURN_TO && opts.state.onboardingCompleted === false) {
+  if (
+    opts.returnTo === DEFAULT_RETURN_TO &&
+    opts.state.onboardingCompleted === false &&
+    opts.state.onboardingShown !== true
+  ) {
     return opts.freeIntent && !opts.intent ? `${ONBOARDING_PATH}?plan=free` : ONBOARDING_PATH;
   }
   return opts.returnTo;
@@ -135,16 +155,20 @@ export interface OnboardingGateState {
   serverCount: number | null;
   /** Member of a teamspace: may work on servers a teammate owns. */
   teamMember?: boolean;
+  /** The wizard was already opened once (wasOnboardingShown). null = lookup failed. Omitted = not shown. */
+  onboardingShown?: boolean | null;
 }
 
 /**
  * Server half of the gate: a signed-in account that never finished (or
- * skipped) onboarding and has no server yet. Fails open: an unknown state
- * (lookup failed) never redirects. Admins are never gated.
+ * skipped) onboarding, never opened the wizard and has no server yet: the
+ * wizard is offered at sign-up only, never again on a later visit. Fails open:
+ * an unknown state (lookup failed) never redirects. Admins are never gated.
  */
 export function needsOnboarding(state: OnboardingGateState): boolean {
   if (state.isAdmin || state.teamMember) return false;
   if (state.onboardingCompleted !== false) return false;
+  if (state.onboardingShown === true || state.onboardingShown === null) return false;
   return state.serverCount === 0;
 }
 

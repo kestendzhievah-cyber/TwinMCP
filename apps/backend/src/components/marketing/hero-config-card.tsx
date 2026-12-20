@@ -8,8 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Locale } from "@/lib/i18n/locales";
 import { IDE_LABELS, buildClientConfig, proxyUrl, type IdeKey } from "@/lib/mcp/client-config";
 import { CodeSnippet } from "./code-snippet";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
+import { SITE_URL } from "@/lib/site-url";
 
 // The hero's product proof: the config block the dashboard's Connect panel
 // generates, one tab per client it supports (IDE_LABELS order), built by the

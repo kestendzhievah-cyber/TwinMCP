@@ -2,7 +2,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { and, asc, eq, ne } from "drizzle-orm";
 import { getDb } from "@/db";
 import { mcpServers } from "@/db/schema";
-import { requireAdmin } from "@/lib/admin/prospects-lib";
+import { requireAdmin } from "@/lib/admin";
 import { TWINMCP_DOCS_SLUG } from "@/lib/provisioning";
 
 export const runtime = "nodejs";

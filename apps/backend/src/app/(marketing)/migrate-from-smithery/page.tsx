@@ -8,8 +8,8 @@ import {
 } from "@/components/marketing/smithery-migration";
 import { breadcrumbListSchema, faqPageSchema } from "@/lib/seo/schema";
 import { trackPageServed } from "@/lib/analytics/server";
+import { SITE_URL } from "@/lib/site-url";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
 const PATH = MIGRATION_PATHS.en;
 
 const TITLE = "Migrate from Smithery before 31 October";

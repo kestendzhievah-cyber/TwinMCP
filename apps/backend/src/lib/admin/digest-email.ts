@@ -1,4 +1,5 @@
 import type { AttentionData } from "./attention";
+import { SITE_URL } from "@/lib/site-url";
 
 // Builds the daily digest email (subject + HTML) from the shared attention data.
 // Plain inline-styled HTML — email clients don't do external CSS. Same
@@ -14,8 +15,6 @@ const RULE = "#D2DEEE";
 const BRAND = "#1E4FC2";
 const PRIMARY = "#C2255C";
 const SANS = "Inter, 'Segoe UI', Helvetica, Arial, sans-serif";
-
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
 
 function esc(s: string): string {
   return s
@@ -70,7 +69,7 @@ export function buildDigestEmail(data: AttentionData): { subject: string; html: 
         `<table role="presentation" style="width:100%;border-collapse:collapse;font-family:${SANS};font-size:14px;line-height:1.5">${rows.join("")}</table>`;
 
   const clientLink = (userId: string) =>
-    `<a href="${SITE}/dashboard/admin/clients/${userId}" style="color:${BRAND};text-decoration:underline">voir</a>`;
+    `<a href="${SITE_URL}/dashboard/admin/clients/${userId}" style="color:${BRAND};text-decoration:underline">voir</a>`;
 
   const relances = section(
     "🔔 Relances du jour",
@@ -145,7 +144,7 @@ export function buildDigestEmail(data: AttentionData): { subject: string; html: 
     <p style="margin:0 0 6px;font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-0.01em;color:${INK}">Votre point du jour</p>
     <p style="margin:0 0 8px;font-size:14px;color:${MUTED}">${actionable} action${actionable > 1 ? "s" : ""} · relances ${counts.followUpsDue} · leads ${counts.newLeads} · serveurs KO ${counts.serversInError} · à risque ${counts.clientsAtRisk}</p>
     ${body}
-    <p style="margin:28px 0 0"><a href="${SITE}/dashboard/admin/cockpit" style="display:inline-block;background:${PRIMARY};border:1px solid ${PRIMARY};border-radius:10px;color:#FFFFFF;text-decoration:none;padding:12px 22px;font-size:15px;font-weight:600;line-height:1.2">Ouvrir le cockpit</a></p>
+    <p style="margin:28px 0 0"><a href="${SITE_URL}/dashboard/admin/cockpit" style="display:inline-block;background:${PRIMARY};border:1px solid ${PRIMARY};border-radius:10px;color:#FFFFFF;text-decoration:none;padding:12px 22px;font-size:15px;font-weight:600;line-height:1.2">Ouvrir le cockpit</a></p>
     <p style="margin:28px 0 0;border-top:1px solid ${RULE};padding-top:14px;font-size:12px;color:${MUTED};text-align:center">TwinMCP &middot; digest quotidien &middot; twinmcp.fr</p>
   </div></div>`;
 

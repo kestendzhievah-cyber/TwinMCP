@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent, useRef } from "react";
 import { toast } from "sonner";
 import {
   Dialog,
@@ -56,6 +56,11 @@ export function ReconfigureDialog({
   const [data, setData] = useState<FetchedConfig | null>(null);
   const [values, setValues] = useState<Record<string, string>>({});
 
+  // Parents pass an inline onOpenChange: read it through a ref so a parent
+  // re-render does not refetch and wipe what the user is typing.
+  const onOpenChangeRef = useRef(onOpenChange);
+  onOpenChangeRef.current = onOpenChange;
+
   useEffect(() => {
     if (!open) return;
     let cancelled = false;
@@ -82,7 +87,7 @@ export function ReconfigureDialog({
       })
       .catch((err) => {
         toast.error(`Failed to load config: ${err.message}`);
-        onOpenChange(false);
+        onOpenChangeRef.current(false);
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -90,7 +95,7 @@ export function ReconfigureDialog({
     return () => {
       cancelled = true;
     };
-  }, [open, serverId, userServerId, onOpenChange]);
+  }, [open, serverId, userServerId]);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();

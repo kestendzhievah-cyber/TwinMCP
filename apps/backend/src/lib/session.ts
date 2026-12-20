@@ -14,6 +14,8 @@ import { users } from "@/db/schema";
 export interface SessionUser {
   userId: string;
   email?: string;
+  /** Supabase's email_confirmed_at (null when unconfirmed or for API keys). */
+  email_confirmed_at?: string | null;
   /** Set when the caller authenticated with a (full-access) API key. */
   apiKey?: AuthedApiKey;
 }
@@ -107,17 +109,20 @@ export async function requireKeyManager(req: Request): Promise<SessionUser | Nex
 }
 
 /**
- * Money-moving actions (top-ups, auto-recharge settings, admin credit grants)
- * must come from a signed-in human, never from a bearer API key: a leaked key
- * would otherwise mint credit or charge a saved card off-session. Returns a
- * ready-to-return 403 for an API-key session, null for a browser session.
+ * Actions a leaked API key must never perform (moving money, charging a saved
+ * card, deleting the account): a signed-in human only. Returns the session or
+ * a ready-to-return response.
  */
-export function refuseApiKeySession(
-  s: SessionUser,
-  message = "Use the dashboard to change billing: API keys cannot move money."
-): NextResponse | null {
-  if (!s.apiKey) return null;
-  return NextResponse.json({ message, code: "api_key_not_allowed" }, { status: 403 });
+export async function requireHumanUser(
+  req: Request,
+  message = "Use the dashboard for this: API keys cannot do it."
+): Promise<SessionUser | NextResponse> {
+  const s = await requireManagementUser(req);
+  if (s instanceof NextResponse) return s;
+  if (s.apiKey) {
+    return NextResponse.json({ message, code: "api_key_not_allowed" }, { status: 403 });
+  }
+  return s;
 }
 
 async function resolveSession(req: Request): Promise<Resolved> {
@@ -155,7 +160,14 @@ async function resolveSession(req: Request): Promise<Resolved> {
     } = await supabase.auth.getUser();
     if (user) {
       await ensureUserRow(user.id, user.email);
-      return { kind: "user", user: { userId: user.id, email: user.email } };
+      return {
+        kind: "user",
+        user: {
+          userId: user.id,
+          email: user.email,
+          email_confirmed_at: user.email_confirmed_at ?? null,
+        },
+      };
     }
   } catch {
     // No Supabase session

@@ -1,0 +1,20 @@
+---
+"@twinmcp/backend": patch
+---
+
+Cleanup and fixes:
+- Security: API keys can no longer delete the account; admin access needs a confirmed email; all cron routes check CRON_SECRET in constant time and accept an admin session on POST only.
+- Wallet: auto-recharge receipts are no longer lost on a Stripe retry; refunds and disputes are clawed back even when the Stripe customer no longer maps to a user; a won dispute restores the credit to the right wallet; expired promo credit no longer delays auto-recharge retries.
+- Hosting: transient box-status errors no longer flip healthy servers to error; the TwinMCP Docs logs tab shows real calls; the playground caps request bodies.
+- Hosting: changing an MCP's config (a new API key) now restarts it with the new env: each bridge runs in its own process group and stopping it kills the whole group, plus any old bridge still on its port.
+- Hosting: Upstash box names now carry a piece of the server id, so a reused slug can no longer fail provisioning with "Box name ... is already in use".
+- Marketplace: 19 more MCPs with their brand logo — Hugging Face, Mailgun, CircleCI, Datadog, InfluxDB, Paddle, Xero, Argo CD, Cloudinary, Bitbucket, Mailtrap, Rollbar, PagerDuty, Couchbase, OpenSearch, Appwrite, Zotero, Jupyter, Grafana. Jupyter (runs code) needs a funded wallet, like Shell.
+- Marketplace: 8 new MCPs with their brand logo — Mapbox, Resend, Contentful, Postman, MySQL, Jira & Confluence, Odoo, Meilisearch.
+- Pricing: tool calls €0.40 per 1,000 (was €0.10), small-box CPU-hour €0.99 (was €0.92); compute has its own multiplier, set by WALLET_CPU_HOUR_EUR.
+- Database: no more freeze past 10 concurrent queries (postgres.js pipelining hung the Supabase transaction pooler); pool of 15 by default.
+- Onboarding: the wizard is offered at sign-up only; once opened, sign-ins and dashboard visits no longer send the account back to it (still reachable from the activation checklist).
+- Auth: redirects after sign-in (Google, GitHub, email links) and billing go to the public site, not the container bind address (0.0.0.0:3000).
+- Auth: "Continue with GitHub" next to Google; each button shows once its provider is enabled in Supabase.
+- Onboarding: a server whose provisioning failed now shows an error with a "Try again" button instead of spinning on "Health checks passing" forever.
+- `/api/v2/context?type=json` returns snippets, so the SDK's default `getContext()` and `twinmcp docs --json` work.
+- Removed about 4,300 lines of dead code; the site origin is defined once.

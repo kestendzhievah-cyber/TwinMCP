@@ -29,7 +29,7 @@ import { getConsent, hasAnalyticsConsent } from "./consent";
 type PostHogClient = typeof import("posthog-js").default;
 
 type Locale = "en" | "fr";
-/** Where a checkout was started (mirrors CheckoutFrom in lib/billing/checkout.ts). */
+/** Where a checkout was started (mirrors CheckoutFrom in lib/billing/checkout-helpers.ts). */
 type CheckoutSurface = "billing" | "onboarding" | "pricing" | "signup";
 
 export type FunnelEvent =
