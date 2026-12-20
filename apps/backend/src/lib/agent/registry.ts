@@ -58,6 +58,10 @@ export interface RelayResult {
 }
 
 interface Pending {
+  /** Only this user's agent may answer (the id alone is not the gate). */
+  userId: string;
+  /** The key that held the link the request went out on, when known. */
+  apiKeyId?: string;
   resolve: (payload: RelayResult) => void;
   reject: (err: Error) => void;
   timer: ReturnType<typeof setTimeout>;
@@ -153,7 +157,7 @@ export function relayToAgent(key: string, mcpSlug: string, body: string): Promis
       pending.delete(id);
       reject(new Error("agent request timed out"));
     }, REQUEST_TIMEOUT_MS);
-    pending.set(id, { resolve, reject, timer });
+    pending.set(id, { userId: userIdOfKey(key), apiKeyId: conn.apiKeyId, resolve, reject, timer });
     try {
       conn.send({ type: "request", id, mcpSlug, body });
     } catch (err) {
@@ -164,10 +168,27 @@ export function relayToAgent(key: string, mcpSlug: string, body: string): Promis
   });
 }
 
-/** Called by POST /api/agent/respond when the agent returns a result. */
-export function resolveAgentResponse(id: string, payload: RelayResult): boolean {
+/** The user a connKey belongs to (`${userId}:${serverSlug}`). */
+function userIdOfKey(key: string): string {
+  const i = key.indexOf(":");
+  return i === -1 ? key : key.slice(0, i);
+}
+
+/**
+ * Called by POST /api/agent/respond when the agent returns a result. Only the
+ * caller the request was relayed to may resolve it: the same user, and the
+ * same API key as the link when that key is known. A mismatch leaves the
+ * request pending (the right agent can still answer) and returns false.
+ */
+export function resolveAgentResponse(
+  id: string,
+  caller: { userId: string; apiKeyId?: string },
+  payload: RelayResult
+): boolean {
   const p = pending.get(id);
   if (!p) return false;
+  if (p.userId !== caller.userId) return false;
+  if (p.apiKeyId && caller.apiKeyId && p.apiKeyId !== caller.apiKeyId) return false;
   clearTimeout(p.timer);
   pending.delete(id);
   p.resolve(payload);

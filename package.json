@@ -1,6 +1,7 @@
 {
   "name": "@kestendzhievah-cyber/TwinMCP",
   "private": true,
+  "packageManager": "pnpm@10.18.0",
   "version": "1.0.0",
   "description": "TwinMCP monorepo - Documentation tools and SDKs",
   "workspaces": [

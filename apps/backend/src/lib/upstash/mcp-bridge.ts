@@ -49,11 +49,44 @@ function safeSlug(slug: string): string {
   return slug.replace(/[^a-z0-9_-]/gi, "_");
 }
 
+// Env names the launcher itself relies on, or that change which code the
+// shell / Node / Python / npm / uv load (PATH, LD_PRELOAD, NODE_OPTIONS, a
+// package-index override…). A config key with one of these names would not
+// configure the MCP, it would hijack or break the bridge: refused at the API
+// (lib/validation/platform.ts) and never exported here (rows saved before).
+const RESERVED_ENV_NAMES = new Set([
+  "PATH",
+  "HOME",
+  "SHELL",
+  "USER",
+  "IFS",
+  "ENV",
+  "BASH_ENV",
+  "PS4",
+  "NODE_OPTIONS",
+  "NODE_PATH",
+  "NODE_TLS_REJECT_UNAUTHORIZED",
+  "NODE_EXTRA_CA_CERTS",
+  "PYTHONPATH",
+  "PYTHONHOME",
+  "PYTHONSTARTUP",
+  "SSL_CERT_FILE",
+  "SSL_CERT_DIR",
+]);
+const RESERVED_ENV_PREFIXES = ["LD_", "DYLD_", "NPM_CONFIG_", "UV_", "PIP_"];
+
+/** True for an env name a user config may not set (case-insensitive). */
+export function isReservedEnvName(name: string): boolean {
+  const upper = name.toUpperCase();
+  return RESERVED_ENV_NAMES.has(upper) || RESERVED_ENV_PREFIXES.some((p) => upper.startsWith(p));
+}
+
 /** Emit `export KEY='value'` lines for env-safe keys only (UPPER_SNAKE). */
 function envExports(config: Record<string, unknown>): string {
   const lines: string[] = [];
   for (const [k, v] of Object.entries(config)) {
     if (!/^[A-Z_][A-Z0-9_]*$/.test(k)) continue;
+    if (isReservedEnvName(k)) continue;
     const escaped = String(v).replace(/'/g, "'\\''");
     lines.push(`export ${k}='${escaped}'`);
   }

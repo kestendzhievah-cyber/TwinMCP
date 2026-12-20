@@ -112,11 +112,12 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
                   aria-hidden
                   className="group-hover:translate-x-1 transition-transform"
                 />
+                {/* Inside the Link: asChild (Radix Slot) takes exactly one child. */}
+                <span
+                  className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"
+                  aria-hidden="true"
+                />
               </Link>
-              <span
-                className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"
-                aria-hidden="true"
-              />
             </Button>
 
             {/* Secondary CTA - ghost style, less prominent */}

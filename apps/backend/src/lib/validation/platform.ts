@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { mcpRuntimes, boxSizes } from "@/db/schema/platform";
+import { isReservedEnvName } from "@/lib/upstash/mcp-bridge";
 
 export const slugSchema = z
   .string()
@@ -66,15 +67,42 @@ export const createMcpServerSchema = z.object({
   isPublic: z.boolean().optional().default(false),
 });
 
+// Bounds on an MCP's config (env vars in the box). Generous for real configs
+// (a service-account JSON or kubeconfig fits), small enough that a request
+// cannot store megabytes per install or blow up the launcher script.
+export const MAX_CONFIG_KEYS = 64;
+export const MAX_CONFIG_KEY_LENGTH = 128;
+export const MAX_CONFIG_VALUE_LENGTH = 32 * 1024;
+
+const mcpConfigRecord = z
+  .record(
+    z.string().min(1).max(MAX_CONFIG_KEY_LENGTH),
+    z.union([z.string().max(MAX_CONFIG_VALUE_LENGTH), z.number(), z.boolean()])
+  )
+  .refine((c) => Object.keys(c).length <= MAX_CONFIG_KEYS, {
+    message: `At most ${MAX_CONFIG_KEYS} config keys`,
+  })
+  .superRefine((c, ctx) => {
+    for (const key of Object.keys(c)) {
+      if (isReservedEnvName(key)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: [key],
+          message: `Config key ${key} is reserved by the runtime and cannot be set`,
+        });
+      }
+    }
+  });
+
 export const installMcpSchema = z.object({
   mcpServerId: z.string().min(1),
-  config: z.record(z.union([z.string(), z.number(), z.boolean()])).default({}),
+  config: mcpConfigRecord.default({}),
 });
 
 export const updateUserServerSchema = z
   .object({
     enabled: z.boolean().optional(),
-    config: z.record(z.union([z.string(), z.number(), z.boolean()])).optional(),
+    config: mcpConfigRecord.optional(),
   })
   .refine((v) => v.enabled !== undefined || v.config !== undefined, {
     message: "Provide either 'enabled' or 'config'",

@@ -175,6 +175,12 @@ async function setupMcpBridge(
 ): Promise<{ endpointUrl: string; token: string | null }> {
   const client = getBoxClient();
 
+  // A catalog row with no start command (e.g. an image-only entry) has nothing
+  // the box can run: fail this MCP clearly instead of launching `--stdio ""`.
+  if (!opts.startCmd.trim()) {
+    throw new Error(`MCP ${opts.slug} has no start command; it cannot run in a box`);
+  }
+
   const install = await client.exec(boxId, opts.installCmd);
   if (install.status !== "completed") {
     throw new Error(`install failed for ${opts.slug}: ${install.result.slice(0, 500)}`);
