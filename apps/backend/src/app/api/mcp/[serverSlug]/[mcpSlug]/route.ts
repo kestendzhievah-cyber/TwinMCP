@@ -6,6 +6,11 @@ import { servers, userServers, mcpServers } from "@/db/schema/platform";
 import { authenticateRequest } from "@/lib/auth";
 import { SERVER_SCOPE_MESSAGE, keyAllowsServer } from "@/lib/auth/key-scope";
 import { PROXY_ERROR, newProxyRequestId, proxyError, withProxyRequestId } from "@/lib/errors";
+import {
+  MAX_MCP_REQUEST_BYTES,
+  formatByteLimit,
+  readRequestTextCapped,
+} from "@/lib/net/request-body";
 import { TWINMCP_DOCS_SLUG } from "@/lib/provisioning";
 import { isBillableRequest } from "@/lib/mcp/billable";
 import { connKey, isAgentOnline } from "@/lib/agent/registry";
@@ -120,6 +125,15 @@ async function handleProxy(req: NextRequest, routeCtx: RouteCtx, method: Method)
   return withProxyRequestId(res, requestId);
 }
 
+function bodyTooLarge(requestId: string, limit: number) {
+  return proxyError({
+    status: 413,
+    code: PROXY_ERROR.INVALID_REQUEST,
+    message: `Request body larger than ${formatByteLimit(limit)}, the most the MCP proxy accepts.`,
+    requestId,
+  });
+}
+
 async function proxyRequest(
   req: NextRequest,
   { params }: RouteCtx,
@@ -136,7 +150,14 @@ async function proxyRequest(
   // `tools/call` is billed to the wallet and lands in usage_metrics; the
   // protocol overhead around it (initialize, tools/list, notifications, ping,
   // the GET stream, DELETE) is relayed for free.
-  const bodyText = method === "POST" ? await req.text() : undefined;
+  // Bounded read (lib/net/request-body.ts): one huge body must not exhaust the
+  // container every tenant's traffic shares.
+  let bodyText: string | undefined;
+  if (method === "POST") {
+    const body = await readRequestTextCapped(req, MAX_MCP_REQUEST_BYTES);
+    if (body.kind === "too_large") return bodyTooLarge(requestId, body.limit);
+    bodyText = body.text;
+  }
   const verdict = isBillableRequest(method, bodyText ?? null);
   const fail = (status: number, code: number, message: string, headers?: HeadersInit) =>
     proxyError({ status, code, message, requestId, rpcId: verdict.rpcId, headers });

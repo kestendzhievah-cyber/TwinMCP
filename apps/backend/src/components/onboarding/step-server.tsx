@@ -50,6 +50,10 @@ export function StepServer({ existingServer, onReady, onBack }: StepServerProps)
   const [serverId, setServerId] = useState<string | null>(existingServer?.id ?? null);
   const [serverSlug, setServerSlug] = useState<string | null>(existingServer?.slug ?? null);
   const [startTime, setStartTime] = useState<number | null>(null);
+  // Called unconditionally (rules of hooks): calling it only inside the
+  // provisioning branch changed the hook count when the form submitted, and
+  // React threw "Rendered more hooks than during the previous render".
+  const elapsed = useElapsedTime(startTime);
 
   // Polling for provisioning status.
   useEffect(() => {
@@ -165,13 +169,13 @@ export function StepServer({ existingServer, onReady, onBack }: StepServerProps)
   }
 
   if (phase === "provisioning" || phase === "stuck") {
-    const elapsed = useElapsedTime(startTime);
     const progress = Math.min((elapsed / PROVISIONING_TIMEOUT_MS) * 100, 95);
     const steps = [
       { label: "Allocating micro-VM", done: elapsed > 2000 },
       { label: "Installing TwinMCP Docs MCP", done: elapsed > 8000 },
       { label: "Assigning endpoint", done: elapsed > 15000 },
-      { label: "Health checks passing", done: phase === "ready" },
+      // This screen only renders before the server is ready.
+      { label: "Health checks passing", done: false },
     ];
 
     return (
