@@ -395,8 +395,6 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Explore une bibliothèque Steam : jeux possédés et récents, temps de jeu, succès, amis et fiches du magasin. Nécessite une clé Steam Web API et votre identifiant Steam.",
   pulumi:
     "Explore le registre Pulumi depuis le modèle : ressources et fonctions cloud de chaque fournisseur, avec leurs schémas et des exemples de code, pour écrire de l’infrastructure as code. Aucune clé API requise.",
-  wikidata:
-    "Interroge Wikidata, la base de connaissances libre : rechercher entités et propriétés, lire leurs déclarations et exécuter des requêtes SPARQL. Aucune clé API requise.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */

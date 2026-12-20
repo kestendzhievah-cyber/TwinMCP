@@ -2995,19 +2995,6 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     version: "0.2.0",
     configSchema: { properties: {} },
   },
-  {
-    // npm: wikidata-mcp.
-    slug: "wikidata",
-    name: "Wikidata",
-    description:
-      "Query Wikidata, the free knowledge graph — search entities and properties, read their statements and run SPARQL queries. No API key required.",
-    repoUrl: "https://www.npmjs.com/package/wikidata-mcp",
-    runtime: "node",
-    installCmd: "true",
-    startCmd: "npx -y wikidata-mcp@1.0.1",
-    version: "1.0.1",
-    configSchema: { properties: {} },
-  },
 ];
 
 // Servers with no viable runtime in a Node box: github (Go/Docker-only) and the
@@ -3148,5 +3135,4 @@ export const CATEGORY: Record<string, string> = {
   umami: "data",
   steam: "utility",
   pulumi: "dev",
-  wikidata: "data",
 };
