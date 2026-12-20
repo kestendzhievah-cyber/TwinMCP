@@ -14,7 +14,7 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#F3F8FF",
     orientation: "portrait-primary",
     categories: ["developer", "productivity", "utilities"],
-    // "maskable" icons keep the whole mark, dot included, inside the 80% safe
+    // "maskable" icons keep the whole mark, rose arm included, inside the 80% safe
     // circle that launchers crop to; the "any" icons draw it larger.
     icons: [
       {

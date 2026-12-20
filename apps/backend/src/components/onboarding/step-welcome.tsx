@@ -25,7 +25,7 @@ const ides: Array<{ id: IdePreference; label: string; hint: string }> = [
   { id: "cursor", label: "Cursor", hint: "~/.cursor/mcp.json" },
   { id: "claude-code", label: "Claude Code", hint: "claude mcp add" },
   { id: "claude-desktop", label: "Claude Desktop", hint: "claude_desktop_config.json" },
-  { id: "vscode", label: "VS Code", hint: "Copilot · .vscode/mcp.json" },
+  { id: "vscode", label: "VS Code", hint: "Copilot, .vscode/mcp.json" },
   { id: "windsurf", label: "Windsurf", hint: "mcp_config.json" },
   { id: "cline", label: "Cline", hint: "VS Code extension" },
   { id: "zed", label: "Zed", hint: "settings.json" },
@@ -51,7 +51,7 @@ interface StepWelcomeProps {
   credit?: SignupCreditView | null;
 }
 
-const TITLE = "font-display text-2xl font-bold tracking-tight sm:text-3xl";
+const TITLE = "font-display text-3xl leading-tight text-foreground sm:text-4xl";
 
 export function StepWelcome({
   selected,
@@ -76,7 +76,7 @@ export function StepWelcome({
 
       <div>
         <div className="flex items-center justify-between mb-3">
-          <h3 id="ide-choice" className="text-sm font-semibold">
+          <h3 id="ide-choice" className="font-sans text-sm font-semibold">
             Which AI client do you use?
           </h3>
           {/* Skip button - allows user to defer IDE choice */}
@@ -123,7 +123,7 @@ export function StepWelcome({
                     ? "border-brand bg-brand/5 ring-1 ring-brand"
                     : isDefault
                       ? "border-brand/30 bg-brand/5 ring-1 ring-brand/30"
-                      : "border-border hover:border-input hover:shadow-md"
+                      : "border-border hover:border-foreground/40"
                 )}
                 aria-pressed={active}
               >
@@ -204,7 +204,7 @@ function CreditWelcome({ credit }: { credit: Extract<SignupCreditView, { status:
  */
 function CreditFacts({ className }: { className?: string }) {
   return (
-    <div className={cn("rounded-2xl border border-offer-border bg-offer p-3 sm:p-4", className)}>
+    <div className={cn("rounded-lg border border-offer-border bg-offer p-3 sm:p-4", className)}>
       <OfferFacts size="sm" />
       <p className="mt-3 text-xs text-offer-foreground">{offerFacts("en").smallPrint}</p>
     </div>

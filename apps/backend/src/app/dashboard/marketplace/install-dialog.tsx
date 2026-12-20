@@ -210,7 +210,7 @@ export function InstallDialog({
             {compatible.length === 0 ? (
               <p className="rounded-xl border border-info/30 bg-info/10 px-4 py-3 text-sm text-info">
                 {isLocalTool
-                  ? "This tool runs locally — create a Local (agent) server first, then install it here."
+                  ? "This tool runs locally. Create a Local (agent) server first, then install it here."
                   : "Create a cloud-box server first to install this tool."}
               </p>
             ) : (
@@ -247,7 +247,7 @@ export function InstallDialog({
             // Configuration block: an eyebrow, then one field per key, the key
             // in mono with its help under the control.
             <div className="space-y-4 border-t border-border pt-4">
-              <p className="eyebrow">Configuration</p>
+              <p className="text-sm font-medium text-foreground">Configuration</p>
               {fields.map(([key, def]) => (
                 <div key={key} className="space-y-2">
                   <Label htmlFor={key} className="flex items-center gap-1">

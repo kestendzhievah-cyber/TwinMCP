@@ -92,16 +92,10 @@ export function DetailDialog({
             <McpLogo slug={mcp.slug} category={mcp.category} size={40} />
             <div className="min-w-0 space-y-1">
               <DialogTitle>{mcp.name}</DialogTitle>
-              <p className="flex flex-wrap items-center gap-x-1.5 text-xs text-muted-foreground">
-                {mcp.category && (
-                  <>
-                    <span>{categoryLabel(mcp.category)}</span>
-                    <span aria-hidden>·</span>
-                  </>
-                )}
-                <span className="font-mono">{mcp.runtime}</span>
-                <span aria-hidden>·</span>
-                <span className="font-mono">v{mcp.version}</span>
+              <p className="flex flex-wrap items-center gap-x-3 text-sm text-muted-foreground">
+                {mcp.category && <span>{categoryLabel(mcp.category)}</span>}
+                <span>{mcp.runtime}</span>
+                <span className="tabular-nums">v{mcp.version}</span>
               </p>
             </div>
           </div>
@@ -154,7 +148,7 @@ export function DetailDialog({
         {local && (
           <p className="rounded-xl border border-info/30 bg-info/10 px-4 py-3 text-sm text-info">
             Runs on your machine via the TwinMCP local agent (
-            <code className="font-mono">{cliCommand("connect")}</code>) — install it on a{" "}
+            <code className="font-mono">{cliCommand("connect")}</code>). Install it on a{" "}
             <strong className="font-medium">Local (agent)</strong> server.
           </p>
         )}
@@ -162,12 +156,12 @@ export function DetailDialog({
         {/* Configuration: the fields the installer will ask for, mono keys
             and types, required/secret as pills. */}
         <section className="space-y-3">
-          <h4 className="eyebrow">Configuration</h4>
+          <h4 className="font-display text-lg text-foreground">Configuration</h4>
           {schemaLoading ? (
             <p className="text-sm text-muted-foreground">Loading…</p>
           ) : fields.length === 0 ? (
             <p className="text-sm text-muted-foreground">
-              No configuration needed — install and connect.
+              No configuration needed: install and connect.
             </p>
           ) : (
             <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border">
@@ -204,7 +198,7 @@ export function DetailDialog({
         {/* Connection preview */}
         <section className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h4 className="eyebrow">Connection snippet</h4>
+            <h4 className="font-display text-lg text-foreground">Connection snippet</h4>
             <Select value={ide} onValueChange={(v) => setIde(v as IdeKey)}>
               <SelectTrigger className="w-44" aria-label="Preview client">
                 <SelectValue />
@@ -239,7 +233,7 @@ export function DetailDialog({
             <Button asChild>
               <Link href={"/dashboard/billing" as Route}>
                 <Lock aria-hidden className="h-4 w-4" />
-                Top up to unlock
+                Top up to install
               </Link>
             </Button>
           ) : userServers.length === 0 ? (

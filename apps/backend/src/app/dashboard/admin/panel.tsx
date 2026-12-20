@@ -171,9 +171,7 @@ export function AdminAnalyticsPanel() {
       {/* Live status bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="flex items-center gap-2 text-xs text-muted-foreground">
-          <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-success" />
-          <span className="font-semibold text-foreground">Live</span>
-          <span aria-hidden>·</span>
+          <span className="font-semibold text-foreground">Live,</span>
           <span className="tabular-nums">
             updated <RelTime iso={data.generatedAt} />
           </span>
@@ -190,13 +188,13 @@ export function AdminAnalyticsPanel() {
           icon={<Users />}
           label="Total users"
           value={fmt(users.total)}
-          sub={`+${fmt(users.new7d)} in 7d · +${fmt(users.new30d)} in 30d`}
+          sub={`+${fmt(users.new7d)} in 7d, +${fmt(users.new30d)} in 30d`}
         />
         <StatTile
           icon={<CreditCard />}
-          label="Funded users · net top-ups 30d"
-          value={`${fmt(users.paying)} · ${formatEurAmount(revenue.mrrEstimate)}`}
-          sub={`${users.byPlan.pro} funded · ${users.byPlan.team} Team (legacy)`}
+          label="Funded users and net top-ups (30d)"
+          value={`${fmt(users.paying)}, ${formatEurAmount(revenue.mrrEstimate)}`}
+          sub={`${users.byPlan.pro} funded, ${users.byPlan.team} Team (legacy)`}
         />
         <StatTile
           icon={<Server />}
@@ -206,21 +204,21 @@ export function AdminAnalyticsPanel() {
         />
         <StatTile
           icon={<Activity />}
-          label="API requests · 24h"
+          label="API requests (24h)"
           value={fmt(traffic.api24h)}
-          sub={`${fmt(traffic.api7d)} in 7d · ${traffic.apiAvgLatency24h}ms avg`}
+          sub={`${fmt(traffic.api7d)} in 7d, ${traffic.apiAvgLatency24h}ms avg`}
         />
         <StatTile
           icon={<AlertTriangle />}
-          label="API error rate · 24h"
+          label="API error rate (24h)"
           value={`${errRate24}%`}
           sub={`${fmt(traffic.apiErrors24h)} failed of ${fmt(traffic.api24h)}`}
         />
         <StatTile
           icon={<Boxes />}
-          label="MCP runtime req · 7d"
+          label="MCP runtime requests (7d)"
           value={fmt(traffic.mcpRequests7d)}
-          sub={`${fmt(traffic.mcpErrors7d)} errors · ${catalog.mcpServers} MCPs, ${catalog.communityMcps} community`}
+          sub={`${fmt(traffic.mcpErrors7d)} errors, ${catalog.mcpServers} MCPs, ${catalog.communityMcps} community`}
         />
       </div>
 
@@ -228,7 +226,7 @@ export function AdminAnalyticsPanel() {
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader className="border-b border-border pb-4">
-            <CardTitle className="text-base">Signups · 30d</CardTitle>
+            <CardTitle className="text-base">Signups (30d)</CardTitle>
             <CardDescription>New users per day (UTC).</CardDescription>
           </CardHeader>
           <CardContent className="pt-[var(--card-padding)]">
@@ -237,7 +235,7 @@ export function AdminAnalyticsPanel() {
         </Card>
         <Card>
           <CardHeader className="border-b border-border pb-4">
-            <CardTitle className="text-base">API requests · 14d</CardTitle>
+            <CardTitle className="text-base">API requests (14d)</CardTitle>
             <CardDescription>Requests to the TwinMCP API per day (UTC).</CardDescription>
           </CardHeader>
           <CardContent className="pt-[var(--card-padding)]">
@@ -307,7 +305,7 @@ export function AdminAnalyticsPanel() {
       {/* Top endpoints (24h) */}
       <Card>
         <CardHeader className="border-b border-border pb-4">
-          <CardTitle className="text-base">Top API endpoints · 24h</CardTitle>
+          <CardTitle className="text-base">Top API endpoints (24h)</CardTitle>
         </CardHeader>
         <CardContent className="p-0">
           {traffic.topEndpoints.length === 0 ? (
@@ -383,9 +381,7 @@ export function AdminAnalyticsPanel() {
                       <span className="font-medium">{a.action}</span>{" "}
                       <span className="text-muted-foreground">{a.targetType}</span>
                       {a.email && (
-                        <span className="ml-1 font-mono text-xs text-muted-foreground">
-                          · {a.email}
-                        </span>
+                        <span className="ml-2 text-xs text-muted-foreground">{a.email}</span>
                       )}
                     </span>
                     <span className="tabular-nums shrink-0 text-xs text-muted-foreground">

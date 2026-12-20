@@ -213,7 +213,7 @@ export function ToolPolicyDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Tool access · {mcpName}</DialogTitle>
+          <DialogTitle>Tool access for {mcpName}</DialogTitle>
           <DialogDescription>
             Choose which tools of this MCP your clients can see and call. Blocked tools are removed
             from tools/list and refused on tools/call.
@@ -260,7 +260,7 @@ export function ToolPolicyDialog({
 
             <div className="space-y-3 border-t border-border pt-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p className="eyebrow">Tools</p>
+                <p className="text-sm font-medium text-foreground">Tools</p>
                 {exposedCount !== null && tools && (
                   <span className="text-xs text-muted-foreground">
                     <span className="tabular-nums">{exposedCount}</span> of{" "}

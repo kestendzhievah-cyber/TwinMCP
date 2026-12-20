@@ -167,8 +167,8 @@ export function ComparisonTable({ locale = "en" }: { locale?: Locale }) {
   const groupOrder = Array.from(new Set(FEATURES.map((f) => f.group)));
 
   return (
-    <div className="mx-auto max-w-4xl">
-      <Table containerClassName="shadow-sm" className="min-w-[520px]">
+    <div className="max-w-4xl">
+      <Table className="min-w-[520px]">
         <TableHeader>
           <TableRow className="hover:bg-transparent">
             <TableHead className="h-auto w-1/2 min-w-[180px] py-4 align-bottom">
@@ -227,7 +227,7 @@ function GroupBlock({
       <TableRow className="bg-surface-alt hover:bg-surface-alt">
         <TableCell
           colSpan={planOrder.length + 1}
-          className="py-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+          className="py-2 text-sm font-medium text-muted-foreground"
         >
           {featureGroupLabel(group, locale)}
         </TableCell>

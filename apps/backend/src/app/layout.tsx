@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Hanken_Grotesk, Newsreader, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -17,19 +17,22 @@ const GSC_VERIFICATION = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
 const BING_VERIFICATION = process.env.NEXT_PUBLIC_BING_VERIFICATION;
 const YANDEX_VERIFICATION = process.env.NEXT_PUBLIC_YANDEX_VERIFICATION;
 
-// "Clear sky" typefaces, all variable fonts self-hosted by next/font (CSP
-// font-src 'self'): Inter for UI and body, Plus Jakarta Sans for display
-// headings, JetBrains Mono for code, keys, slugs and logs (not preloaded).
-const inter = Inter({
+// "Clear sky" typefaces (Hallmark redesign 2026-12), all variable fonts
+// self-hosted by next/font (CSP font-src 'self'): Hanken Grotesk for UI and
+// body, Newsreader (a contemporary roman serif, optical sizes 6 to 72) for
+// display headings and the wordmark, JetBrains Mono for code, keys, slugs and
+// logs (not preloaded).
+const sans = Hanken_Grotesk({
   subsets: ["latin", "latin-ext"],
   style: ["normal"],
   display: "swap",
   variable: "--font-sans",
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const display = Newsreader({
   subsets: ["latin", "latin-ext"],
   style: ["normal"],
+  axes: ["opsz"],
   display: "swap",
   variable: "--font-display",
 });
@@ -120,7 +123,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`h-full ${inter.variable} ${jakarta.variable} ${mono.variable}`}
+      className={`h-full ${sans.variable} ${display.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <body className="h-full font-sans antialiased">

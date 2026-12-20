@@ -61,7 +61,7 @@ export function ProspectsKanban({
               <Badge variant={STATUS_VARIANT[s]}>{STATUS_LABEL[s]}</Badge>
               <span className="text-xs tabular-nums text-muted-foreground">
                 <span className="font-semibold text-foreground">{col.length}</span>
-                {sum > 0 ? ` · ${eur.format(sum)}` : ""}
+                {sum > 0 ? `, ${eur.format(sum)}` : ""}
               </span>
             </div>
             <div className="flex flex-col gap-2">

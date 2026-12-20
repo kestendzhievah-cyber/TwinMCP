@@ -69,9 +69,9 @@ export default async function AuditLogsPage({
   // Page header: title and one line of scope.
   const header = (
     <header>
-      <h1 className="font-display text-2xl font-bold tracking-tight">Audit logs</h1>
+      <h1 className="font-display text-2xl">Audit logs</h1>
       <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
-        Security-relevant actions on your account — API keys, servers, MCPs, team, and billing
+        Security-relevant actions on your account: API keys, servers, MCPs, team, and billing
         {retentionDays > 0 ? (
           <>
             , retained <span className="tabular-nums">{retentionDays}</span> days
@@ -91,7 +91,7 @@ export default async function AuditLogsPage({
         {header}
         <FundedCard
           title="Audit logs need paid credit"
-          description={`See who did what on your account — API-key creation, server changes, billing events — retained for ${PLAN_CAPABILITIES.pro.auditRetentionDays} days once your account is funded.`}
+          description={`See who did what on your account (API-key creation, server changes, billing events), retained for ${PLAN_CAPABILITIES.pro.auditRetentionDays} days once your account is funded.`}
         />
       </div>
     );
@@ -173,7 +173,10 @@ export default async function AuditLogsPage({
             id="audit-target"
             name="target"
             defaultValue={target}
-            className={cn(fieldClasses, "h-10 [&>option]:bg-card [&>option]:text-foreground")}
+            className={cn(
+              fieldClasses,
+              "h-10 [&>option]:bg-popover [&>option]:text-popover-foreground"
+            )}
           >
             <option value="">All targets</option>
             {targetTypes.map((t) => (

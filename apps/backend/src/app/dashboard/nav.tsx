@@ -298,7 +298,7 @@ export function DashboardNav({
           </p>
           <p className="mt-1 text-xs text-offer-foreground">
             of {FACTS.signupCredit}
-            {days && ` · ${days}`}
+            {days && `, ${days}`}
           </p>
           {extra > 0 && (
             <p className="text-xs text-offer-foreground">Balance {eur(balance.totalMicros)}</p>
@@ -327,7 +327,7 @@ export function DashboardNav({
           </p>
           {balance.promoMicros > 0 && balance.promoDaysLeft !== null && (
             <p className="mt-1 text-xs text-muted-foreground">
-              incl. {eur(balance.promoMicros)} free credit · {daysLeftLabel(balance.promoDaysLeft)}
+              incl. {eur(balance.promoMicros)} free credit, {daysLeftLabel(balance.promoDaysLeft)}
             </p>
           )}
           {topUp("Top up", false)}
@@ -394,10 +394,10 @@ export function DashboardNav({
         onClick={() => setOpen(false)}
         aria-current={active ? "page" : undefined}
         className={cn(
-          "flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          "flex min-h-10 items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:bg-secondary",
           active
-            ? "bg-brand/10 font-semibold text-brand"
-            : "font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
+            ? "bg-secondary text-foreground [&>svg]:text-brand"
+            : "text-muted-foreground hover:bg-accent hover:text-foreground"
         )}
       >
         <Icon aria-hidden className="h-4 w-4 shrink-0" />
@@ -418,7 +418,7 @@ export function DashboardNav({
         <div className="mt-5 flex flex-col gap-0.5">{mainLinks.map(navLink)}</div>
         {adminLinks.length > 0 && (
           <div className="mt-5 border-t border-border pt-4">
-            <p className="eyebrow mb-2 px-3">Admin</p>
+            <p className="mb-2 px-3 text-sm font-medium text-muted-foreground">Admin</p>
             <div className="flex flex-col gap-0.5">{adminLinks.map(navLink)}</div>
           </div>
         )}
@@ -486,7 +486,7 @@ export function DashboardNav({
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="absolute inset-0 bg-foreground/40 backdrop-blur-[2px] dark:bg-background/80"
+            className="absolute inset-0 bg-foreground/40 dark:bg-background/80"
             aria-hidden
             onClick={() => setOpen(false)}
           />

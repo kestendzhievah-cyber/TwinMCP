@@ -161,7 +161,7 @@ export function ReconfigureDialog({
                     {def.required && <span className="ml-1 text-destructive">*</span>}
                     {isSecret && hasExisting && (
                       <span className="ml-2 font-sans text-xs font-normal text-muted-foreground">
-                        (currently set — leave empty to keep)
+                        (currently set; leave empty to keep)
                       </span>
                     )}
                   </Label>

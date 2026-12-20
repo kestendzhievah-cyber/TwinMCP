@@ -40,7 +40,7 @@ export default async function LibrariesPage() {
     <div className="space-y-6 md:space-y-8">
       {/* Page header: title and the count as the one-line description. */}
       <header>
-        <h1 className="font-display text-2xl font-bold tracking-tight">Libraries</h1>
+        <h1 className="font-display text-2xl">Libraries</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           <span className="tabular-nums">{libs.length}</span> indexed libraries available for
           retrieval

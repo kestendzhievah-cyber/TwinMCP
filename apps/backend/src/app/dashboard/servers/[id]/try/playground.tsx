@@ -164,7 +164,7 @@ function WakingNotice({ waiting, onCancel }: { waiting: Waiting; onCancel: () =>
         <p>
           {waiting.message}{" "}
           <span className="tabular-nums">
-            Retrying automatically for up to 2 minutes · {mm}:{ss}
+            Retrying automatically for up to 2 minutes ({mm}:{ss})
           </span>
         </p>
       </div>
@@ -552,7 +552,7 @@ export function ToolPlayground({
 
                   <div className="space-y-4 border-t border-border pt-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="text-sm font-semibold">Arguments</h3>
+                      <h3 className="font-sans text-sm font-semibold">Arguments</h3>
                       {!form.rawOnly && (
                         <div className="flex items-center gap-1" role="group" aria-label="Editor">
                           {(["form", "json"] as const).map((m) => {

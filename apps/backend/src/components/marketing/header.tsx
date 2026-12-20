@@ -33,7 +33,7 @@ const T = {
     blog: "Blog",
     signIn: "Sign in",
     cta: `Get ${EN.signupCredit} free`,
-    home: "TwinMCP — home",
+    home: "TwinMCP home",
     nav: "Primary",
     menu: "Menu",
     openMenu: "Open menu",
@@ -48,7 +48,7 @@ const T = {
     blog: "Blog",
     signIn: "Se connecter",
     cta: `${FR.signupCredit} offerts`,
-    home: "TwinMCP — accueil",
+    home: "Accueil TwinMCP",
     nav: "Navigation principale",
     menu: "Menu",
     openMenu: "Ouvrir le menu",
@@ -263,10 +263,7 @@ export function MarketingHeader({ locale = "en" }: { locale?: Locale }) {
         <SmitheryNotice locale={locale} renderedAt={Date.now()} placement="top" />
       )}
 
-      <header
-        ref={headerRef}
-        className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/75"
-      >
+      <header ref={headerRef} className="sticky top-0 z-40 border-b border-border bg-background">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6">
           <Link
             href={homeHref}
@@ -276,7 +273,7 @@ export function MarketingHeader({ locale = "en" }: { locale?: Locale }) {
             <Logo />
           </Link>
 
-          <nav className="ml-4 hidden items-center gap-6 lg:flex" aria-label={t.nav}>
+          <nav className="ml-8 hidden items-center gap-7 lg:flex" aria-label={t.nav}>
             {navLinks.map((l) => {
               const active = isActive(pathname, l.href);
               return (

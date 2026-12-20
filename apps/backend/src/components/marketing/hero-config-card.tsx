@@ -2,8 +2,6 @@
 
 import { useState } from "react";
 import { BrandLogo, MCP_LOGO_KEY, hasBrandLogo } from "@/components/brand/brand-logo";
-import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Locale } from "@/lib/i18n/locales";
 import { IDE_LABELS, buildClientConfig, proxyUrl, type IdeKey } from "@/lib/mcp/client-config";
@@ -14,7 +12,8 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
 // The hero's product proof: the config block the dashboard's Connect panel
 // generates, one tab per client it supports (IDE_LABELS order), built by the
 // same generator (lib/mcp/client-config.ts) with placeholder server, MCP and
-// key, so the example cannot drift from what users paste.
+// key, so the example cannot drift from what users paste. Set as a figure: the
+// client index above, the navy code panel, the caption below. No card frame.
 const IDES = Object.keys(IDE_LABELS) as IdeKey[];
 const URL_EXAMPLE = proxyUrl(SITE_URL, "<server>", "<mcp>");
 const CONFIGS = Object.fromEntries(
@@ -27,7 +26,6 @@ const CONFIGS = Object.fromEntries(
 const COPY = {
   en: {
     title: (client: string) => `Your MCP, in ${client}`,
-    live: "Live",
     tabs: "MCP client",
     other: "Other",
     otherClient: "any MCP client",
@@ -35,7 +33,6 @@ const COPY = {
   },
   fr: {
     title: (client: string) => `Votre MCP dans ${client}`,
-    live: "En ligne",
     tabs: "Client MCP",
     other: "Autre",
     otherClient: "tout client MCP",
@@ -61,23 +58,21 @@ export function HeroConfigCard({ locale = "en" }: { locale?: Locale }) {
   const client = ide === "other" ? t.otherClient : tabLabel(ide, locale);
 
   return (
-    <Card className="flex min-h-[340px] w-full min-w-0 flex-col gap-4 rounded-3xl p-5 shadow-lg sm:p-6">
-      <div className="flex items-center justify-between gap-3">
-        <p className="min-w-0 truncate font-display text-base font-semibold tracking-tight">
-          {t.title(client)}
-        </p>
-        <Badge variant="success" className="shrink-0">
-          <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-success" />
-          {t.live}
-        </Badge>
-      </div>
+    <figure className="flex w-full min-w-0 flex-col gap-4">
+      <p className="min-w-0 truncate font-display text-2xl tracking-tight text-foreground">
+        {t.title(client)}
+      </p>
 
       <Tabs
         value={ide}
         onValueChange={(v) => setIde(v as IdeKey)}
         className="flex min-w-0 flex-1 flex-col"
       >
-        <TabsList aria-label={t.tabs} className="h-auto w-full [scrollbar-width:thin]">
+        <TabsList
+          variant="underline"
+          aria-label={t.tabs}
+          className="scroll-fade-x h-11 w-full gap-5 pr-10 [scrollbar-width:thin]"
+        >
           {IDES.map((key) => {
             const logo = logoKey(key);
             return (
@@ -89,18 +84,19 @@ export function HeroConfigCard({ locale = "en" }: { locale?: Locale }) {
           })}
         </TabsList>
         {IDES.map((key) => (
-          <TabsContent key={key} value={key} className="mt-3 min-w-0">
+          <TabsContent key={key} value={key} className="mt-4 min-w-0">
             <CodeSnippet
               code={CONFIGS[key].code}
               language={CONFIGS[key].language}
               locale={locale}
-              codeClassName="h-64 overflow-auto whitespace-pre text-xs leading-relaxed"
+              tone="ink"
+              codeClassName="scroll-fade-x h-64 overflow-auto whitespace-pre p-5 pr-16 text-[0.8125rem] leading-relaxed"
             />
           </TabsContent>
         ))}
       </Tabs>
 
-      <p className="text-xs text-muted-foreground">{t.foot}</p>
-    </Card>
+      <figcaption className="text-sm text-muted-foreground">{t.foot}</figcaption>
+    </figure>
   );
 }

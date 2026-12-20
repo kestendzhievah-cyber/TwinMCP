@@ -21,7 +21,7 @@ export default async function ClientsPage() {
     <div className="space-y-6 md:space-y-8">
       <AdminPageHeader
         title="Clients"
-        description="Tous vos comptes clients — plan, serveurs, MCPs, usage et état, en un coup d’œil. Visible par les admins uniquement."
+        description="Tous vos comptes clients : plan, serveurs, MCPs, usage et état, en un coup d’œil. Visible par les admins uniquement."
       />
       <ClientsPanel />
     </div>

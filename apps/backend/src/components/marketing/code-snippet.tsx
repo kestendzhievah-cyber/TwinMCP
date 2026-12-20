@@ -15,6 +15,12 @@ interface CodeSnippetProps {
   codeClassName?: string;
   /** Language of the copy button's label and toasts (the code itself is never translated). */
   locale?: Locale;
+  /**
+   * `light` (default): mono on the quiet light-blue panel. `ink`: the navy
+   * panel with light text, for the one large code sample of a page (the home
+   * hero's client config).
+   */
+  tone?: "light" | "ink";
 }
 
 const STRINGS: Record<Locale, { copy: string; copied: string; failed: string }> = {
@@ -30,8 +36,8 @@ const STRINGS: Record<Locale, { copy: string; copied: string; failed: string }> 
   },
 };
 
-// A code block: mono on a quiet light-blue panel with a rounded hairline frame,
-// an optional filename bar with a language chip, and a copy button.
+// A code block: mono on a quiet light-blue panel (or the navy `ink` panel) in a
+// rounded frame, an optional filename bar with a language chip, and a copy button.
 export function CodeSnippet({
   code,
   language = "json",
@@ -39,7 +45,9 @@ export function CodeSnippet({
   className,
   codeClassName,
   locale = "en",
+  tone = "light",
 }: CodeSnippetProps) {
+  const ink = tone === "ink";
   const [copied, setCopied] = useState(false);
   const t = STRINGS[locale];
 
@@ -57,22 +65,40 @@ export function CodeSnippet({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-xl border border-border bg-secondary",
+        "relative overflow-hidden rounded-xl border",
+        ink ? "border-foreground bg-foreground" : "border-border bg-secondary",
         className
       )}
     >
       {filename && (
-        <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-2">
-          <span className="min-w-0 break-words font-mono text-xs text-muted-foreground">
+        <div
+          className={cn(
+            "flex items-center justify-between gap-3 border-b px-4 py-2",
+            ink ? "border-background/15" : "border-border"
+          )}
+        >
+          <span
+            className={cn(
+              "min-w-0 break-words font-mono text-xs",
+              ink ? "text-background/70" : "text-muted-foreground"
+            )}
+          >
             {filename}
           </span>
-          <span className="shrink-0 rounded-md border border-border bg-card px-1.5 font-mono text-xs leading-5 text-muted-foreground">
+          <span
+            className={cn(
+              "shrink-0 font-mono text-xs leading-5",
+              ink
+                ? "text-background/60"
+                : "rounded-md border border-border bg-card px-1.5 text-muted-foreground"
+            )}
+          >
             {language}
           </span>
         </div>
       )}
       <pre className={cn("overflow-x-auto p-4 pr-16 text-sm leading-relaxed", codeClassName)}>
-        <code className="font-mono text-foreground">{code}</code>
+        <code className={cn("font-mono", ink ? "text-background" : "text-foreground")}>{code}</code>
       </pre>
       <button
         type="button"
@@ -80,7 +106,10 @@ export function CodeSnippet({
         aria-label={t.copy}
         title={t.copy}
         className={cn(
-          "absolute right-3 grid h-10 w-10 place-items-center rounded-lg border border-input bg-card text-muted-foreground shadow-sm transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "absolute right-3 grid h-10 w-10 place-items-center rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
+          ink
+            ? "border-background/30 bg-foreground text-background/80 hover:border-background/60 hover:text-background focus-visible:ring-background focus-visible:ring-offset-foreground"
+            : "border-input bg-card text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-ring focus-visible:ring-offset-background",
           filename ? "top-12" : "top-3",
           copied && "border-success/40 bg-success/10 text-success"
         )}

@@ -31,12 +31,12 @@ export type TestSurface = "onboarding" | "server";
 export const RETRY_INTERVAL_MS = 5_000;
 export const RETRY_WINDOW_MS = 2 * 60_000;
 
-/** "Connected — 3 tools available (fetch, …)" from a tools/list result. */
+/** "Connected: 3 tools available (fetch, …)" from a tools/list result. */
 export function describeTools(tools: readonly string[] | undefined, fallback: string): string {
   if (!tools || tools.length === 0) return fallback;
   const shown = tools.slice(0, 3).join(", ");
   const more = tools.length > 3 ? ", …" : "";
-  return `Connected — ${tools.length} tool${tools.length === 1 ? "" : "s"} available (${shown}${more})`;
+  return `Connected: ${tools.length} tool${tools.length === 1 ? "" : "s"} available (${shown}${more})`;
 }
 
 export function useConnectionTest(surface: TestSurface) {

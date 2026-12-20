@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Route } from "next";
-import { ArrowRight } from "lucide-react";
 import { OFFICIAL_MCPS } from "@/lib/servers/seed-catalog";
 import { PROMO_EXCLUDED_MCP_SLUGS } from "@/lib/wallet/eligibility";
 import { migrationCatalogue } from "@/lib/migrate/smithery";
@@ -49,37 +48,37 @@ export function MigrateAssistant({ locale = "en" }: { locale?: Locale }) {
   const offer = offerCopy(locale);
   const nb = locale === "fr" ? (s: string) => s.replace(/ ([:;!?»])/g, " $1") : (s: string) => s;
   return (
-    <section className="w-full py-12 md:py-20">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <div className="text-center">
-          <p className="eyebrow">{t.eyebrow}</p>
-          <h1 className="mx-auto mt-3 max-w-4xl text-balance font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl">
-            {t.h1}
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground md:text-xl">
-            {nb(t.lead)}
-          </p>
+    <section className="w-full pb-16 pt-10 md:pb-24 md:pt-14">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-10">
+          <div className="min-w-0 lg:col-span-5">
+            <h1 className="max-w-[18ch] text-[2.5rem] leading-[1.04] text-foreground [overflow-wrap:break-word] sm:text-5xl">
+              {t.h1}
+            </h1>
+            <p className="mt-6 max-w-[56ch] text-lg text-muted-foreground md:text-xl">
+              {nb(t.lead)}
+            </p>
+          </div>
+          <div className="min-w-0 border-t border-foreground/80 pt-6 lg:col-span-7">
+            <SmitheryMigrator
+              locale={locale}
+              catalogue={CATALOGUE}
+              siteUrl={SITE_URL}
+              offer={{
+                cta: offer.cta,
+                termsLine: offer.termsLine,
+                signUpHref: offer.signUpHref,
+                minTopup: walletFacts(locale).minTopup,
+              }}
+            />
+          </div>
         </div>
-        <div className="mt-10">
-          <SmitheryMigrator
-            locale={locale}
-            catalogue={CATALOGUE}
-            siteUrl={SITE_URL}
-            offer={{
-              cta: offer.cta,
-              termsLine: offer.termsLine,
-              signUpHref: offer.signUpHref,
-              minTopup: walletFacts(locale).minTopup,
-            }}
-          />
-        </div>
-        <p className="mt-10 text-center text-sm">
+        <p className="mt-12 text-base">
           <Link
             href={MIGRATION_PATHS[locale] as Route}
-            className="inline-flex items-center gap-1 text-brand underline-offset-4 hover:underline"
+            className="rounded-sm font-medium text-brand underline underline-offset-4 hover:decoration-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             {t.guide}
-            <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </p>
       </div>

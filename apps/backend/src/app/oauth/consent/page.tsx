@@ -124,8 +124,7 @@ export default async function ConsentPage({ searchParams }: { searchParams: Sear
     <AuthShell locale="en">
       <div className="space-y-6">
         <div className="space-y-2">
-          <p className="eyebrow">Authorize a connector</p>
-          <h1 className="font-display text-2xl font-bold tracking-tight">
+          <h1 className="font-display text-3xl leading-tight text-foreground">
             <span className="break-words">{r.client.clientName}</span> wants to use your TwinMCP
             servers
           </h1>

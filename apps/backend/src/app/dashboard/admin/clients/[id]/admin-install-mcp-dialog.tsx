@@ -139,7 +139,7 @@ export function AdminInstallMcpDialog({
                 {catalog.map((m) => (
                   <SelectItem key={m.id} value={m.id}>
                     {m.name}
-                    {m.category ? ` · ${m.category}` : ""}
+                    {m.category ? `, ${m.category}` : ""}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -151,7 +151,7 @@ export function AdminInstallMcpDialog({
 
           {props.length > 0 && (
             <div className="space-y-4 rounded-xl border border-border bg-secondary p-4">
-              <p className="eyebrow">Configuration</p>
+              <p className="text-sm font-medium text-foreground">Configuration</p>
               {props.map(([key, def]) => (
                 <div key={key} className="flex flex-col gap-2">
                   <Label htmlFor={`admin-cfg-${key}`}>

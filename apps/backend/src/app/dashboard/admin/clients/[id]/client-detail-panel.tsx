@@ -193,7 +193,7 @@ export function ClientDetailPanel({ clientId }: { clientId: string }) {
     if (res.ok) {
       const ins = d.installed?.length ?? 0;
       const sk = d.skipped?.length ?? 0;
-      toast.success(`Pack déployé : ${ins} installé(s)${sk ? ` · ${sk} ignoré(s)` : ""}`);
+      toast.success(`Pack déployé : ${ins} installé(s)${sk ? `, ${sk} ignoré(s)` : ""}`);
       void load();
     } else {
       toast.error(d.message ?? "Échec du déploiement du pack.");
@@ -337,7 +337,7 @@ export function ClientDetailPanel({ clientId }: { clientId: string }) {
             <IconTile>
               <Activity />
             </IconTile>
-            Usage MCP · 14 jours
+            Usage MCP sur 14 jours
           </CardTitle>
           <CardDescription className="sm:pl-12">
             Appels d’outils (tools/call) traités pour le client, par jour. Chaque appel qui atteint
@@ -598,7 +598,7 @@ export function ClientDetailPanel({ clientId }: { clientId: string }) {
           revoked, not expired, not a replaced key in its rotation overlap. */}
       <Section
         icon={<KeyRound className="h-4 w-4" />}
-        title={`Clés API (${keysInPlan} actives · ${apiKeys.length} au total)`}
+        title={`Clés API (${keysInPlan} actives, ${apiKeys.length} au total)`}
       >
         {apiKeys.length === 0 ? (
           <Empty>Aucune clé API.</Empty>
@@ -618,7 +618,7 @@ export function ClientDetailPanel({ clientId }: { clientId: string }) {
                     <span className="font-mono">{k.prefix}…</span>
                     {k.name && <span className="text-muted-foreground">{k.name}</span>}
                     <Badge variant={k.scope === "full" ? "warning" : "secondary"}>
-                      {k.scope === "full" ? "Accès complet" : `Proxy · ${boundTo}`}
+                      {k.scope === "full" ? "Accès complet" : `Proxy, ${boundTo}`}
                     </Badge>
                     {state === "revoked" && <Badge variant="destructive">révoquée</Badge>}
                     {state === "expired" && <Badge variant="outline">expirée</Badge>}

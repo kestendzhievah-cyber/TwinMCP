@@ -224,7 +224,7 @@ export function DemoRequestForm({
 
   if (done) {
     return (
-      <Card className="mx-auto w-full max-w-2xl">
+      <Card className="w-full max-w-2xl">
         <CardContent
           role="status"
           aria-live="polite"
@@ -236,7 +236,7 @@ export function DemoRequestForm({
           <h2
             ref={doneHeading}
             tabIndex={-1}
-            className="font-display text-xl font-bold tracking-tight focus:outline-none"
+            className="font-display text-2xl text-foreground focus:outline-none"
           >
             {t.doneTitle}
           </h2>
@@ -250,7 +250,7 @@ export function DemoRequestForm({
   }
 
   return (
-    <Card className="mx-auto w-full max-w-2xl">
+    <Card className="w-full max-w-2xl">
       <CardHeader className="border-b border-border sm:pb-5">
         <CardTitle>{t.title}</CardTitle>
         <CardDescription>{t.description}</CardDescription>
@@ -338,7 +338,7 @@ export function DemoRequestForm({
                 required={needsCompany}
               >
                 <option value="" disabled={needsCompany}>
-                  —
+                  …
                 </option>
                 {TEAM_SIZES.map((s) => (
                   <option key={s} value={s}>

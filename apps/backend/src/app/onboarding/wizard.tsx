@@ -117,10 +117,10 @@ export function OnboardingWizard({
         </div>
       </header>
 
-      {/* The step: one white card on the light-blue page. */}
-      <div className="rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-sm sm:p-8">
-        <p className="eyebrow mb-5 tabular-nums">
-          Step {step + 1} of {STEPS.length} · {STEP_LABELS[step]}
+      {/* The step, on the page itself under one rule (no card: the tiles inside are the only boxes). */}
+      <div className="border-t border-foreground/80 pt-6 sm:pt-8">
+        <p className="mb-5 text-sm text-muted-foreground tabular-nums">
+          Step {step + 1} of {STEPS.length}: {STEP_LABELS[step]}
         </p>
         {step === 0 && (
           <StepWelcome

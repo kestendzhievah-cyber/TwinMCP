@@ -123,10 +123,10 @@ export default async function MarketplacePage() {
   return (
     <div className="space-y-6 md:space-y-8">
       <div>
-        <h1 className="font-display text-2xl font-bold tracking-tight">Marketplace</h1>
+        <h1 className="font-display text-2xl">Marketplace</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          <span className="tabular-nums">{catalog.length}</span> MCPs available · search, filter,
-          and install on any of your servers
+          <span className="tabular-nums">{catalog.length}</span> MCPs available. Search, filter, and
+          install on any of your servers
         </p>
       </div>
 
@@ -134,7 +134,7 @@ export default async function MarketplacePage() {
         <EmptyState
           icon={Store}
           title="Catalog is empty"
-          description="No MCPs are available yet — check back soon."
+          description="No MCPs are available yet. Check back soon."
           primaryAction={<RefreshCatalogButton />}
         />
       ) : (
@@ -146,7 +146,7 @@ export default async function MarketplacePage() {
             promoOnly={promoOnly}
           />
           <div className="space-y-4">
-            <h2 className="font-display text-xl font-semibold tracking-tight">All MCPs</h2>
+            <h2 className="font-display text-xl">All MCPs</h2>
             <McpCatalogGrid
               catalog={catalog}
               userServers={userServers}

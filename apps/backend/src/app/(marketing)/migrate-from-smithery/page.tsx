@@ -12,9 +12,9 @@ import { trackPageServed } from "@/lib/analytics/server";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
 const PATH = MIGRATION_PATHS.en;
 
-const TITLE = "Migrate from Smithery before 31 October";
+const TITLE = "Migrate from Smithery to TwinMCP";
 const DESCRIPTION =
-  "Smithery's hosted proxy, URLs, API and accounts shut down on 31 October 2026. Move your MCP servers to TwinMCP: same MCP packages, encrypted per-server secrets, one URL and API key per MCP. Free plan, no credit card.";
+  "Smithery’s hosted proxy, URLs, API and accounts shut down on 31 October 2026. Move your MCP servers to TwinMCP: same MCP packages, encrypted secrets, one URL per server for all its MCPs. Free credit to start, no credit card.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -28,13 +28,13 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "TwinMCP",
     url: `${SITE_URL}${PATH}`,
-    title: "Smithery shuts down on 31 October — move your MCP servers to TwinMCP",
+    title: "Smithery shut down on 31 October: move your MCP servers to TwinMCP",
     description: DESCRIPTION,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Smithery shuts down on 31 October — move your MCP servers to TwinMCP",
+    title: "Smithery shut down on 31 October: move your MCP servers to TwinMCP",
     description: DESCRIPTION,
   },
 };

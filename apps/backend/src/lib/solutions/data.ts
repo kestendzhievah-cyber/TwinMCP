@@ -80,7 +80,7 @@ export const SOLUTION_MCPS: Record<string, SolutionMcp> = {
     name: "Git",
     description: {
       en: "Inspect a Git repository inside your box — status, log, diff, show, branches. Point it at a repo you've cloned in.",
-      fr: "Inspecte un dépôt Git présent dans votre box : status, log, diff, show, branches. Indiquez-lui un dépôt que vous y avez cloné.",
+      fr: "Inspecte un dépôt Git présent dans votre box : status, log, diff, show, branches. Indiquez-lui un dépôt que vous y avez cloné.",
     },
     configKeys: ["GIT_REPOSITORY"],
     needs: {
@@ -106,7 +106,7 @@ export const SOLUTION_MCPS: Record<string, SolutionMcp> = {
     name: "SQLite",
     description: {
       en: "Query and manage a SQLite database inside your box — run SQL, create tables, read and write rows. A database file is created automatically; no setup required.",
-      fr: "Interroge et gère une base SQLite dans votre box : exécuter du SQL, créer des tables, lire et écrire des lignes. Le fichier de base est créé automatiquement ; aucune configuration requise.",
+      fr: "Interroge et gère une base SQLite dans votre box : exécuter du SQL, créer des tables, lire et écrire des lignes. Le fichier de base est créé automatiquement ; aucune configuration requise.",
     },
     configKeys: [],
     needs: null,
@@ -116,7 +116,7 @@ export const SOLUTION_MCPS: Record<string, SolutionMcp> = {
     name: "DuckDuckGo Search",
     description: {
       en: "Search the web via DuckDuckGo and fetch page content as clean text. No API key — works out of the box.",
-      fr: "Recherche sur le web via DuckDuckGo et récupère le contenu des pages en texte propre. Sans clé API : fonctionne tout de suite.",
+      fr: "Recherche sur le web via DuckDuckGo et récupère le contenu des pages en texte propre. Sans clé API : fonctionne tout de suite.",
     },
     configKeys: [],
     needs: null,
@@ -136,7 +136,7 @@ export const SOLUTION_MCPS: Record<string, SolutionMcp> = {
     name: "arXiv",
     description: {
       en: "Search and read arXiv research papers — full-text search with filters, fetch abstracts, and download papers as Markdown for the model to read. No API key.",
-      fr: "Recherche et lit les articles scientifiques d’arXiv : recherche plein texte avec filtres, résumés, et téléchargement des articles en Markdown pour que le modèle les lise. Sans clé API.",
+      fr: "Recherche et lit les articles scientifiques d’arXiv : recherche plein texte avec filtres, résumés, et téléchargement des articles en Markdown pour que le modèle les lise. Sans clé API.",
     },
     configKeys: [],
     needs: null,
@@ -146,7 +146,7 @@ export const SOLUTION_MCPS: Record<string, SolutionMcp> = {
     name: "DuckDB",
     description: {
       en: "Run analytical SQL over a fast in-box DuckDB database — query CSV/Parquet/JSON files directly, aggregate, and analyze. A database file is created automatically.",
-      fr: "Exécute du SQL analytique sur une base DuckDB rapide, dans votre box : interroger directement des fichiers CSV, Parquet ou JSON, agréger, analyser. Le fichier de base est créé automatiquement.",
+      fr: "Exécute du SQL analytique sur une base DuckDB rapide, dans votre box : interroger directement des fichiers CSV, Parquet ou JSON, agréger, analyser. Le fichier de base est créé automatiquement.",
     },
     configKeys: [],
     needs: null,
@@ -156,7 +156,7 @@ export const SOLUTION_MCPS: Record<string, SolutionMcp> = {
     name: "PostgreSQL",
     description: {
       en: "Query and inspect a PostgreSQL database — run SQL, explore schema, and analyze indexes/health. Runs in restricted mode by default. Requires a connection string.",
-      fr: "Interroge et inspecte une base PostgreSQL : exécuter du SQL, explorer le schéma, analyser les index et la santé de la base. Fonctionne en mode restreint par défaut. Nécessite une chaîne de connexion.",
+      fr: "Interroge et inspecte une base PostgreSQL : exécuter du SQL, explorer le schéma, analyser les index et la santé de la base. Fonctionne en mode restreint par défaut. Nécessite une chaîne de connexion.",
     },
     configKeys: ["DATABASE_URI"],
     needs: {
@@ -169,7 +169,7 @@ export const SOLUTION_MCPS: Record<string, SolutionMcp> = {
     name: "Yahoo Finance",
     description: {
       en: "Look up stock prices, historical data, and company information via Yahoo Finance — market data the model can reason over. No API key required.",
-      fr: "Consulte cours de bourse, historiques et informations sur les sociétés via Yahoo Finance : des données de marché sur lesquelles le modèle peut raisonner. Sans clé API.",
+      fr: "Consulte cours de bourse, historiques et informations sur les sociétés via Yahoo Finance : des données de marché sur lesquelles le modèle peut raisonner. Sans clé API.",
     },
     configKeys: [],
     needs: null,
@@ -179,7 +179,7 @@ export const SOLUTION_MCPS: Record<string, SolutionMcp> = {
     name: "CoinGecko",
     description: {
       en: "Live cryptocurrency prices and market data via CoinGecko — coins, exchanges, historical charts and trending. No API key required (public API).",
-      fr: "Cours des cryptomonnaies en direct et données de marché via CoinGecko : cryptomonnaies, plateformes d’échange, historiques et tendances. Sans clé API (API publique).",
+      fr: "Cours des cryptomonnaies en direct et données de marché via CoinGecko : cryptomonnaies, plateformes d’échange, historiques et tendances. Sans clé API (API publique).",
     },
     configKeys: [],
     needs: null,
@@ -189,7 +189,7 @@ export const SOLUTION_MCPS: Record<string, SolutionMcp> = {
     name: "Calculator",
     description: {
       en: "Evaluate precise mathematical expressions — arithmetic the model can rely on instead of guessing.",
-      fr: "Évalue des expressions mathématiques avec précision : des calculs sur lesquels le modèle peut s’appuyer au lieu de deviner.",
+      fr: "Évalue des expressions mathématiques avec précision : des calculs sur lesquels le modèle peut s’appuyer au lieu de deviner.",
     },
     configKeys: [],
     needs: null,
@@ -300,15 +300,15 @@ export const SOLUTIONS: readonly Solution[] = [
       name: "Essentiel",
       eyebrow: "Pour toutes les équipes",
       title: "La stack MCP essentielle pour votre assistant IA",
-      metaTitle: "Stack MCP essentielle : pages web, heure, mémoire, raisonnement",
+      metaTitle: "Stack MCP essentielle : pages web, heure, mémoire, raisonnement",
       metaDescription:
-        "Quatre serveurs MCP hébergés qui rendent un assistant IA plus utile dès le premier jour : lire une page web, connaître l’heure dans n’importe quel fuseau, garder une mémoire, raisonner étape par étape. Aucune clé API à fournir.",
-      lead: "Quatre serveurs MCP qui comblent les manques quotidiens d’un assistant IA : il lit la page que vous lui indiquez, connaît l’heure dans n’importe quel fuseau, garde des notes dans une mémoire et déroule un problème étape par étape. Rien à configurer.",
+        "Quatre serveurs MCP hébergés qui rendent un assistant IA plus utile dès le premier jour : lire une page web, connaître l’heure dans n’importe quel fuseau, garder une mémoire, raisonner étape par étape. Aucune clé API à fournir.",
+      lead: "Quatre serveurs MCP qui comblent les manques quotidiens d’un assistant IA : il lit la page que vous lui indiquez, connaît l’heure dans n’importe quel fuseau, garde des notes dans une mémoire et déroule un problème étape par étape. Rien à configurer.",
       audience:
         "Les petites équipes qui débutent avec un assistant IA dans Cursor, Claude Desktop, Claude Code, VS Code, Windsurf, Cline ou Zed, et veulent des outils utiles avant de brancher le moindre système métier.",
       problem: [
         "Tel quel, un assistant répond avec ce qu’il a appris pendant son entraînement. Il ne peut pas ouvrir la page que vous citez, il devine l’heure dans une autre ville, et ce que vous lui dites ne reste pas dans un endroit structuré qu’il peut relire.",
-        "Ce pack lui donne quatre petits outils pour cela. Aucun ne touche aux données de votre entreprise ni ne demande de clé : c’est un premier pas sans risque.",
+        "Ce pack lui donne quatre petits outils pour cela. Aucun ne touche aux données de votre entreprise ni ne demande de clé : c’est un premier pas sans risque.",
       ],
       notes: [],
       prompts: [
@@ -317,7 +317,7 @@ export const SOLUTIONS: readonly Solution[] = [
           uses: ["fetch"],
         },
         {
-          text: "Quelle heure est-il à Tokyo en ce moment ? Et à quelle heure tombe 15 h à Paris pour un collègue à New York ?",
+          text: "Quelle heure est-il à Tokyo en ce moment ? Et à quelle heure tombe 15 h à Paris pour un collègue à New York ?",
           uses: ["time"],
         },
         {
@@ -325,21 +325,21 @@ export const SOLUTIONS: readonly Solution[] = [
           uses: ["memory"],
         },
         {
-          text: "Réfléchis étape par étape : que devons-nous décider, et dans quel ordre, pour passer notre newsletter chez un nouveau prestataire ?",
+          text: "Réfléchis étape par étape : que devons-nous décider, et dans quel ordre, pour passer notre newsletter chez un nouveau prestataire ?",
           uses: ["sequential-thinking"],
         },
       ],
       faq: [
         {
-          q: "Faut-il une clé API pour l’un de ces MCP ?",
+          q: "Faut-il une clé API pour l’un de ces MCP ?",
           a: "Non. Fetch, Time, Memory et Sequential Thinking s’installent sans aucune saisie. Il vous faut seulement votre clé API TwinMCP pour que votre client IA atteigne votre serveur.",
         },
         {
-          q: "Fetch peut-il lire des pages derrière une connexion ?",
-          a: "Non. Fetch demande l’URL depuis votre box, comme le ferait un visiteur anonyme : il lit des pages publiques. Il n’utilise ni la session ni les cookies de votre navigateur.",
+          q: "Fetch peut-il lire des pages derrière une connexion ?",
+          a: "Non. Fetch demande l’URL depuis votre box, comme le ferait un visiteur anonyme : il lit des pages publiques. Il n’utilise ni la session ni les cookies de votre navigateur.",
         },
         {
-          q: "Où le MCP Memory garde-t-il ce qu’il enregistre ?",
+          q: "Où le MCP Memory garde-t-il ce qu’il enregistre ?",
           a: "Dans la box isolée de votre propre serveur, sous forme de graphe de connaissances que le modèle lit et écrit avec les outils de Memory. Les autres comptes TwinMCP n’y ont pas accès.",
         },
       ],
@@ -410,11 +410,11 @@ export const SOLUTIONS: readonly Solution[] = [
       slug: "developpeurs",
       name: "Développeurs",
       eyebrow: "Pour les développeurs",
-      title: "Une stack MCP pour développeurs : Git, fichiers et SQLite",
-      metaTitle: "Stack MCP pour développeurs : MCP Git, Filesystem et SQLite hébergés",
+      title: "Une stack MCP pour développeurs : Git, fichiers et SQLite",
+      metaTitle: "Stack MCP pour développeurs : MCP Git, Filesystem et SQLite hébergés",
       metaDescription:
-        "Des serveurs MCP Git, Filesystem et SQLite hébergés dans une box isolée : votre assistant IA inspecte un dépôt, lit et écrit des fichiers et tient une base de travail, sans rien faire tourner sur votre poste.",
-      lead: "Trois serveurs MCP qui donnent à votre assistant un espace de travail à lui : inspecter un dépôt Git, lire et écrire des fichiers dans un dossier, tenir une base SQLite. Ils tournent dans la box isolée de votre serveur, pas sur votre machine.",
+        "Des serveurs MCP Git, Filesystem et SQLite hébergés dans une box isolée : votre assistant IA inspecte un dépôt, lit et écrit des fichiers et tient une base de travail, sans rien faire tourner sur votre poste.",
+      lead: "Trois serveurs MCP qui donnent à votre assistant un espace de travail à lui : inspecter un dépôt Git, lire et écrire des fichiers dans un dossier, tenir une base SQLite. Ils tournent dans la box isolée de votre serveur, pas sur votre machine.",
       audience:
         "Les développeurs, petites agences et équipes techniques qui veulent un assistant capable de travailler sur un dépôt et sur des fichiers dans un bac à sable, joignable depuis chaque client MCP avec la même URL.",
       problem: [
@@ -422,8 +422,8 @@ export const SOLUTIONS: readonly Solution[] = [
         "Ici, les trois serveurs tournent dans une box qui appartient à votre serveur TwinMCP. Le MCP Filesystem ne voit que le dossier que vous choisissez, et le MCP Git que le dépôt que vous lui indiquez.",
       ],
       notes: [
-        "Le MCP Git inspecte un dépôt déjà présent dans votre box : il ne le récupère pas depuis GitHub ou GitLab, et le tableau de bord n’a pas encore d’étape d’envoi ou de clonage. Les exemples signalés comme nécessitant un dépôt ne fonctionnent qu’une fois celui-ci en place.",
-        "Git et Filesystem demandent chacun un chemin à l’installation ; SQLite crée son fichier de base tout seul.",
+        "Le MCP Git inspecte un dépôt déjà présent dans votre box : il ne le récupère pas depuis GitHub ou GitLab, et le tableau de bord n’a pas encore d’étape d’envoi ou de clonage. Les exemples signalés comme nécessitant un dépôt ne fonctionnent qu’une fois celui-ci en place.",
+        "Git et Filesystem demandent chacun un chemin à l’installation ; SQLite crée son fichier de base tout seul.",
       ],
       prompts: [
         {
@@ -432,7 +432,7 @@ export const SOLUTIONS: readonly Solution[] = [
           needsFiles: true,
         },
         {
-          text: "Que contient le diff de l’arbre de travail en ce moment ? Explique chaque modification en une phrase.",
+          text: "Que contient le diff de l’arbre de travail en ce moment ? Explique chaque modification en une phrase.",
           uses: ["git"],
           needsFiles: true,
         },
@@ -452,15 +452,15 @@ export const SOLUTIONS: readonly Solution[] = [
       ],
       faq: [
         {
-          q: "Le MCP Git peut-il récupérer mon dépôt GitHub ?",
+          q: "Le MCP Git peut-il récupérer mon dépôt GitHub ?",
           a: "Pas seul. Il inspecte un dépôt déjà présent dans votre box (status, log, diff, show, branches). Il lui faut le chemin du dépôt dans la box au moment de l’installation.",
         },
         {
-          q: "Le MCP Filesystem peut-il lire mon ordinateur ?",
+          q: "Le MCP Filesystem peut-il lire mon ordinateur ?",
           a: "Non. Il tourne dans la box de votre serveur, dans le cloud, et ne voit que le dossier de cette box que vous indiquez dans FILESYSTEM_PATH.",
         },
         {
-          q: "La base SQLite est-elle partagée ?",
+          q: "La base SQLite est-elle partagée ?",
           a: "Non. Le fichier de base vit dans la box isolée de votre serveur. Les autres comptes, et vos autres serveurs, ne le voient pas.",
         },
       ],
@@ -523,16 +523,16 @@ export const SOLUTIONS: readonly Solution[] = [
       slug: "recherche",
       name: "Recherche",
       eyebrow: "Pour la recherche",
-      title: "Une stack MCP pour la recherche : web, Wikipédia et arXiv",
-      metaTitle: "Stack MCP pour la recherche : MCP DuckDuckGo, Wikipédia et arXiv",
+      title: "Une stack MCP pour la recherche : web, Wikipédia et arXiv",
+      metaTitle: "Stack MCP pour la recherche : MCP DuckDuckGo, Wikipédia et arXiv",
       metaDescription:
-        "Des serveurs MCP DuckDuckGo, Wikipédia et arXiv hébergés : votre assistant IA cherche sur le web, extrait des articles encyclopédiques et lit des publications scientifiques, avec des sources qu’il peut citer. Aucune clé API à fournir.",
-      lead: "Trois serveurs MCP qui permettent à votre assistant de chercher au lieu de se souvenir : recherche web, articles Wikipédia, recherche et lecture d’articles arXiv. Aucune clé API à fournir.",
+        "Des serveurs MCP DuckDuckGo, Wikipédia et arXiv hébergés : votre assistant IA cherche sur le web, extrait des articles encyclopédiques et lit des publications scientifiques, avec des sources qu’il peut citer. Aucune clé API à fournir.",
+      lead: "Trois serveurs MCP qui permettent à votre assistant de chercher au lieu de se souvenir : recherche web, articles Wikipédia, recherche et lecture d’articles arXiv. Aucune clé API à fournir.",
       audience:
         "Les consultants, analystes, équipes R&D et équipes de contenu qui préparent des notes, comparent et résument des sources chaque semaine, et veulent que l’assistant travaille sur des documents qu’il a réellement récupérés.",
       problem: [
         "Un assistant qui répond de mémoire ne peut pas dire d’où vient une affirmation, et il ignore tout ce qui a été publié après son entraînement.",
-        "Avec ces trois outils, il cherche d’abord et répond à partir de ce qu’il a trouvé : des pages web via DuckDuckGo, des articles de Wikipédia et des publications d’arXiv, qu’il peut télécharger en Markdown et lire en entier.",
+        "Avec ces trois outils, il cherche d’abord et répond à partir de ce qu’il a trouvé : des pages web via DuckDuckGo, des articles de Wikipédia et des publications d’arXiv, qu’il peut télécharger en Markdown et lire en entier.",
       ],
       notes: [
         "Les résultats viennent de DuckDuckGo, de Wikipédia et d’arXiv au moment de l’appel. Vérifiez les sources citées par l’assistant avant de vous y fier.",
@@ -557,16 +557,16 @@ export const SOLUTIONS: readonly Solution[] = [
       ],
       faq: [
         {
-          q: "Faut-il une clé d’API de recherche ?",
+          q: "Faut-il une clé d’API de recherche ?",
           a: "Non. DuckDuckGo, Wikipédia et arXiv s’installent sans aucune saisie. Il vous faut seulement votre clé API TwinMCP pour que votre client IA atteigne votre serveur.",
         },
         {
-          q: "Où vont les articles téléchargés ?",
+          q: "Où vont les articles téléchargés ?",
           a: "Dans la box de votre serveur, sous /workspace/home/arxiv par défaut. Vous pouvez indiquer un autre chemin dans le champ facultatif ARXIV_STORAGE_PATH du MCP arXiv.",
         },
         {
-          q: "Peut-il lire des revues payantes ?",
-          a: "Non. Ces outils atteignent des sources publiques : les pages web renvoyées par DuckDuckGo, Wikipédia et les articles publiés sur arXiv.",
+          q: "Peut-il lire des revues payantes ?",
+          a: "Non. Ces outils atteignent des sources publiques : les pages web renvoyées par DuckDuckGo, Wikipédia et les articles publiés sur arXiv.",
         },
       ],
     },
@@ -629,28 +629,28 @@ export const SOLUTIONS: readonly Solution[] = [
       slug: "data",
       name: "Data",
       eyebrow: "Pour les équipes data",
-      title: "Une stack MCP pour la data : DuckDB et PostgreSQL",
-      metaTitle: "Stack MCP pour les équipes data : MCP DuckDB et PostgreSQL hébergés",
+      title: "Une stack MCP pour la data : DuckDB et PostgreSQL",
+      metaTitle: "Stack MCP pour les équipes data : MCP DuckDB et PostgreSQL hébergés",
       metaDescription:
-        "Des serveurs MCP DuckDB et PostgreSQL hébergés : votre assistant IA exécute du SQL analytique sur des fichiers CSV, Parquet et JSON et interroge votre base Postgres en mode restreint. Une chaîne de connexion à fournir.",
-      lead: "Deux serveurs MCP qui permettent à votre assistant de répondre avec du SQL plutôt qu’avec des estimations : DuckDB pour les fichiers et l’analyse rapide, PostgreSQL pour votre base de production ou de reporting, en mode restreint par défaut.",
+        "Des serveurs MCP DuckDB et PostgreSQL hébergés : votre assistant IA exécute du SQL analytique sur des fichiers CSV, Parquet et JSON et interroge votre base Postgres en mode restreint. Une chaîne de connexion à fournir.",
+      lead: "Deux serveurs MCP qui permettent à votre assistant de répondre avec du SQL plutôt qu’avec des estimations : DuckDB pour les fichiers et l’analyse rapide, PostgreSQL pour votre base de production ou de reporting, en mode restreint par défaut.",
       audience:
         "Les équipes opérations, finance et data des PME qui ont une base Postgres et des exports CSV, et veulent des réponses sans écrire chaque requête elles-mêmes.",
       problem: [
         "Dans une petite entreprise, la plupart des questions sur les données attendent la seule personne qui connaît le SQL et le schéma.",
-        "Avec ces deux serveurs, l’assistant explore le schéma, écrit la requête, l’exécute et explique le résultat. DuckDB lit directement les fichiers CSV, Parquet et JSON ; le MCP PostgreSQL se connecte à votre base avec la chaîne de connexion que vous fournissez, en mode restreint par défaut.",
+        "Avec ces deux serveurs, l’assistant explore le schéma, écrit la requête, l’exécute et explique le résultat. DuckDB lit directement les fichiers CSV, Parquet et JSON ; le MCP PostgreSQL se connecte à votre base avec la chaîne de connexion que vous fournissez, en mode restreint par défaut.",
       ],
       notes: [
-        "Votre base Postgres doit accepter des connexions depuis internet : le MCP tourne dans une box dans le cloud, pas sur votre réseau. Utilisez un utilisateur de base dédié, en lecture seule.",
-        "DuckDB lit des fichiers présents dans votre box ou accessibles par un lien HTTPS public. Ce pack ne permet pas d’envoyer un fichier dans la box : partagez l’export sous forme de lien.",
+        "Votre base Postgres doit accepter des connexions depuis internet : le MCP tourne dans une box dans le cloud, pas sur votre réseau. Utilisez un utilisateur de base dédié, en lecture seule.",
+        "DuckDB lit des fichiers présents dans votre box ou accessibles par un lien HTTPS public. Ce pack ne permet pas d’envoyer un fichier dans la box : partagez l’export sous forme de lien.",
       ],
       prompts: [
         {
-          text: "Quelles tables y a-t-il dans le schéma public, et quelles sont les colonnes de la table orders ?",
+          text: "Quelles tables y a-t-il dans le schéma public, et quelles sont les colonnes de la table orders ?",
           uses: ["postgres"],
         },
         {
-          text: "Combien de commandes ont été passées chaque semaine sur les trois derniers mois ? Montre la requête exécutée.",
+          text: "Combien de commandes ont été passées chaque semaine sur les trois derniers mois ? Montre la requête exécutée.",
           uses: ["postgres"],
         },
         {
@@ -664,16 +664,16 @@ export const SOLUTIONS: readonly Solution[] = [
       ],
       faq: [
         {
-          q: "L’assistant peut-il modifier mes données Postgres ?",
-          a: "Le MCP PostgreSQL fonctionne en mode restreint par défaut. Connectez-le avec un utilisateur qui n’a que des droits de lecture : c’est alors la base elle-même qui l’empêche d’écrire.",
+          q: "L’assistant peut-il modifier mes données Postgres ?",
+          a: "Le MCP PostgreSQL fonctionne en mode restreint par défaut. Connectez-le avec un utilisateur qui n’a que des droits de lecture : c’est alors la base elle-même qui l’empêche d’écrire.",
         },
         {
-          q: "Où est stockée ma chaîne de connexion ?",
+          q: "Où est stockée ma chaîne de connexion ?",
           a: "Dans la configuration du MCP, comme secret chiffré au repos en AES-256-GCM. Elle n’est utilisée que par ce MCP, sur votre serveur.",
         },
         {
-          q: "Ma base n’est joignable que depuis le réseau du bureau. Est-ce que ça marche ?",
-          a: "Pas en l’état. Le MCP tourne dans une box TwinMCP dans le cloud : la base doit accepter des connexions depuis internet, idéalement en TLS et avec un utilisateur dédié.",
+          q: "Ma base n’est joignable que depuis le réseau du bureau. Est-ce que ça marche ?",
+          a: "Pas en l’état. Le MCP tourne dans une box TwinMCP dans le cloud : la base doit accepter des connexions depuis internet, idéalement en TLS et avec un utilisateur dédié.",
         },
       ],
     },
@@ -735,19 +735,19 @@ export const SOLUTIONS: readonly Solution[] = [
       slug: "finance",
       name: "Finance",
       eyebrow: "Pour les équipes finance",
-      title: "Une stack MCP pour les équipes finance : données de marché et calcul exact",
-      metaTitle: "Stack MCP pour les équipes finance : MCP Yahoo Finance, CoinGecko et Calculator",
+      title: "Une stack MCP pour les équipes finance : données de marché et calcul exact",
+      metaTitle: "Stack MCP pour les équipes finance : MCP Yahoo Finance, CoinGecko et Calculator",
       metaDescription:
-        "Des serveurs MCP Yahoo Finance, CoinGecko et Calculator hébergés : votre assistant IA consulte cours, historiques et informations sur les sociétés et les cryptomonnaies, et fait les calculs exactement. Aucune clé API à fournir.",
-      lead: "Trois serveurs MCP pour les questions de marchés et de chiffres : cours, historiques et informations sur les sociétés via Yahoo Finance, données de marché crypto via CoinGecko, et une calculatrice pour que les calculs soient faits, pas devinés.",
+        "Des serveurs MCP Yahoo Finance, CoinGecko et Calculator hébergés : votre assistant IA consulte cours, historiques et informations sur les sociétés et les cryptomonnaies, et fait les calculs exactement. Aucune clé API à fournir.",
+      lead: "Trois serveurs MCP pour les questions de marchés et de chiffres : cours, historiques et informations sur les sociétés via Yahoo Finance, données de marché crypto via CoinGecko, et une calculatrice pour que les calculs soient faits, pas devinés.",
       audience:
         "Les équipes finance et comptabilité, les trésoriers et les dirigeants qui suivent des sociétés cotées ou des cryptoactifs et veulent des chiffres rapides et sourcés dans leur assistant IA.",
       problem: [
-        "Demandez un cours de bourse à un assistant : il peut répondre avec un chiffre tiré de son entraînement. Demandez-lui une variation en pourcentage : il peut se tromper dans le calcul.",
+        "Demandez un cours de bourse à un assistant : il peut répondre avec un chiffre tiré de son entraînement. Demandez-lui une variation en pourcentage : il peut se tromper dans le calcul.",
         "Ce pack lui permet de chercher les chiffres au moment où vous posez la question, via Yahoo Finance et CoinGecko, et de calculer avec un outil de calcul.",
       ],
       notes: [
-        "Les cours sont ceux que Yahoo Finance et CoinGecko renvoient au moment de l’appel. Vérifiez-les avant d’agir ; rien ici n’est un conseil en investissement.",
+        "Les cours sont ceux que Yahoo Finance et CoinGecko renvoient au moment de l’appel. Vérifiez-les avant d’agir ; rien ici n’est un conseil en investissement.",
       ],
       prompts: [
         {
@@ -755,30 +755,30 @@ export const SOLUTIONS: readonly Solution[] = [
           uses: ["yahoo-finance", "calculator"],
         },
         {
-          text: "Montre-moi les informations que Yahoo Finance a sur AI.PA : secteur, industrie et description de l’activité.",
+          text: "Montre-moi les informations que Yahoo Finance a sur AI.PA : secteur, industrie et description de l’activité.",
           uses: ["yahoo-finance"],
         },
         {
-          text: "Quels sont les cours actuels du Bitcoin et de l’Ether en euros, et quelles cryptomonnaies sont en tendance sur CoinGecko aujourd’hui ?",
+          text: "Quels sont les cours actuels du Bitcoin et de l’Ether en euros, et quelles cryptomonnaies sont en tendance sur CoinGecko aujourd’hui ?",
           uses: ["coingecko"],
         },
         {
-          text: "J’ai acheté 120 actions à 41,30 et le cours est maintenant de 47,85. Quel est mon gain, en euros et en pourcentage ?",
+          text: "J’ai acheté 120 actions à 41,30 et le cours est maintenant de 47,85. Quel est mon gain, en euros et en pourcentage ?",
           uses: ["calculator"],
         },
       ],
       faq: [
         {
-          q: "Faut-il un abonnement à des données de marché ?",
-          a: "Non. Yahoo Finance et CoinGecko s’installent sans aucune saisie et utilisent des données publiques ; Calculator non plus ne demande rien. Il vous faut seulement votre clé API TwinMCP pour que votre client IA atteigne votre serveur.",
+          q: "Faut-il un abonnement à des données de marché ?",
+          a: "Non. Yahoo Finance et CoinGecko s’installent sans aucune saisie et utilisent des données publiques ; Calculator non plus ne demande rien. Il vous faut seulement votre clé API TwinMCP pour que votre client IA atteigne votre serveur.",
         },
         {
-          q: "Peut-il se connecter à notre banque ou à notre logiciel comptable ?",
-          a: "Pas avec ce pack. Il couvre les données de marché publiques et le calcul. D’autres MCP du catalogue, ou votre propre MCP npm ou PyPI une fois votre compte alimenté, peuvent être ajoutés au même serveur ; parlez-en lors d’une installation accompagnée.",
+          q: "Peut-il se connecter à notre banque ou à notre logiciel comptable ?",
+          a: "Pas avec ce pack. Il couvre les données de marché publiques et le calcul. D’autres MCP du catalogue, ou votre propre MCP npm ou PyPI une fois votre compte alimenté, peuvent être ajoutés au même serveur ; parlez-en lors d’une installation accompagnée.",
         },
         {
-          q: "Est-ce un conseil en investissement ?",
-          a: "Non. Les outils renvoient des données de sources publiques ; ce que vous en faites relève de votre décision.",
+          q: "Est-ce un conseil en investissement ?",
+          a: "Non. Les outils renvoient des données de sources publiques ; ce que vous en faites relève de votre décision.",
         },
       ],
     },

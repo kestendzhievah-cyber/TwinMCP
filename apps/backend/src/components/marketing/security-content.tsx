@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Route } from "next";
-import { AlertTriangle, ArrowRight, ShieldCheck } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -11,6 +11,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Section } from "@/components/marketing/section";
+import { PageHero } from "@/components/marketing/page-hero";
 import { PLAN_CAPABILITIES } from "@/lib/plan-features";
 import { ROTATION_OVERLAP_MS } from "@/lib/auth/key-scope";
 import { EDITEUR, HEBERGEUR } from "@/lib/legal/entity";
@@ -72,7 +73,7 @@ function controls(locale: Locale): Control[] {
     {
       name: fr ? "Clés API hachées, affichées une fois" : "API keys hashed, shown once",
       body: fr
-        ? "Une clé API n’est affichée qu’une seule fois, à sa création. TwinMCP n’en garde qu’une empreinte SHA-256 et un court préfixe pour la reconnaître : une clé perdue ne peut pas être relue, seulement remplacée."
+        ? "Une clé API n’est affichée qu’une seule fois, à sa création. TwinMCP n’en garde qu’une empreinte SHA-256 et un court préfixe pour la reconnaître : une clé perdue ne peut pas être relue, seulement remplacée."
         : "An API key is shown once, when it is created. TwinMCP keeps only a SHA-256 hash and a short prefix to recognise it: a lost key cannot be read back, only replaced.",
     },
     // lib/auth/key-scope.ts (contract K1) — scopes "full" | "mcp_proxy",
@@ -81,7 +82,7 @@ function controls(locale: Locale): Control[] {
     {
       name: fr ? "Clés limitées à un serveur" : "Keys scoped to one server",
       body: fr
-        ? `Une clé peut être limitée au proxy MCP, et à un seul serveur : celle qui finit en clair dans un fichier de configuration d’IDE n’ouvre ni l’API de gestion ni vos autres serveurs. Une rotation laisse l’ancienne clé fonctionner ${OVERLAP_HOURS} h, le temps de mettre les configurations à jour ; une révocation est immédiate.`
+        ? `Une clé peut être limitée au proxy MCP, et à un seul serveur : celle qui finit en clair dans un fichier de configuration d’IDE n’ouvre ni l’API de gestion ni vos autres serveurs. Une rotation laisse l’ancienne clé fonctionner ${OVERLAP_HOURS} h, le temps de mettre les configurations à jour ; une révocation est immédiate.`
         : `A key can be limited to the MCP proxy, and to a single server: the key that ends up in plain text in an IDE config file opens neither the management API nor your other servers. A rotation keeps the old key working for ${OVERLAP_HOURS} hours while configs are updated; a revocation is immediate.`,
     },
     // lib/audit.ts + lib/audit/log.ts (logAudit); actions such as
@@ -92,7 +93,7 @@ function controls(locale: Locale): Control[] {
     {
       name: fr ? "Journal d’audit" : "Audit log",
       body: fr
-        ? `Création, rotation et révocation de clés, changements de serveurs et de MCP, changements d’offre : ces actions sur votre compte sont journalisées, y compris celles que notre équipe fait pour vous lors d’une installation accompagnée. Une fois le compte alimenté (après la première recharge), le tableau de bord affiche les ${AUDIT_DAYS} derniers jours.`
+        ? `Création, rotation et révocation de clés, changements de serveurs et de MCP, changements d’offre : ces actions sur votre compte sont journalisées, y compris celles que notre équipe fait pour vous lors d’une installation accompagnée. Une fois le compte alimenté (après la première recharge), le tableau de bord affiche les ${AUDIT_DAYS} derniers jours.`
         : `Key creation, rotation and revocation, server and MCP changes, plan changes: these actions on your account are logged, including those our team performs for you during a guided setup. Once your account is funded (after your first top-up), the dashboard shows the last ${AUDIT_DAYS} days.`,
     },
     // Contract K2 — app/api/mcp/[serverSlug]/[mcpSlug]/route.ts sets
@@ -177,7 +178,7 @@ const PROCESSORS: Processor[] = [
     name: "PostHog (EU cloud)",
     purpose: {
       en: "Product analytics after consent; cookieless page counts",
-      fr: "Mesure d’audience après consentement ; comptage de pages sans cookie",
+      fr: "Mesure d’audience après consentement ; comptage de pages sans cookie",
     },
   },
   {
@@ -245,14 +246,14 @@ const COPY = {
       "Les services sur lesquels TwinMCP s’appuie. Les API tierces appelées par vos propres MCP (Notion, GitHub, votre base de données…) le sont avec vos identifiants, pour votre compte.",
     head: ["Sous-traitant", "Finalité"],
     transfers:
-      "Demandez-nous la localisation de chaque sous-traitant et les garanties encadrant les transferts. Comment nous traitons vos données :",
+      "Demandez-nous la localisation de chaque sous-traitant et les garanties encadrant les transferts. Comment nous traitons vos données :",
     privacy: "Politique de confidentialité",
     dpaTitle: "Accord de traitement des données (DPA)",
-    dpaBody: "Disponible sur demande. Demandez-le via le formulaire (objet : DPA) ou par e-mail.",
+    dpaBody: "Disponible sur demande. Demandez-le via le formulaire (objet : DPA) ou par e-mail.",
     dpaCta: "Demander le DPA",
     disclosureTitle: "Signaler une vulnérabilité",
     disclosureBody:
-      "Écrivez à l’adresse sécurité ou passez par le formulaire (objet : Sécurité). Indiquez les étapes pour reproduire et, pour un appel MCP, l’identifiant de requête.",
+      "Écrivez à l’adresse sécurité ou passez par le formulaire (objet : Sécurité). Indiquez les étapes pour reproduire et, pour un appel MCP, l’identifiant de requête.",
     disclosureCta: "Ouvrir le formulaire",
   },
 } as const;
@@ -264,77 +265,71 @@ export function SecurityContent({ locale = "en" }: { locale?: Locale }) {
   const list = controls(locale);
   return (
     <>
-      <section className="w-full py-16 md:py-24">
-        <div className="mx-auto max-w-5xl px-4 text-center sm:px-6">
-          <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-secondary text-brand">
-            <ShieldCheck className="h-6 w-6" aria-hidden />
-          </span>
-          <p className="eyebrow mt-5">{t.eyebrow}</p>
-          <h1 className="mx-auto mt-3 max-w-4xl text-balance font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-            {t.title}
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">
-            {t.lead}
-          </p>
-        </div>
-      </section>
+      {/* Hero: the promise on seven columns; beside it, first, what TwinMCP
+          does not offer, so no reader has to dig for the limits. */}
+      <PageHero
+        title={t.title}
+        lead={t.lead}
+        aside={
+          <div className="border-t border-foreground/80 pt-5">
+            <p className="flex items-start gap-3 text-xl leading-snug text-foreground">
+              <AlertTriangle className="mt-1 h-5 w-5 shrink-0 text-warning" aria-hidden />
+              <span>{t.notTitle}</span>
+            </p>
+            <p className="mt-3 text-base leading-relaxed text-muted-foreground">{t.notBody}</p>
+          </div>
+        }
+      />
 
-      <Section bordered eyebrow={t.controlsEyebrow} title={t.controlsTitle}>
-        <ol className="mx-auto max-w-4xl divide-y divide-border rounded-2xl border border-border bg-card shadow-sm">
+      <Section split title={t.controlsTitle}>
+        <ol className="border-t border-input">
           {list.map((c, i) => (
             <li
               key={c.name}
-              className="grid gap-2 px-5 py-5 sm:grid-cols-[2rem_minmax(0,14rem)_minmax(0,1fr)] sm:gap-6 sm:px-6"
+              className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 gap-y-2 border-b border-input py-6 md:grid-cols-[3rem_minmax(0,13rem)_minmax(0,1fr)] md:gap-x-6"
             >
               <span
-                className="grid h-7 w-7 place-items-center rounded-full bg-brand/10 text-sm font-semibold tabular-nums text-brand"
+                className="row-span-2 font-display text-3xl leading-none text-foreground tabular-nums md:row-span-1"
                 aria-hidden
               >
                 {i + 1}
               </span>
-              <h3 className="font-display text-base font-semibold tracking-tight">{c.name}</h3>
-              <p className="text-base text-muted-foreground">{c.body}</p>
+              <h3 className="text-xl leading-snug text-foreground">{c.name}</h3>
+              <p className="text-base leading-relaxed text-muted-foreground">{c.body}</p>
             </li>
           ))}
         </ol>
-
-        <div className="mx-auto mt-10 flex max-w-4xl gap-3 rounded-xl border border-warning/30 bg-warning/10 px-5 py-4 text-warning">
-          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
-          <div>
-            <p className="font-semibold">{t.notTitle}</p>
-            <p className="mt-1 text-sm">{t.notBody}</p>
-          </div>
-        </div>
       </Section>
 
       <Section
+        split
         bordered
+        tone="alt"
         id="sub-processors"
-        eyebrow={t.processorsEyebrow}
         title={t.processorsTitle}
         description={t.processorsLead}
       >
-        <div className="mx-auto max-w-4xl">
-          <Table>
-            <TableHeader>
-              <TableRow className="hover:bg-transparent">
-                <TableHead className="py-4">{t.head[0]}</TableHead>
-                <TableHead className="py-4">{t.head[1]}</TableHead>
+        <Table containerClassName="rounded-none border-0 border-t border-foreground/80 bg-transparent">
+          <TableHeader>
+            <TableRow className="hover:bg-transparent">
+              <TableHead className="py-4 pl-0">{t.head[0]}</TableHead>
+              <TableHead className="py-4">{t.head[1]}</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {PROCESSORS.map((p) => (
+              <TableRow key={p.name} className="hover:bg-transparent">
+                <TableCell className="py-4 pl-0 align-top text-base font-medium text-foreground">
+                  {p.name}
+                </TableCell>
+                <TableCell className="py-4 align-top text-base text-muted-foreground">
+                  {p.purpose[locale]}
+                </TableCell>
               </TableRow>
-            </TableHeader>
-            <TableBody>
-              {PROCESSORS.map((p) => (
-                <TableRow key={p.name} className="hover:bg-transparent">
-                  <TableCell className="align-top font-semibold">{p.name}</TableCell>
-                  <TableCell className="align-top text-muted-foreground">
-                    {p.purpose[locale]}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
-        <p className="mx-auto mt-6 max-w-4xl text-center text-sm text-muted-foreground">
+            ))}
+          </TableBody>
+        </Table>
+        <p className="mt-6 max-w-[68ch] text-sm text-muted-foreground">
           {t.transfers}{" "}
           <Link href={PRIVACY[locale] as Route} className={LINK}>
             {t.privacy}
@@ -342,58 +337,52 @@ export function SecurityContent({ locale = "en" }: { locale?: Locale }) {
         </p>
       </Section>
 
-      <Section bordered>
-        <div className="mx-auto grid max-w-4xl gap-4 md:grid-cols-2 md:gap-6">
+      {/* The two ways to reach us about security, side by side, each under
+          its own rule. */}
+      <section className="w-full border-t border-border py-16 md:py-24">
+        <div className="mx-auto grid max-w-6xl gap-14 px-4 sm:px-6 md:grid-cols-2 md:gap-10">
           <div
             id="dpa"
-            className="flex scroll-mt-24 flex-col rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6"
+            className="flex min-w-0 scroll-mt-24 flex-col border-t border-foreground/80 pt-6"
           >
-            <h2 className="font-display text-lg font-bold tracking-tight">{t.dpaTitle}</h2>
-            <p className="mt-3 flex-1 text-base text-muted-foreground">
+            <h2 className="text-3xl leading-tight text-foreground">{t.dpaTitle}</h2>
+            <p className="mt-4 max-w-[52ch] flex-1 text-base leading-relaxed text-muted-foreground">
               {t.dpaBody}{" "}
-              <a
-                href={`mailto:${EDITEUR.email}?subject=DPA`}
-                className={`${LINK} break-all font-mono text-sm`}
-              >
+              <a href={`mailto:${EDITEUR.email}?subject=DPA`} className={`${LINK} break-all`}>
                 {EDITEUR.email}
               </a>
             </p>
-            <Button asChild variant="outline" className="mt-6 self-start">
+            <Button asChild size="lg" variant="outline" className="mt-8 self-start">
               <Link
                 href={`${DEMO[locale]}?topic=dpa#request` as Route}
                 data-cta-location="security_dpa"
               >
                 {t.dpaCta}
-                <ArrowRight aria-hidden />
               </Link>
             </Button>
           </div>
           <div
             id="disclosure"
-            className="flex scroll-mt-24 flex-col rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6"
+            className="flex min-w-0 scroll-mt-24 flex-col border-t border-foreground/80 pt-6"
           >
-            <h2 className="font-display text-lg font-bold tracking-tight">{t.disclosureTitle}</h2>
-            <p className="mt-3 flex-1 text-base text-muted-foreground">
+            <h2 className="text-3xl leading-tight text-foreground">{t.disclosureTitle}</h2>
+            <p className="mt-4 max-w-[52ch] flex-1 text-base leading-relaxed text-muted-foreground">
               {t.disclosureBody}{" "}
-              <a
-                href={`mailto:${SECURITY_EMAIL}`}
-                className={`${LINK} break-all font-mono text-sm`}
-              >
+              <a href={`mailto:${SECURITY_EMAIL}`} className={`${LINK} break-all`}>
                 {SECURITY_EMAIL}
               </a>
             </p>
-            <Button asChild variant="outline" className="mt-6 self-start">
+            <Button asChild size="lg" variant="outline" className="mt-8 self-start">
               <Link
                 href={`${DEMO[locale]}?topic=security#request` as Route}
                 data-cta-location="security_disclosure"
               >
                 {t.disclosureCta}
-                <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
           </div>
         </div>
-      </Section>
+      </section>
     </>
   );
 }

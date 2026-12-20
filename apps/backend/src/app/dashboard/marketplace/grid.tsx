@@ -262,7 +262,7 @@ export function McpCatalogGrid({
 
       <p className="mt-4 text-xs tabular-nums text-muted-foreground" aria-live="polite">
         {filtered.length} of {catalog.length} MCP{catalog.length === 1 ? "" : "s"}
-        {filtered.length > visible ? ` · showing ${visible}` : ""}
+        {filtered.length > visible ? `, showing ${visible}` : ""}
       </p>
 
       {filtered.length === 0 ? (
@@ -301,16 +301,10 @@ export function McpCatalogGrid({
                     <McpLogo slug={mcp.slug} category={mcp.category} size={32} />
                     <div className="min-w-0 flex-1">
                       <CardTitle className="text-base leading-snug">{mcp.name}</CardTitle>
-                      <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-xs text-muted-foreground">
-                        {mcp.category && (
-                          <>
-                            <span>{categoryLabel(mcp.category)}</span>
-                            <span aria-hidden>·</span>
-                          </>
-                        )}
-                        <span className="font-mono">{mcp.runtime}</span>
-                        <span aria-hidden>·</span>
-                        <span className="font-mono">v{mcp.version}</span>
+                      <p className="mt-0.5 flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground">
+                        {mcp.category && <span>{categoryLabel(mcp.category)}</span>}
+                        <span>{mcp.runtime}</span>
+                        <span className="tabular-nums">v{mcp.version}</span>
                       </p>
                     </div>
                   </div>
@@ -339,14 +333,14 @@ export function McpCatalogGrid({
                     {isInstalled ? (
                       <Button asChild variant="outline" className="w-full">
                         <Link href={`/dashboard/servers/${on[0].serverId}` as Route}>
-                          {on.length > 1 ? `Installed · ${on.length} servers` : "Installed · View"}
+                          {on.length > 1 ? `Installed on ${on.length} servers` : "Installed: view"}
                         </Link>
                       </Button>
                     ) : locked ? (
                       <Button asChild variant="outline" className="w-full">
                         <Link href={"/dashboard/billing" as Route}>
                           <Lock aria-hidden className="h-4 w-4" />
-                          Top up to unlock
+                          Top up to install
                         </Link>
                       </Button>
                     ) : userServers.length === 0 ? (

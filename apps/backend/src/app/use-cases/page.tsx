@@ -1,5 +1,6 @@
 import type { Metadata, Route } from "next";
 import Link from "next/link";
+import { PageHero } from "@/components/marketing/page-hero";
 import { USE_CASES } from "@/lib/use-cases/registry";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbListSchema, itemListSchema } from "@/lib/seo/schema";
@@ -40,63 +41,63 @@ export default function UseCasesIndexPage() {
         ]}
       />
 
-      <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 md:py-20">
-        <nav aria-label="Breadcrumb" className="mb-10 text-sm text-muted-foreground">
-          <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <li>
-              <Link href="/" className="hover:text-foreground">
-                Home
-              </Link>
-            </li>
-            <li aria-hidden>/</li>
-            <li aria-current="page" className="font-medium text-foreground">
-              Use cases
-            </li>
-          </ol>
-        </nav>
-
-        <header className="max-w-2xl pb-10 md:pb-12">
-          <p className="eyebrow">By host and by connector</p>
-          <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Use cases
-          </h1>
-          <p className="mt-4 text-lg text-muted-foreground md:text-xl">
-            TwinMCP works with every major AI coding host and every popular MCP. Pick the shape that
-            matches what you already use.
-          </p>
-        </header>
-
-        {/* One interactive card per use case, with the host or connector logo. */}
-        <ul className="grid gap-4 md:grid-cols-2 md:gap-6">
-          {USE_CASES.map((u) => {
-            const logo = LOGO_FOR[u.slug];
-            return (
-              <li key={u.slug}>
-                <Link
-                  href={`/use-cases/${u.slug}` as Route}
-                  className="group flex h-full flex-col rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:border-input hover:shadow-md sm:p-6"
-                >
-                  <div className="flex items-center gap-3">
-                    {logo && hasBrandLogo(logo) ? (
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-border bg-card">
-                        <BrandLogo slug={logo} size={22} decorative />
-                      </span>
-                    ) : null}
-                    <p className="eyebrow">{u.heroEyebrow}</p>
-                  </div>
-                  <h2 className="mt-4 font-display text-xl font-semibold tracking-tight group-hover:text-brand sm:text-2xl">
-                    {u.title}
-                  </h2>
-                  <p className="mt-2 text-base text-muted-foreground">{u.description}</p>
-                  <span className="mt-auto pt-6 text-sm font-medium text-brand">
-                    Read the use case →
-                  </span>
+      <PageHero
+        breadcrumbs={
+          <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
+            <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <li>
+                <Link href="/" className="hover:text-foreground">
+                  Home
                 </Link>
               </li>
-            );
-          })}
-        </ul>
-      </div>
+              <li aria-hidden>/</li>
+              <li aria-current="page" className="font-medium text-foreground">
+                Use cases
+              </li>
+            </ol>
+          </nav>
+        }
+        title="Use cases"
+        lead="TwinMCP works with every major AI coding host and every popular MCP. Pick the shape that matches what you already use."
+      />
+
+      {/* The use cases as an index: the host or connector logo beside its
+          name, what it covers under it, two to a row from md. */}
+      <section className="w-full py-16 md:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <ul className="grid gap-x-10 md:grid-cols-2">
+            {USE_CASES.map((u) => {
+              const logo = LOGO_FOR[u.slug];
+              return (
+                <li key={u.slug} className="border-t border-input">
+                  <Link
+                    href={`/use-cases/${u.slug}` as Route}
+                    className="group grid h-full grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 rounded-sm py-8"
+                  >
+                    <span className="pt-1.5">
+                      {logo && hasBrandLogo(logo) ? (
+                        <BrandLogo slug={logo} size={28} decorative />
+                      ) : null}
+                    </span>
+                    <div className="flex min-w-0 flex-col">
+                      <h2 className="font-display text-3xl leading-tight tracking-tight text-foreground group-hover:text-brand">
+                        {u.title}
+                      </h2>
+                      <span className="mt-1 text-sm text-muted-foreground">{u.heroEyebrow}</span>
+                      <span className="mt-4 flex-1 text-base leading-relaxed text-muted-foreground">
+                        {u.description}
+                      </span>
+                      <span className="mt-5 text-sm font-medium text-brand underline-offset-4 group-hover:underline">
+                        Read the use case
+                      </span>
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
     </>
   );
 }

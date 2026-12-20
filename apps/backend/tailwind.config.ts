@@ -1,11 +1,11 @@
 import type { Config } from "tailwindcss";
 import animate from "tailwindcss-animate";
 
-// Design system: "Clear sky" (see docs/DESIGN.md).
-// - Tailwind's default type scale, weights and tracking are back (Inter does
-//   not need the letterpress overrides).
-// - Radii are soft (buttons 10px, cards 16px), shadows are navy-tinted blurs
-//   driven by --shadow-color so they adapt to dark mode.
+// Design system: "Clear sky", Hallmark redesign 2026-12 (see docs/DESIGN.md).
+// - Colours are unchanged; the voice is new: Newsreader display, Hanken
+//   Grotesk body (fonts loaded in src/app/layout.tsx).
+// - Radii are tighter (controls 8px, cards 12px) and surfaces part by
+//   hairlines: shadows are rare, short and navy-tinted (--shadow-color).
 const SANS = ["var(--font-sans)", "system-ui", "-apple-system", "Segoe UI", "sans-serif"];
 const shadow = (alpha: number) => `hsl(var(--shadow-color) / ${alpha})`;
 
@@ -25,26 +25,26 @@ export default {
     },
     borderRadius: {
       none: "0",
-      sm: "6px",
-      DEFAULT: "8px",
-      md: "8px",
-      lg: "10px",
-      xl: "12px",
-      "2xl": "16px",
-      "3xl": "24px",
+      sm: "4px",
+      DEFAULT: "6px",
+      md: "6px",
+      lg: "8px",
+      xl: "10px",
+      "2xl": "12px",
+      "3xl": "16px",
       full: "9999px",
     },
     boxShadow: {
       none: "none",
-      sm: `0 1px 2px 0 ${shadow(0.06)}`,
-      DEFAULT: `0 1px 3px 0 ${shadow(0.08)}, 0 1px 2px -1px ${shadow(0.06)}`,
-      md: `0 4px 12px -2px ${shadow(0.08)}, 0 2px 4px -2px ${shadow(0.05)}`,
-      lg: `0 12px 24px -6px ${shadow(0.1)}, 0 4px 8px -4px ${shadow(0.06)}`,
-      xl: `0 24px 48px -12px ${shadow(0.16)}`,
-      "2xl": `0 24px 48px -12px ${shadow(0.16)}`,
+      sm: `0 1px 2px 0 ${shadow(0.05)}`,
+      DEFAULT: `0 1px 2px 0 ${shadow(0.06)}`,
+      md: `0 4px 10px -4px ${shadow(0.1)}`,
+      lg: `0 10px 24px -10px ${shadow(0.16)}`,
+      xl: `0 18px 40px -16px ${shadow(0.2)}`,
+      "2xl": `0 18px 40px -16px ${shadow(0.2)}`,
       inner: `inset 0 1px 2px 0 ${shadow(0.06)}`,
-      // Soft rose glow under the primary button.
-      cta: "0 6px 16px -4px hsl(var(--primary) / 0.35)",
+      // Kept for compatibility: the primary button no longer glows.
+      cta: "none",
     },
     extend: {
       colors: {

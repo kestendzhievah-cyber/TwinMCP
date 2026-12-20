@@ -62,7 +62,7 @@ export default async function TryPage({ params }: { params: Promise<{ id: string
       <ServerHeader serverId={srv.id} name={srv.name} slug={srv.slug} />
 
       <div className="space-y-2">
-        <h2 className="font-display text-xl font-semibold tracking-tight">Playground</h2>
+        <h2 className="font-display text-xl">Playground</h2>
         <p className="max-w-2xl text-sm text-muted-foreground">
           List the tools of an MCP on this server and run one with a generated form. Calls run for
           real, with the configuration you saved, and are charged and go through the same tool

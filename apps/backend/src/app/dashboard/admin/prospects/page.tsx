@@ -23,7 +23,7 @@ export default async function ProspectsPage() {
     <div className="space-y-6 md:space-y-8">
       <AdminPageHeader
         title="Prospection"
-        description="Votre pipeline commercial — suivez vos prospects, relancez au bon moment et envoyez un email pré-rédigé en un clic. Visible par les admins uniquement."
+        description="Votre pipeline commercial : suivez vos prospects, relancez au bon moment et envoyez un email pré-rédigé en un clic. Visible par les admins uniquement."
       />
       <ProspectsPanel />
     </div>

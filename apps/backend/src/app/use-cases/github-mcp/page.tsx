@@ -1,6 +1,6 @@
 import type { Metadata, Route } from "next";
 import Link from "next/link";
-import { UseCaseLayout } from "@/components/use-cases/use-case-layout";
+import { UseCaseLayout, UseCaseSection } from "@/components/use-cases/use-case-layout";
 import { getUseCaseBySlug, type UseCase } from "@/lib/use-cases/registry";
 
 const SLUG = "github-mcp";
@@ -93,75 +93,69 @@ const faq = [
 
 // The routes are typeset as a ledger: name, where it runs, hairline rows (docs/DESIGN.md).
 const ledgerRow =
-  "grid gap-1 border-b border-border py-4 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] sm:gap-8";
-const ledgerName = "text-base font-semibold text-foreground";
+  "grid gap-2 border-b border-input py-5 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] sm:gap-8";
+const ledgerHead =
+  "hidden pb-3 text-sm font-medium text-muted-foreground sm:grid sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] sm:gap-8";
+const ledgerName = "text-base font-medium text-foreground";
 const ledgerBody = "text-base text-muted-foreground";
 const LINK = "text-brand underline underline-offset-4 hover:decoration-2";
 
 export default function GithubMcpPage() {
   return (
     <UseCaseLayout useCase={useCase} benefits={benefits} steps={steps} faq={faq}>
-      <section className="border-t border-border py-16 md:py-20">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow">Routes</p>
-          <h2 className="mt-4 text-balance text-3xl font-display font-bold tracking-tight md:text-4xl">
-            Four ways to give your agent GitHub or Git context
-          </h2>
-          <p className="mt-4 text-lg text-muted-foreground">
-            What each route needs and where it runs. Only the last three involve TwinMCP.
-          </p>
+      <UseCaseSection
+        title="Four ways to give your agent GitHub or Git context"
+        description="What each route needs and where it runs. Only the last three involve TwinMCP."
+      >
+        <div aria-hidden className={ledgerHead}>
+          <span>Route</span>
+          <span>What it involves</span>
         </div>
-        <div className="mx-auto mt-12 max-w-3xl">
-          <div
-            aria-hidden
-            className="hidden border-b border-border pb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground sm:grid sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] sm:gap-8"
-          >
-            <span>Route</span>
-            <span>What it involves</span>
-          </div>
-          <ul className="border-t border-border sm:border-t-0">
-            <li className={ledgerRow}>
-              <strong className={ledgerName}>GitHub&apos;s remote server</strong>
-              <span className={ledgerBody}>
-                Run by GitHub. Your AI client connects to it directly with GitHub credentials; see{" "}
-                <span className="font-mono text-sm">github.com/github/github-mcp-server</span>.
-              </span>
-            </li>
-            <li className={ledgerRow}>
-              <strong className={ledgerName}>Your own GitHub MCP</strong>
-              <span className={ledgerBody}>
-                On TwinMCP Pro: an npm or PyPI GitHub MCP published as your own MCP, with your token
-                as an encrypted secret.
-              </span>
-            </li>
-            <li className={ledgerRow}>
-              <strong className={ledgerName}>Git MCP</strong>
-              <span className={ledgerBody}>
-                Official catalogue, any plan: status, log, diff, show and branches of a repository
-                inside your box.
-              </span>
-            </li>
-            <li className={ledgerRow}>
-              <strong className={ledgerName}>GitLab MCP</strong>
-              <span className={ledgerBody}>
-                Official catalogue, any plan: projects, files, issues and merge requests, with a
-                GitLab access token.
-              </span>
-            </li>
-          </ul>
-          <p className="mt-8 text-sm text-muted-foreground">
-            Moving off Smithery?{" "}
-            <Link href={"/migrate-from-smithery" as Route} className={LINK}>
-              See the migration guide
-            </Link>
-            . Looking for other MCPs worth installing?{" "}
-            <Link href={"/blog/production-mcp-servers" as Route} className={LINK}>
-              Browse production-ready MCP servers
-            </Link>
-            .
-          </p>
-        </div>
-      </section>
+        <ul className="border-t border-input">
+          <li className={ledgerRow}>
+            <strong className={ledgerName}>GitHub&apos;s remote server</strong>
+            <span className={ledgerBody}>
+              Run by GitHub. Your AI client connects to it directly with GitHub credentials; see{" "}
+              <code className="font-mono text-sm text-foreground">
+                github.com/github/github-mcp-server
+              </code>
+              .
+            </span>
+          </li>
+          <li className={ledgerRow}>
+            <strong className={ledgerName}>Your own GitHub MCP</strong>
+            <span className={ledgerBody}>
+              On TwinMCP Pro: an npm or PyPI GitHub MCP published as your own MCP, with your token
+              as an encrypted secret.
+            </span>
+          </li>
+          <li className={ledgerRow}>
+            <strong className={ledgerName}>Git MCP</strong>
+            <span className={ledgerBody}>
+              Official catalogue, any plan: status, log, diff, show and branches of a repository
+              inside your box.
+            </span>
+          </li>
+          <li className={ledgerRow}>
+            <strong className={ledgerName}>GitLab MCP</strong>
+            <span className={ledgerBody}>
+              Official catalogue, any plan: projects, files, issues and merge requests, with a
+              GitLab access token.
+            </span>
+          </li>
+        </ul>
+        <p className="mt-8 max-w-[68ch] text-sm leading-relaxed text-muted-foreground">
+          Moving off Smithery?{" "}
+          <Link href={"/migrate-from-smithery" as Route} className={LINK}>
+            See the migration guide
+          </Link>
+          . Looking for other MCPs worth installing?{" "}
+          <Link href={"/blog/production-mcp-servers" as Route} className={LINK}>
+            Browse production-ready MCP servers
+          </Link>
+          .
+        </p>
+      </UseCaseSection>
     </UseCaseLayout>
   );
 }

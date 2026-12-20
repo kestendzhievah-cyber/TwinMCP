@@ -137,7 +137,7 @@ export function McpBundles({
       if (already) parts.push(`${already} already present`);
       if (failed) parts.push(`${failed} failed`);
       if (locked) parts.push(`${locked} need a top-up`);
-      toast.success(`${picking.bundle.name}: ${parts.join(" · ")}`);
+      toast.success(`${picking.bundle.name}: ${parts.join(", ")}`);
       router.push(`/dashboard/servers/${target}` as Route);
     } else if (already > 0 && failed === 0 && locked === 0) {
       toast.info(`${picking.bundle.name}: everything was already installed.`);
@@ -150,7 +150,7 @@ export function McpBundles({
     } else {
       toast.error(
         capacityHit
-          ? "This box is full — remove an MCP or use a larger box, then retry."
+          ? "This box is full. Remove an MCP or use a larger box, then retry."
           : "Couldn’t install the bundle. Try again."
       );
     }
@@ -159,9 +159,9 @@ export function McpBundles({
   return (
     <section className="space-y-4">
       <div>
-        <h2 className="font-display text-xl font-semibold tracking-tight">Starter bundles</h2>
+        <h2 className="font-display text-xl">Starter bundles</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Install a curated set of MCPs in one click — zero setup, ready to use.
+          Install a curated set of MCPs in one click: zero setup, ready to use.
         </p>
       </div>
 
@@ -190,7 +190,7 @@ export function McpBundles({
               <CardTitle className="mt-4 text-base leading-snug">{b.bundle.name}</CardTitle>
               <CardDescription className="mt-1.5">{b.bundle.tagline}</CardDescription>
               <p className="mt-3 text-xs text-muted-foreground">
-                {b.entries.map((e) => e.name).join(" · ")}
+                {b.entries.map((e) => e.name).join(", ")}
               </p>
             </CardHeader>
             <CardContent className="border-t border-border pt-4 sm:pt-4">

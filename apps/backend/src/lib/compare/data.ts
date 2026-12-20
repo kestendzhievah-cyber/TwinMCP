@@ -47,27 +47,27 @@ const W = { en: walletFacts("en"), fr: walletFacts("fr") } as const;
 /** TwinMCP's pricing line, shared by the three comparisons. */
 const TWINMCP_PRICE: L<string> = {
   en: `No subscription: a prepaid balance, topped up from ${W.en.minTopup}. Tool calls ${W.en.per1000Calls} per 1,000; compute per active CPU-hour, ${W.en.cpuHour.small} on a small server (${W.en.largerSizes}). At zero, calls stop: nothing is billed beyond the balance unless you turn on auto-recharge, which has a monthly cap.`,
-  fr: `Sans abonnement : un solde prépayé, rechargé à partir de ${W.fr.minTopup}. Appels d’outils ${W.fr.per1000Calls} les 1 000 ; calcul à l’heure de CPU actif, ${W.fr.cpuHour.small} sur un petit serveur (${W.fr.largerSizes}). À zéro, les appels s’arrêtent : rien n’est facturé au-delà du solde, sauf si vous activez la recharge automatique, plafonnée chaque mois.`,
+  fr: `Sans abonnement : un solde prépayé, rechargé à partir de ${W.fr.minTopup}. Appels d’outils ${W.fr.per1000Calls} les 1 000 ; calcul à l’heure de CPU actif, ${W.fr.cpuHour.small} sur un petit serveur (${W.fr.largerSizes}). À zéro, les appels s’arrêtent : rien n’est facturé au-delà du solde, sauf si vous activez la recharge automatique, plafonnée chaque mois.`,
 };
 
 const TWINMCP_OWN_MCP: L<string> = {
   en: "Once your account is funded (after a first top-up), publish any MCP server shipped as an npm or PyPI package, stdio included: TwinMCP installs it in your isolated server and bridges it to Streamable HTTP. It stays private to your account. Servers that only ship as a Docker image cannot run.",
-  fr: "Une fois votre compte alimenté (après une première recharge), publiez tout serveur MCP distribué en paquet npm ou PyPI, stdio compris : TwinMCP l’installe dans votre serveur isolé et le relie en Streamable HTTP. Il reste privé à votre compte. Les serveurs distribués uniquement en image Docker ne peuvent pas tourner.",
+  fr: "Une fois votre compte alimenté (après une première recharge), publiez tout serveur MCP distribué en paquet npm ou PyPI, stdio compris : TwinMCP l’installe dans votre serveur isolé et le relie en Streamable HTTP. Il reste privé à votre compte. Les serveurs distribués uniquement en image Docker ne peuvent pas tourner.",
 };
 
 const TWINMCP_SECRETS: L<string> = {
   en: "You paste each MCP's API token or connection string into its config form. Secret fields are encrypted at rest (AES-256-GCM) in that MCP's config; a value several MCPs need can live once in your account vault and be referenced as {{secret:NAME}}.",
-  fr: "Vous collez le token d’API ou la chaîne de connexion de chaque MCP dans son formulaire de configuration. Les champs secrets sont chiffrés au repos (AES-256-GCM) dans la configuration de ce MCP ; une valeur dont plusieurs MCP ont besoin peut être rangée une seule fois dans le coffre de votre compte et référencée par {{secret:NOM}}.",
+  fr: "Vous collez le token d’API ou la chaîne de connexion de chaque MCP dans son formulaire de configuration. Les champs secrets sont chiffrés au repos (AES-256-GCM) dans la configuration de ce MCP ; une valeur dont plusieurs MCP ont besoin peut être rangée une seule fois dans le coffre de votre compte et référencée par {{secret:NOM}}.",
 };
 
 const TWINMCP_URLS: L<string> = {
   en: "One URL for the whole server (recommended; tools named <mcp>__<tool>), or one URL per MCP. With ?mode=router, the server URL lists three meta-tools instead (search_tools, get_tool_schema, call_tool) for large tool sets.",
-  fr: "Une seule URL pour tout le serveur (recommandé ; outils nommés <mcp>__<tool>), ou une URL par MCP. Avec ?mode=router, l’URL du serveur expose trois méta-outils à la place (search_tools, get_tool_schema, call_tool), pour les gros ensembles d’outils.",
+  fr: "Une seule URL pour tout le serveur (recommandé ; outils nommés <mcp>__<tool>), ou une URL par MCP. Avec ?mode=router, l’URL du serveur expose trois méta-outils à la place (search_tools, get_tool_schema, call_tool), pour les gros ensembles d’outils.",
 };
 
 const TWINMCP_CLIENTS: L<string> = {
   en: "The dashboard generates the config block for Cursor, Claude Desktop, Claude Code, VS Code, Windsurf, Cline and Zed; any client that speaks Streamable HTTP works.",
-  fr: "Le tableau de bord génère le bloc de configuration pour Cursor, Claude Desktop, Claude Code, VS Code, Windsurf, Cline et Zed ; tout client qui parle Streamable HTTP fonctionne.",
+  fr: "Le tableau de bord génère le bloc de configuration pour Cursor, Claude Desktop, Claude Code, VS Code, Windsurf, Cline et Zed ; tout client qui parle Streamable HTTP fonctionne.",
 };
 
 // ─── Types ─────────────────────────────────────────────────────────────────────
@@ -168,7 +168,7 @@ const COMPOSIO: Comparison = {
   them: { en: "Composio", fr: "Composio" },
   title: {
     en: "TwinMCP vs Composio: an honest comparison",
-    fr: "TwinMCP ou Composio : comparatif honnête",
+    fr: "TwinMCP ou Composio : comparatif honnête",
   },
   description: {
     en: "Composio connects AI agents to 1,500+ apps with managed authentication and per-call pricing. TwinMCP hosts any MCP server, stdio included, in an isolated micro-VM, paid from a prepaid balance. Sourced facts, and when each one is the better choice.",
@@ -177,11 +177,11 @@ const COMPOSIO: Comparison = {
   eyebrow: { en: "TwinMCP vs Composio", fr: "TwinMCP ou Composio" },
   headline: {
     en: "Composio or TwinMCP: two different jobs",
-    fr: "Composio ou TwinMCP : deux métiers différents",
+    fr: "Composio ou TwinMCP : deux métiers différents",
   },
   lead: {
     en: "Composio is a tool platform: a large catalogue of SaaS apps with authentication handled for your users. TwinMCP is a host: it runs MCP servers, from its catalogue or your own stdio packages, each in its own isolated micro-VM. If you need the first, Composio is the better choice. This page says where the line falls.",
-    fr: "Composio est une plateforme d’outils : un grand catalogue d’applications SaaS dont l’authentification est gérée pour vos utilisateurs. TwinMCP est un hébergeur : il fait tourner des serveurs MCP, ceux de son catalogue ou vos propres paquets stdio, chacun dans sa micro-VM isolée. Si vous avez besoin du premier, Composio est le meilleur choix. Cette page dit où passe la frontière.",
+    fr: "Composio est une plateforme d’outils : un grand catalogue d’applications SaaS dont l’authentification est gérée pour vos utilisateurs. TwinMCP est un hébergeur : il fait tourner des serveurs MCP, ceux de son catalogue ou vos propres paquets stdio, chacun dans sa micro-VM isolée. Si vous avez besoin du premier, Composio est le meilleur choix. Cette page dit où passe la frontière.",
   },
   summary: {
     en: "1,500+ apps with managed auth, monthly plans and a per-call meter, against any MCP server hosted in its own micro-VM, paid as you go from a prepaid balance.",
@@ -193,11 +193,11 @@ const COMPOSIO: Comparison = {
       criterion: { en: "What it is", fr: "Ce que c’est" },
       them: {
         en: "A tool-integration platform for AI agents: apps exposed through SDKs and MCP sessions, with authentication handled by Composio.",
-        fr: "Une plateforme d’intégration d’outils pour agents IA : des applications exposées via SDK et sessions MCP, avec l’authentification gérée par Composio.",
+        fr: "Une plateforme d’intégration d’outils pour agents IA : des applications exposées via SDK et sessions MCP, avec l’authentification gérée par Composio.",
       },
       twinmcp: {
         en: "Managed hosting for MCP servers: each server you create runs in its own isolated Upstash Box micro-VM, reached over Streamable HTTP.",
-        fr: "De l’hébergement géré de serveurs MCP : chaque serveur que vous créez tourne dans sa propre micro-VM Upstash Box isolée, joignable en Streamable HTTP.",
+        fr: "De l’hébergement géré de serveurs MCP : chaque serveur que vous créez tourne dans sa propre micro-VM Upstash Box isolée, joignable en Streamable HTTP.",
       },
       sources: [SRC.composioHome.id, SRC.composioMcp.id],
     },
@@ -222,7 +222,7 @@ const COMPOSIO: Comparison = {
       },
       them: {
         en: "Custom MCP is experimental and remote-only: “local and STDIO-only servers aren't supported”. The server must already be deployed at a public HTTPS endpoint.",
-        fr: "Le MCP personnalisé est expérimental et uniquement distant : les serveurs locaux ou stdio ne sont pas pris en charge (« local and STDIO-only servers aren't supported »). Le serveur doit déjà être déployé sur un point d’accès HTTPS public.",
+        fr: "Le MCP personnalisé est expérimental et uniquement distant : les serveurs locaux ou stdio ne sont pas pris en charge (« local and STDIO-only servers aren't supported »). Le serveur doit déjà être déployé sur un point d’accès HTTPS public.",
       },
       twinmcp: TWINMCP_OWN_MCP,
       sources: [SRC.composioCustomMcp.id],
@@ -235,7 +235,7 @@ const COMPOSIO: Comparison = {
       },
       them: {
         en: "Composio-managed auth is the default: users connect their accounts at runtime through the session. OAuth tokens and API keys are stored encrypted by Composio.",
-        fr: "L’authentification gérée par Composio est le comportement par défaut : les utilisateurs connectent leurs comptes au fil de la session. Les tokens OAuth et clés d’API sont stockés chiffrés par Composio.",
+        fr: "L’authentification gérée par Composio est le comportement par défaut : les utilisateurs connectent leurs comptes au fil de la session. Les tokens OAuth et clés d’API sont stockés chiffrés par Composio.",
       },
       twinmcp: {
         en: `No managed OAuth for third-party apps. ${TWINMCP_SECRETS.en}`,
@@ -258,11 +258,11 @@ const COMPOSIO: Comparison = {
       criterion: { en: "Free to start", fr: "Pour démarrer gratuitement" },
       them: {
         en: "Hobby: $0, 100,000 tool calls a month, hard-capped, no credit card. Calls through Composio-managed apps count against it, with 20K free a month.",
-        fr: "Hobby : 0 $, 100 000 appels d’outils par mois, plafond strict, sans carte bancaire. Les appels via les applications gérées par Composio y sont décomptés, avec 20 000 gratuits par mois.",
+        fr: "Hobby : 0 $, 100 000 appels d’outils par mois, plafond strict, sans carte bancaire. Les appels via les applications gérées par Composio y sont décomptés, avec 20 000 gratuits par mois.",
       },
       twinmcp: {
         en: `${W.en.signupCredit} of credit at sign-up, once, valid ${W.en.signupDays} days, no credit card: ${free.servers} small server, about ${W.en.creditCalls} tool calls’ worth before the compute they use. Composio's free volume is larger and renews every month.`,
-        fr: `${W.fr.signupCredit} de crédit à l’inscription, une seule fois, valables ${W.fr.signupDays} jours, sans carte bancaire : ${free.servers} petit serveur, l’équivalent d’environ ${W.fr.creditCalls} appels d’outils, hors temps de calcul. Le volume gratuit de Composio est plus grand et se renouvelle chaque mois.`,
+        fr: `${W.fr.signupCredit} de crédit à l’inscription, une seule fois, valables ${W.fr.signupDays} jours, sans carte bancaire : ${free.servers} petit serveur, l’équivalent d’environ ${W.fr.creditCalls} appels d’outils, hors temps de calcul. Le volume gratuit de Composio est plus grand et se renouvelle chaque mois.`,
       },
       sources: [SRC.composioPricing.id],
     },
@@ -271,7 +271,7 @@ const COMPOSIO: Comparison = {
       criterion: { en: "Paid usage", fr: "Usage payant" },
       them: {
         en: "Pro: $29 a month with usage credit included, then $0.0003 per tool call. Composio-managed apps add $0.0002 per call past their free allowance. Add-ons such as BAA, IP allowlist and zero data retention are billed per call.",
-        fr: "Pro : 29 $ par mois, crédit d’usage inclus, puis 0,0003 $ par appel d’outil. Les applications gérées par Composio ajoutent 0,0002 $ par appel au-delà de leur quota gratuit. Les options (BAA, liste d’IP autorisées, zéro rétention des données) sont facturées à l’appel.",
+        fr: "Pro : 29 $ par mois, crédit d’usage inclus, puis 0,0003 $ par appel d’outil. Les applications gérées par Composio ajoutent 0,0002 $ par appel au-delà de leur quota gratuit. Les options (BAA, liste d’IP autorisées, zéro rétention des données) sont facturées à l’appel.",
       },
       twinmcp: TWINMCP_PRICE,
       sources: [SRC.composioPricing.id],
@@ -318,7 +318,7 @@ const COMPOSIO: Comparison = {
       "Vous voulez chaque serveur dans sa propre micro-VM isolée, avec ses propres secrets chiffrés.",
       "Vous préférez un solde prépayé qui s’arrête à zéro, sans abonnement, à une offre mensuelle avec dépassement facturé.",
       "Vous voulez une seule URL pour tous les outils d’un serveur, le mode routeur pour les gros ensembles d’outils, et des clés API limitées au proxy MCP et liées à un serveur.",
-      "Vous voulez être accompagné en français : le site, la documentation et le support par e-mail sont en français et en anglais, et une installation accompagnée est possible sur demande.",
+      "Vous voulez être accompagné en français : le site, la documentation et le support par e-mail sont en français et en anglais, et une installation accompagnée est possible sur demande.",
     ],
   },
   faq: {
@@ -346,24 +346,24 @@ const COMPOSIO: Comparison = {
     ],
     fr: [
       {
-        q: "TwinMCP est-il une alternative à Composio ?",
+        q: "TwinMCP est-il une alternative à Composio ?",
         a: "Pour héberger des serveurs MCP, oui. Pour des intégrations SaaS gérées, seulement en partie. Composio est une plateforme d’outils avec plus de 1 500 applications et une authentification qu’il gère pour vos utilisateurs. TwinMCP héberge des serveurs MCP, ceux de son catalogue ou vos propres paquets stdio, dans des micro-VM isolées. Si vos utilisateurs finaux doivent connecter leurs propres comptes SaaS par OAuth, Composio est fait pour cela, TwinMCP non.",
       },
       {
-        q: "Peut-on faire tourner un serveur MCP stdio sur Composio ?",
-        a: "Pas au 27 octobre 2026. La documentation de Composio sur le MCP personnalisé indique que la fonction est expérimentale, uniquement distante, et que les serveurs locaux ou stdio ne sont pas pris en charge : le serveur doit déjà tourner derrière un point d’accès HTTPS public. TwinMCP fait tourner les serveurs stdio distribués en paquets npm ou PyPI et leur fournit ce point d’accès.",
+        q: "Peut-on faire tourner un serveur MCP stdio sur Composio ?",
+        a: "Pas au 27 octobre 2026. La documentation de Composio sur le MCP personnalisé indique que la fonction est expérimentale, uniquement distante, et que les serveurs locaux ou stdio ne sont pas pris en charge : le serveur doit déjà tourner derrière un point d’accès HTTPS public. TwinMCP fait tourner les serveurs stdio distribués en paquets npm ou PyPI et leur fournit ce point d’accès.",
       },
       {
-        q: "Lequel coûte le moins cher ?",
-        a: `Cela dépend de votre volume et du calcul que consomment vos serveurs. L’offre Hobby de Composio inclut 100 000 appels d’outils par mois pour 0 $ ; TwinMCP offre ${W.fr.signupCredit} de crédit une seule fois, à l’inscription. Au-delà, Composio Pro coûte 29 $ par mois avec crédit d’usage, puis 0,0003 $ par appel d’outil ; TwinMCP n’a pas d’abonnement : les appels d’outils coûtent ${W.fr.per1000Calls} les 1 000 et le calcul ${W.fr.cpuHour.small} par heure de CPU actif sur un petit serveur, payés depuis un solde prépayé qui s’arrête à zéro. Les tarifs à jour de Composio sont sur composio.dev/pricing ; l’estimateur de TwinMCP est sur sa page tarifs.`,
+        q: "Lequel coûte le moins cher ?",
+        a: `Cela dépend de votre volume et du calcul que consomment vos serveurs. L’offre Hobby de Composio inclut 100 000 appels d’outils par mois pour 0 $ ; TwinMCP offre ${W.fr.signupCredit} de crédit une seule fois, à l’inscription. Au-delà, Composio Pro coûte 29 $ par mois avec crédit d’usage, puis 0,0003 $ par appel d’outil ; TwinMCP n’a pas d’abonnement : les appels d’outils coûtent ${W.fr.per1000Calls} les 1 000 et le calcul ${W.fr.cpuHour.small} par heure de CPU actif sur un petit serveur, payés depuis un solde prépayé qui s’arrête à zéro. Les tarifs à jour de Composio sont sur composio.dev/pricing ; l’estimateur de TwinMCP est sur sa page tarifs.`,
       },
       {
-        q: "TwinMCP a-t-il SOC 2 comme Composio ?",
-        a: `Non. TwinMCP ne détient aucune certification et ne propose pas de SLA. Sa page sécurité décrit ce qu’il fait : une micro-VM isolée par serveur, des secrets chiffrés en AES-256-GCM, des clés API hachées qu’on peut limiter au proxy MCP, et des journaux d’audit conservés ${pro.auditRetentionDays} jours une fois le compte alimenté. Si une certification est indispensable, Composio convient mieux.`,
+        q: "TwinMCP a-t-il SOC 2 comme Composio ?",
+        a: `Non. TwinMCP ne détient aucune certification et ne propose pas de SLA. Sa page sécurité décrit ce qu’il fait : une micro-VM isolée par serveur, des secrets chiffrés en AES-256-GCM, des clés API hachées qu’on peut limiter au proxy MCP, et des journaux d’audit conservés ${pro.auditRetentionDays} jours une fois le compte alimenté. Si une certification est indispensable, Composio convient mieux.`,
       },
       {
-        q: "Peut-on utiliser les deux ?",
-        a: "Oui. Les deux parlent MCP : un même client IA peut être relié à une session Composio pour les applications SaaS et à un serveur TwinMCP pour les serveurs MCP que vous hébergez.",
+        q: "Peut-on utiliser les deux ?",
+        a: "Oui. Les deux parlent MCP : un même client IA peut être relié à une session Composio pour les applications SaaS et à un serveur TwinMCP pour les serveurs MCP que vous hébergez.",
       },
     ],
   },
@@ -397,29 +397,29 @@ const SMITHERY: Comparison = {
     fr: "TwinMCP ou Smithery après la fermeture du 31 octobre",
   },
   description: {
-    en: "Smithery announced that its hosted MCP URLs, API, accounts, CLI and SDKs stop on 31 October 2026; its public registry stays. What that means next to TwinMCP, with sources, and how to move.",
-    fr: "Smithery a annoncé l’arrêt de ses URL MCP hébergées, de son API, des comptes, de sa CLI et de ses SDK le 31 octobre 2026 ; son registre public reste en ligne. Ce que cela change face à TwinMCP, sources à l’appui, et comment migrer.",
+    en: "Smithery’s hosted MCP URLs, API, accounts, CLI and SDKs stopped on 31 October 2026, as announced; its public registry stays. What that means next to TwinMCP, with sources, and how to move.",
+    fr: "Smithery a arrêté ses URL MCP hébergées, son API, ses comptes, sa CLI et ses SDK le 31 octobre 2026, comme annoncé ; son registre public reste en ligne. Ce que cela change face à TwinMCP, sources à l’appui, et comment migrer.",
   },
   eyebrow: { en: "TwinMCP vs Smithery", fr: "TwinMCP ou Smithery" },
   headline: {
-    en: "Smithery keeps its directory and stops its hosting",
-    fr: "Smithery garde son annuaire et arrête son hébergement",
+    en: "Smithery kept its directory and stopped its hosting",
+    fr: "Smithery a gardé son annuaire et arrêté son hébergement",
   },
   lead: {
-    en: "Smithery announced that its connection services stop on 31 October 2026. Its public registry stays online as a directory of MCP servers. TwinMCP is a host: if you ran MCP servers on Smithery's URLs, this is the part you need to replace.",
-    fr: "Smithery a annoncé l’arrêt de ses services de connexion le 31 octobre 2026. Son registre public reste en ligne comme annuaire de serveurs MCP. TwinMCP est un hébergeur : si vos serveurs MCP tournaient derrière les URL de Smithery, c’est cette partie qu’il faut remplacer.",
+    en: "Smithery’s connection services stopped on 31 October 2026, as announced. Its public registry stays online as a directory of MCP servers. TwinMCP is a host: if you ran MCP servers on Smithery's URLs, this is the part you need to replace.",
+    fr: "Les services de connexion de Smithery se sont arrêtés le 31 octobre 2026, comme annoncé. Son registre public reste en ligne comme annuaire de serveurs MCP. TwinMCP est un hébergeur : si vos serveurs MCP tournaient derrière les URL de Smithery, c’est cette partie qu’il faut remplacer.",
   },
   summary: {
-    en: "Smithery's hosting stops on 31 October 2026 and its registry stays; TwinMCP hosts the servers that ran there.",
-    fr: "L’hébergement Smithery s’arrête le 31 octobre 2026 et son registre reste ; TwinMCP héberge les serveurs qui y tournaient.",
+    en: "Smithery’s hosting stopped on 31 October 2026 and its registry stays; TwinMCP hosts the servers that ran there.",
+    fr: "L’hébergement Smithery s’est arrêté le 31 octobre 2026 et son registre reste ; TwinMCP héberge les serveurs qui y tournaient.",
   },
   notice: {
     en: {
-      text: "Smithery's hosted URLs, API, accounts, CLI and SDKs stop on 31 October 2026, per Smithery's own announcement.",
+      text: "Smithery’s hosted URLs, API, accounts, CLI and SDKs stopped on 31 October 2026, per Smithery’s own announcement.",
       link: { href: "/migrate-from-smithery", label: "Migrate from Smithery" },
     },
     fr: {
-      text: "Les URL hébergées, l’API, les comptes, la CLI et les SDK de Smithery s’arrêtent le 31 octobre 2026, selon l’annonce de Smithery.",
+      text: "Les URL hébergées, l’API, les comptes, la CLI et les SDK de Smithery se sont arrêtés le 31 octobre 2026, selon l’annonce de Smithery.",
       link: { href: "/fr/migrer-depuis-smithery", label: "Migrer depuis Smithery" },
     },
   },
@@ -429,7 +429,7 @@ const SMITHERY: Comparison = {
       criterion: { en: "Hosting", fr: "Hébergement" },
       them: {
         en: "Connection management services shut down on 31 October 2026: server URLs on run.tools and server.smithery.ai, the API, Connect and Toolbox.",
-        fr: "Les services de gestion des connexions ferment le 31 octobre 2026 : URL de serveurs sur run.tools et server.smithery.ai, l’API, Connect et Toolbox.",
+        fr: "Les services de gestion des connexions ont fermé le 31 octobre 2026 : URL de serveurs sur run.tools et server.smithery.ai, l’API, Connect et Toolbox.",
       },
       twinmcp: {
         en: "Each server you create runs in its own isolated Upstash Box micro-VM, reached over Streamable HTTP.",
@@ -446,7 +446,7 @@ const SMITHERY: Comparison = {
       },
       twinmcp: {
         en: `${CATALOGUE_COUNT} MCP servers you install and run on your own TwinMCP server. Not an open registry: smaller, and each one runs in your sandbox.`,
-        fr: `${CATALOGUE_COUNT} serveurs MCP à installer et faire tourner sur votre serveur TwinMCP. Pas un registre ouvert : plus petit, et chacun tourne dans votre sandbox.`,
+        fr: `${CATALOGUE_COUNT} serveurs MCP à installer et faire tourner sur votre serveur TwinMCP. Pas un registre ouvert : plus petit, et chacun tourne dans votre sandbox.`,
       },
       sources: [SRC.smitheryFuture.id],
     },
@@ -457,8 +457,8 @@ const SMITHERY: Comparison = {
         fr: "Vos propres serveurs MCP ou stdio",
       },
       them: {
-        en: "No hosting after 31 October 2026: the hosted server URLs stop.",
-        fr: "Plus d’hébergement après le 31 octobre 2026 : les URL de serveurs hébergés s’arrêtent.",
+        en: "No hosting after 31 October 2026: the hosted server URLs stopped.",
+        fr: "Plus d’hébergement après le 31 octobre 2026 : les URL de serveurs hébergés se sont arrêtées.",
       },
       twinmcp: TWINMCP_OWN_MCP,
       sources: [SRC.smitheryFuture.id],
@@ -468,7 +468,7 @@ const SMITHERY: Comparison = {
       criterion: { en: "Accounts and keys", fr: "Comptes et clés" },
       them: {
         en: "Smithery accounts and API keys shut down on 31 October 2026.",
-        fr: "Les comptes et clés API Smithery ferment le 31 octobre 2026.",
+        fr: "Les comptes et clés API Smithery ont fermé le 31 octobre 2026.",
       },
       twinmcp: {
         en: "API keys starting with ctx7sk_, either full-account or limited to the MCP proxy and optionally bound to one server.",
@@ -480,8 +480,8 @@ const SMITHERY: Comparison = {
       id: "tooling",
       criterion: { en: "Client setup", fr: "Configuration des clients" },
       them: {
-        en: "The Smithery CLI and SDKs stop working; their current versions are marked deprecated.",
-        fr: "La CLI et les SDK Smithery cessent de fonctionner ; leurs versions actuelles sont marquées obsolètes.",
+        en: "The Smithery CLI and SDKs stopped working; their last versions are marked deprecated.",
+        fr: "La CLI et les SDK Smithery ont cessé de fonctionner ; leurs dernières versions sont marquées obsolètes.",
       },
       twinmcp: TWINMCP_CLIENTS,
       sources: [SRC.smitheryFuture.id],
@@ -490,8 +490,8 @@ const SMITHERY: Comparison = {
       id: "url",
       criterion: { en: "Connection URL", fr: "URL de connexion" },
       them: {
-        en: "Server URLs on run.tools and server.smithery.ai stop answering on 31 October 2026.",
-        fr: "Les URL de serveurs sur run.tools et server.smithery.ai cessent de répondre le 31 octobre 2026.",
+        en: "Server URLs on run.tools and server.smithery.ai stopped answering on 31 October 2026.",
+        fr: "Les URL de serveurs sur run.tools et server.smithery.ai ont cessé de répondre le 31 octobre 2026.",
       },
       twinmcp: TWINMCP_URLS,
       sources: [SRC.smitheryFuture.id],
@@ -517,8 +517,8 @@ const SMITHERY: Comparison = {
       "The server you use is published by its vendor as a remote MCP URL: point your client at that URL directly, no host needed.",
     ],
     fr: [
-      "Vous avez seulement besoin de découvrir des serveurs MCP : l’annuaire public sur smithery.ai reste en ligne.",
-      "Le serveur que vous utilisez est publié par son éditeur sous forme d’URL MCP distante : pointez votre client directement dessus, sans hébergeur.",
+      "Vous avez seulement besoin de découvrir des serveurs MCP : l’annuaire public sur smithery.ai reste en ligne.",
+      "Le serveur que vous utilisez est publié par son éditeur sous forme d’URL MCP distante : pointez votre client directement dessus, sans hébergeur.",
     ],
   },
   chooseTwinmcp: {
@@ -538,7 +538,7 @@ const SMITHERY: Comparison = {
   faq: {
     en: [
       {
-        q: "What exactly stops on 31 October 2026?",
+        q: "What exactly stopped on 31 October 2026?",
         a: "According to smithery.ai/future: Smithery's connection management services, the server URLs on run.tools and server.smithery.ai, the Smithery API, Connect and Toolbox, Smithery accounts and API keys, and the Smithery CLI and SDKs. Smithery's announcement is the reference for the exact scope.",
       },
       {
@@ -556,19 +556,19 @@ const SMITHERY: Comparison = {
     ],
     fr: [
       {
-        q: "Qu’est-ce qui s’arrête exactement le 31 octobre 2026 ?",
-        a: "Selon smithery.ai/future : les services de gestion des connexions de Smithery, les URL de serveurs sur run.tools et server.smithery.ai, l’API Smithery, Connect et Toolbox, les comptes et clés API Smithery, ainsi que la CLI et les SDK Smithery. L’annonce de Smithery fait référence pour le périmètre exact.",
+        q: "Qu’est-ce qui s’est arrêté exactement le 31 octobre 2026 ?",
+        a: "Selon smithery.ai/future : les services de gestion des connexions de Smithery, les URL de serveurs sur run.tools et server.smithery.ai, l’API Smithery, Connect et Toolbox, les comptes et clés API Smithery, ainsi que la CLI et les SDK Smithery. L’annonce de Smithery fait référence pour le périmètre exact.",
       },
       {
-        q: "Le registre Smithery reste-t-il en ligne ?",
-        a: "Oui. Smithery indique que le registre public sur smithery.ai reste comme annuaire de serveurs MCP, désormais propulsé par Arcade.dev, et que les pages des serveurs vérifiés donnent l’URL MCP directe de l’éditeur. Un annuaire liste des serveurs ; il ne les fait pas tourner.",
+        q: "Le registre Smithery reste-t-il en ligne ?",
+        a: "Oui. Smithery indique que le registre public sur smithery.ai reste comme annuaire de serveurs MCP, désormais propulsé par Arcade.dev, et que les pages des serveurs vérifiés donnent l’URL MCP directe de l’éditeur. Un annuaire liste des serveurs ; il ne les fait pas tourner.",
       },
       {
-        q: "Le catalogue TwinMCP est-il aussi grand que le registre Smithery ?",
+        q: "Le catalogue TwinMCP est-il aussi grand que le registre Smithery ?",
         a: `Non. Le catalogue TwinMCP compte ${CATALOGUE_COUNT} serveurs MCP, ce n’est pas un registre ouvert. Pour un serveur absent, publiez son paquet npm ou PyPI comme MCP privé une fois votre compte alimenté. Les serveurs distribués uniquement en image Docker ne peuvent pas tourner dans le sandbox.`,
       },
       {
-        q: "Comment passer de Smithery à TwinMCP ?",
+        q: "Comment passer de Smithery à TwinMCP ?",
         a: "Installez les mêmes MCP sur un serveur TwinMCP, collez vos secrets dans le formulaire de configuration de chaque MCP, puis remplacez l’entrée Smithery de votre client IA par le bloc que génère le tableau de bord. Le pas-à-pas est sur la page Migrer depuis Smithery.",
       },
     ],
@@ -597,7 +597,7 @@ const SELF_HOSTING: Comparison = {
   },
   description: {
     en: "Self-hosting MCP servers gives you full control and full operations: TLS, auth, isolation, secrets, uptime. TwinMCP runs them pay as you go, with trade-offs it states. When each one is the better choice.",
-    fr: "Auto-héberger ses serveurs MCP, c’est tout le contrôle et toute l’exploitation : TLS, authentification, isolation, secrets, disponibilité. TwinMCP les fait tourner en paiement à l’usage, avec des limites qu’il annonce. Quand choisir l’un ou l’autre.",
+    fr: "Auto-héberger ses serveurs MCP, c’est tout le contrôle et toute l’exploitation : TLS, authentification, isolation, secrets, disponibilité. TwinMCP les fait tourner en paiement à l’usage, avec des limites qu’il annonce. Quand choisir l’un ou l’autre.",
   },
   eyebrow: { en: "TwinMCP vs self-hosting", fr: "TwinMCP ou auto-hébergement" },
   headline: {
@@ -606,7 +606,7 @@ const SELF_HOSTING: Comparison = {
   },
   lead: {
     en: "An MCP server's code is portable; the work is in running it. Self-hosting gives you control over everything and the operations that come with it. TwinMCP takes the operations and leaves you with its limits. Both are reasonable; here is the trade.",
-    fr: "Le code d’un serveur MCP est portable ; le travail, c’est de le faire tourner. L’auto-hébergement vous donne la main sur tout, et l’exploitation qui va avec. TwinMCP prend l’exploitation et vous laisse ses limites. Les deux se défendent ; voici l’arbitrage.",
+    fr: "Le code d’un serveur MCP est portable ; le travail, c’est de le faire tourner. L’auto-hébergement vous donne la main sur tout, et l’exploitation qui va avec. TwinMCP prend l’exploitation et vous laisse ses limites. Les deux se défendent ; voici l’arbitrage.",
   },
   summary: {
     en: "Full control and full operations, against a managed host with stated limits.",
@@ -618,11 +618,11 @@ const SELF_HOSTING: Comparison = {
       criterion: { en: "Setup", fr: "Mise en place" },
       them: {
         en: "You choose a host, deploy each server, and expose stdio servers over HTTP yourself: stdio servers talk over stdin and stdout, remote clients need Streamable HTTP.",
-        fr: "Vous choisissez un hébergeur, déployez chaque serveur et exposez vous-même les serveurs stdio en HTTP : un serveur stdio parle par stdin et stdout, un client distant a besoin de Streamable HTTP.",
+        fr: "Vous choisissez un hébergeur, déployez chaque serveur et exposez vous-même les serveurs stdio en HTTP : un serveur stdio parle par stdin et stdout, un client distant a besoin de Streamable HTTP.",
       },
       twinmcp: {
         en: "Pick an MCP from the catalogue or publish a package: TwinMCP installs it in an isolated server and gives you a URL and an API key.",
-        fr: "Choisissez un MCP au catalogue ou publiez un paquet : TwinMCP l’installe dans un serveur isolé et vous donne une URL et une clé API.",
+        fr: "Choisissez un MCP au catalogue ou publiez un paquet : TwinMCP l’installe dans un serveur isolé et vous donne une URL et une clé API.",
       },
       sources: [SRC.mcpTransports.id],
     },
@@ -641,7 +641,7 @@ const SELF_HOSTING: Comparison = {
       criterion: { en: "TLS and authentication", fr: "TLS et authentification" },
       them: {
         en: "Yours to add in front of every server; the MCP specification says servers should authenticate all connections.",
-        fr: "À ajouter vous-même devant chaque serveur ; la spécification MCP demande d’authentifier toutes les connexions.",
+        fr: "À ajouter vous-même devant chaque serveur ; la spécification MCP demande d’authentifier toutes les connexions.",
       },
       twinmcp: {
         en: "HTTPS and bearer API keys (ctx7sk_), either full-account or limited to the MCP proxy and optionally bound to one server.",
@@ -654,7 +654,7 @@ const SELF_HOSTING: Comparison = {
       criterion: { en: "Isolation", fr: "Isolation" },
       them: {
         en: "Your design: one container per server, a shared host, or separate machines.",
-        fr: "À concevoir : un conteneur par serveur, un hôte partagé ou des machines séparées.",
+        fr: "À concevoir : un conteneur par serveur, un hôte partagé ou des machines séparées.",
       },
       twinmcp: {
         en: "One Upstash Box micro-VM per server.",
@@ -667,7 +667,7 @@ const SELF_HOSTING: Comparison = {
       criterion: { en: "Secrets", fr: "Secrets" },
       them: {
         en: "Wherever you keep them: environment files, a secrets manager, your CI.",
-        fr: "Là où vous les rangez : fichiers d’environnement, gestionnaire de secrets, votre CI.",
+        fr: "Là où vous les rangez : fichiers d’environnement, gestionnaire de secrets, votre CI.",
       },
       twinmcp: TWINMCP_SECRETS,
       sources: [],
@@ -681,7 +681,7 @@ const SELF_HOSTING: Comparison = {
       },
       twinmcp: {
         en: "Idle servers sleep: the first request after a pause takes a few seconds longer. Calls stop when the prepaid balance reaches zero. No SLA.",
-        fr: "Les serveurs inactifs se mettent en veille : la première requête après une pause prend quelques secondes de plus. Les appels s’arrêtent quand le solde prépayé atteint zéro. Pas de SLA.",
+        fr: "Les serveurs inactifs se mettent en veille : la première requête après une pause prend quelques secondes de plus. Les appels s’arrêtent quand le solde prépayé atteint zéro. Pas de SLA.",
       },
       sources: [],
     },
@@ -748,7 +748,7 @@ const SELF_HOSTING: Comparison = {
       "Personne dans votre équipe ne veut gérer TLS, authentification, supervision des processus et pont stdio pour des serveurs MCP.",
       "Vous voulez l’isolation par serveur et des secrets chiffrés sans avoir à les concevoir.",
       "Vous voulez qu’on génère pour vous la configuration de sept clients IA.",
-      `Vous voulez commencer avec ${W.fr.signupCredit} de crédit offert en gardant la porte ouverte : le code MCP reste portable.`,
+      `Vous voulez commencer avec ${W.fr.signupCredit} de crédit offert en gardant la porte ouverte : le code MCP reste portable.`,
     ],
   },
   faq: {
@@ -772,19 +772,19 @@ const SELF_HOSTING: Comparison = {
     ],
     fr: [
       {
-        q: "L’auto-hébergement coûte-t-il moins cher que TwinMCP ?",
-        a: `En argent, c’est possible, surtout pour un serveur occupé toute la journée : TwinMCP facture le temps CPU actif (${W.fr.cpuHour.small} par heure CPU sur un petit serveur) et les appels d’outils (${W.fr.per1000Calls} les 1 000), alors qu’un petit VPS coûte le même prix quelle que soit sa charge. En temps, vous gérez vous-même TLS, authentification, mises à jour, journaux et isolation. TwinMCP offre ${W.fr.signupCredit} de crédit à l’inscription : vous pouvez d’abord comparer sur un vrai serveur.`,
+        q: "L’auto-hébergement coûte-t-il moins cher que TwinMCP ?",
+        a: `En argent, c’est possible, surtout pour un serveur occupé toute la journée : TwinMCP facture le temps CPU actif (${W.fr.cpuHour.small} par heure CPU sur un petit serveur) et les appels d’outils (${W.fr.per1000Calls} les 1 000), alors qu’un petit VPS coûte le même prix quelle que soit sa charge. En temps, vous gérez vous-même TLS, authentification, mises à jour, journaux et isolation. TwinMCP offre ${W.fr.signupCredit} de crédit à l’inscription : vous pouvez d’abord comparer sur un vrai serveur.`,
       },
       {
-        q: "Peut-on passer de TwinMCP à l’auto-hébergement plus tard ?",
-        a: "Oui. Le code d’un serveur MCP est portable : installez le même paquet npm ou PyPI sur votre propre hôte, lancez-le avec un transport HTTP et pointez vos clients vers la nouvelle URL. Rien dans votre MCP n’est propre à TwinMCP.",
+        q: "Peut-on passer de TwinMCP à l’auto-hébergement plus tard ?",
+        a: "Oui. Le code d’un serveur MCP est portable : installez le même paquet npm ou PyPI sur votre propre hôte, lancez-le avec un transport HTTP et pointez vos clients vers la nouvelle URL. Rien dans votre MCP n’est propre à TwinMCP.",
       },
       {
-        q: "Que permet l’auto-hébergement que TwinMCP ne permet pas ?",
+        q: "Que permet l’auto-hébergement que TwinMCP ne permet pas ?",
         a: "Faire tourner des serveurs distribués uniquement en image Docker, les garder allumés en permanence, les placer dans la région ou le réseau de votre choix, et les adosser à un SLA que vous fixez vous-même. TwinMCP ne fait rien de cela aujourd’hui.",
       },
       {
-        q: "Comment TwinMCP fait-il tourner un serveur MCP stdio ?",
+        q: "Comment TwinMCP fait-il tourner un serveur MCP stdio ?",
         a: "Il installe le paquet dans la micro-VM isolée de votre serveur, relie le stdin et le stdout du serveur au Streamable HTTP, et place devant son proxy authentifié. Votre client reçoit une URL et une clé API, comme pour n’importe quel serveur MCP distant.",
       },
     ],
