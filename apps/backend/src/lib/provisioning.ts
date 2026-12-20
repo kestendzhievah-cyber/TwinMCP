@@ -16,6 +16,7 @@ import {
   logFileForMcp,
   startBridgeCommand,
   stopBridgeCommand,
+  upgradeBridgesCommand,
 } from "@/lib/upstash/mcp-bridge";
 import {
   decryptConfig,
@@ -964,9 +965,14 @@ async function doResumeServer(serverId: string): Promise<void> {
   // Processes were released on pause — relaunch every enabled bridge. Force
   // prefer-offline at the exec level so even boxes whose launchers predate that
   // flag resolve packages from the (persistent) npm cache instead of the
-  // registry, keeping the wake-up to a couple of seconds.
+  // registry, keeping the wake-up to a couple of seconds. Launchers written
+  // before the stateful bridge are upgraded first (it leaked a process per
+  // request, see BRIDGE_SESSION_TIMEOUT_MS).
   await client
-    .exec(boxId, `export npm_config_prefer_offline=true; sh ${INIT_SCRIPT_PATH}`)
+    .exec(
+      boxId,
+      `export npm_config_prefer_offline=true; ${upgradeBridgesCommand()}; sh ${INIT_SCRIPT_PATH}`
+    )
     .catch((err) => console.error(`[resume] init script failed for ${serverId}:`, err));
 
   // Exposure is torn down on pause — re-expose each port and refresh its token.

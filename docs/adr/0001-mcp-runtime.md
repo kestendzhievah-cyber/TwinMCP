@@ -132,3 +132,44 @@ diagnostic toolchain `probe-tools.ts`). Résultats et corrections appliquées :
   prouvé). Conséquence catalogue : Node (npx) + Python (uvx) OK ; **github
   (Go/Docker) impossible** sans docker dans la box.
 - Healthcheck par défaut porté à ~90s (le 1er `npx`/`uvx` télécharge à froid).
+
+## Fuite de processus du pont (2026-12-20)
+
+**Constat (vraie box)** : en mode par défaut (*stateless*), supergateway 3.4.3
+lance un nouveau process stdio du MCP **à chaque requête** et ne le tue jamais
+(~4 process par requête : 21 → 101 après 20 `tools/list`). Une box plafonne à
+512 process : après ~120 requêtes, plus rien ne démarre (`spawn /bin/sh EAGAIN`)
+et le serveur meurt.
+
+**Correctif** :
+
+- Lanceur en **`--stateful --sessionTimeout 600000`** (`BRIDGE_SESSION_TIMEOUT_MS`,
+  `lib/upstash/mcp-bridge.ts`) : un process par session MCP, tué au `DELETE` ou
+  après 10 min d'inactivité (un flux GET ouvert garde sa session).
+- Le pont stateful refuse toute requête non-`initialize` sans session valide :
+  le relais gère donc les sessions (`lib/mcp/bridge-session.ts`). Les requêtes
+  sans session (endpoint agrégé, sondes `tools/list`) empruntent une session
+  du pool (une requête à la fois, 2 au repos max par pont). La session propre
+  d'un client est relayée telle quelle ; si le pont l'a oubliée (timeout, pause,
+  redémarrage), le relais en rouvre une, l'associe à l'id du client et renvoie
+  la requête (elle n'avait pas atteint le MCP). Un échec d'ouverture de session
+  est signalé « jamais envoyé » (`notSent`), donc pas de faux « résultat
+  incertain » sur un `tools/call`.
+- Démarrage via **`setsid`** (le pont a son propre groupe de process) et arrêt
+  par **groupe** (`kill -TERM -<pgid>`, puis `-KILL` après 1 s) : plus de MCP
+  orphelins après un arrêt ou une reconfiguration.
+- Les box provisionnées avant sont mises à niveau au **réveil**
+  (`upgradeBridgesCommand`, idempotent) avant le script d'init.
+- Le healthcheck ferme la session qu'il ouvre.
+
+**Particularité Upstash** : l'URL publique ré-encapsule les réponses d'erreur
+du pont en `transfer-encoding: chunked` sans les découper ; le corps d'un 400
+est illisible hors de la box (« Invalid character in chunk size »), alors qu'il
+est propre à l'intérieur (`Content-Length: 105`). Le relais reconnaît donc le
+refus de session au statut 400 quand le corps ne se lit pas.
+
+**Vérifié sur une vraie box** (`apps/backend/scripts/probe-bridge-leak.ts`, à relancer après une montée de version de supergateway) :
+30 requêtes sans session → +4 process (une session), 8 en parallèle → 2 sessions
+gardées, arrêt → retour au niveau d'avant le pont, sessions expirées → process
+récupérés, session client expirée ou perdue au redémarrage → rouverte sans
+erreur, ancien lanceur mis à niveau au réveil.
