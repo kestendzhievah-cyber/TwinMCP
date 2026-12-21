@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
-import { isAdminEmail } from "@/lib/admin";
+import { isAdminUser } from "@/lib/admin";
 import { SocialPanel } from "./social-panel";
 
 export const dynamic = "force-dynamic";
@@ -16,7 +16,7 @@ export default async function SocialPage() {
   } = await supabase.auth.getUser();
 
   if (!user) redirect("/sign-in?returnTo=/dashboard/admin/social");
-  if (!isAdminEmail(user.email)) redirect("/dashboard");
+  if (!isAdminUser(user)) redirect("/dashboard");
 
   return <SocialPanel />;
 }

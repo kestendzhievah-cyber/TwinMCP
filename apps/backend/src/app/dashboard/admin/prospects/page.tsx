@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
-import { isAdminEmail } from "@/lib/admin";
+import { isAdminUser } from "@/lib/admin";
 import { AdminPageHeader } from "../admin-ui";
 import { ProspectsPanel } from "./prospects-panel";
 
@@ -17,7 +17,7 @@ export default async function ProspectsPage() {
   } = await supabase.auth.getUser();
 
   if (!user) redirect("/sign-in?returnTo=/dashboard/admin/prospects");
-  if (!isAdminEmail(user.email)) redirect("/dashboard");
+  if (!isAdminUser(user)) redirect("/dashboard");
 
   return (
     <div className="space-y-6 md:space-y-8">

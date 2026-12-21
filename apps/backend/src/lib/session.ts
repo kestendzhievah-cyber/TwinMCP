@@ -7,6 +7,7 @@ import {
   MANAGEMENT_SCOPE_MESSAGE,
   RETIRING_KEY_MESSAGE,
 } from "./auth/key-scope";
+import { isEmailConfirmed } from "./auth/email-confirmed";
 import { createClient } from "@/utils/supabase/server";
 import { getDb } from "@/db";
 import { users } from "@/db/schema";
@@ -14,6 +15,11 @@ import { users } from "@/db/schema";
 export interface SessionUser {
   userId: string;
   email?: string;
+  /**
+   * Supabase vouches for `email` (lib/auth/email-confirmed.ts). Only set for a
+   * cookie session; API-key sessions carry no email. The admin gate needs it.
+   */
+  emailConfirmed?: boolean;
   /** Set when the caller authenticated with a (full-access) API key. */
   apiKey?: AuthedApiKey;
 }
@@ -155,7 +161,10 @@ async function resolveSession(req: Request): Promise<Resolved> {
     } = await supabase.auth.getUser();
     if (user) {
       await ensureUserRow(user.id, user.email);
-      return { kind: "user", user: { userId: user.id, email: user.email } };
+      return {
+        kind: "user",
+        user: { userId: user.id, email: user.email, emailConfirmed: isEmailConfirmed(user) },
+      };
     }
   } catch {
     // No Supabase session
