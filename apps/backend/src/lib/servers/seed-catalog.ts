@@ -3632,6 +3632,585 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
       },
     },
   },
+  // ── Added 2026-12-21 (niche batch 3) ──
+  {
+    // npm: @cognitionai/metabase-mcp-server.
+    slug: "metabase",
+    name: "Metabase",
+    description:
+      "Explore a Metabase instance — list dashboards, questions, collections and databases, run saved questions and SQL queries, and read the results. Requires your Metabase URL and an API key (or a user name and password).",
+    repoUrl: "https://github.com/CognitionAI/metabase-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @cognitionai/metabase-mcp-server@2.2.0",
+    version: "2.2.0",
+    configSchema: {
+      properties: {
+        METABASE_URL: {
+          type: "string",
+          required: true,
+          description: "Your Metabase URL, e.g. https://metabase.example.com.",
+        },
+        METABASE_API_KEY: {
+          type: "string",
+          secret: true,
+          description: "API key (Admin → Settings → Authentication → API keys). Preferred.",
+        },
+        METABASE_USERNAME: { type: "string", description: "User e-mail, instead of an API key." },
+        METABASE_PASSWORD: { type: "string", secret: true, description: "Password for that user." },
+      },
+    },
+  },
+  {
+    // npm: redash-mcp.
+    slug: "redash",
+    name: "Redash",
+    description:
+      "Query data through Redash — list data sources, queries and dashboards, run saved or ad-hoc queries, and read the results, with guardrails on heavy queries. Requires your Redash URL and a user API key.",
+    repoUrl: "https://github.com/seob717/redash-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y redash-mcp@3.5.0",
+    version: "3.5.0",
+    configSchema: {
+      properties: {
+        REDASH_URL: {
+          type: "string",
+          required: true,
+          description: "Your Redash URL, e.g. https://redash.example.com.",
+        },
+        REDASH_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "User API key (your profile → API Key).",
+        },
+      },
+    },
+  },
+  {
+    // npm: @houtini/brevo-mcp.
+    slug: "brevo",
+    name: "Brevo",
+    description:
+      "Work with Brevo (ex-Sendinblue) — contacts and lists, e-mail campaigns and their statistics, transactional e-mails and templates. Requires a Brevo API key.",
+    repoUrl: "https://github.com/houtini-ai/brevo-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @houtini/brevo-mcp@3.0.6",
+    version: "3.0.6",
+    configSchema: {
+      properties: {
+        BREVO_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Brevo API key (SMTP & API → API keys).",
+        },
+      },
+    },
+  },
+  {
+    // npm: plex-mcp-server (npx picks the bin named after the package).
+    slug: "plex",
+    name: "Plex",
+    description:
+      "Browse a Plex Media Server — search libraries, see what is on deck and recently added, watch history and stats, playlists and collections. Requires your Plex URL and a Plex token.",
+    repoUrl: "https://github.com/niavasha/plex-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y plex-mcp-server@2.1.0",
+    version: "2.1.0",
+    configSchema: {
+      properties: {
+        PLEX_URL: {
+          type: "string",
+          required: true,
+          description:
+            "Plex server URL reachable from the internet, e.g. https://plex.example.com:32400.",
+        },
+        PLEX_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Your Plex token (X-Plex-Token).",
+        },
+      },
+    },
+  },
+  {
+    // npm: @vidimus/mcp-erpnext.
+    slug: "erpnext",
+    name: "ERPNext",
+    description:
+      "Work in ERPNext or any Frappe app — read and update customers, items, sales and purchase orders, invoices, stock and tasks, and run reports, on Frappe Cloud or self-hosted. Requires your ERPNext URL and an API key and secret.",
+    repoUrl: "https://git.vidimus.run/vidimus/mcp-erpnext",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @vidimus/mcp-erpnext@4.2.1",
+    version: "4.2.1",
+    configSchema: {
+      properties: {
+        ERPNEXT_URL: {
+          type: "string",
+          required: true,
+          description: "Your ERPNext URL, e.g. https://erp.example.com.",
+        },
+        ERPNEXT_API_KEY: {
+          type: "string",
+          required: true,
+          description: "API key of an ERPNext user (User → API Access).",
+        },
+        ERPNEXT_API_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API secret of that user.",
+        },
+      },
+    },
+  },
+  {
+    // npm: twenty-crm-mcp-server.
+    slug: "twenty",
+    name: "Twenty",
+    description:
+      "Work in the Twenty open-source CRM — people, companies, opportunities, notes and tasks: search, create and update records. Requires a Twenty API key; works with Twenty Cloud or self-hosted.",
+    repoUrl: "https://github.com/KonstiDoll/twenty-crm-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y twenty-crm-mcp-server@0.7.1",
+    version: "0.7.1",
+    configSchema: {
+      properties: {
+        TWENTY_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Twenty API key (Settings → APIs & Webhooks).",
+        },
+        TWENTY_BASE_URL: {
+          type: "string",
+          description: "Self-hosted only: your Twenty URL (default: https://api.twenty.com).",
+        },
+      },
+    },
+  },
+  {
+    // npm: @mtane0412/twitch-mcp-server.
+    slug: "twitch",
+    name: "Twitch",
+    description:
+      "Look up Twitch — channels, live streams, top games, clips, videos and schedules, through the Twitch Helix API. Requires the client ID and secret of a Twitch developer app.",
+    repoUrl: "https://github.com/mtane0412/twitch-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @mtane0412/twitch-mcp-server@2.0.5",
+    version: "2.0.5",
+    configSchema: {
+      properties: {
+        TWITCH_CLIENT_ID: {
+          type: "string",
+          required: true,
+          description: "Client ID of an app from the Twitch developer console.",
+        },
+        TWITCH_CLIENT_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Client secret of that app.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @kieksme/listmonk-mcp, stdio.
+    slug: "listmonk",
+    name: "listmonk",
+    description:
+      "Run a listmonk newsletter server — subscribers and lists, campaigns, templates and campaign statistics. Requires your listmonk URL and an API user and token.",
+    repoUrl: "https://github.com/kieksme/mcp-listmonk",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @kieksme/listmonk-mcp@1.3.0 --stdio",
+    version: "1.3.0",
+    configSchema: {
+      properties: {
+        LISTMONK_URL: {
+          type: "string",
+          required: true,
+          description: "Your listmonk URL, e.g. https://news.example.com.",
+        },
+        LISTMONK_API_USER: {
+          type: "string",
+          required: true,
+          description: "API user name (Admin → Users → API user).",
+        },
+        LISTMONK_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Token of that API user.",
+        },
+      },
+    },
+  },
+  {
+    // npm: node-red-mcp-server.
+    slug: "node-red",
+    name: "Node-RED",
+    description:
+      "Work with a Node-RED instance — list, read, create and update flows and nodes, inspect the installed node types and trigger inject nodes, through the Node-RED admin API. Requires your Node-RED URL.",
+    repoUrl: "https://github.com/karavaev-evgeniy/node-red-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y node-red-mcp-server@1.0.2",
+    version: "1.0.2",
+    configSchema: {
+      properties: {
+        NODE_RED_URL: {
+          type: "string",
+          required: true,
+          description:
+            "Node-RED URL reachable from the internet, e.g. https://nodered.example.com.",
+        },
+        NODE_RED_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "Admin API token, if your Node-RED requires authentication.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @kocierik/mcp-nomad (Go binary).
+    slug: "nomad",
+    name: "Nomad",
+    description:
+      "Operate a HashiCorp Nomad cluster — jobs, allocations, deployments, nodes, namespaces and variables: inspect, run, scale and stop. Requires your Nomad address and an ACL token.",
+    repoUrl: "https://github.com/kocierik/mcp-nomad",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @kocierik/mcp-nomad@0.4.0",
+    version: "0.4.0",
+    configSchema: {
+      properties: {
+        NOMAD_ADDR: {
+          type: "string",
+          required: true,
+          description:
+            "Nomad API address reachable from the internet, e.g. https://nomad.example.com:4646.",
+        },
+        NOMAD_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "ACL token, if ACLs are enabled.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: mlflow-mcp.
+    slug: "mlflow",
+    name: "MLflow",
+    description:
+      "Explore an MLflow tracking server — experiments, runs, parameters, metrics and artifacts, and the model registry with its versions and aliases. Requires your MLflow tracking URI.",
+    repoUrl: "https://github.com/kkruglik/mlflow-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mlflow-mcp@0.4.1",
+    version: "0.4.1",
+    configSchema: {
+      properties: {
+        MLFLOW_TRACKING_URI: {
+          type: "string",
+          required: true,
+          description:
+            "Tracking server URL reachable from the internet, e.g. https://mlflow.example.com.",
+        },
+        MLFLOW_TRACKING_USERNAME: {
+          type: "string",
+          description: "User name, if the server uses basic auth.",
+        },
+        MLFLOW_TRACKING_PASSWORD: {
+          type: "string",
+          secret: true,
+          description: "Password, if the server uses basic auth.",
+        },
+        MLFLOW_TRACKING_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "Bearer token, for servers such as Databricks.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: portainer-mcp.
+    slug: "portainer",
+    name: "Portainer",
+    description:
+      "Manage Docker and Swarm through Portainer — environments, stacks, services, containers, images, volumes and networks: inspect, deploy, update and restart. Requires your Portainer URL and an access token.",
+    repoUrl: "https://github.com/ginkida/portainer-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx portainer-mcp@0.9.0",
+    version: "0.9.0",
+    configSchema: {
+      properties: {
+        PORTAINER_URL: {
+          type: "string",
+          required: true,
+          description: "Your Portainer URL, e.g. https://portainer.example.com:9443.",
+        },
+        PORTAINER_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Access token (My account → Access tokens).",
+        },
+        PORTAINER_VERIFY_SSL: {
+          type: "string",
+          description: "false to accept a self-signed certificate.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: authentik-mcp, from the authentik project.
+    slug: "authentik",
+    name: "authentik",
+    description:
+      "Administer an authentik identity provider — users and groups, applications, providers, flows and events: list, create and update. Requires your authentik URL and an API token.",
+    repoUrl: "https://github.com/goauthentik/authentik-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx authentik-mcp@0.1.2",
+    version: "0.1.2",
+    configSchema: {
+      properties: {
+        AUTHENTIK_BASE_URL: {
+          type: "string",
+          required: true,
+          description: "Your authentik URL, e.g. https://auth.example.com.",
+        },
+        AUTHENTIK_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token (Admin interface → Directory → Tokens).",
+        },
+        AUTHENTIK_VERIFY_SSL: {
+          type: "string",
+          description: "false to accept a self-signed certificate.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: mailchimp-mcp; read-only unless MAILCHIMP_READ_ONLY=false.
+    slug: "mailchimp",
+    name: "Mailchimp",
+    description:
+      "Work with Mailchimp — audiences and members, campaigns and their reports, templates, automations and tags. Read-only by default; set MAILCHIMP_READ_ONLY to false to allow changes. Requires a Mailchimp API key.",
+    repoUrl: "https://github.com/damientilman/mailchimp-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "MAILCHIMP_READ_ONLY=${MAILCHIMP_READ_ONLY:-true} uvx mailchimp-mcp@1.3.0",
+    version: "1.3.0",
+    configSchema: {
+      properties: {
+        MAILCHIMP_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Mailchimp API key, ending in -usX (Profile → Extras → API keys).",
+        },
+        MAILCHIMP_READ_ONLY: {
+          type: "string",
+          description: "true (default) for read-only, false to allow changes.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: adguard-home-mcp.
+    slug: "adguard-home",
+    name: "AdGuard Home",
+    description:
+      "Manage an AdGuard Home DNS filter — status and statistics, query log, filter lists, custom rules, clients and DNS rewrites, and turning protection on or off. Requires your AdGuard Home URL and admin login.",
+    repoUrl: "https://github.com/danielrosehill/AdGuard-Home-MCP",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx adguard-home-mcp@0.2.0",
+    version: "0.2.0",
+    configSchema: {
+      properties: {
+        ADGUARD_HOME_URL: {
+          type: "string",
+          required: true,
+          description:
+            "AdGuard Home admin URL reachable from the internet, e.g. https://dns.example.com.",
+        },
+        ADGUARD_HOME_USERNAME: { type: "string", required: true, description: "Admin user name." },
+        ADGUARD_HOME_PASSWORD: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Admin password.",
+        },
+        ADGUARD_HOME_VERIFY_SSL: {
+          type: "string",
+          description: "false to accept a self-signed certificate.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: clockify-mcp; read-only unless CLOCKIFY_ACCESS_MODE=full.
+    slug: "clockify",
+    name: "Clockify",
+    description:
+      "Track time with Clockify — workspaces, projects, clients, tasks, tags, time entries and reports. Read-only by default; set CLOCKIFY_ACCESS_MODE to full to log and edit time. Requires a Clockify API key.",
+    repoUrl: "https://github.com/tracegazer/clockify-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx clockify-mcp@0.3.2",
+    version: "0.3.2",
+    configSchema: {
+      properties: {
+        CLOCKIFY_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Clockify API key (Profile settings → API).",
+        },
+        CLOCKIFY_ACCESS_MODE: {
+          type: "string",
+          description: "full to allow changes (default: read-only).",
+        },
+        CLOCKIFY_REGION: {
+          type: "string",
+          description: "Data region of your workspace, if not the global one (e.g. euc1).",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: mcp-woocommerce.
+    slug: "woocommerce",
+    name: "WooCommerce",
+    description:
+      "Run a WooCommerce store — products and variations, orders, customers, coupons and sales reports, through the WooCommerce REST API. Requires your store URL and a REST API key and secret.",
+    repoUrl: "https://github.com/AlexlaGuardia/mcp-woocommerce",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mcp-woocommerce@0.2.0",
+    version: "0.2.0",
+    configSchema: {
+      properties: {
+        WOOCOMMERCE_URL: {
+          type: "string",
+          required: true,
+          description: "Your store URL, e.g. https://shop.example.com.",
+        },
+        WOOCOMMERCE_KEY: {
+          type: "string",
+          required: true,
+          description:
+            "Consumer key, starting with ck_ (WooCommerce → Settings → Advanced → REST API).",
+        },
+        WOOCOMMERCE_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Consumer secret, starting with cs_.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: freshrss-mcp, stdio.
+    slug: "freshrss",
+    name: "FreshRSS",
+    description:
+      "Read your FreshRSS feeds — unread and starred articles, feeds and categories, search, and mark articles read or starred, through the FreshRSS API. Requires your FreshRSS URL, user and API password.",
+    repoUrl: "https://github.com/luutuankiet/freshrss-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx freshrss-mcp@0.2.5 --stdio",
+    version: "0.2.5",
+    configSchema: {
+      properties: {
+        FRESHRSS_URL: {
+          type: "string",
+          required: true,
+          description: "Your FreshRSS URL, e.g. https://rss.example.com.",
+        },
+        FRESHRSS_EMAIL: { type: "string", required: true, description: "Your FreshRSS user name." },
+        FRESHRSS_API_PASSWORD: {
+          type: "string",
+          required: true,
+          secret: true,
+          description:
+            "API password (Settings → Profile → API management), not your login password.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: prefect-mcp-server.
+    slug: "prefect",
+    name: "Prefect",
+    description:
+      "Operate Prefect workflows — flows, deployments and flow runs, work pools and queues, blocks and variables: inspect, trigger runs and follow their state. Requires your Prefect API URL, and an API key for Prefect Cloud.",
+    repoUrl: "https://github.com/fortunto2/prefect-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx prefect-mcp-server@1.1.3",
+    version: "1.1.3",
+    configSchema: {
+      properties: {
+        PREFECT_API_URL: {
+          type: "string",
+          required: true,
+          description:
+            "Prefect API URL, e.g. https://prefect.example.com/api or your Prefect Cloud workspace API URL.",
+        },
+        PREFECT_API_KEY: {
+          type: "string",
+          secret: true,
+          description: "API key, for Prefect Cloud.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: toggl-mcp.
+    slug: "toggl",
+    name: "Toggl Track",
+    description:
+      "Track time with Toggl Track — start and stop timers, list and edit time entries, and work with projects, clients, tags and workspaces. Requires a Toggl API token.",
+    repoUrl: "https://github.com/jasleen19/toggl-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx toggl-mcp@0.1.8.2",
+    version: "0.1.8.2",
+    configSchema: {
+      properties: {
+        TOGGL_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Toggl API token (Profile settings → API Token).",
+        },
+        TOGGL_WORKSPACE_ID: {
+          type: "string",
+          description: "Default workspace ID, if you have several.",
+        },
+      },
+    },
+  },
 ];
 
 // Servers with no viable runtime in a Node box: github (Go/Docker-only) and the
@@ -3794,4 +4373,25 @@ export const CATEGORY: Record<string, string> = {
   gitea: "dev",
   pfsense: "dev",
   proxmox: "dev",
+  // Added 2026-12-21 (niche batch 3)
+  metabase: "data",
+  redash: "data",
+  brevo: "productivity",
+  plex: "creative",
+  erpnext: "productivity",
+  twenty: "productivity",
+  twitch: "creative",
+  listmonk: "productivity",
+  "node-red": "dev",
+  nomad: "dev",
+  mlflow: "ai",
+  portainer: "dev",
+  authentik: "dev",
+  mailchimp: "productivity",
+  "adguard-home": "utility",
+  clockify: "productivity",
+  woocommerce: "web",
+  freshrss: "utility",
+  prefect: "data",
+  toggl: "productivity",
 };

@@ -436,6 +436,45 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Inspecte et gère un pare-feu pfSense : interfaces, règles et alias, NAT, baux DHCP, état des VPN, services et logs, via le paquet REST API de pfSense. MCP_READ_ONLY ne laisse que les outils de lecture. Nécessite l’URL de pfSense et une clé API.",
   proxmox:
     "Gère un cluster Proxmox VE : nœuds, machines virtuelles et conteneurs, stockage, instantanés et sauvegardes ; démarrer, arrêter, créer et inspecter, via l’API Proxmox. Nécessite l’hôte Proxmox et un jeton API.",
+  metabase:
+    "Explore une instance Metabase : lister tableaux de bord, questions, collections et bases, lancer des questions enregistrées et des requêtes SQL, lire les résultats. Nécessite l’URL de Metabase et une clé API (ou un identifiant et un mot de passe).",
+  redash:
+    "Interroge vos données via Redash : lister sources, requêtes et tableaux de bord, lancer des requêtes enregistrées ou ponctuelles, lire les résultats, avec des garde-fous sur les requêtes lourdes. Nécessite l’URL de Redash et une clé API utilisateur.",
+  brevo:
+    "Travaille avec Brevo (ex-Sendinblue) : contacts et listes, campagnes e-mail et leurs statistiques, e-mails transactionnels et modèles. Nécessite une clé API Brevo.",
+  plex: "Parcourt un serveur Plex : chercher dans les bibliothèques, voir « On Deck » et les ajouts récents, historique et statistiques de visionnage, listes de lecture et collections. Nécessite l’URL de Plex et un jeton Plex.",
+  erpnext:
+    "Travaille dans ERPNext ou toute appli Frappe : lire et modifier clients, articles, commandes, factures, stock et tâches, et lancer des rapports, sur Frappe Cloud ou auto-hébergé. Nécessite l’URL d’ERPNext, une clé API et son secret.",
+  twenty:
+    "Travaille dans le CRM open source Twenty : personnes, entreprises, opportunités, notes et tâches ; chercher, créer et modifier des fiches. Nécessite une clé API Twenty ; fonctionne avec Twenty Cloud ou auto-hébergé.",
+  twitch:
+    "Consulte Twitch : chaînes, streams en direct, jeux populaires, clips, vidéos et plannings, via l’API Helix de Twitch. Nécessite l’ID client et le secret d’une application développeur Twitch.",
+  listmonk:
+    "Pilote un serveur de newsletters listmonk : abonnés et listes, campagnes, modèles et statistiques des campagnes. Nécessite l’URL de listmonk, un utilisateur API et son jeton.",
+  "node-red":
+    "Travaille avec une instance Node-RED : lister, lire, créer et modifier des flux et des nœuds, voir les types de nœuds installés et déclencher des nœuds inject, via l’API d’admin de Node-RED. Nécessite l’URL de Node-RED.",
+  nomad:
+    "Pilote un cluster HashiCorp Nomad : jobs, allocations, déploiements, nœuds, espaces de noms et variables ; inspecter, lancer, mettre à l’échelle et arrêter. Nécessite l’adresse de Nomad et un jeton ACL.",
+  mlflow:
+    "Explore un serveur de suivi MLflow : expériences, exécutions, paramètres, métriques et artefacts, ainsi que le registre de modèles avec ses versions et alias. Nécessite l’URI de suivi MLflow.",
+  portainer:
+    "Gère Docker et Swarm via Portainer : environnements, stacks, services, conteneurs, images, volumes et réseaux ; inspecter, déployer, mettre à jour et redémarrer. Nécessite l’URL de Portainer et un jeton d’accès.",
+  authentik:
+    "Administre un fournisseur d’identité authentik : utilisateurs et groupes, applications, fournisseurs, flux et événements ; lister, créer et modifier. Nécessite l’URL d’authentik et un jeton API.",
+  mailchimp:
+    "Travaille avec Mailchimp : audiences et membres, campagnes et leurs rapports, modèles, automatisations et tags. Lecture seule par défaut ; MAILCHIMP_READ_ONLY à false autorise les modifications. Nécessite une clé API Mailchimp.",
+  "adguard-home":
+    "Gère un filtre DNS AdGuard Home : état et statistiques, journal des requêtes, listes de filtres, règles personnalisées, clients et réécritures DNS, et activation de la protection. Nécessite l’URL d’AdGuard Home et l’identifiant admin.",
+  clockify:
+    "Suit le temps avec Clockify : espaces de travail, projets, clients, tâches, tags, entrées de temps et rapports. Lecture seule par défaut ; CLOCKIFY_ACCESS_MODE à full permet de saisir et modifier du temps. Nécessite une clé API Clockify.",
+  woocommerce:
+    "Pilote une boutique WooCommerce : produits et variantes, commandes, clients, coupons et rapports de ventes, via l’API REST de WooCommerce. Nécessite l’URL de la boutique, une clé API REST et son secret.",
+  freshrss:
+    "Lit vos flux FreshRSS : articles non lus et favoris, flux et catégories, recherche, et marquage lu ou favori, via l’API de FreshRSS. Nécessite l’URL de FreshRSS, l’utilisateur et le mot de passe d’API.",
+  prefect:
+    "Pilote les workflows Prefect : flows, déploiements et exécutions, work pools et files, blocks et variables ; inspecter, déclencher des exécutions et suivre leur état. Nécessite l’URL de l’API Prefect, et une clé API pour Prefect Cloud.",
+  toggl:
+    "Suit le temps avec Toggl Track : démarrer et arrêter des chronos, lister et modifier les entrées de temps, gérer projets, clients, tags et espaces de travail. Nécessite un jeton API Toggl.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -756,6 +795,75 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "proxmox.PROXMOX_TOKEN_VALUE": "Secret du jeton API.",
   "proxmox.PROXMOX_PORT": "Port de l’API (par défaut 8006).",
   "proxmox.PROXMOX_VERIFY_SSL": "false pour accepter un certificat auto-signé.",
+  "metabase.METABASE_URL": "URL de votre Metabase, ex. https://metabase.example.com.",
+  "metabase.METABASE_API_KEY":
+    "Clé API (Admin → Settings → Authentication → API keys). À privilégier.",
+  "metabase.METABASE_USERNAME": "E-mail de l’utilisateur, à la place d’une clé API.",
+  "metabase.METABASE_PASSWORD": "Mot de passe de cet utilisateur.",
+  "redash.REDASH_URL": "URL de votre Redash, ex. https://redash.example.com.",
+  "redash.REDASH_API_KEY": "Clé API utilisateur (votre profil → API Key).",
+  "brevo.BREVO_API_KEY": "Clé API Brevo (SMTP & API → Clés API).",
+  "plex.PLEX_URL":
+    "URL du serveur Plex joignable depuis Internet, ex. https://plex.example.com:32400.",
+  "plex.PLEX_TOKEN": "Votre jeton Plex (X-Plex-Token).",
+  "erpnext.ERPNEXT_URL": "URL de votre ERPNext, ex. https://erp.example.com.",
+  "erpnext.ERPNEXT_API_KEY": "Clé API d’un utilisateur ERPNext (User → API Access).",
+  "erpnext.ERPNEXT_API_SECRET": "Secret API de cet utilisateur.",
+  "twenty.TWENTY_API_KEY": "Clé API Twenty (Settings → APIs & Webhooks).",
+  "twenty.TWENTY_BASE_URL":
+    "Auto-hébergé uniquement : l’URL de votre Twenty (par défaut : https://api.twenty.com).",
+  "twitch.TWITCH_CLIENT_ID": "ID client d’une application de la console développeur Twitch.",
+  "twitch.TWITCH_CLIENT_SECRET": "Secret client de cette application.",
+  "listmonk.LISTMONK_URL": "URL de votre listmonk, ex. https://news.example.com.",
+  "listmonk.LISTMONK_API_USER": "Nom de l’utilisateur API (Admin → Users → API user).",
+  "listmonk.LISTMONK_API_TOKEN": "Jeton de cet utilisateur API.",
+  "node-red.NODE_RED_URL":
+    "URL de Node-RED joignable depuis Internet, ex. https://nodered.example.com.",
+  "node-red.NODE_RED_TOKEN":
+    "Jeton de l’API d’admin, si votre Node-RED exige une authentification.",
+  "nomad.NOMAD_ADDR":
+    "Adresse de l’API Nomad joignable depuis Internet, ex. https://nomad.example.com:4646.",
+  "nomad.NOMAD_TOKEN": "Jeton ACL, si les ACL sont activées.",
+  "mlflow.MLFLOW_TRACKING_URI":
+    "URL du serveur de suivi joignable depuis Internet, ex. https://mlflow.example.com.",
+  "mlflow.MLFLOW_TRACKING_USERNAME":
+    "Nom d’utilisateur, si le serveur utilise l’authentification basique.",
+  "mlflow.MLFLOW_TRACKING_PASSWORD":
+    "Mot de passe, si le serveur utilise l’authentification basique.",
+  "mlflow.MLFLOW_TRACKING_TOKEN": "Jeton Bearer, pour des serveurs comme Databricks.",
+  "portainer.PORTAINER_URL": "URL de votre Portainer, ex. https://portainer.example.com:9443.",
+  "portainer.PORTAINER_API_KEY": "Jeton d’accès (My account → Access tokens).",
+  "portainer.PORTAINER_VERIFY_SSL": "false pour accepter un certificat auto-signé.",
+  "authentik.AUTHENTIK_BASE_URL": "URL de votre authentik, ex. https://auth.example.com.",
+  "authentik.AUTHENTIK_TOKEN": "Jeton API (interface d’admin → Directory → Tokens).",
+  "authentik.AUTHENTIK_VERIFY_SSL": "false pour accepter un certificat auto-signé.",
+  "mailchimp.MAILCHIMP_API_KEY":
+    "Clé API Mailchimp, terminée par -usX (Profil → Extras → API keys).",
+  "mailchimp.MAILCHIMP_READ_ONLY":
+    "true (par défaut) pour la lecture seule, false pour autoriser les modifications.",
+  "adguard-home.ADGUARD_HOME_URL":
+    "URL d’admin d’AdGuard Home joignable depuis Internet, ex. https://dns.example.com.",
+  "adguard-home.ADGUARD_HOME_USERNAME": "Nom de l’utilisateur admin.",
+  "adguard-home.ADGUARD_HOME_PASSWORD": "Mot de passe admin.",
+  "adguard-home.ADGUARD_HOME_VERIFY_SSL": "false pour accepter un certificat auto-signé.",
+  "clockify.CLOCKIFY_API_KEY": "Clé API Clockify (Profile settings → API).",
+  "clockify.CLOCKIFY_ACCESS_MODE":
+    "full pour autoriser les modifications (par défaut : lecture seule).",
+  "clockify.CLOCKIFY_REGION":
+    "Région de données de votre espace, si ce n’est pas la région globale (ex. euc1).",
+  "woocommerce.WOOCOMMERCE_URL": "URL de votre boutique, ex. https://shop.example.com.",
+  "woocommerce.WOOCOMMERCE_KEY":
+    "Clé client, commençant par ck_ (WooCommerce → Réglages → Avancé → API REST).",
+  "woocommerce.WOOCOMMERCE_SECRET": "Secret client, commençant par cs_.",
+  "freshrss.FRESHRSS_URL": "URL de votre FreshRSS, ex. https://rss.example.com.",
+  "freshrss.FRESHRSS_EMAIL": "Votre nom d’utilisateur FreshRSS.",
+  "freshrss.FRESHRSS_API_PASSWORD":
+    "Mot de passe d’API (Réglages → Profil → Gestion de l’API), pas votre mot de passe de connexion.",
+  "prefect.PREFECT_API_URL":
+    "URL de l’API Prefect, ex. https://prefect.example.com/api ou l’URL d’API de votre espace Prefect Cloud.",
+  "prefect.PREFECT_API_KEY": "Clé API, pour Prefect Cloud.",
+  "toggl.TOGGL_API_TOKEN": "Jeton API Toggl (Profile settings → API Token).",
+  "toggl.TOGGL_WORKSPACE_ID": "ID de l’espace de travail par défaut, si vous en avez plusieurs.",
 };
 
 /** The server's description in a locale (French falls back to the seed's English). */
