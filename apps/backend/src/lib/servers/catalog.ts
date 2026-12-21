@@ -617,7 +617,7 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
   opnsense:
     "Administre un pare-feu OPNsense : interfaces, règles et alias de pare-feu, baux DHCP, routes, services et état du système. Nécessite l’URL d’OPNsense et une clé et un secret API.",
   giphy:
-    "Trouve des GIF et des stickers sur GIPHY : recherche, tendances et tirages au hasard, avec des liens prêts à coller. Nécessite une clé API GIPHY gratuite.",
+    "Trouve des GIF sur GIPHY : recherche par mot-clé et liens prêts à coller. Nécessite une clé API GIPHY gratuite.",
   "cal-com":
     "Travaille avec les rendez-vous Cal.com : types d’événements, disponibilités et plannings, réservations à consulter, déplacer ou annuler. Nécessite une clé API Cal.com.",
   myanimelist:
@@ -625,9 +625,9 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
   typeform:
     "Travaille avec Typeform : lister et lire vos formulaires, les créer et les modifier, récupérer et analyser leurs réponses. Nécessite un jeton d’accès personnel Typeform.",
   "uptime-kuma":
-    "Pilote Uptime Kuma depuis le modèle : lister les sondes et leur état, ajouter, mettre en pause et supprimer des sondes, lire les battements. Nécessite l’URL d’Uptime Kuma et un compte.",
+    "Gère les sondes Uptime Kuma depuis le modèle : lister les sondes et leur état, en ajouter ou en supprimer. Nécessite l’URL d’Uptime Kuma et un compte.",
   mixpanel:
-    "Interroge les analyses Mixpanel : événements et leurs propriétés, segmentation et entonnoirs, rétention et profils utilisateurs. Nécessite un secret API Mixpanel ou un compte de service.",
+    "Interroge les analyses Mixpanel : événements, entonnoirs et profils utilisateurs, et ajout d’annotations sur vos graphiques. Nécessite un secret API Mixpanel.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -1200,7 +1200,7 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
     "Nom d’utilisateur ClickHouse (Logs → Dashboards → Connect remotely).",
   "better-stack.BETTERSTACK_CLICKHOUSE_PASSWORD": "Mot de passe ClickHouse.",
   "better-stack.BETTERSTACK_CLICKHOUSE_QUERY_ENDPOINT":
-    "Point d’accès ClickHouse, s’il diffère de celui par défaut.",
+    "Point d’accès ClickHouse (Logs → Dashboards → Connect remotely).",
   "square.ACCESS_TOKEN": "Jeton d’accès (Developer Console → votre app → Credentials).",
   "square.SANDBOX": "true pour utiliser le bac à sable Square.",
   "square.DISALLOW_WRITES": "true (par défaut) ou false pour autoriser les modifications.",

@@ -5883,7 +5883,8 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
         },
         BETTERSTACK_CLICKHOUSE_QUERY_ENDPOINT: {
           type: "string",
-          description: "ClickHouse query endpoint, if not the default.",
+          required: true,
+          description: "ClickHouse query endpoint (Logs → Dashboards → Connect remotely).",
         },
       },
     },
@@ -6084,7 +6085,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     repoUrl: "https://pypi.org/project/databricks-mcp-server/",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "uvx databricks-mcp-server@0.4.4",
+    startCmd: "uvx --with mcp~=1.0 databricks-mcp-server@0.4.4",
     version: "0.4.4",
     configSchema: {
       properties: {
@@ -6115,7 +6116,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     repoUrl: "https://pypi.org/project/lastfm-mcp/",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "uvx lastfm-mcp@0.1.1",
+    startCmd: "uvx --with mcp~=1.0 lastfm-mcp@0.1.1",
     version: "0.1.1",
     configSchema: {
       properties: {
@@ -6209,11 +6210,11 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     slug: "giphy",
     name: "GIPHY",
     description:
-      "Find GIFs and stickers on GIPHY — search, trending and random picks, with links ready to paste. Requires a free GIPHY API key.",
+      "Find GIFs on GIPHY — search by keyword and get links ready to paste. Requires a free GIPHY API key.",
     repoUrl: "https://github.com/Szatek/giphy-mcp-server",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "uvx giphy-mcp@2.0.0",
+    startCmd: "uvx --with mcp~=1.0 giphy-mcp@2.0.0 run",
     version: "2.0.0",
     configSchema: {
       properties: {
@@ -6306,11 +6307,11 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     slug: "uptime-kuma",
     name: "Uptime Kuma",
     description:
-      "Run Uptime Kuma from the model — list monitors and their status, add, pause and remove monitors, and read heartbeats. Requires your Uptime Kuma URL and an account.",
+      "Manage Uptime Kuma monitors from the model — list monitors and their status, and add or remove monitors. Requires your Uptime Kuma URL and an account.",
     repoUrl: "https://github.com/camusama/uptime-kuma-mcp-server",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "uvx uptime-kuma-mcp-server@0.1.15",
+    startCmd: "uvx --with mcp~=1.0 uptime-kuma-mcp-server@0.1.15",
     version: "0.1.15",
     configSchema: {
       properties: {
@@ -6330,11 +6331,11 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     slug: "mixpanel",
     name: "Mixpanel",
     description:
-      "Query Mixpanel analytics — events and their properties, segmentation and funnels, retention and user profiles. Requires a Mixpanel API secret or a service account.",
+      "Query Mixpanel analytics — events, funnels and user profiles, and add annotations to your charts. Requires a Mixpanel API secret.",
     repoUrl: "https://pypi.org/project/mcp-mixpanel/",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "uvx mcp-mixpanel@0.0.2",
+    startCmd: "uvx --with mcp~=1.0 mcp-mixpanel@0.0.2",
     version: "0.0.2",
     configSchema: {
       properties: {
