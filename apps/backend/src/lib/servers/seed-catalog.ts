@@ -6717,6 +6717,119 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     version: "0.2.6",
     configSchema: { properties: {} },
   },
+  // ── Added 2026-12-22 (niche batch 8, replacements) ──
+  {
+    // PyPI: pinboard-mcp-server; read-only.
+    slug: "pinboard",
+    name: "Pinboard",
+    description:
+      "Search your Pinboard bookmarks, read-only — find saved links by text or tag, list recent bookmarks and your tags. Requires your Pinboard API token.",
+    repoUrl: "https://github.com/rossshannon/pinboard-bookmarks-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx pinboard-mcp-server@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        PINBOARD_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token, as username:TOKEN (pinboard.in/settings/password).",
+        },
+      },
+    },
+  },
+  {
+    // npm: @gyeonghokim/gerrit-mcp-server; read-only unless GERRIT_ALLOW_WRITE.
+    slug: "gerrit",
+    name: "Gerrit",
+    description:
+      "Review code on Gerrit — search changes, read their files, diffs and comments, and see projects and reviewers. Read-only unless you allow writes. Requires your Gerrit URL, username and HTTP password.",
+    repoUrl: "https://github.com/GyeongHoKim/gerrit-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @gyeonghokim/gerrit-mcp-server@2.0.1",
+    version: "2.0.1",
+    configSchema: {
+      properties: {
+        GERRIT_URL: {
+          type: "string",
+          required: true,
+          description: "Gerrit URL, e.g. https://gerrit.example.com.",
+        },
+        GERRIT_USER: { type: "string", required: true, description: "Username." },
+        GERRIT_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "HTTP password (Settings → HTTP Credentials).",
+        },
+        GERRIT_ALLOW_WRITE: {
+          type: "string",
+          description: "Set to true to allow reviews, votes and other changes.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @sierikov/audiobookshelf-mcp.
+    slug: "audiobookshelf",
+    name: "Audiobookshelf",
+    description:
+      "Browse your Audiobookshelf server — libraries, audiobooks and podcasts, their details and chapters, and your listening progress. Requires your Audiobookshelf URL and an API token.",
+    repoUrl: "https://github.com/sierikov/audiobookshelf-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @sierikov/audiobookshelf-mcp@0.7.0",
+    version: "0.7.0",
+    configSchema: {
+      properties: {
+        AUDIOBOOKSHELF_URL: {
+          type: "string",
+          required: true,
+          description: "Your Audiobookshelf URL, e.g. https://abs.example.com.",
+        },
+        AUDIOBOOKSHELF_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token (Settings → Users → your user).",
+        },
+        AUDIOBOOKSHELF_TOOLSETS: {
+          type: "string",
+          description: "Comma list of toolsets; default libraries,items,playback.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @yawlabs/caddy-mcp.
+    slug: "caddy",
+    name: "Caddy",
+    description:
+      "Manage a Caddy web server through its admin API — read and change the config, routes, reverse proxies and TLS, and reload safely. Requires a Caddy admin API reachable from the server.",
+    repoUrl: "https://github.com/YawLabs/caddy-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @yawlabs/caddy-mcp@2.8.2",
+    version: "2.8.2",
+    configSchema: {
+      properties: {
+        CADDY_ADMIN_URL: {
+          type: "string",
+          required: true,
+          description:
+            "Admin API URL, e.g. https://caddy-admin.example.com (Caddy listens on localhost:2019 by default).",
+        },
+        CADDY_API_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "Bearer token, if your admin endpoint is behind one.",
+        },
+      },
+    },
+  },
 ];
 
 // Servers with no viable runtime in a Node box: github (Go/Docker-only) and the
@@ -7000,4 +7113,9 @@ export const CATEGORY: Record<string, string> = {
   airbyte: "data",
   wise: "productivity",
   zenodo: "web",
+  // Added 2026-12-22 (niche batch 8, replacements)
+  pinboard: "productivity",
+  gerrit: "dev",
+  audiobookshelf: "creative",
+  caddy: "dev",
 };

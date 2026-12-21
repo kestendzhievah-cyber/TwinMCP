@@ -316,6 +316,10 @@ const LOGOS: Record<string, LogoSpec> = {
   airbyte: { si: "airbyte" },
   wise: { si: "wise" },
   zenodo: { si: "zenodo" },
+  pinboard: { si: "pinboard" },
+  gerrit: { si: "gerrit", hex: null },
+  audiobookshelf: { si: "audiobookshelf" },
+  caddy: { si: "caddy" },
 };
 
 interface SiEntry {

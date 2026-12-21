@@ -656,6 +656,14 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
   wise: "Consulte votre compte Wise, en lecture seule par défaut : soldes, paiements par carte, virements, conversions et bénéficiaires de vos profils. Les virements qu’il prépare restent à payer par vous dans l’app Wise. Nécessite un jeton API Wise.",
   zenodo:
     "Cherche dans Zenodo, le dépôt de recherche ouvert du CERN : jeux de données, articles, logiciels et leurs versions, avec DOI, fichiers et licences. Aucune clé nécessaire.",
+  pinboard:
+    "Cherche dans vos favoris Pinboard, en lecture seule : retrouver des liens enregistrés par texte ou étiquette, lister les favoris récents et vos étiquettes. Nécessite votre jeton API Pinboard.",
+  gerrit:
+    "Fait la revue de code sur Gerrit : chercher des changements, lire leurs fichiers, diffs et commentaires, voir projets et relecteurs. En lecture seule sauf si vous autorisez l’écriture. Nécessite l’URL de Gerrit, votre identifiant et votre mot de passe HTTP.",
+  audiobookshelf:
+    "Parcourt votre serveur Audiobookshelf : bibliothèques, livres audio et podcasts, leurs détails et chapitres, votre progression d’écoute. Nécessite l’URL d’Audiobookshelf et un jeton API.",
+  caddy:
+    "Gère un serveur web Caddy par son API d’administration : lire et modifier la configuration, les routes, les reverse proxies et le TLS, recharger sans risque. Nécessite une API d’administration Caddy joignable depuis le serveur.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -1303,6 +1311,19 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
     "Jeton API personnel (Paramètres → Jetons API) ; un jeton en lecture seule suffit.",
   "wise.WRITES_ENABLED":
     "false (par défaut) ou true pour préparer devis, bénéficiaires et virements.",
+  "pinboard.PINBOARD_TOKEN":
+    "Jeton API, sous la forme utilisateur:JETON (pinboard.in/settings/password).",
+  "gerrit.GERRIT_URL": "URL de Gerrit, ex. https://gerrit.example.com.",
+  "gerrit.GERRIT_USER": "Identifiant.",
+  "gerrit.GERRIT_TOKEN": "Mot de passe HTTP (Settings → HTTP Credentials).",
+  "gerrit.GERRIT_ALLOW_WRITE": "Mettre true pour autoriser revues, votes et autres modifications.",
+  "audiobookshelf.AUDIOBOOKSHELF_URL": "URL de votre Audiobookshelf, ex. https://abs.example.com.",
+  "audiobookshelf.AUDIOBOOKSHELF_TOKEN": "Jeton API (Settings → Users → votre utilisateur).",
+  "audiobookshelf.AUDIOBOOKSHELF_TOOLSETS":
+    "Liste de jeux d’outils séparés par des virgules ; par défaut libraries,items,playback.",
+  "caddy.CADDY_ADMIN_URL":
+    "URL de l’API d’administration, ex. https://caddy-admin.example.com (Caddy écoute sur localhost:2019 par défaut).",
+  "caddy.CADDY_API_TOKEN": "Jeton Bearer, si votre point d’administration en demande un.",
 };
 
 /** The server's description in a locale (French falls back to the seed's English). */
