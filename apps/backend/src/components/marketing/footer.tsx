@@ -66,6 +66,7 @@ function buildColumns(locale: Locale): FooterColumn[] {
       links: [
         { href: fr ? "/fr/blog" : "/blog", label: "Blog" },
         { href: fr ? "/fr/changelog" : "/changelog", label: fr ? "Nouveautés" : "Changelog" },
+        { href: fr ? "/fr/offre-geree" : "/managed", label: fr ? "Offre gérée" : "Managed offer" },
         { href: fr ? "/fr/securite" : "/security", label: fr ? "Sécurité" : "Security" },
         { href: "mailto:hello@twinmcp.fr", label: "Contact" },
       ],

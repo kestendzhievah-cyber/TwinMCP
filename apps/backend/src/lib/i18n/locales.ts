@@ -66,6 +66,8 @@ export const TRANSLATED_TWINS: ReadonlyArray<{ en: string; fr: string }> = [
   // Smithery migration assistant (components/marketing/migrate-assistant.tsx).
   { en: "/migrate", fr: "/fr/migrer" },
   { en: "/security", fr: "/fr/securite" },
+  // Managed offer for companies (lib/sales/managed-offer.ts MANAGED_PATHS).
+  { en: "/managed", fr: "/fr/offre-geree" },
   // Auth screens (app/(auth-fr)/fr/…; lib/i18n/auth-paths.ts). Not indexed.
   { en: "/sign-in", fr: "/fr/connexion" },
   { en: "/forgot-password", fr: "/fr/mot-de-passe-oublie" },

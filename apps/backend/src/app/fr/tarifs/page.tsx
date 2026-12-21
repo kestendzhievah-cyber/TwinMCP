@@ -70,7 +70,7 @@ const pricingFaqFr: FaqItem[] = [
   },
   {
     q: "Y a-t-il un abonnement ou des frais mensuels ?",
-    a: "Non. Rien ne se renouvelle et rien n’est facturé à échéance. Vous payez quand vous rechargez, et votre solde baisse avec les appels d’outils et le calcul que vos serveurs utilisent.",
+    a: "Pas sur un compte en libre-service. Rien ne se renouvelle et rien n’est facturé à échéance. Vous payez quand vous rechargez, et votre solde baisse avec les appels d’outils et le calcul que vos serveurs utilisent. Les entreprises qui veulent que nous installions et suivions leurs connecteurs peuvent choisir TwinMCP Géré, une offre à part facturée chaque mois (voir /fr/offre-geree).",
   },
   {
     q: "J’avais un abonnement Pro. Que devient-il ?",
