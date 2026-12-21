@@ -3977,7 +3977,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     },
   },
   {
-    // PyPI: authentik-mcp, from the authentik project.
+    // PyPI: authentik-mcp, from the authentik project; URL and token are CLI flags.
     slug: "authentik",
     name: "authentik",
     description:
@@ -3985,7 +3985,8 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     repoUrl: "https://github.com/goauthentik/authentik-mcp",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "uvx authentik-mcp@0.1.2",
+    startCmd:
+      'uvx --with mcp~=1.0 authentik-mcp@0.1.2 --base-url "$AUTHENTIK_BASE_URL" --token "$AUTHENTIK_TOKEN"',
     version: "0.1.2",
     configSchema: {
       properties: {
@@ -3999,10 +4000,6 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
           required: true,
           secret: true,
           description: "API token (Admin interface → Directory → Tokens).",
-        },
-        AUTHENTIK_VERIFY_SSL: {
-          type: "string",
-          description: "false to accept a self-signed certificate.",
         },
       },
     },
@@ -4034,7 +4031,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     },
   },
   {
-    // PyPI: adguard-home-mcp.
+    // PyPI: adguard-home-mcp; mcp pinned to 1.x (imports mcp.server.fastmcp, gone in mcp 2).
     slug: "adguard-home",
     name: "AdGuard Home",
     description:
@@ -4042,7 +4039,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     repoUrl: "https://github.com/danielrosehill/AdGuard-Home-MCP",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "uvx adguard-home-mcp@0.2.0",
+    startCmd: "uvx --with mcp~=1.0 adguard-home-mcp@0.2.0",
     version: "0.2.0",
     configSchema: {
       properties: {
@@ -4067,7 +4064,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     },
   },
   {
-    // PyPI: clockify-mcp; read-only unless CLOCKIFY_ACCESS_MODE=full.
+    // PyPI: clockify-mcp; read-only unless CLOCKIFY_ACCESS_MODE=full; mcp pinned to 1.x (imports mcp.server.fastmcp, gone in mcp 2).
     slug: "clockify",
     name: "Clockify",
     description:
@@ -4075,7 +4072,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     repoUrl: "https://github.com/tracegazer/clockify-mcp",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "uvx clockify-mcp@0.3.2",
+    startCmd: "uvx --with mcp~=1.0 clockify-mcp@0.3.2",
     version: "0.3.2",
     configSchema: {
       properties: {
@@ -4097,7 +4094,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     },
   },
   {
-    // PyPI: mcp-woocommerce.
+    // PyPI: mcp-woocommerce; mcp pinned to 1.x (imports mcp.server.fastmcp, gone in mcp 2).
     slug: "woocommerce",
     name: "WooCommerce",
     description:
@@ -4105,7 +4102,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     repoUrl: "https://github.com/AlexlaGuardia/mcp-woocommerce",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "uvx mcp-woocommerce@0.2.0",
+    startCmd: "uvx --with mcp~=1.0 mcp-woocommerce@0.2.0",
     version: "0.2.0",
     configSchema: {
       properties: {
@@ -4130,7 +4127,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     },
   },
   {
-    // PyPI: freshrss-mcp, stdio.
+    // PyPI: freshrss-mcp, stdio; mcp pinned to 1.x (imports mcp.server.fastmcp, gone in mcp 2).
     slug: "freshrss",
     name: "FreshRSS",
     description:
@@ -4138,7 +4135,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     repoUrl: "https://github.com/luutuankiet/freshrss-mcp",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "uvx freshrss-mcp@0.2.5 --stdio",
+    startCmd: "PYTHONIOENCODING=utf-8 uvx --with mcp~=1.0 freshrss-mcp@0.2.5 --stdio",
     version: "0.2.5",
     configSchema: {
       properties: {
@@ -4159,7 +4156,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     },
   },
   {
-    // PyPI: prefect-mcp-server.
+    // PyPI: prefect-mcp-server; mcp pinned to 1.x (imports mcp.server.fastmcp, gone in mcp 2).
     slug: "prefect",
     name: "Prefect",
     description:
@@ -4167,7 +4164,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     repoUrl: "https://github.com/fortunto2/prefect-mcp-server",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "uvx prefect-mcp-server@1.1.3",
+    startCmd: "uvx --with mcp~=1.0 prefect-mcp-server@1.1.3",
     version: "1.1.3",
     configSchema: {
       properties: {
@@ -4186,7 +4183,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     },
   },
   {
-    // PyPI: toggl-mcp.
+    // PyPI: toggl-mcp; mcp pinned to 1.x (imports mcp.server.fastmcp, gone in mcp 2).
     slug: "toggl",
     name: "Toggl Track",
     description:
@@ -4194,7 +4191,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     repoUrl: "https://github.com/jasleen19/toggl-mcp",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "uvx toggl-mcp@0.1.8.2",
+    startCmd: "uvx --with mcp~=1.0 toggl-mcp@0.1.8.2",
     version: "0.1.8.2",
     configSchema: {
       properties: {

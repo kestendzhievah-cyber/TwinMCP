@@ -836,7 +836,6 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "portainer.PORTAINER_VERIFY_SSL": "false pour accepter un certificat auto-signé.",
   "authentik.AUTHENTIK_BASE_URL": "URL de votre authentik, ex. https://auth.example.com.",
   "authentik.AUTHENTIK_TOKEN": "Jeton API (interface d’admin → Directory → Tokens).",
-  "authentik.AUTHENTIK_VERIFY_SSL": "false pour accepter un certificat auto-signé.",
   "mailchimp.MAILCHIMP_API_KEY":
     "Clé API Mailchimp, terminée par -usX (Profil → Extras → API keys).",
   "mailchimp.MAILCHIMP_READ_ONLY":
