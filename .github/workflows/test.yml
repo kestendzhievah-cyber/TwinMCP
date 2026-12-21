@@ -52,6 +52,12 @@ jobs:
 
       - name: Build
         run: pnpm build
+        env:
+          # The heap the Docker builds use (Dockerfile). With Node's default
+          # (~2 GB here) `next build` was killed by OOM on and off since
+          # 2026-12 (main 879137e, refactor/cleanup, PR #25), then passed on
+          # a rerun.
+          NODE_OPTIONS: --max-old-space-size=4096
 
       - name: Typecheck
         run: pnpm typecheck
