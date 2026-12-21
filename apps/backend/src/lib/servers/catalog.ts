@@ -962,7 +962,7 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "matomo.MATOMO_URL": "URL de votre Matomo, ex. https://analytics.example.com.",
   "matomo.MATOMO_API_KEY":
     "Jeton d’authentification (Administration → Personnel → Sécurité → Jetons d’authentification).",
-  "matomo.MATOMO_SITE_ID": "Identifiant du site par défaut.",
+  "matomo.MATOMO_SITE_ID": "Identifiant du site à analyser (Administration → Sites Web → Gérer).",
   "graylog.GRAYLOG_BASE_URL_INSTANCE_1":
     "URL de Graylog joignable depuis Internet, ex. https://graylog.example.com.",
   "graylog.GRAYLOG_API_TOKEN_INSTANCE_1": "Jeton API (votre profil → Edit tokens).",

@@ -4267,7 +4267,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     },
   },
   {
-    // PyPI: cockroachdb-mcp; read-only unless CRDB_READ_ONLY=false.
+    // PyPI: cockroachdb-mcp; read-only unless CRDB_READ_ONLY=false; mcp pinned to 1.x (imports mcp.server.fastmcp, gone in mcp 2).
     slug: "cockroachdb",
     name: "CockroachDB",
     description:
@@ -4275,7 +4275,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     repoUrl: "https://github.com/bpamiri/cockroachdb-mcp",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "CRDB_READ_ONLY=${CRDB_READ_ONLY:-true} uvx cockroachdb-mcp@0.1.1",
+    startCmd: "CRDB_READ_ONLY=${CRDB_READ_ONLY:-true} uvx --with mcp~=1.0 cockroachdb-mcp@0.1.1",
     version: "0.1.1",
     configSchema: {
       properties: {
@@ -4338,7 +4338,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     },
   },
   {
-    // PyPI: mcp-hetzner.
+    // PyPI: mcp-hetzner; mcp pinned to 1.x (imports mcp.server.fastmcp, gone in mcp 2).
     slug: "hetzner",
     name: "Hetzner Cloud",
     description:
@@ -4346,7 +4346,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     repoUrl: "https://github.com/bcanozgur/mcp-hetzner",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "uvx mcp-hetzner@0.3.0",
+    startCmd: "uvx --with mcp~=1.0 mcp-hetzner@0.3.0",
     version: "0.3.0",
     configSchema: {
       properties: {
@@ -4445,7 +4445,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     },
   },
   {
-    // PyPI: rocketchat-mcp.
+    // PyPI: rocketchat-mcp; mcp pinned to 1.x (imports mcp.server.fastmcp, gone in mcp 2).
     slug: "rocket-chat",
     name: "Rocket.Chat",
     description:
@@ -4453,7 +4453,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     repoUrl: "https://github.com/millerchou/rocketchat-mcp",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "uvx rocketchat-mcp@0.1.0",
+    startCmd: "uvx --with mcp~=1.0 rocketchat-mcp@0.1.0",
     version: "0.1.0",
     configSchema: {
       properties: {
@@ -4639,7 +4639,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     },
   },
   {
-    // npm: mcp-server-ntfy.
+    // npm: mcp-server-ntfy; it has no default server, so ntfy.sh is set here.
     slug: "ntfy",
     name: "ntfy",
     description:
@@ -4647,7 +4647,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     repoUrl: "https://github.com/BirajMainali/mcp-server-ntfy",
     runtime: "node",
     installCmd: "true",
-    startCmd: "npx -y mcp-server-ntfy@1.1.4",
+    startCmd: "NTFY_SERVER_URL=${NTFY_SERVER_URL:-https://ntfy.sh} npx -y mcp-server-ntfy@1.1.4",
     version: "1.1.4",
     configSchema: {
       properties: {
@@ -4728,7 +4728,11 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
           secret: true,
           description: "Auth token (Administration → Personal → Security → Auth tokens).",
         },
-        MATOMO_SITE_ID: { type: "string", description: "Default site ID." },
+        MATOMO_SITE_ID: {
+          type: "string",
+          required: true,
+          description: "ID of the site to report on (Administration → Websites → Manage).",
+        },
       },
     },
   },
