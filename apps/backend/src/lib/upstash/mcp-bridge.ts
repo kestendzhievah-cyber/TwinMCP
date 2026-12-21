@@ -23,6 +23,21 @@ export const MCP_STREAM_PATH = "/mcp";
  */
 export const SUPERGATEWAY_VERSION = "3.4.3";
 
+/**
+ * How long a bridge keeps an MCP session (and its stdio process) after the
+ * session's last request ended. supergateway's default stateless mode spawned
+ * a new stdio process for EVERY request and never killed it: ~4 processes per
+ * request, so a box hit its 512-process cap after ~120 requests and refused to
+ * start anything (`spawn /bin/sh EAGAIN`). In stateful mode each session owns
+ * one process, killed on DELETE or after this idle time. An open GET stream
+ * keeps its session alive. The relay (lib/mcp/bridge-session.ts) reopens a
+ * session the bridge has forgotten, so a client never sees the expiry.
+ */
+export const BRIDGE_SESSION_TIMEOUT_MS = 10 * 60_000;
+
+/** The supergateway flags that give each MCP session one process, reaped on expiry. */
+const STATEFUL_FLAGS = `--stateful --sessionTimeout ${BRIDGE_SESSION_TIMEOUT_MS}`;
+
 // The box runs as a non-root user whose home (and only writable persistent dir)
 // is /workspace/home — the workspace root /workspace is NOT user-writable.
 const BOX_WORKDIR = "/workspace/home";
@@ -116,10 +131,13 @@ export function buildLauncherScript(opts: {
     "export npm_config_prefer_offline=true",
     exports,
     // Record the PID `exec` will inherit so the process can be stopped later.
+    // Started through setsid (startBridgeCommand), it is also the id of the
+    // process group that holds supergateway and every MCP process it spawns.
     `echo $$ > ${pidPath(opts.slug)}`,
     `exec npx -y supergateway@${SUPERGATEWAY_VERSION} \\`,
     `  --stdio "${stdio}" \\`,
     `  --outputTransport streamableHttp \\`,
+    `  ${STATEFUL_FLAGS} \\`,
     `  --streamableHttpPath ${MCP_STREAM_PATH} \\`,
     `  --port ${opts.port} \\`,
     `  --healthEndpoint /healthz \\`,
@@ -128,10 +146,23 @@ export function buildLauncherScript(opts: {
   ].join("\n");
 }
 
-/** Command that stops a running MCP bridge by its recorded PID. */
+/**
+ * Command that stops a running MCP bridge: its whole process group (the
+ * launcher was started by setsid, so the group holds supergateway and every
+ * MCP process it spawned), then the PID alone for a bridge started before
+ * setsid was used. SIGKILL after a second for anything that ignored SIGTERM,
+ * so the port is free for the bridge that replaces it.
+ */
 export function stopBridgeCommand(slug: string): string {
   const pid = pidPath(slug);
-  return `kill "$(cat ${pid} 2>/dev/null)" 2>/dev/null; rm -f ${pid}; true`;
+  return [
+    `p="$(cat ${pid} 2>/dev/null)"`,
+    `if [ -n "$p" ]; then kill -TERM -"$p" 2>/dev/null || kill "$p" 2>/dev/null`,
+    `sleep 1`,
+    `kill -KILL -"$p" 2>/dev/null; fi`,
+    `rm -f ${pid}`,
+    `true`,
+  ].join("; ");
 }
 
 /**
@@ -139,9 +170,29 @@ export function stopBridgeCommand(slug: string): string {
  * the resume init script). `< /dev/null` fully detaches stdin and `nohup`
  * detaches from SIGHUP, so the daemon survives after the `exec` session that
  * launched it returns — the common reason an exec-launched process gets reaped.
+ * `setsid` (when the box has it) puts the bridge in its own process group, so
+ * stopBridgeCommand can kill it with everything it spawned.
  */
 export function startBridgeCommand(slug: string): string {
-  return `nohup sh ${launcherPath(slug)} < /dev/null > ${logFileForMcp(slug)} 2>&1 &`;
+  return `nohup $(command -v setsid) sh ${launcherPath(slug)} < /dev/null > ${logFileForMcp(slug)} 2>&1 &`;
+}
+
+/**
+ * Shell lines that bring the launchers and the init script of a box provisioned
+ * before the stateful bridge up to date, in place and idempotently: the
+ * stateful flags in each launcher, setsid in the init script. Run on resume,
+ * just before the init script relaunches the bridges.
+ */
+export function upgradeBridgesCommand(): string {
+  return [
+    `for f in ${BOX_WORKDIR}/mcp-*.sh; do`,
+    `[ -f "$f" ] || continue;`,
+    `grep -q -- '--stateful' "$f" ||`,
+    `sed -i 's|--outputTransport streamableHttp|--outputTransport streamableHttp ${STATEFUL_FLAGS}|' "$f";`,
+    `done;`,
+    `[ -f ${INIT_SCRIPT_PATH} ] && sed -i 's|^nohup sh |nohup $(command -v setsid) sh |' ${INIT_SCRIPT_PATH};`,
+    `true`,
+  ].join(" ");
 }
 
 /** Build the aggregate init script that (re)launches every MCP bridge in the background. */
@@ -206,7 +257,13 @@ export async function healthcheckMcp(
       if (res.ok) {
         const parsed = parseJsonRpc(await res.text());
         const result = parsed?.result;
-        if (result && (result.serverInfo || result.capabilities)) return true;
+        if (result && (result.serverInfo || result.capabilities)) {
+          // A stateful bridge opened a session (and an MCP process) for this
+          // check: end it now rather than after the idle timeout.
+          const session = res.headers.get("mcp-session-id");
+          if (session) await endSession(target, token, session);
+          return true;
+        }
       }
     } catch {
       // bridge not up yet — retry
@@ -214,4 +271,21 @@ export async function healthcheckMcp(
     if (i < attempts - 1) await sleep(delayMs);
   }
   return false;
+}
+
+/** DELETE a bridge session; the bridge kills its MCP process. Best effort. */
+async function endSession(target: string, token: string | null, session: string): Promise<void> {
+  try {
+    const res = await fetch(target, {
+      method: "DELETE",
+      headers: {
+        "mcp-session-id": session,
+        ...(token ? { authorization: `Bearer ${token}` } : {}),
+      },
+      signal: AbortSignal.timeout(5_000),
+    });
+    await res.body?.cancel();
+  } catch {
+    // the bridge ends it after BRIDGE_SESSION_TIMEOUT_MS anyway
+  }
 }

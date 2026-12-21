@@ -39,6 +39,7 @@ import { isPausedRuntime } from "@/lib/server-lifecycle";
 import { enqueue } from "@/lib/queue/qstash";
 import { decryptConfig } from "@/lib/crypto/config-encryption";
 import { MCP_STREAM_PATH } from "@/lib/upstash/mcp-bridge";
+import { SessionOpenError, sendThroughSession } from "@/lib/mcp/bridge-session";
 import { recordMcpUsage } from "@/lib/usage-metrics";
 import { notifyCreditExhausted } from "@/lib/billing/quota-nudge";
 import { chargeToolCall, checkCallBurst, walletAllowsCall } from "@/lib/wallet/call-meter";
@@ -375,7 +376,7 @@ export async function forwardToBox(
 
   // A tool call whose fate is unknown (our timeout, a 504, a dropped socket):
   // say so instead of resending it, and let the client decide.
-  if (ctx.verdict.billable && isUncertain(attempt.outcome)) {
+  if (ctx.verdict.billable && isUncertain(attempt.outcome) && !attempt.notSent) {
     ctx.meter(false);
     return { ok: false, response: toolCallUncertain(ctx) };
   }
@@ -520,25 +521,46 @@ export async function forwardOnce(
   boxToken: string | null,
   fwd: BoxForward,
   timeoutMs = 20_000
-): Promise<{ response: Response | null; outcome: ForwardOutcome }> {
+): Promise<{ response: Response | null; outcome: ForwardOutcome; notSent?: true }> {
   const targetUrl = `${endpoint.replace(/\/$/, "")}${MCP_STREAM_PATH}`;
-  const headers: Record<string, string> = { ...fwd.headers };
-  if (boxToken) headers.authorization = `Bearer ${boxToken}`;
+  const base: Record<string, string> = { ...fwd.headers };
+  // The bridge session is chosen per request (lib/mcp/bridge-session.ts).
+  const clientSessionId = base["mcp-session-id"] ?? null;
+  delete base["mcp-session-id"];
+  if (boxToken) base.authorization = `Bearer ${boxToken}`;
 
-  const init: RequestInit = { method: fwd.method, headers };
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let signal: AbortSignal | undefined;
   if (fwd.method === "POST") {
-    headers["content-type"] = fwd.contentType ?? "application/json";
-    init.body = fwd.bodyText ?? "";
+    base["content-type"] = fwd.contentType ?? "application/json";
     const ac = new AbortController();
     timer = setTimeout(() => ac.abort(), timeoutMs);
-    init.signal = ac.signal;
+    signal = ac.signal;
   }
+  const send = (sessionId: string | null) => {
+    const headers = sessionId ? { ...base, "mcp-session-id": sessionId } : base;
+    const init: RequestInit = { method: fwd.method, headers, signal };
+    if (fwd.method === "POST") init.body = fwd.bodyText ?? "";
+    return fetch(targetUrl, init);
+  };
 
   try {
-    const response = await fetch(targetUrl, init);
+    const response = await sendThroughSession({
+      url: targetUrl,
+      token: boxToken,
+      method: fwd.method,
+      bodyText: fwd.bodyText,
+      clientSessionId,
+      send,
+      signal,
+    });
     return { response, outcome: { kind: "response", status: response.status } };
   } catch (err) {
+    if (err instanceof SessionOpenError) {
+      // The session could not be opened: the request itself never left.
+      console.error("[mcp proxy] bridge session open failed:", err.cause);
+      return { response: null, outcome: classifyFetchError(err.cause), notSent: true };
+    }
     console.error("[mcp proxy] upstream error:", err);
     return { response: null, outcome: classifyFetchError(err) };
   } finally {
