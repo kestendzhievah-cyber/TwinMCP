@@ -303,8 +303,8 @@ export function ConnectorsPanel({
             </li>
           </ol>
           <p className="text-xs text-muted-foreground">
-            Menu names can differ between app versions. Tool calls made by a connector count against
-            your plan&apos;s daily quota, like calls made with an API key.
+            Menu names can differ between app versions. Tool calls made by a connector are paid from
+            your TwinMCP balance, like calls made with an API key.
           </p>
         </CardContent>
       </Card>
