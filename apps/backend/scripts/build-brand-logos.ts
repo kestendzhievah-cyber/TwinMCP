@@ -300,7 +300,6 @@ const LOGOS: Record<string, LogoSpec> = {
   pixabay: { si: "pixabay" },
   flightaware: { si: "flightaware" },
   koyeb: { si: "koyeb", hex: null },
-  "artifact-hub": { si: "artifacthub" },
   iconify: {
     si: "iconify",
     credit: "Iconify logo by Iconify OÜ, licensed under MIT (https://github.com/iconify)",
@@ -309,16 +308,13 @@ const LOGOS: Record<string, LogoSpec> = {
   "stack-overflow": { si: "stackoverflow" },
   pypi: { si: "pypi" },
   pubmed: { si: "pubmed" },
-  kaggle: { si: "kaggle" },
   npm: { si: "npm" },
   mendeley: { si: "mendeley" },
   malt: { si: "malt" },
   dropbox: { si: "dropbox" },
   "docker-hub": { si: "docker" },
-  baserow: { si: "baserow" },
   airbyte: { si: "airbyte" },
   wise: { si: "wise" },
-  drupal: { si: "drupal" },
   zenodo: { si: "zenodo" },
 };
 

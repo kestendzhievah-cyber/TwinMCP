@@ -6417,19 +6417,6 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     },
   },
   {
-    // npm: artifact-hub-mcp; public API, no key.
-    slug: "artifact-hub",
-    name: "Artifact Hub",
-    description:
-      "Search Artifact Hub — Helm charts, operators and other cloud-native packages, with their versions, default values and templates. No key needed.",
-    repoUrl: "https://www.npmjs.com/package/artifact-hub-mcp",
-    runtime: "node",
-    installCmd: "true",
-    startCmd: "npx -y artifact-hub-mcp@1.0.7",
-    version: "1.0.7",
-    configSchema: { properties: {} },
-  },
-  {
     // npm: iconify-mcp-server; public API, no key.
     slug: "iconify",
     name: "Iconify",
@@ -6451,7 +6438,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     repoUrl: "https://pypi.org/project/wallabag-mcp/",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "uvx wallabag-mcp@0.1.0",
+    startCmd: "uvx --with mcp~=1.0 wallabag-mcp@0.1.0",
     version: "0.1.0",
     configSchema: {
       properties: {
@@ -6490,7 +6477,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     repoUrl: "https://github.com/CodexVeritax/stackoverflow-mcp-server",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "uvx stackoverflow-mcp@0.1.3",
+    startCmd: "uvx --with mcp~=1.0 stackoverflow-mcp@0.1.3",
     version: "0.1.3",
     configSchema: {
       properties: {
@@ -6534,29 +6521,6 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
           description: "NCBI API key (NCBI account → API Key Management).",
         },
         PUBMED_EMAIL: { type: "string", description: "Your e-mail, as NCBI asks." },
-      },
-    },
-  },
-  {
-    // PyPI: kaggle-mcp.
-    slug: "kaggle",
-    name: "Kaggle",
-    description:
-      "Work with Kaggle — search datasets and competitions, list their files, download data, and see leaderboards. Requires your Kaggle username and API key.",
-    repoUrl: "https://pypi.org/project/kaggle-mcp/",
-    runtime: "node",
-    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "uvx kaggle-mcp@0.1.0",
-    version: "0.1.0",
-    configSchema: {
-      properties: {
-        KAGGLE_USERNAME: { type: "string", required: true, description: "Kaggle username." },
-        KAGGLE_KEY: {
-          type: "string",
-          required: true,
-          secret: true,
-          description: "API key (Settings → API → Create New Token).",
-        },
       },
     },
   },
@@ -6615,7 +6579,8 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     repoUrl: "https://github.com/ialejandro/mcp-malt",
     runtime: "node",
     installCmd: "true",
-    startCmd: "npx -y @ialejandro/mcp-malt@1.1.5",
+    startCmd:
+      "MALT_TOOLSETS=${MALT_TOOLSETS:-invoices,payments,fee-invoices} npx -y @ialejandro/mcp-malt@1.1.5",
     version: "1.1.5",
     configSchema: {
       properties: {
@@ -6626,6 +6591,11 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
           description: "API token (My account → API Keys).",
         },
         MALT_ALLOW_WRITES: { type: "string", description: "Set to true to allow changes." },
+        MALT_TOOLSETS: {
+          type: "string",
+          description:
+            "Comma list of invoices, payments, fee-invoices, scim, or all. Default: invoices,payments,fee-invoices.",
+        },
       },
     },
   },
@@ -6676,39 +6646,6 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     configSchema: { properties: {} },
   },
   {
-    // npm: mcp-baserow-schema.
-    slug: "baserow",
-    name: "Baserow",
-    description:
-      "Work with Baserow databases — workspaces, databases and tables, fields and their types, and rows to read, create, update and delete. Requires your Baserow URL and account.",
-    repoUrl: "https://github.com/aficiomaquinas/mcp-baserow-schema",
-    runtime: "node",
-    installCmd: "true",
-    startCmd: "npx -y mcp-baserow-schema@2.0.2",
-    version: "2.0.2",
-    configSchema: {
-      properties: {
-        BASEROW_API_URL: {
-          type: "string",
-          required: true,
-          description: "Baserow URL, e.g. https://api.baserow.io.",
-        },
-        BASEROW_USERNAME: { type: "string", required: true, description: "Account e-mail." },
-        BASEROW_PASSWORD: {
-          type: "string",
-          required: true,
-          secret: true,
-          description: "Password.",
-        },
-        BASEROW_TOTP_SECRET: {
-          type: "string",
-          secret: true,
-          description: "Two-factor secret (base32), if 2FA is on.",
-        },
-      },
-    },
-  },
-  {
     // PyPI: airbyte-mcp.
     slug: "airbyte",
     name: "Airbyte",
@@ -6717,7 +6654,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     repoUrl: "https://github.com/trustxai/airbyte-mcp",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "uvx airbyte-mcp@1.0.0",
+    startCmd: "uvx --with mcp~=1.0 airbyte-mcp@1.0.0",
     version: "1.0.0",
     configSchema: {
       properties: {
@@ -6764,29 +6701,6 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
           type: "string",
           description: "false (default) or true to prepare quotes, recipients and transfers.",
         },
-      },
-    },
-  },
-  {
-    // PyPI: drupal-mcp-server.
-    slug: "drupal",
-    name: "Drupal",
-    description:
-      "Manage a Drupal site — content and entities through JSON:API and GraphQL, content types and fields, users and taxonomy. Requires your Drupal URL and an account.",
-    repoUrl: "https://pypi.org/project/drupal-mcp-server/",
-    runtime: "node",
-    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "uvx drupal-mcp-server@0.3.8",
-    version: "0.3.8",
-    configSchema: {
-      properties: {
-        DRUPAL_BASE_URL: {
-          type: "string",
-          required: true,
-          description: "Your Drupal URL, e.g. https://www.example.com.",
-        },
-        DRUPAL_USERNAME: { type: "string", required: true, description: "Username." },
-        DRUPAL_PASSWORD: { type: "string", required: true, secret: true, description: "Password." },
       },
     },
   },
@@ -7073,21 +6987,17 @@ export const CATEGORY: Record<string, string> = {
   pixabay: "creative",
   flightaware: "utility",
   koyeb: "dev",
-  "artifact-hub": "dev",
   iconify: "creative",
   wallabag: "productivity",
   "stack-overflow": "dev",
   pypi: "dev",
   pubmed: "web",
-  kaggle: "data",
   npm: "dev",
   mendeley: "productivity",
   malt: "productivity",
   dropbox: "productivity",
   "docker-hub": "dev",
-  baserow: "data",
   airbyte: "data",
   wise: "productivity",
-  drupal: "web",
   zenodo: "web",
 };
