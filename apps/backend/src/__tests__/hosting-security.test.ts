@@ -4,6 +4,7 @@
 // container. These tests pin the protections that keep one tenant (or the
 // internet) away from another tenant's tools and secrets, and the build/deploy
 // settings that keep that container trustworthy.
+import { spawnSync } from "node:child_process";
 import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -17,7 +18,15 @@ import {
   type RelayEvent,
 } from "@/lib/agent/registry";
 import { readRequestTextCapped } from "@/lib/net/request-body";
-import { buildLauncherScript, isReservedEnvName } from "@/lib/upstash/mcp-bridge";
+import {
+  BRIDGE_SESSION_TIMEOUT_MS,
+  buildInitScript,
+  buildLauncherScript,
+  isReservedEnvName,
+  startBridgeCommand,
+  stopBridgeCommand,
+  upgradeBridgesCommand,
+} from "@/lib/upstash/mcp-bridge";
 import {
   MAX_CONFIG_KEYS,
   MAX_CONFIG_VALUE_LENGTH,
@@ -179,6 +188,62 @@ describe("MCP config validation", () => {
     expect(script).toContain(`export API_KEY='it'\\''s ok'`);
     expect(isReservedEnvName("node_options")).toBe(true);
     expect(isReservedEnvName("GITHUB_TOKEN")).toBe(false);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Bridge processes: one per session, reaped (the stateless leak, 2026-12-20)
+// ---------------------------------------------------------------------------
+
+describe("the bridge does not leak a process per request", () => {
+  const launcher = () =>
+    buildLauncherScript({ slug: "fs", startCmd: "npx -y some-mcp", port: 8080, config: {} });
+
+  it("runs supergateway stateful, with sessions that expire", () => {
+    // Stateless mode spawned a stdio process for every request and never
+    // killed it: a box hit its 512-process cap after ~120 requests.
+    expect(launcher()).toContain(`--stateful --sessionTimeout ${BRIDGE_SESSION_TIMEOUT_MS}`);
+    expect(BRIDGE_SESSION_TIMEOUT_MS).toBeGreaterThan(60_000);
+  });
+
+  it("starts each bridge in its own process group and stops the whole group", () => {
+    expect(startBridgeCommand("fs")).toContain("$(command -v setsid) sh ");
+    expect(buildInitScript(["fs"])).toContain("$(command -v setsid) sh ");
+    const stop = stopBridgeCommand("fs");
+    expect(stop).toContain('kill -TERM -"$p"');
+    expect(stop).toContain('kill -KILL -"$p"');
+    // A bridge started before setsid: its PID alone.
+    expect(stop).toContain('|| kill "$p"');
+  });
+
+  // The box shell is dash: every generated command must at least parse
+  // (a missing `;` once made stop a silent no-op). Skipped without a sh.
+  const hasSh = spawnSync("sh", ["-c", "true"]).status === 0;
+  it.skipIf(!hasSh)("every generated shell command parses", () => {
+    const launcher = buildLauncherScript({
+      slug: "fs",
+      startCmd: 'npx -y "some-mcp" --flag',
+      port: 8080,
+      config: { API_KEY: "it's ok" },
+    });
+    for (const cmd of [
+      stopBridgeCommand("fs"),
+      startBridgeCommand("fs"),
+      upgradeBridgesCommand(),
+      buildInitScript(["fs", "other"]),
+      launcher,
+    ]) {
+      const r = spawnSync("sh", ["-n", "-c", cmd], { encoding: "utf8" });
+      expect(r.stderr, cmd).toBe("");
+      expect(r.status, cmd).toBe(0);
+    }
+  });
+
+  it("upgrades the launchers of an older box to the same flags", () => {
+    const cmd = upgradeBridgesCommand();
+    expect(cmd).toContain(`--stateful --sessionTimeout ${BRIDGE_SESSION_TIMEOUT_MS}`);
+    expect(cmd).toContain("grep -q -- '--stateful'");
+    expect(cmd).toContain("nohup $(command -v setsid) sh ");
   });
 });
 
