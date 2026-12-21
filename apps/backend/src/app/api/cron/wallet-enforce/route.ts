@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { hasCronSecret } from "@/lib/auth/cron-secret";
 import { requireAdmin } from "@/lib/admin/prospects-lib";
 import { isEnforcementEnabled, runWalletEnforce } from "@/lib/wallet/compute-meter";
 import { serverError } from "@/lib/errors";
@@ -20,9 +21,7 @@ export const dynamic = "force-dynamic";
 // it returns the decisions without writing, pausing, emailing or deleting.
 
 async function authorize(req: NextRequest): Promise<null | NextResponse> {
-  const secret = process.env.CRON_SECRET;
-  const auth = req.headers.get("authorization");
-  if (secret && auth === `Bearer ${secret}`) return null;
+  if (hasCronSecret(req)) return null;
   const admin = await requireAdmin(req);
   return admin instanceof NextResponse ? admin : null;
 }

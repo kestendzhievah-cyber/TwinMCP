@@ -3,6 +3,12 @@ import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 const ALGORITHM = "aes-256-gcm";
 const IV_LENGTH = 12;
 const KEY_LENGTH = 32;
+/**
+ * Full 128-bit GCM tag, on both sides. Without authTagLength, Node accepts a
+ * tag cut down to 4 bytes on decrypt, so a forged ciphertext would only need
+ * to guess 32 bits instead of 128.
+ */
+const TAG_LENGTH = 16;
 
 export type EncryptedPayload = {
   ciphertext: string;
@@ -34,7 +40,7 @@ function getKey(): Buffer {
 export function encryptConfig(plaintext: unknown): EncryptedPayload {
   const key = getKey();
   const iv = randomBytes(IV_LENGTH);
-  const cipher = createCipheriv(ALGORITHM, key, iv);
+  const cipher = createCipheriv(ALGORITHM, key, iv, { authTagLength: TAG_LENGTH });
   const json = JSON.stringify(plaintext);
   const encrypted = Buffer.concat([cipher.update(json, "utf8"), cipher.final()]);
   const tag = cipher.getAuthTag();
@@ -50,7 +56,8 @@ export function decryptConfig<T = unknown>(payload: EncryptedPayload): T {
   const iv = Buffer.from(payload.iv, "base64");
   const tag = Buffer.from(payload.tag, "base64");
   const ciphertext = Buffer.from(payload.ciphertext, "base64");
-  const decipher = createDecipheriv(ALGORITHM, key, iv);
+  if (tag.length !== TAG_LENGTH) throw new Error("Invalid authentication tag length");
+  const decipher = createDecipheriv(ALGORITHM, key, iv, { authTagLength: TAG_LENGTH });
   decipher.setAuthTag(tag);
   const decrypted = Buffer.concat([decipher.update(ciphertext), decipher.final()]);
   return JSON.parse(decrypted.toString("utf8")) as T;

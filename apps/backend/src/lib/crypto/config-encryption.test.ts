@@ -29,6 +29,18 @@ describe("config-encryption", () => {
     expect(() => decryptConfig(tampered)).toThrow();
   });
 
+  it("rejects a truncated authentication tag", () => {
+    // Node accepts a GCM tag as short as 4 bytes unless authTagLength is set:
+    // a forgery would then only have to guess 32 bits.
+    const enc = encryptConfig({ secret: "value" });
+    const full = Buffer.from(enc.tag, "base64");
+    expect(full.length).toBe(16);
+    for (const n of [4, 8, 12, 15]) {
+      const tag = full.subarray(0, n).toString("base64");
+      expect(() => decryptConfig({ ...enc, tag })).toThrow(/tag length/i);
+    }
+  });
+
   it("throws when key is missing", () => {
     const original = process.env.CONFIG_ENCRYPTION_KEY;
     delete process.env.CONFIG_ENCRYPTION_KEY;

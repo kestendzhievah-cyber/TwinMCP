@@ -85,14 +85,12 @@ openssl rand -hex 32          # → CONFIG_ENCRYPTION_KEY
 
 # Client-IP encryption key (GDPR audit trail) — 64 hex chars
 openssl rand -hex 32          # → CLIENT_IP_ENCRYPTION_KEY
-
-# RSA keypair for OAuth 2.1 JWT signing
-openssl genrsa -out oauth-private.pem 2048
-openssl rsa -in oauth-private.pem -pubout -out oauth-public.pem
 ```
 
-→ `CONFIG_ENCRYPTION_KEY`, `CLIENT_IP_ENCRYPTION_KEY`,
-`OAUTH_JWT_PRIVATE_KEY`, `OAUTH_JWT_PUBLIC_KEY`
+→ `CONFIG_ENCRYPTION_KEY`, `CLIENT_IP_ENCRYPTION_KEY`
+
+OAuth 2.1 needs no key: its codes and tokens are random opaque strings
+stored as SHA-256 hashes (`src/lib/oauth.ts`), not signed JWTs.
 
 > Keep `TWINMCP_ALLOW_DEV_AUTH` unset in production — it bypasses API-key auth.
 

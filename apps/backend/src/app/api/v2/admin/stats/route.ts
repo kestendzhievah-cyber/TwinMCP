@@ -51,7 +51,7 @@ function zeroFill(
 export async function GET(req: NextRequest) {
   const session = await requireManagementUser(req);
   if (session instanceof NextResponse) return session;
-  if (!isAdminEmail(session.email)) return forbidden("Admins only");
+  if (!session.emailConfirmed || !isAdminEmail(session.email)) return forbidden("Admins only");
 
   try {
     const db = getDb();

@@ -11,7 +11,8 @@ import { prospectActivities, type ProspectActivityType } from "@/db/schema";
 export async function requireAdmin(req: NextRequest): Promise<SessionUser | NextResponse> {
   const session = await requireManagementUser(req);
   if (session instanceof NextResponse) return session;
-  if (!isAdminEmail(session.email)) return forbidden("Admins only");
+  // A confirmed address only (lib/admin.ts isAdminUser): never an unverified one.
+  if (!session.emailConfirmed || !isAdminEmail(session.email)) return forbidden("Admins only");
   return session;
 }
 

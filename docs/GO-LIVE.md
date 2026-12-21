@@ -37,7 +37,7 @@ else is runtime. Validate with `pnpm --filter @twinmcp/backend check-env`.
 | `CORS_ORIGIN=https://twinmcp.fr` | No `*` fallback in prod. |
 | `TWINMCP_ALLOW_DEV_AUTH` | Must be **absent**/`0` — the server refuses to boot otherwise. |
 | `CLIENT_IP_ENCRYPTION_KEY` | `openssl rand -hex 32`. |
-| `OAUTH_ENABLED` | Leave unset — auth is by `ctx7sk_` API key. Only enable once OAuth stores are DB-backed. |
+| `OAUTH_DISABLED` | Leave unset (OAuth 2.1 on, DB-backed). `1` turns every OAuth endpoint off. |
 
 ### Billing (Stripe)
 | Var | Why |
@@ -106,6 +106,5 @@ over-quota servers.
 - **FR UI i18n** — deferred, needs an i18n layer (next-intl). See `docs/adr/0002-ui-language.md`.
 - **Catalog breadth** — github/postgres/official-fetch MCPs need a uv/uvx or docker
   exec path in the box (Python/Go/Docker-only); only Node/npx servers ship today.
-- **OAuth 2.1** — code exists but disabled; to enable, persist its stores in Drizzle,
-  accept the JWT in `authenticateRequest`, add `.well-known/oauth-protected-resource`,
-  then set `OAUTH_ENABLED=1`.
+- **OAuth 2.1** — live since 2026-10-30 (DB-backed, opaque tokens, discovery on
+  `.well-known/oauth-protected-resource`); `OAUTH_DISABLED=1` turns it off.

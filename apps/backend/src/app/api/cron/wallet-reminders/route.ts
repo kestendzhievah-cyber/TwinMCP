@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { hasCronSecret } from "@/lib/auth/cron-secret";
 import { requireAdmin } from "@/lib/admin/prospects-lib";
 import { runWalletReminders } from "@/lib/billing/nudge-job";
 import { expirePromos } from "@/lib/wallet/ledger";
@@ -23,9 +24,7 @@ export const dynamic = "force-dynamic";
 // Same dual auth as the other crons: Bearer CRON_SECRET (scheduled) or an
 // admin session (manual test from the browser).
 async function authorize(req: NextRequest): Promise<null | NextResponse> {
-  const secret = process.env.CRON_SECRET;
-  const auth = req.headers.get("authorization");
-  if (secret && auth === `Bearer ${secret}`) return null;
+  if (hasCronSecret(req)) return null;
   const admin = await requireAdmin(req);
   return admin instanceof NextResponse ? admin : null;
 }

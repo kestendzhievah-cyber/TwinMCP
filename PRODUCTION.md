@@ -71,9 +71,9 @@ Required GitHub config:
 
 ### Auth & security
 - [ ] Supabase Auth providers active (Email, GitHub, Google).
-- [ ] MCP auth = `ctx7sk_` API key (Bearer). OAuth is **off by default**
-      (`OAUTH_ENABLED` unset → discovery + `/oauth/*` return 404). Only enable it
-      once the OAuth stores are DB-backed, then set the `OAUTH_JWT_*` keys.
+- [ ] MCP auth = `ctx7sk_` API key (Bearer) or OAuth 2.1 (on by default,
+      opaque tokens stored as SHA-256 hashes, no signing key). Kill switch:
+      `OAUTH_DISABLED=1` → discovery + `/oauth/*` return 404.
 - [ ] `CORS_ORIGIN` = your origin (not `*`).
 - [ ] `TWINMCP_ALLOW_DEV_AUTH` is **unset** (it bypasses MCP-proxy auth).
 - [ ] `CLIENT_IP_ENCRYPTION_KEY` set.
