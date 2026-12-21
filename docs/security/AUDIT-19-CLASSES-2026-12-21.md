@@ -167,5 +167,5 @@ cache. À garder en tête :
 3. Reconstruire l'image de temps en temps : `node:22-alpine` et `cloudflare/cloudflared:latest` sont des tags flottants qui embarquent les correctifs Node et cloudflared au rebuild.
 
 ## Hors liste (suivis possibles)
-- `GET /api/debug/sentry-test?run=1` n'est pas authentifié et envoie un événement Sentry à chaque appel. Son commentaire demande de le supprimer après vérification.
+- `GET /api/debug/sentry-test?run=1` n'était pas authentifié et envoyait un événement Sentry à chaque appel : route supprimée le 2026-12-22.
 - Le formulaire d'inscription n'a pas de longueur maximale de mot de passe : au-delà de 72 octets, Supabase refuse, avec un message peu clair.
