@@ -550,6 +550,45 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Utilise les API de communication Vonage : consulter le solde et les numéros, envoyer des SMS et des messages WhatsApp et RCS, consulter les applications. Nécessite une clé API et un secret Vonage ; les messages sont facturés sur votre compte Vonage.",
   pusher:
     "Travaille avec Pusher Channels : déclencher des événements sur des canaux, lister les canaux occupés et leurs utilisateurs, consulter l’état d’un canal. Nécessite l’ID, la clé, le secret et le cluster de votre application Pusher.",
+  shortcut:
+    "Travaille dans Shortcut : stories, epics, itérations, objectifs et équipes ; chercher, créer et modifier des stories, les faire avancer dans le workflow et les commenter. Nécessite un jeton API Shortcut.",
+  "canvas-lms":
+    "Utilise Canvas LMS depuis le modèle : cours, devoirs et échéances, notes, annonces, modules et fichiers. En lecture seule sauf si vous autorisez l’écriture. Nécessite l’URL de Canvas et un jeton d’accès.",
+  langsmith:
+    "Explore LangSmith : fils de conversation, exécutions et traces, prompts, jeux de données et expériences, pour déboguer et évaluer des applications LLM. Nécessite une clé API LangSmith.",
+  tripadvisor:
+    "Trouve hôtels, restaurants et attractions avec Tripadvisor : recherche par nom ou autour d’un lieu, puis détails, notes, avis et photos. Nécessite une clé API Content de Tripadvisor.",
+  surrealdb:
+    "Interroge SurrealDB : lancer du SurrealQL, lire, créer, modifier et supprimer des enregistrements, travailler avec leurs relations. Nécessite l’URL, l’espace de noms, la base et les identifiants de votre SurrealDB.",
+  gitbook:
+    "Lit votre documentation GitBook : organisations, espaces, pages et leur contenu, collections et fichiers, recherche dans un espace. Nécessite un jeton API GitBook.",
+  accuweather:
+    "Donne la météo d’AccuWeather : conditions actuelles et prévisions heure par heure et jour par jour pour n’importe quel lieu. Nécessite une clé API AccuWeather gratuite.",
+  okta: "Administre Okta, en lecture seule par défaut : utilisateurs, groupes, applications et leurs affectations, politiques et journaux système. Nécessite votre domaine Okta et un jeton API.",
+  arangodb:
+    "Travaille avec ArangoDB : requêtes AQL, collections, documents, index et graphes, parcours des relations. Nécessite l’URL, la base et les identifiants de votre ArangoDB.",
+  trino:
+    "Interroge des données via Trino : lister catalogues, schémas et tables, décrire les colonnes et lancer du SQL sur toutes les sources reliées à Trino. Nécessite l’hôte et l’utilisateur de votre cluster Trino.",
+  timescaledb:
+    "Analyse des séries temporelles dans TimescaleDB : lister les hypertables, lancer du SQL avec time buckets et agrégats continus, voir chunks et compression. Nécessite les paramètres de connexion de votre base.",
+  moodle:
+    "Utilise Moodle depuis le modèle : vos cours et leur contenu, devoirs et échéances, notes, forums et événements du calendrier. Nécessite l’URL du service web de votre Moodle et un jeton.",
+  hasura:
+    "Interroge une API GraphQL Hasura : introspection du schéma, tables et leurs champs, requêtes et mutations. Nécessite le point d’accès GraphQL de Hasura et le secret admin.",
+  pocketbase:
+    "Travaille avec un backend PocketBase : collections et leur schéma, chercher, créer, modifier et supprimer des enregistrements. Nécessite l’URL de PocketBase et l’e-mail et le mot de passe d’un superutilisateur, ou un jeton.",
+  strapi:
+    "Gère le contenu de Strapi : types de contenu et leurs champs, entrées à chercher, créer, modifier et publier, envoi de médias. Nécessite l’URL de Strapi et un jeton API.",
+  deepseek:
+    "Utilise les modèles DeepSeek depuis votre client : chat avec DeepSeek-V3 ou le modèle de raisonnement R1 et complétions via l’API DeepSeek. Nécessite une clé API DeepSeek.",
+  redmine:
+    "Travaille dans Redmine : projets, demandes, trackers, statuts, temps passé et pages wiki, via toute l’API REST de Redmine. Nécessite l’URL de Redmine et une clé API.",
+  codecov:
+    "Repère les trous de couverture de tests avec Codecov : couverture d’un dépôt, de ses fichiers et leurs lignes non couvertes, pour choisir quoi tester ensuite. Nécessite une clé API Codecov et l’URL du dépôt.",
+  "x-twitter":
+    "Publie et cherche sur X : publier des posts depuis votre compte et chercher des posts récents. Nécessite les quatre clés d’une application développeur X ; X facture l’usage de son API à part.",
+  forgejo:
+    "Travaille sur une instance Forgejo ou Gitea comme Codeberg : dépôts, fichiers et commits, tickets et étiquettes, pull requests et revues, versions et Actions. Nécessite l’URL de l’instance et un jeton d’accès.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -1049,6 +1088,71 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "pusher.PUSHER_KEY": "Clé de l’application.",
   "pusher.PUSHER_SECRET": "Secret de l’application.",
   "pusher.PUSHER_CLUSTER": "Cluster, ex. eu, us2 ou ap1.",
+  "shortcut.SHORTCUT_API_TOKEN": "Jeton API (Settings → API Tokens).",
+  "canvas-lms.CANVAS_BASE_URL": "URL de votre Canvas, ex. https://ecole.instructure.com.",
+  "canvas-lms.CANVAS_API_TOKEN": "Jeton d’accès (Compte → Paramètres → Nouveau jeton d’accès).",
+  "canvas-lms.CANVAS_ALLOW_WRITES":
+    "Mettre true pour autoriser les modifications, comme les remises de devoirs.",
+  "langsmith.LANGSMITH_API_KEY": "Clé API (Settings → API Keys).",
+  "langsmith.LANGSMITH_WORKSPACE_ID":
+    "Identifiant de l’espace de travail, si la clé en couvre plusieurs.",
+  "langsmith.LANGSMITH_ENDPOINT":
+    "URL de l’API, ex. https://eu.api.smith.langchain.com pour la région UE.",
+  "tripadvisor.TRIPADVISOR_API_KEY": "Clé API Content sur tripadvisor.com/developers.",
+  "surrealdb.SURREALDB_URL":
+    "Point d’accès joignable depuis Internet, ex. wss://db.example.com/rpc.",
+  "surrealdb.SURREALDB_NS": "Espace de noms.",
+  "surrealdb.SURREALDB_DB": "Base de données.",
+  "surrealdb.SURREALDB_USER": "Nom d’utilisateur.",
+  "surrealdb.SURREALDB_PASS": "Mot de passe.",
+  "gitbook.GITBOOK_API_TOKEN": "Jeton d’accès personnel (Settings → Developer settings).",
+  "gitbook.GITBOOK_ORGANIZATION_ID": "Identifiant de l’organisation par défaut.",
+  "gitbook.GITBOOK_SPACE_ID": "Identifiant de l’espace par défaut.",
+  "accuweather.ACCUWEATHER_API_KEY": "Clé API gratuite sur developer.accuweather.com.",
+  "okta.OKTA_DOMAIN": "Votre domaine Okta, ex. example.okta.com.",
+  "okta.OKTA_API_TOKEN": "Jeton API (Security → API → Tokens).",
+  "okta.READ_ONLY_MODE": "true (par défaut) ou false pour autoriser les modifications.",
+  "arangodb.ARANGO_URL": "URL joignable depuis Internet, ex. https://arango.example.com:8529.",
+  "arangodb.ARANGO_DB": "Nom de la base.",
+  "arangodb.ARANGO_USERNAME": "Nom d’utilisateur.",
+  "arangodb.ARANGO_PASSWORD": "Mot de passe.",
+  "trino.TRINO_HOST": "Hôte joignable depuis Internet, ex. trino.example.com.",
+  "trino.TRINO_USER": "Nom d’utilisateur.",
+  "trino.TRINO_PASSWORD":
+    "Mot de passe, si le cluster utilise l’authentification par mot de passe.",
+  "trino.TRINO_PORT": "Port (8080 par défaut ; souvent 443 en HTTPS).",
+  "trino.TRINO_HTTP_SCHEME": "http ou https.",
+  "trino.TRINO_CATALOG": "Catalogue par défaut.",
+  "trino.TRINO_SCHEMA": "Schéma par défaut.",
+  "timescaledb.TIMESCALEDB_HOST": "Hôte joignable depuis Internet.",
+  "timescaledb.TIMESCALEDB_DATABASE": "Nom de la base.",
+  "timescaledb.TIMESCALEDB_USER": "Nom d’utilisateur.",
+  "timescaledb.TIMESCALEDB_PASSWORD": "Mot de passe.",
+  "timescaledb.TIMESCALEDB_PORT": "Port (5432 par défaut).",
+  "moodle.MOODLE_URL":
+    "URL du service web, ex. https://moodle.example.com/webservice/rest/server.php.",
+  "moodle.MOODLE_TOKEN": "Jeton du service web (Préférences → Clés de sécurité).",
+  "hasura.HASURA_GRAPHQL_ENDPOINT":
+    "Point d’accès GraphQL, ex. https://example.hasura.app/v1/graphql.",
+  "hasura.HASURA_ADMIN_SECRET": "Secret admin (x-hasura-admin-secret).",
+  "pocketbase.POCKETBASE_URL": "URL de PocketBase, ex. https://pb.example.com.",
+  "pocketbase.POCKETBASE_ADMIN_EMAIL": "E-mail du superutilisateur.",
+  "pocketbase.POCKETBASE_ADMIN_PASSWORD": "Mot de passe du superutilisateur.",
+  "pocketbase.POCKETBASE_TOKEN":
+    "Jeton d’authentification, à la place de l’e-mail et du mot de passe.",
+  "strapi.STRAPI_URL": "URL de Strapi, ex. https://cms.example.com.",
+  "strapi.STRAPI_API_TOKEN": "Jeton API (Settings → API Tokens).",
+  "deepseek.DEEPSEEK_API_KEY": "Clé API sur platform.deepseek.com.",
+  "redmine.REDMINE_URL": "URL de votre Redmine, ex. https://redmine.example.com.",
+  "redmine.REDMINE_API_KEY": "Clé API (Mon compte → Clé d’accès API).",
+  "codecov.CODECOV_API_KEY": "Clé API (Settings → Access → Generate token).",
+  "codecov.CODECOV_GIT_URL": "URL du dépôt, ex. https://github.com/owner/repo.",
+  "x-twitter.API_KEY": "Clé API (portail développeur → votre app → Keys and tokens).",
+  "x-twitter.API_SECRET_KEY": "Secret de la clé API.",
+  "x-twitter.ACCESS_TOKEN": "Jeton d’accès, avec droits de lecture et d’écriture.",
+  "x-twitter.ACCESS_TOKEN_SECRET": "Secret du jeton d’accès.",
+  "forgejo.FORGEJO_URL": "URL de l’instance, ex. https://codeberg.org.",
+  "forgejo.FORGEJO_TOKEN": "Jeton d’accès (Paramètres → Applications → Générer un jeton).",
 };
 
 /** The server's description in a locale (French falls back to the seed's English). */

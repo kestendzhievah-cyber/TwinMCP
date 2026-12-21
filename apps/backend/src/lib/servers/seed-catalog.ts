@@ -5272,6 +5272,557 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
       },
     },
   },
+  // ── Added 2026-12-21 (niche batch 6) ──
+  {
+    // npm: @shortcut/mcp, official.
+    slug: "shortcut",
+    name: "Shortcut",
+    description:
+      "Work in Shortcut — stories, epics, iterations, objectives and teams: search, create and update stories, move them through the workflow and comment. Requires a Shortcut API token.",
+    repoUrl: "https://github.com/useshortcut/mcp-server-shortcut",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @shortcut/mcp@0.25.0",
+    version: "0.25.0",
+    configSchema: {
+      properties: {
+        SHORTCUT_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token (Settings → API Tokens).",
+        },
+      },
+    },
+  },
+  {
+    // npm: canvas-lms-mcp-local; read-only unless CANVAS_ALLOW_WRITES.
+    slug: "canvas-lms",
+    name: "Canvas LMS",
+    description:
+      "Use Canvas LMS from the model — courses, assignments and due dates, grades, announcements, modules and files. Read-only unless you allow writes. Requires your Canvas URL and an access token.",
+    repoUrl: "https://github.com/Fireiscoolsolo/canvas-lms-mcp-local",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y canvas-lms-mcp-local@1.4.0",
+    version: "1.4.0",
+    configSchema: {
+      properties: {
+        CANVAS_BASE_URL: {
+          type: "string",
+          required: true,
+          description: "Your Canvas URL, e.g. https://school.instructure.com.",
+        },
+        CANVAS_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Access token (Account → Settings → New access token).",
+        },
+        CANVAS_ALLOW_WRITES: {
+          type: "string",
+          description: "Set to true to allow changes such as submissions.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: langsmith-mcp-server, official.
+    slug: "langsmith",
+    name: "LangSmith",
+    description:
+      "Look into LangSmith — conversation threads, runs and traces, prompts, datasets and experiments, to debug and evaluate LLM apps. Requires a LangSmith API key.",
+    repoUrl: "https://github.com/langchain-ai/langsmith-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx langsmith-mcp-server@0.1.1",
+    version: "0.1.1",
+    configSchema: {
+      properties: {
+        LANGSMITH_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key (Settings → API Keys).",
+        },
+        LANGSMITH_WORKSPACE_ID: {
+          type: "string",
+          description: "Workspace ID, if the key covers several workspaces.",
+        },
+        LANGSMITH_ENDPOINT: {
+          type: "string",
+          description: "API URL, e.g. https://eu.api.smith.langchain.com for the EU region.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @chrischall/tripadvisor-mcp, official Content API.
+    slug: "tripadvisor",
+    name: "Tripadvisor",
+    description:
+      "Find hotels, restaurants and attractions with Tripadvisor — search by name or around a place, then get details, ratings, reviews and photos. Requires a Tripadvisor Content API key.",
+    repoUrl: "https://github.com/chrischall/tripadvisor-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @chrischall/tripadvisor-mcp@1.2.1",
+    version: "1.2.1",
+    configSchema: {
+      properties: {
+        TRIPADVISOR_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Content API key from tripadvisor.com/developers.",
+        },
+      },
+    },
+  },
+  {
+    // npm: surrealdb-mcp-server.
+    slug: "surrealdb",
+    name: "SurrealDB",
+    description:
+      "Query SurrealDB — run SurrealQL, select, create, update and delete records, and work with relations between them. Requires the URL, namespace, database and credentials of your SurrealDB.",
+    repoUrl: "https://github.com/nsxdavid/surrealdb-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y surrealdb-mcp-server@0.2.0",
+    version: "0.2.0",
+    configSchema: {
+      properties: {
+        SURREALDB_URL: {
+          type: "string",
+          required: true,
+          description: "Endpoint reachable from the internet, e.g. wss://db.example.com/rpc.",
+        },
+        SURREALDB_NS: { type: "string", required: true, description: "Namespace." },
+        SURREALDB_DB: { type: "string", required: true, description: "Database." },
+        SURREALDB_USER: { type: "string", required: true, description: "Username." },
+        SURREALDB_PASS: { type: "string", required: true, secret: true, description: "Password." },
+      },
+    },
+  },
+  {
+    // npm: gitbook-mcp.
+    slug: "gitbook",
+    name: "GitBook",
+    description:
+      "Read your GitBook docs — organizations, spaces, pages and their content, collections and files, and search across a space. Requires a GitBook API token.",
+    repoUrl: "https://github.com/rickysullivan/gitbook-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y gitbook-mcp@1.0.4",
+    version: "1.0.4",
+    configSchema: {
+      properties: {
+        GITBOOK_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Personal access token (Settings → Developer settings).",
+        },
+        GITBOOK_ORGANIZATION_ID: { type: "string", description: "Default organization ID." },
+        GITBOOK_SPACE_ID: { type: "string", description: "Default space ID." },
+      },
+    },
+  },
+  {
+    // npm: @timlukahorstmann/mcp-weather.
+    slug: "accuweather",
+    name: "AccuWeather",
+    description:
+      "Get the weather from AccuWeather — current conditions and hourly and daily forecasts for any place. Requires a free AccuWeather API key.",
+    repoUrl: "https://github.com/TimLukaHorstmann/mcp-weather",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @timlukahorstmann/mcp-weather@0.4.2",
+    version: "0.4.2",
+    configSchema: {
+      properties: {
+        ACCUWEATHER_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Free API key from developer.accuweather.com.",
+        },
+      },
+    },
+  },
+  {
+    // npm: okta-mcp-server; READ_ONLY_MODE defaults to true.
+    slug: "okta",
+    name: "Okta",
+    description:
+      "Administer Okta, read-only by default — users, groups, applications and their assignments, policies and system logs. Requires your Okta domain and an API token.",
+    repoUrl: "https://github.com/vibe-coders-only/okta-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "READ_ONLY_MODE=${READ_ONLY_MODE:-true} npx -y okta-mcp-server@2.1.1",
+    version: "2.1.1",
+    configSchema: {
+      properties: {
+        OKTA_DOMAIN: {
+          type: "string",
+          required: true,
+          description: "Your Okta domain, e.g. example.okta.com.",
+        },
+        OKTA_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token (Security → API → Tokens).",
+        },
+        READ_ONLY_MODE: {
+          type: "string",
+          description: "true (default) or false to allow changes.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: mcp-arangodb-async.
+    slug: "arangodb",
+    name: "ArangoDB",
+    description:
+      "Work with ArangoDB — run AQL queries, manage collections, documents, indexes and graphs, and traverse relations. Requires the URL, database and credentials of your ArangoDB.",
+    repoUrl: "https://github.com/PCfVW/mcp-arango-async",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mcp-arangodb-async@0.5.4",
+    version: "0.5.4",
+    configSchema: {
+      properties: {
+        ARANGO_URL: {
+          type: "string",
+          required: true,
+          description: "URL reachable from the internet, e.g. https://arango.example.com:8529.",
+        },
+        ARANGO_DB: { type: "string", required: true, description: "Database name." },
+        ARANGO_USERNAME: { type: "string", required: true, description: "Username." },
+        ARANGO_PASSWORD: { type: "string", required: true, secret: true, description: "Password." },
+      },
+    },
+  },
+  {
+    // PyPI: trino-mcp.
+    slug: "trino",
+    name: "Trino",
+    description:
+      "Query data through Trino — list catalogs, schemas and tables, describe columns and run SQL across every source Trino is connected to. Requires the host and user of your Trino cluster.",
+    repoUrl: "https://github.com/weijie-tan3/trino-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx trino-mcp@0.2.7",
+    version: "0.2.7",
+    configSchema: {
+      properties: {
+        TRINO_HOST: {
+          type: "string",
+          required: true,
+          description: "Host reachable from the internet, e.g. trino.example.com.",
+        },
+        TRINO_USER: { type: "string", required: true, description: "Username." },
+        TRINO_PASSWORD: {
+          type: "string",
+          secret: true,
+          description: "Password, if the cluster uses password authentication.",
+        },
+        TRINO_PORT: { type: "string", description: "Port (default 8080; often 443 over HTTPS)." },
+        TRINO_HTTP_SCHEME: { type: "string", description: "http or https." },
+        TRINO_CATALOG: { type: "string", description: "Default catalog." },
+        TRINO_SCHEMA: { type: "string", description: "Default schema." },
+      },
+    },
+  },
+  {
+    // PyPI: timescaledb-mcp.
+    slug: "timescaledb",
+    name: "TimescaleDB",
+    description:
+      "Analyse time series in TimescaleDB — list hypertables, run SQL with time buckets and continuous aggregates, and look at chunks and compression. Requires the connection details of your database.",
+    repoUrl: "https://github.com/brunoprela/timescaledb-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx timescaledb-mcp@0.1.0",
+    version: "0.1.0",
+    configSchema: {
+      properties: {
+        TIMESCALEDB_HOST: {
+          type: "string",
+          required: true,
+          description: "Host reachable from the internet.",
+        },
+        TIMESCALEDB_DATABASE: { type: "string", required: true, description: "Database name." },
+        TIMESCALEDB_USER: { type: "string", required: true, description: "Username." },
+        TIMESCALEDB_PASSWORD: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Password.",
+        },
+        TIMESCALEDB_PORT: { type: "string", description: "Port (default 5432)." },
+      },
+    },
+  },
+  {
+    // PyPI: moodle-mcp.
+    slug: "moodle",
+    name: "Moodle",
+    description:
+      "Use Moodle from the model — your courses and their content, assignments and deadlines, grades, forums and calendar events. Requires the web-service URL of your Moodle and a token.",
+    repoUrl: "https://github.com/loyaniu/moodle-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx moodle-mcp@0.3.0",
+    version: "0.3.0",
+    configSchema: {
+      properties: {
+        MOODLE_URL: {
+          type: "string",
+          required: true,
+          description:
+            "Web-service URL, e.g. https://moodle.example.com/webservice/rest/server.php.",
+        },
+        MOODLE_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Web-service token (Preferences → Security keys).",
+        },
+      },
+    },
+  },
+  {
+    // npm: hasura-mcp-server; endpoint and secret are CLI flags.
+    slug: "hasura",
+    name: "Hasura",
+    description:
+      "Query a Hasura GraphQL API — introspect the schema, list tables and their fields, and run queries and mutations. Requires your Hasura GraphQL endpoint and admin secret.",
+    repoUrl: "https://github.com/suryarajendhran/hasura-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd:
+      'npx -y hasura-mcp-server@0.1.2 --endpoint "$HASURA_GRAPHQL_ENDPOINT" --x-hasura-admin-secret "$HASURA_ADMIN_SECRET"',
+    version: "0.1.2",
+    configSchema: {
+      properties: {
+        HASURA_GRAPHQL_ENDPOINT: {
+          type: "string",
+          required: true,
+          description: "GraphQL endpoint, e.g. https://example.hasura.app/v1/graphql.",
+        },
+        HASURA_ADMIN_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Admin secret (x-hasura-admin-secret).",
+        },
+      },
+    },
+  },
+  {
+    // npm: dynamic-pocketbase-mcp.
+    slug: "pocketbase",
+    name: "PocketBase",
+    description:
+      "Work with a PocketBase backend — list collections and their schema, and search, create, update and delete records. Requires your PocketBase URL and a superuser e-mail and password or a token.",
+    repoUrl: "https://github.com/fadlee/dynamic-pocketbase-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y dynamic-pocketbase-mcp@2.3.1",
+    version: "2.3.1",
+    configSchema: {
+      properties: {
+        POCKETBASE_URL: {
+          type: "string",
+          required: true,
+          description: "PocketBase URL, e.g. https://pb.example.com.",
+        },
+        POCKETBASE_ADMIN_EMAIL: { type: "string", description: "Superuser e-mail." },
+        POCKETBASE_ADMIN_PASSWORD: {
+          type: "string",
+          secret: true,
+          description: "Superuser password.",
+        },
+        POCKETBASE_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "Auth token, instead of e-mail and password.",
+        },
+      },
+    },
+  },
+  {
+    // npm: strapi-mcp.
+    slug: "strapi",
+    name: "Strapi",
+    description:
+      "Manage Strapi content — content types and their fields, entries to search, create, update and publish, and media uploads. Requires your Strapi URL and an API token.",
+    repoUrl: "https://github.com/l33tdawg/strapi-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y strapi-mcp@0.2.3",
+    version: "0.2.3",
+    configSchema: {
+      properties: {
+        STRAPI_URL: {
+          type: "string",
+          required: true,
+          description: "Strapi URL, e.g. https://cms.example.com.",
+        },
+        STRAPI_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token (Settings → API Tokens).",
+        },
+      },
+    },
+  },
+  {
+    // npm: deepseek-mcp-server.
+    slug: "deepseek",
+    name: "DeepSeek",
+    description:
+      "Use DeepSeek models from your client — chat with DeepSeek-V3 or the R1 reasoning model and get completions through the DeepSeek API. Requires a DeepSeek API key.",
+    repoUrl: "https://github.com/DMontgomery40/deepseek-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y deepseek-mcp-server@1.0.1",
+    version: "1.0.1",
+    configSchema: {
+      properties: {
+        DEEPSEEK_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key from platform.deepseek.com.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: mcp-redmine (date-versioned).
+    slug: "redmine",
+    name: "Redmine",
+    description:
+      "Work in Redmine — projects, issues, trackers, statuses, time entries and wiki pages, through the whole Redmine REST API. Requires your Redmine URL and an API key.",
+    repoUrl: "https://github.com/runekaagaard/mcp-redmine",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mcp-redmine@2026.10.15.204909",
+    version: "2026.10.15.204909",
+    configSchema: {
+      properties: {
+        REDMINE_URL: {
+          type: "string",
+          required: true,
+          description: "Your Redmine URL, e.g. https://redmine.example.com.",
+        },
+        REDMINE_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key (My account → API access key).",
+        },
+      },
+    },
+  },
+  {
+    // npm: codecov-mcp-server; key and repo URL are CLI flags.
+    slug: "codecov",
+    name: "Codecov",
+    description:
+      "Find gaps in test coverage with Codecov — coverage of a repository, its files and their uncovered lines, to decide what to test next. Requires a Codecov API key and the repository URL.",
+    repoUrl: "https://github.com/stedwick/codecov-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd:
+      'npx -y codecov-mcp-server@0.1.5 --api-key "$CODECOV_API_KEY" --git-url "$CODECOV_GIT_URL"',
+    version: "0.1.5",
+    configSchema: {
+      properties: {
+        CODECOV_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key (Settings → Access → Generate token).",
+        },
+        CODECOV_GIT_URL: {
+          type: "string",
+          required: true,
+          description: "Repository URL, e.g. https://github.com/owner/repo.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @enescinar/twitter-mcp; X API usage is billed by X.
+    slug: "x-twitter",
+    name: "X (Twitter)",
+    description:
+      "Post on X and search it — publish posts from your account and search recent posts. Requires the four keys of an X developer app; X bills API usage separately.",
+    repoUrl: "https://github.com/EnesCinr/twitter-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @enescinar/twitter-mcp@0.3.0",
+    version: "0.3.0",
+    configSchema: {
+      properties: {
+        API_KEY: {
+          type: "string",
+          required: true,
+          description: "API key (developer portal → your app → Keys and tokens).",
+        },
+        API_SECRET_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key secret.",
+        },
+        ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Access token, with read and write permission.",
+        },
+        ACCESS_TOKEN_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Access token secret.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @ric_/forgejo-mcp (Forgejo and Gitea, e.g. Codeberg).
+    slug: "forgejo",
+    name: "Forgejo",
+    description:
+      "Work on a Forgejo or Gitea instance such as Codeberg — repositories, files and commits, issues and labels, pull requests and reviews, releases and Actions. Requires the instance URL and an access token.",
+    repoUrl: "https://code.squarecows.com/SquareCows/forgejo-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @ric_/forgejo-mcp@0.4.0",
+    version: "0.4.0",
+    configSchema: {
+      properties: {
+        FORGEJO_URL: {
+          type: "string",
+          required: true,
+          description: "Instance URL, e.g. https://codeberg.org.",
+        },
+        FORGEJO_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Access token (Settings → Applications → Generate token).",
+        },
+      },
+    },
+  },
 ];
 
 // Servers with no viable runtime in a Node box: github (Go/Docker-only) and the
@@ -5496,4 +6047,25 @@ export const CATEGORY: Record<string, string> = {
   dynatrace: "dev",
   vonage: "productivity",
   pusher: "dev",
+  // Added 2026-12-21 (niche batch 6)
+  shortcut: "productivity",
+  "canvas-lms": "productivity",
+  langsmith: "ai",
+  tripadvisor: "utility",
+  surrealdb: "data",
+  gitbook: "productivity",
+  accuweather: "utility",
+  okta: "dev",
+  arangodb: "data",
+  trino: "data",
+  timescaledb: "data",
+  moodle: "productivity",
+  hasura: "dev",
+  pocketbase: "data",
+  strapi: "web",
+  deepseek: "ai",
+  redmine: "productivity",
+  codecov: "dev",
+  "x-twitter": "web",
+  forgejo: "dev",
 };

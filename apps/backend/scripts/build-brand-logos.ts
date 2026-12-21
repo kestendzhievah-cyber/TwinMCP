@@ -5,7 +5,9 @@
 // Source: simple-icons@16.35.0 (published 2026-10-11), pinned. The drawings are
 // CC0-1.0 except Git (CC-BY-3.0, credit Jason Long), Umami (MIT, credit
 // Umami Software), Apache Airflow and Apache Superset (Apache-2.0, credit
-// the ASF) and Jenkins (CC-BY-SA-3.0, credit the Jenkins project). The trademarks remain the
+// the ASF), Jenkins (CC-BY-SA-3.0, credit the Jenkins project), Redmine
+// (CC-BY-SA-2.5, credit Martin Herr) and Forgejo (CC-BY-SA-4.0, credit the
+// Forgejo authors). The trademarks remain the
 // property of their owners. There is NO npm dependency and NO runtime/CI CDN
 // call: this script is run by hand and its output file is committed.
 //
@@ -247,6 +249,34 @@ const LOGOS: Record<string, LogoSpec> = {
   dynatrace: { si: "dynatrace" },
   vonage: { si: "vonage", hex: null },
   pusher: { si: "pusher", hex: null },
+  shortcut: { si: "shortcut" },
+  "canvas-lms": { si: "canvas" },
+  langsmith: { si: "langchain" },
+  tripadvisor: { si: "tripadvisor" },
+  surrealdb: { si: "surrealdb" },
+  gitbook: { si: "gitbook" },
+  accuweather: { si: "accuweather" },
+  okta: { si: "okta" },
+  arangodb: { si: "arangodb" },
+  trino: { si: "trino" },
+  timescaledb: { si: "timescale" },
+  moodle: { si: "moodle" },
+  hasura: { si: "hasura" },
+  pocketbase: { si: "pocketbase" },
+  strapi: { si: "strapi" },
+  deepseek: { si: "deepseek" },
+  redmine: {
+    si: "redmine",
+    credit:
+      "Redmine logo by Martin Herr, licensed under CC-BY-SA-2.5 (https://www.redmine.org/projects/redmine/wiki/Logo)",
+  },
+  codecov: { si: "codecov" },
+  "x-twitter": { si: "x", hex: null },
+  forgejo: {
+    si: "forgejo",
+    credit:
+      "Forgejo logo by the Forgejo authors, licensed under CC-BY-SA-4.0 (https://codeberg.org/forgejo/meta)",
+  },
 };
 
 interface SiEntry {
