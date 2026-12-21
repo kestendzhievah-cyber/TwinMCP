@@ -246,7 +246,6 @@ const LOGOS: Record<string, LogoSpec> = {
   emby: { si: "emby" },
   dynatrace: { si: "dynatrace" },
   vonage: { si: "vonage", hex: null },
-  deepgram: { si: "deepgram" },
   pusher: { si: "pusher", hex: null },
 };
 

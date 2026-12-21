@@ -548,8 +548,6 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Enquête avec Dynatrace : problèmes et vulnérabilités, logs et métriques via des requêtes DQL sur Grail, entités et analyseurs Davis. Nécessite l’URL de votre plateforme Dynatrace et un jeton de plateforme.",
   vonage:
     "Utilise les API de communication Vonage : consulter le solde et les numéros, envoyer des SMS et des messages WhatsApp et RCS, consulter les applications. Nécessite une clé API et un secret Vonage ; les messages sont facturés sur votre compte Vonage.",
-  deepgram:
-    "Utilise l’IA vocale de Deepgram : transcrire un audio depuis une URL, synthèse vocale, et analyses audio comme résumés et sujets ; la liste d’outils vient de Deepgram au démarrage. Nécessite une clé API Deepgram.",
   pusher:
     "Travaille avec Pusher Channels : déclencher des événements sur des canaux, lister les canaux occupés et leurs utilisateurs, consulter l’état d’un canal. Nécessite l’ID, la clé, le secret et le cluster de votre application Pusher.",
 };
@@ -1047,7 +1045,6 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "vonage.VONAGE_APPLICATION_ID": "Identifiant d’application, pour l’API Messages.",
   "vonage.VONAGE_PRIVATE_KEY64": "Clé privée de l’application, encodée en base64.",
   "vonage.VONAGE_VIRTUAL_NUMBER": "Votre numéro Vonage d’envoi.",
-  "deepgram.DEEPGRAM_API_KEY": "Clé API sur console.deepgram.com.",
   "pusher.PUSHER_APP_ID": "ID de l’application (page App Keys).",
   "pusher.PUSHER_KEY": "Clé de l’application.",
   "pusher.PUSHER_SECRET": "Secret de l’application.",

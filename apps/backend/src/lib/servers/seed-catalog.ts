@@ -5249,28 +5249,6 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     },
   },
   {
-    // PyPI: deepgram-mcp, tool list fetched from the Deepgram API.
-    slug: "deepgram",
-    name: "Deepgram",
-    description:
-      "Use Deepgram speech AI — transcribe audio from a URL, text-to-speech, and audio intelligence such as summaries and topics; the tool list comes from Deepgram at start-up. Requires a Deepgram API key.",
-    repoUrl: "https://pypi.org/project/deepgram-mcp/",
-    runtime: "node",
-    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "uvx deepgram-mcp@0.1.1",
-    version: "0.1.1",
-    configSchema: {
-      properties: {
-        DEEPGRAM_API_KEY: {
-          type: "string",
-          required: true,
-          secret: true,
-          description: "API key from console.deepgram.com.",
-        },
-      },
-    },
-  },
-  {
     // npm: @crashbytes/pusher-mcp-server.
     slug: "pusher",
     name: "Pusher",
@@ -5517,6 +5495,5 @@ export const CATEGORY: Record<string, string> = {
   emby: "creative",
   dynatrace: "dev",
   vonage: "productivity",
-  deepgram: "ai",
   pusher: "dev",
 };
