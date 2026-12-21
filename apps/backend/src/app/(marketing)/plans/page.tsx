@@ -61,7 +61,7 @@ const pricingFaq: FaqItem[] = [
   },
   {
     q: "Is there a subscription or a monthly fee?",
-    a: "No. Nothing renews and nothing is billed on a schedule. You pay when you top up, and your balance goes down with the tool calls and the compute your servers use.",
+    a: "Not on a self-serve account. Nothing renews and nothing is billed on a schedule. You pay when you top up, and your balance goes down with the tool calls and the compute your servers use. Companies that want us to set up and run their connectors can choose TwinMCP Managed instead, a separate offer billed monthly (see /managed).",
   },
   {
     q: "I had a Pro subscription. What happens to it?",
