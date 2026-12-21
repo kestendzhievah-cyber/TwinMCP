@@ -514,6 +514,44 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Lit les statistiques Web de Matomo : visites, pages vues, sources, objectifs, événements, appareils et visiteurs en direct, pour chacun de vos sites. Nécessite l’URL de Matomo et un jeton d’authentification.",
   graylog:
     "Recherche dans les logs Graylog : recherches sur une période, lecture des messages et des champs, liste des flux. Nécessite l’URL de Graylog et un jeton API.",
+  upstash:
+    "Gère Upstash depuis le modèle : créer et inspecter des bases Redis, lancer des requêtes Redis, consulter l’usage et les sauvegardes, travailler avec QStash et Workflow. Nécessite l’e-mail du compte Upstash et une clé API de gestion.",
+  sncf: "Prépare des trajets en train en France avec les données ouvertes de la SNCF : gares, départs et arrivées, itinéraires entre deux lieux, perturbations. Nécessite une clé API SNCF gratuite.",
+  pexels:
+    "Trouve des photos et vidéos libres sur Pexels : recherche par mot-clé, couleur et orientation, sélections et tendances, liens de téléchargement avec le crédit du photographe. Nécessite une clé API Pexels gratuite.",
+  sonarr:
+    "Pilote Sonarr depuis le modèle : chercher et ajouter des séries, voir le calendrier des épisodes à venir, la file et l’historique des téléchargements, lancer des recherches. Nécessite l’URL de Sonarr et sa clé API.",
+  radarr:
+    "Pilote Radarr depuis le modèle : chercher et ajouter des films, voir les sorties à venir, la file et l’historique des téléchargements, lancer des recherches. Nécessite l’URL de Radarr et sa clé API.",
+  openproject:
+    "Travaille dans OpenProject : projets, lots de travaux, statuts, responsables, versions et temps passé ; chercher, créer et modifier. Nécessite l’URL d’OpenProject et une clé API.",
+  teamcity:
+    "Travaille avec JetBrains TeamCity : projets et configurations de build, builds et leurs logs, résultats de tests et problèmes, lancement de builds. Nécessite l’URL de TeamCity et un jeton d’accès.",
+  "octopus-deploy":
+    "Consulte Octopus Deploy en lecture seule : projets, environnements, versions, déploiements et leurs logs, tenants et runbooks. Nécessite l’URL du serveur Octopus et une clé API.",
+  opsgenie:
+    "Gère les alertes et astreintes Opsgenie : lister, acquitter, clore et commenter des alertes, voir qui est d’astreinte, consulter équipes et plannings. Nécessite une clé API Opsgenie.",
+  "new-relic":
+    "Interroge New Relic : requêtes NRQL, applications APM, alertes et incidents, tests synthétiques et entités. Nécessite une clé API utilisateur New Relic et l’identifiant du compte.",
+  jaeger:
+    "Explore des traces distribuées dans Jaeger : lister services et opérations, chercher des traces par service, tags et durée, lire une trace span par span. Nécessite l’URL de l’API de requête Jaeger.",
+  rancher:
+    "Inspecte les clusters gérés par Rancher, en lecture seule par défaut : clusters, projets, espaces de noms, charges de travail, pods, services, nœuds et événements. Nécessite l’URL de Rancher et un jeton API.",
+  loops:
+    "Travaille avec les e-mails Loops : contacts et leurs propriétés, listes de diffusion, événements qui déclenchent des loops, e-mails transactionnels. Nécessite une clé API Loops.",
+  telegram:
+    "Vous parle via un bot Telegram : le modèle vous envoie messages, photos et fichiers et lit vos réponses, pour qu’une longue tâche rende compte et pose ses questions sur Telegram. Nécessite le jeton d’un bot créé avec @BotFather ; écrivez une fois au bot pour relier la conversation.",
+  mistral:
+    "Utilise les modèles de Mistral AI depuis votre client : chat et complétion, code avec Codestral, embeddings, OCR de documents et modération, via l’API Mistral. Nécessite une clé API Mistral.",
+  emby: "Parcourt un serveur multimédia Emby : chercher dans les bibliothèques, voir les nouveautés et ce qui est regardé, sessions, listes de lecture et collections. Nécessite l’URL d’Emby et une clé API.",
+  dynatrace:
+    "Enquête avec Dynatrace : problèmes et vulnérabilités, logs et métriques via des requêtes DQL sur Grail, entités et analyseurs Davis. Nécessite l’URL de votre plateforme Dynatrace et un jeton de plateforme.",
+  vonage:
+    "Utilise les API de communication Vonage : consulter le solde et les numéros, envoyer des SMS et des messages WhatsApp et RCS, consulter les applications. Nécessite une clé API et un secret Vonage ; les messages sont facturés sur votre compte Vonage.",
+  deepgram:
+    "Utilise l’IA vocale de Deepgram : transcrire un audio depuis une URL, synthèse vocale, et analyses audio comme résumés et sujets ; la liste d’outils vient de Deepgram au démarrage. Nécessite une clé API Deepgram.",
+  pusher:
+    "Travaille avec Pusher Channels : déclencher des événements sur des canaux, lister les canaux occupés et leurs utilisateurs, consulter l’état d’un canal. Nécessite l’ID, la clé, le secret et le cluster de votre application Pusher.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -966,6 +1004,54 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "graylog.GRAYLOG_BASE_URL_INSTANCE_1":
     "URL de Graylog joignable depuis Internet, ex. https://graylog.example.com.",
   "graylog.GRAYLOG_API_TOKEN_INSTANCE_1": "Jeton API (votre profil → Edit tokens).",
+  "upstash.UPSTASH_EMAIL": "E-mail de votre compte Upstash.",
+  "upstash.UPSTASH_API_KEY": "Clé API de gestion (Console → Account → Management API).",
+  "sncf.SNCF_API_KEY": "Clé API gratuite sur numerique.sncf.com (Open data → API).",
+  "pexels.PEXELS_API_KEY": "Clé API gratuite sur pexels.com/api.",
+  "sonarr.SONARR_URL": "URL de Sonarr joignable depuis Internet, ex. https://sonarr.example.com.",
+  "sonarr.SONARR_API_KEY": "Clé API (Settings → General → Security).",
+  "radarr.RADARR_URL": "URL de Radarr joignable depuis Internet, ex. https://radarr.example.com.",
+  "radarr.RADARR_API_KEY": "Clé API (Settings → General → Security).",
+  "openproject.OPENPROJECT_URL": "URL de votre OpenProject, ex. https://projects.example.com.",
+  "openproject.OPENPROJECT_API_KEY": "Clé API (Mon compte → Jetons d’accès → API).",
+  "teamcity.TEAMCITY_URL": "URL de TeamCity joignable depuis Internet, ex. https://ci.example.com.",
+  "teamcity.TEAMCITY_TOKEN": "Jeton d’accès (Profile → Access Tokens).",
+  "teamcity.MCP_MODE":
+    "dev (par défaut, moins d’outils) ou full (ajoute les outils d’admin et de file).",
+  "octopus-deploy.OCTOPUS_SERVER_URL": "URL de votre Octopus, ex. https://example.octopus.app.",
+  "octopus-deploy.OCTOPUS_API_KEY": "Clé API (votre profil → My API keys).",
+  "opsgenie.OPSGENIE_API_KEY":
+    "Clé API d’une intégration API Opsgenie (Settings → Integrations → API).",
+  "new-relic.NEW_RELIC_API_KEY": "Clé API utilisateur, commençant par NRAK- (page API keys).",
+  "new-relic.NEW_RELIC_ACCOUNT_ID": "Identifiant de votre compte New Relic.",
+  "new-relic.NEW_RELIC_REGION": "US (par défaut) ou EU.",
+  "jaeger.JAEGER_URL":
+    "URL de l’API de requête Jaeger joignable depuis Internet, ex. https://jaeger.example.com.",
+  "jaeger.JAEGER_PROTOCOL": "GRPC (par défaut) ou HTTP.",
+  "jaeger.JAEGER_PORT": "Port de l’API (par défaut 16685 en gRPC, 16686 en HTTP).",
+  "jaeger.JAEGER_AUTHORIZATION_HEADER": "En-tête Authorization à envoyer, ex. Basic … ou Bearer ….",
+  "rancher.RANCHER_SERVER_URL": "URL de votre Rancher, ex. https://rancher.example.com.",
+  "rancher.RANCHER_TOKEN": "Jeton API (avatar → Account & API Keys).",
+  "loops.LOOPS_API_KEY": "Clé API (Settings → API).",
+  "telegram.TELEGRAM_BOT_TOKEN": "Jeton du bot fourni par @BotFather.",
+  "mistral.MISTRAL_API_KEY": "Clé API sur console.mistral.ai.",
+  "mistral.MISTRAL_DEFAULT_MODEL": "Modèle par défaut, ex. mistral-large-latest.",
+  "emby.EMBY_SERVER_URL": "URL d’Emby joignable depuis Internet, ex. https://emby.example.com.",
+  "emby.EMBY_API_KEY": "Clé API (Tableau de bord → Clés API).",
+  "dynatrace.DT_ENVIRONMENT":
+    "URL de la plateforme, ex. https://abc12345.apps.dynatrace.com (pas une URL classique live).",
+  "dynatrace.DT_PLATFORM_TOKEN":
+    "Jeton de plateforme avec les droits nécessaires (Account Management → Platform tokens).",
+  "vonage.VONAGE_API_KEY": "Clé API (tableau de bord Vonage → API settings).",
+  "vonage.VONAGE_API_SECRET": "Secret API.",
+  "vonage.VONAGE_APPLICATION_ID": "Identifiant d’application, pour l’API Messages.",
+  "vonage.VONAGE_PRIVATE_KEY64": "Clé privée de l’application, encodée en base64.",
+  "vonage.VONAGE_VIRTUAL_NUMBER": "Votre numéro Vonage d’envoi.",
+  "deepgram.DEEPGRAM_API_KEY": "Clé API sur console.deepgram.com.",
+  "pusher.PUSHER_APP_ID": "ID de l’application (page App Keys).",
+  "pusher.PUSHER_KEY": "Clé de l’application.",
+  "pusher.PUSHER_SECRET": "Secret de l’application.",
+  "pusher.PUSHER_CLUSTER": "Cluster, ex. eu, us2 ou ap1.",
 };
 
 /** The server's description in a locale (French falls back to the seed's English). */

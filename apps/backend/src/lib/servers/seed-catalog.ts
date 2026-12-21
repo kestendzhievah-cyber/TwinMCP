@@ -4763,6 +4763,537 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
       },
     },
   },
+  // ── Added 2026-12-21 (niche batch 5) ──
+  {
+    // npm: @upstash/mcp-server, official; email and key are CLI flags.
+    slug: "upstash",
+    name: "Upstash",
+    description:
+      "Manage Upstash from the model — create and inspect Redis databases, run Redis commands, look at usage and backups, and work with QStash and Workflow. Requires your Upstash account e-mail and a management API key.",
+    repoUrl: "https://github.com/upstash/mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd:
+      'npx -y @upstash/mcp-server@0.5.0 --email "$UPSTASH_EMAIL" --api-key "$UPSTASH_API_KEY"',
+    version: "0.5.0",
+    configSchema: {
+      properties: {
+        UPSTASH_EMAIL: {
+          type: "string",
+          required: true,
+          description: "E-mail of your Upstash account.",
+        },
+        UPSTASH_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Management API key (Console → Account → Management API).",
+        },
+      },
+    },
+  },
+  {
+    // npm: sncf-mcp-server, SNCF open-data API (Navitia).
+    slug: "sncf",
+    name: "SNCF",
+    description:
+      "Plan train journeys in France with SNCF open data — stations, departures and arrivals, journeys between two places, and disruptions. Requires a free SNCF API key.",
+    repoUrl: "https://github.com/kryzo/sncf-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: 'npx -y sncf-mcp-server@1.0.1 --api-key="$SNCF_API_KEY"',
+    version: "1.0.1",
+    configSchema: {
+      properties: {
+        SNCF_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Free API key from numerique.sncf.com (Open data → API).",
+        },
+      },
+    },
+  },
+  {
+    // npm: @hanoak/pexels-mcp-server.
+    slug: "pexels",
+    name: "Pexels",
+    description:
+      "Find free stock photos and videos on Pexels — search by keyword, colour and orientation, browse curated and popular picks, and get download links with the photographer credit. Requires a free Pexels API key.",
+    repoUrl: "https://github.com/hanoak/pexels-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @hanoak/pexels-mcp-server@1.0.2",
+    version: "1.0.2",
+    configSchema: {
+      properties: {
+        PEXELS_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Free API key from pexels.com/api.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @orellbuehler/sonarr-mcp.
+    slug: "sonarr",
+    name: "Sonarr",
+    description:
+      "Run Sonarr from the model — search and add series, see the calendar of upcoming episodes, the download queue and history, and trigger searches. Requires your Sonarr URL and API key.",
+    repoUrl: "https://github.com/OrellBuehler/sonarr-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @orellbuehler/sonarr-mcp@0.4.1",
+    version: "0.4.1",
+    configSchema: {
+      properties: {
+        SONARR_URL: {
+          type: "string",
+          required: true,
+          description: "Sonarr URL reachable from the internet, e.g. https://sonarr.example.com.",
+        },
+        SONARR_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key (Settings → General → Security).",
+        },
+      },
+    },
+  },
+  {
+    // npm: @orellbuehler/radarr-mcp.
+    slug: "radarr",
+    name: "Radarr",
+    description:
+      "Run Radarr from the model — search and add films, see upcoming releases, the download queue and history, and trigger searches. Requires your Radarr URL and API key.",
+    repoUrl: "https://github.com/OrellBuehler/radarr-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @orellbuehler/radarr-mcp@0.4.2",
+    version: "0.4.2",
+    configSchema: {
+      properties: {
+        RADARR_URL: {
+          type: "string",
+          required: true,
+          description: "Radarr URL reachable from the internet, e.g. https://radarr.example.com.",
+        },
+        RADARR_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key (Settings → General → Security).",
+        },
+      },
+    },
+  },
+  {
+    // npm: openproject-mcp.
+    slug: "openproject",
+    name: "OpenProject",
+    description:
+      "Work in OpenProject — projects, work packages, statuses, assignees, versions and time entries: search, create and update. Requires your OpenProject URL and an API key.",
+    repoUrl: "https://github.com/cyborgx0x/mcp-openproject",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y openproject-mcp@1.0.1",
+    version: "1.0.1",
+    configSchema: {
+      properties: {
+        OPENPROJECT_URL: {
+          type: "string",
+          required: true,
+          description: "Your OpenProject URL, e.g. https://projects.example.com.",
+        },
+        OPENPROJECT_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key (My account → Access tokens → API).",
+        },
+      },
+    },
+  },
+  {
+    // npm: @daghis/teamcity-mcp; dev mode by default.
+    slug: "teamcity",
+    name: "TeamCity",
+    description:
+      "Work with JetBrains TeamCity — projects and build configurations, builds and their logs, test results and problems, and triggering builds. Requires your TeamCity URL and an access token.",
+    repoUrl: "https://github.com/Daghis/teamcity-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @daghis/teamcity-mcp@2.16.1",
+    version: "2.16.1",
+    configSchema: {
+      properties: {
+        TEAMCITY_URL: {
+          type: "string",
+          required: true,
+          description: "TeamCity URL reachable from the internet, e.g. https://ci.example.com.",
+        },
+        TEAMCITY_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Access token (Profile → Access Tokens).",
+        },
+        MCP_MODE: {
+          type: "string",
+          description: "dev (default, fewer tools) or full (adds admin and queue tools).",
+        },
+      },
+    },
+  },
+  {
+    // npm: @octopusdeploy/mcp-server, official; started with --read-only.
+    slug: "octopus-deploy",
+    name: "Octopus Deploy",
+    description:
+      "Look into Octopus Deploy, read-only — projects, environments, releases, deployments and their logs, tenants and runbooks. Requires your Octopus server URL and an API key.",
+    repoUrl: "https://github.com/OctopusDeploy/mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @octopusdeploy/mcp-server@2.3.3 --read-only",
+    version: "2.3.3",
+    configSchema: {
+      properties: {
+        OCTOPUS_SERVER_URL: {
+          type: "string",
+          required: true,
+          description: "Your Octopus URL, e.g. https://example.octopus.app.",
+        },
+        OCTOPUS_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key (your profile → My API keys).",
+        },
+      },
+    },
+  },
+  {
+    // npm: opsgenie-mcp-server.
+    slug: "opsgenie",
+    name: "Opsgenie",
+    description:
+      "Handle Opsgenie alerts and on-call — list, acknowledge, close and comment alerts, see who is on call, and look up teams and schedules. Requires an Opsgenie API key.",
+    repoUrl: "https://github.com/burakdirin/opsgenie-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y opsgenie-mcp-server@1.1.0",
+    version: "1.1.0",
+    configSchema: {
+      properties: {
+        OPSGENIE_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key of an Opsgenie API integration (Settings → Integrations → API).",
+        },
+      },
+    },
+  },
+  {
+    // npm: newrelic-mcp.
+    slug: "new-relic",
+    name: "New Relic",
+    description:
+      "Query New Relic — run NRQL queries, look at APM applications, alerts and incidents, synthetics and entities. Requires a New Relic user API key and your account ID.",
+    repoUrl: "https://github.com/cloudbring/newrelic-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y newrelic-mcp@2.1.0",
+    version: "2.1.0",
+    configSchema: {
+      properties: {
+        NEW_RELIC_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "User API key, starting with NRAK- (API keys page).",
+        },
+        NEW_RELIC_ACCOUNT_ID: {
+          type: "string",
+          required: true,
+          description: "Your New Relic account ID.",
+        },
+        NEW_RELIC_REGION: { type: "string", description: "US (default) or EU." },
+      },
+    },
+  },
+  {
+    // npm: jaeger-mcp-server.
+    slug: "jaeger",
+    name: "Jaeger",
+    description:
+      "Explore distributed traces in Jaeger — list services and operations, search traces by service, tags and duration, and read a trace span by span. Requires the URL of your Jaeger query API.",
+    repoUrl: "https://github.com/serkan-ozal/jaeger-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y jaeger-mcp-server@0.1.0",
+    version: "0.1.0",
+    configSchema: {
+      properties: {
+        JAEGER_URL: {
+          type: "string",
+          required: true,
+          description:
+            "Jaeger query API URL reachable from the internet, e.g. https://jaeger.example.com.",
+        },
+        JAEGER_PROTOCOL: { type: "string", description: "GRPC (default) or HTTP." },
+        JAEGER_PORT: {
+          type: "string",
+          description: "API port (default 16685 for gRPC, 16686 for HTTP).",
+        },
+        JAEGER_AUTHORIZATION_HEADER: {
+          type: "string",
+          secret: true,
+          description: "Authorization header to send, e.g. Basic … or Bearer ….",
+        },
+      },
+    },
+  },
+  {
+    // npm: @futuretea/rancher-mcp-server (Go binary); read-only by default.
+    slug: "rancher",
+    name: "Rancher",
+    description:
+      "Inspect clusters managed by Rancher, read-only by default — clusters, projects, namespaces, workloads, pods, services, nodes and events. Requires your Rancher URL and an API token.",
+    repoUrl: "https://github.com/futuretea/rancher-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd:
+      'npx -y @futuretea/rancher-mcp-server@0.9.0 --rancher-server-url "$RANCHER_SERVER_URL" --rancher-token "$RANCHER_TOKEN"',
+    version: "0.9.0",
+    configSchema: {
+      properties: {
+        RANCHER_SERVER_URL: {
+          type: "string",
+          required: true,
+          description: "Your Rancher URL, e.g. https://rancher.example.com.",
+        },
+        RANCHER_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token (avatar → Account & API Keys).",
+        },
+      },
+    },
+  },
+  {
+    // npm: loops-mcp-server.
+    slug: "loops",
+    name: "Loops",
+    description:
+      "Work with Loops e-mail — contacts and their properties, mailing lists, events that trigger loops, and transactional e-mails. Requires a Loops API key.",
+    repoUrl: "https://github.com/robertalv/loops-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y loops-mcp-server@1.0.2",
+    version: "1.0.2",
+    configSchema: {
+      properties: {
+        LOOPS_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key (Settings → API).",
+        },
+      },
+    },
+  },
+  {
+    // npm: telegram-mcp-bot (Bot API, not a user account).
+    slug: "telegram",
+    name: "Telegram",
+    description:
+      "Talk to you through a Telegram bot — the model sends you messages, photos and files and reads your replies, so a long task can report and ask on Telegram. Requires the token of a bot you create with @BotFather; message the bot once to link the chat.",
+    repoUrl: "https://github.com/hatip5656/telegram-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y telegram-mcp-bot@1.1.0",
+    version: "1.1.0",
+    configSchema: {
+      properties: {
+        TELEGRAM_BOT_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Bot token from @BotFather.",
+        },
+      },
+    },
+  },
+  {
+    // npm: mistral-mcp.
+    slug: "mistral",
+    name: "Mistral AI",
+    description:
+      "Use Mistral AI models from your client — chat and completion, code with Codestral, embeddings, OCR of documents and moderation, through the Mistral API. Requires a Mistral API key.",
+    repoUrl: "https://github.com/Swih/mistral-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y mistral-mcp@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        MISTRAL_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key from console.mistral.ai.",
+        },
+        MISTRAL_DEFAULT_MODEL: {
+          type: "string",
+          description: "Default model, e.g. mistral-large-latest.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @mahesvara/emby-mcp-server.
+    slug: "emby",
+    name: "Emby",
+    description:
+      "Browse an Emby media server — search the libraries, see what is new and what is being watched, sessions, playlists and collections. Requires your Emby URL and an API key.",
+    repoUrl: "https://github.com/mahesvara/emby-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @mahesvara/emby-mcp-server@1.2.0",
+    version: "1.2.0",
+    configSchema: {
+      properties: {
+        EMBY_SERVER_URL: {
+          type: "string",
+          required: true,
+          description: "Emby URL reachable from the internet, e.g. https://emby.example.com.",
+        },
+        EMBY_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key (Dashboard → API Keys).",
+        },
+      },
+    },
+  },
+  {
+    // npm: @dynatrace-oss/dynatrace-mcp-server, official.
+    slug: "dynatrace",
+    name: "Dynatrace",
+    description:
+      "Investigate with Dynatrace — problems and vulnerabilities, logs and metrics through DQL queries on Grail, entities, and Davis analysers. Requires your Dynatrace platform URL and a platform token.",
+    repoUrl: "https://github.com/dynatrace-oss/dynatrace-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @dynatrace-oss/dynatrace-mcp-server@2.1.2",
+    version: "2.1.2",
+    configSchema: {
+      properties: {
+        DT_ENVIRONMENT: {
+          type: "string",
+          required: true,
+          description:
+            "Platform URL, e.g. https://abc12345.apps.dynatrace.com (not a classic live URL).",
+        },
+        DT_PLATFORM_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description:
+            "Platform token with the scopes you need (Account Management → Platform tokens).",
+        },
+      },
+    },
+  },
+  {
+    // npm: @vonage/vonage-mcp-server-api-bindings, official.
+    slug: "vonage",
+    name: "Vonage",
+    description:
+      "Use the Vonage communication APIs — check your balance and numbers, send SMS, WhatsApp and RCS messages, and look up applications. Requires a Vonage API key and secret; messages are billed to your Vonage account.",
+    repoUrl: "https://github.com/Vonage-Community/vonage-mcp-server-api-bindings",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @vonage/vonage-mcp-server-api-bindings@1.5.1",
+    version: "1.5.1",
+    configSchema: {
+      properties: {
+        VONAGE_API_KEY: {
+          type: "string",
+          required: true,
+          description: "API key (Vonage dashboard → API settings).",
+        },
+        VONAGE_API_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API secret.",
+        },
+        VONAGE_APPLICATION_ID: {
+          type: "string",
+          description: "Application ID, for the Messages API.",
+        },
+        VONAGE_PRIVATE_KEY64: {
+          type: "string",
+          secret: true,
+          description: "The application’s private key, base64-encoded.",
+        },
+        VONAGE_VIRTUAL_NUMBER: { type: "string", description: "Your Vonage number to send from." },
+      },
+    },
+  },
+  {
+    // PyPI: deepgram-mcp, tool list fetched from the Deepgram API.
+    slug: "deepgram",
+    name: "Deepgram",
+    description:
+      "Use Deepgram speech AI — transcribe audio from a URL, text-to-speech, and audio intelligence such as summaries and topics; the tool list comes from Deepgram at start-up. Requires a Deepgram API key.",
+    repoUrl: "https://pypi.org/project/deepgram-mcp/",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx deepgram-mcp@0.1.1",
+    version: "0.1.1",
+    configSchema: {
+      properties: {
+        DEEPGRAM_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key from console.deepgram.com.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @crashbytes/pusher-mcp-server.
+    slug: "pusher",
+    name: "Pusher",
+    description:
+      "Work with Pusher Channels — trigger events on channels, list occupied channels and their users, and check channel state. Requires your Pusher app ID, key, secret and cluster.",
+    repoUrl: "https://github.com/CrashBytes/pusher-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @crashbytes/pusher-mcp-server@1.0.19",
+    version: "1.0.19",
+    configSchema: {
+      properties: {
+        PUSHER_APP_ID: { type: "string", required: true, description: "App ID (App Keys page)." },
+        PUSHER_KEY: { type: "string", required: true, description: "App key." },
+        PUSHER_SECRET: { type: "string", required: true, secret: true, description: "App secret." },
+        PUSHER_CLUSTER: {
+          type: "string",
+          required: true,
+          description: "Cluster, e.g. eu, us2 or ap1.",
+        },
+      },
+    },
+  },
 ];
 
 // Servers with no viable runtime in a Node box: github (Go/Docker-only) and the
@@ -4967,4 +5498,25 @@ export const CATEGORY: Record<string, string> = {
   consul: "dev",
   matomo: "data",
   graylog: "dev",
+  // Added 2026-12-21 (niche batch 5)
+  upstash: "dev",
+  sncf: "utility",
+  pexels: "creative",
+  sonarr: "creative",
+  radarr: "creative",
+  openproject: "productivity",
+  teamcity: "dev",
+  "octopus-deploy": "dev",
+  opsgenie: "dev",
+  "new-relic": "dev",
+  jaeger: "dev",
+  rancher: "dev",
+  loops: "productivity",
+  telegram: "productivity",
+  mistral: "ai",
+  emby: "creative",
+  dynatrace: "dev",
+  vonage: "productivity",
+  deepgram: "ai",
+  pusher: "dev",
 };
