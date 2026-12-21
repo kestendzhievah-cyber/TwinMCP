@@ -3265,61 +3265,6 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     },
   },
   {
-    // npm: mcp-nextcloud.
-    slug: "nextcloud",
-    name: "Nextcloud",
-    description:
-      "Work with a Nextcloud instance — files, notes, calendar events, contacts and Deck boards. Requires your Nextcloud URL, user name and an app password.",
-    repoUrl: "https://github.com/hithereiamaliff/mcp-nextcloud",
-    runtime: "node",
-    installCmd: "true",
-    startCmd: "npx -y mcp-nextcloud@1.0.0",
-    version: "1.0.0",
-    configSchema: {
-      properties: {
-        NEXTCLOUD_HOST: {
-          type: "string",
-          required: true,
-          description: "Your Nextcloud URL, e.g. https://cloud.example.com.",
-        },
-        NEXTCLOUD_USERNAME: { type: "string", required: true, description: "Nextcloud user name." },
-        NEXTCLOUD_PASSWORD: {
-          type: "string",
-          required: true,
-          secret: true,
-          description: "App password (Personal settings → Security → Devices & sessions).",
-        },
-      },
-    },
-  },
-  {
-    // npm: tailscale-mcp.
-    slug: "tailscale",
-    name: "Tailscale",
-    description:
-      "Manage a Tailscale tailnet — devices, routes, tags, keys, DNS and ACL policy, through the Tailscale API. Requires a Tailscale API key and your tailnet name.",
-    repoUrl: "https://github.com/itunified-io/mcp-tailscale",
-    runtime: "node",
-    installCmd: "true",
-    startCmd: "npx -y tailscale-mcp@2026.4.10-1",
-    version: "2026.4.10-1",
-    configSchema: {
-      properties: {
-        TAILSCALE_API_KEY: {
-          type: "string",
-          required: true,
-          secret: true,
-          description: "Tailscale API access token (admin console → Settings → Keys).",
-        },
-        TAILSCALE_TAILNET: {
-          type: "string",
-          required: true,
-          description: "Tailnet name, e.g. example.com or your organisation name.",
-        },
-      },
-    },
-  },
-  {
     // npm: truenas-mcp.
     slug: "truenas",
     name: "TrueNAS",
@@ -3416,7 +3361,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     },
   },
   {
-    // PyPI: mcp-server-rabbitmq.
+    // PyPI: mcp-server-rabbitmq; fastmcp pinned to 2.11 (2.2.0 imports BearerAuthProvider, gone in later fastmcp).
     slug: "rabbitmq",
     name: "RabbitMQ",
     description:
@@ -3425,7 +3370,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
     startCmd:
-      'uvx mcp-server-rabbitmq@2.2.0 --rabbitmq-host "$RABBITMQ_HOST" --port "${RABBITMQ_PORT:-5671}" --username "$RABBITMQ_USERNAME" --password "$RABBITMQ_PASSWORD" --use-tls "${RABBITMQ_USE_TLS:-true}"',
+      'uvx --with fastmcp==2.11.3 mcp-server-rabbitmq@2.2.0 --rabbitmq-host "$RABBITMQ_HOST" --port "${RABBITMQ_PORT:-5671}" --username "$RABBITMQ_USERNAME" --password "$RABBITMQ_PASSWORD" --use-tls "${RABBITMQ_USE_TLS:-true}"',
     version: "2.2.0",
     configSchema: {
       properties: {
@@ -3616,6 +3561,77 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
       },
     },
   },
+  {
+    // PyPI: pfsense-mcp, needs the pfSense REST API package.
+    slug: "pfsense",
+    name: "pfSense",
+    description:
+      "Inspect and manage a pfSense firewall — interfaces, firewall rules and aliases, NAT, DHCP leases, VPN status, services and logs, through the pfSense REST API package. Set MCP_READ_ONLY to expose read-only tools. Requires your pfSense URL and an API key.",
+    repoUrl: "https://github.com/alokemajumder/pfsense-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx pfsense-mcp@1.4.0",
+    version: "1.4.0",
+    configSchema: {
+      properties: {
+        PFSENSE_URL: {
+          type: "string",
+          required: true,
+          description: "pfSense URL reachable from the internet, e.g. https://fw.example.com.",
+        },
+        PFSENSE_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "REST API key (System → REST API → Keys).",
+        },
+        PFSENSE_VERSION: {
+          type: "string",
+          description: "pfSense version, e.g. CE_2_9_2 (default) or PLUS_26_07_2.",
+        },
+        MCP_READ_ONLY: { type: "string", description: "true to expose read-only tools only." },
+        VERIFY_SSL: { type: "string", description: "false to accept a self-signed certificate." },
+      },
+    },
+  },
+  {
+    // PyPI: proxmox-mcp-plus, API token auth.
+    slug: "proxmox",
+    name: "Proxmox VE",
+    description:
+      "Manage a Proxmox VE cluster — nodes, virtual machines and containers, storage, snapshots and backups: start, stop, create and inspect, through the Proxmox API. Requires your Proxmox host and an API token.",
+    repoUrl: "https://github.com/im-xiangda-li/ProxmoxMCP-Plus",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx proxmox-mcp-plus@0.8.3",
+    version: "0.8.3",
+    configSchema: {
+      properties: {
+        PROXMOX_HOST: {
+          type: "string",
+          required: true,
+          description: "Proxmox host name or IP reachable from the internet.",
+        },
+        PROXMOX_USER: { type: "string", required: true, description: "API user, e.g. root@pam." },
+        PROXMOX_TOKEN_NAME: {
+          type: "string",
+          required: true,
+          description: "API token ID (Datacenter → Permissions → API Tokens).",
+        },
+        PROXMOX_TOKEN_VALUE: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token secret.",
+        },
+        PROXMOX_PORT: { type: "string", description: "API port (default 8006)." },
+        PROXMOX_VERIFY_SSL: {
+          type: "string",
+          description: "false to accept a self-signed certificate.",
+        },
+      },
+    },
+  },
 ];
 
 // Servers with no viable runtime in a Node box: github (Go/Docker-only) and the
@@ -3766,8 +3782,6 @@ export const CATEGORY: Record<string, string> = {
   bookstack: "productivity",
   "actual-budget": "productivity",
   immich: "creative",
-  nextcloud: "productivity",
-  tailscale: "dev",
   truenas: "dev",
   chatwoot: "productivity",
   airflow: "data",
@@ -3778,4 +3792,6 @@ export const CATEGORY: Record<string, string> = {
   vikunja: "productivity",
   mealie: "utility",
   gitea: "dev",
+  pfsense: "dev",
+  proxmox: "dev",
 };

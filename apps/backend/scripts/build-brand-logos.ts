@@ -163,8 +163,6 @@ const LOGOS: Record<string, LogoSpec> = {
   bookstack: { si: "bookstack" },
   "actual-budget": { si: "actualbudget" },
   immich: { si: "immich" },
-  nextcloud: { si: "nextcloud" },
-  tailscale: { si: "tailscale", hex: null },
   truenas: { si: "truenas" },
   chatwoot: { si: "chatwoot" },
   airflow: {
@@ -179,6 +177,8 @@ const LOGOS: Record<string, LogoSpec> = {
   vikunja: { si: "vikunja" },
   mealie: { si: "mealie" },
   gitea: { si: "gitea" },
+  pfsense: { si: "pfsense", hex: null },
+  proxmox: { si: "proxmox" },
 };
 
 interface SiEntry {

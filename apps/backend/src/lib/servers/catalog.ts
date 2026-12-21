@@ -412,10 +412,6 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Interroge un budget Actual Budget : comptes, transactions, catégories, dépenses par catégorie et bilans mensuels, en lecture seule. Nécessite l’URL de votre serveur Actual, son mot de passe et l’identifiant de synchronisation du budget.",
   immich:
     "Recherche et parcourt une photothèque Immich : recherche intelligente, albums, personnes, lieux, chronologie et statistiques du serveur. Lecture seule par défaut. Nécessite l’URL de l’API Immich et une clé API.",
-  nextcloud:
-    "Travaille avec une instance Nextcloud : fichiers, notes, événements d’agenda, contacts et tableaux Deck. Nécessite l’URL de Nextcloud, le nom d’utilisateur et un mot de passe d’application.",
-  tailscale:
-    "Gère un tailnet Tailscale : appareils, routes, tags, clés, DNS et politique ACL, via l’API Tailscale. Nécessite une clé API Tailscale et le nom du tailnet.",
   truenas:
     "Surveille et gère un serveur TrueNAS : pools, datasets, instantanés, partages, applications, alertes et santé du système. Nécessite l’URL de TrueNAS et une clé API.",
   chatwoot:
@@ -436,6 +432,10 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Cuisine avec Mealie : chercher et lire des recettes, planifier les repas et gérer les listes de courses, sur votre propre instance Mealie. Nécessite l’URL de Mealie et un jeton API.",
   gitea:
     "Travaille avec un serveur Gitea ou Forgejo : dépôts, fichiers, branches, tickets, pull requests et versions. Nécessite l’URL de Gitea et un jeton d’accès.",
+  pfsense:
+    "Inspecte et gère un pare-feu pfSense : interfaces, règles et alias, NAT, baux DHCP, état des VPN, services et logs, via le paquet REST API de pfSense. MCP_READ_ONLY ne laisse que les outils de lecture. Nécessite l’URL de pfSense et une clé API.",
+  proxmox:
+    "Gère un cluster Proxmox VE : nœuds, machines virtuelles et conteneurs, stockage, instantanés et sauvegardes ; démarrer, arrêter, créer et inspecter, via l’API Proxmox. Nécessite l’hôte Proxmox et un jeton API.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -711,13 +711,6 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "immich.IMMICH_API_KEY": "Clé API (Account settings → API Keys).",
   "immich.IMMICH_ALLOW_WRITES":
     "true pour autoriser des modifications comme albums et favoris (par défaut : false).",
-  "nextcloud.NEXTCLOUD_HOST": "URL de votre Nextcloud, ex. https://cloud.example.com.",
-  "nextcloud.NEXTCLOUD_USERNAME": "Nom d’utilisateur Nextcloud.",
-  "nextcloud.NEXTCLOUD_PASSWORD":
-    "Mot de passe d’application (Paramètres personnels → Sécurité → Appareils et sessions).",
-  "tailscale.TAILSCALE_API_KEY":
-    "Jeton d’accès à l’API Tailscale (console d’admin → Settings → Keys).",
-  "tailscale.TAILSCALE_TAILNET": "Nom du tailnet, ex. example.com ou le nom de votre organisation.",
   "truenas.TRUENAS_URL": "URL de TrueNAS joignable depuis Internet, ex. https://nas.example.com.",
   "truenas.TRUENAS_API_KEY": "Clé API (Settings → API Keys → Add).",
   "truenas.TRUENAS_VERIFY_SSL": "false pour accepter un certificat auto-signé.",
@@ -752,6 +745,17 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "mealie.MEALIE_API_TOKEN": "Jeton API (votre profil → API Tokens).",
   "gitea.GITEA_URL": "URL de votre Gitea, ex. https://git.example.com.",
   "gitea.GITEA_TOKEN": "Jeton d’accès (Settings → Applications → Generate token).",
+  "pfsense.PFSENSE_URL": "URL de pfSense joignable depuis Internet, ex. https://fw.example.com.",
+  "pfsense.PFSENSE_API_KEY": "Clé de l’API REST (System → REST API → Keys).",
+  "pfsense.PFSENSE_VERSION": "Version de pfSense, ex. CE_2_9_2 (par défaut) ou PLUS_26_07_2.",
+  "pfsense.MCP_READ_ONLY": "true pour n’exposer que les outils de lecture.",
+  "pfsense.VERIFY_SSL": "false pour accepter un certificat auto-signé.",
+  "proxmox.PROXMOX_HOST": "Nom d’hôte ou IP de Proxmox joignable depuis Internet.",
+  "proxmox.PROXMOX_USER": "Utilisateur de l’API, ex. root@pam.",
+  "proxmox.PROXMOX_TOKEN_NAME": "Identifiant du jeton API (Datacenter → Permissions → API Tokens).",
+  "proxmox.PROXMOX_TOKEN_VALUE": "Secret du jeton API.",
+  "proxmox.PROXMOX_PORT": "Port de l’API (par défaut 8006).",
+  "proxmox.PROXMOX_VERIFY_SSL": "false pour accepter un certificat auto-signé.",
 };
 
 /** The server's description in a locale (French falls back to the seed's English). */
