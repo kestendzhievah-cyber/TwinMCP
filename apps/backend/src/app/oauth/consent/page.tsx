@@ -15,6 +15,7 @@ import {
   CONSENT_CSRF_COOKIE,
   authorizeQuery,
   buildRedirect,
+  consentServerChoice,
   isOAuthEnabled,
   oauthIssuer,
   readAuthorizeParams,
@@ -113,10 +114,16 @@ export default async function ConsentPage({ searchParams }: { searchParams: Sear
     .orderBy(asc(servers.createdAt))
     .limit(100);
 
-  // Least privilege by default: the server named in the connector URL, else
-  // the first server; "All my servers" is an explicit choice.
-  const fromResource = r.serverSlug ? owned.find((s) => s.slug === r.serverSlug) : undefined;
-  const preselected = fromResource?.id ?? owned[0]?.id ?? "all";
+  // Least privilege by default (lib/oauth.ts consentServerChoice): the server
+  // of the connector URL, else the first one; "All my servers" is an explicit
+  // choice, never offered on the universal URL, which needs one server and
+  // picks the user's only server without asking.
+  const choice = consentServerChoice(owned, {
+    serverSlug: r.serverSlug,
+    universal: r.universal,
+  });
+  const fixedServer =
+    choice.kind === "fixed" ? owned.find((s) => s.id === choice.serverId) : undefined;
   const target = redirectTargetLabel(r.redirectUri);
   const nativeApp = !r.redirectUri.startsWith("https://");
 
@@ -162,41 +169,77 @@ export default async function ConsentPage({ searchParams }: { searchParams: Sear
             <input key={name} type="hidden" name={name} value={value} />
           ))}
 
-          <fieldset className="space-y-2">
-            <legend className="mb-2 text-sm font-semibold">Access</legend>
-            {owned.map((s) => (
-              <label
-                key={s.id}
-                className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-border bg-card px-3 py-2 text-sm transition-colors hover:border-input has-[:checked]:border-brand has-[:checked]:bg-brand/5 has-[:checked]:ring-1 has-[:checked]:ring-brand"
-              >
-                <input
-                  type="radio"
-                  name="server"
-                  value={s.id}
-                  defaultChecked={s.id === preselected}
-                  className="h-4 w-4 accent-brand"
-                />
-                <span className="font-medium">{s.name}</span>
-                <span className="ml-auto font-mono text-xs text-muted-foreground">{s.slug}</span>
-              </label>
-            ))}
-            <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-border bg-card px-3 py-2 text-sm transition-colors hover:border-input has-[:checked]:border-brand has-[:checked]:bg-brand/5 has-[:checked]:ring-1 has-[:checked]:ring-brand">
-              <input
-                type="radio"
-                name="server"
-                value="all"
-                defaultChecked={preselected === "all"}
-                className="h-4 w-4 accent-brand"
-              />
-              <span className="font-medium">All my servers</span>
-              <span className="ml-auto text-xs text-muted-foreground">including future ones</span>
-            </label>
-            {owned.length === 0 && (
-              <p className="text-xs text-muted-foreground">
-                You have no server yet. Create one in the dashboard after connecting.
-              </p>
-            )}
-          </fieldset>
+          {choice.kind === "fixed" ? (
+            // The universal URL with one server (or none yet): nothing to pick.
+            // The POST re-derives the same binding from the user's servers.
+            <div className="space-y-2">
+              <p className="mb-2 text-sm font-semibold">Access</p>
+              <input type="hidden" name="server" value={choice.serverId ?? "all"} />
+              {fixedServer ? (
+                <>
+                  <div className="flex min-h-11 items-center gap-3 rounded-lg border border-brand bg-brand/5 px-3 py-2 text-sm ring-1 ring-brand">
+                    <span className="font-medium">{fixedServer.name}</span>
+                    <span className="ml-auto font-mono text-xs text-muted-foreground">
+                      {fixedServer.slug}
+                    </span>
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    Your only server, so it is picked for you.
+                  </p>
+                </>
+              ) : (
+                <p className="text-xs text-muted-foreground">
+                  You have no server yet. Create one in the dashboard after connecting: this app
+                  reaches it as soon as it exists.
+                </p>
+              )}
+            </div>
+          ) : (
+            <fieldset className="space-y-2">
+              <legend className="mb-2 text-sm font-semibold">Access</legend>
+              {owned.map((s) => (
+                <label
+                  key={s.id}
+                  className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-border bg-card px-3 py-2 text-sm transition-colors hover:border-input has-[:checked]:border-brand has-[:checked]:bg-brand/5 has-[:checked]:ring-1 has-[:checked]:ring-brand"
+                >
+                  <input
+                    type="radio"
+                    name="server"
+                    value={s.id}
+                    defaultChecked={s.id === choice.preselected}
+                    className="h-4 w-4 accent-brand"
+                  />
+                  <span className="font-medium">{s.name}</span>
+                  <span className="ml-auto font-mono text-xs text-muted-foreground">{s.slug}</span>
+                </label>
+              ))}
+              {choice.allowAll ? (
+                <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-border bg-card px-3 py-2 text-sm transition-colors hover:border-input has-[:checked]:border-brand has-[:checked]:bg-brand/5 has-[:checked]:ring-1 has-[:checked]:ring-brand">
+                  <input
+                    type="radio"
+                    name="server"
+                    value="all"
+                    defaultChecked={choice.preselected === "all"}
+                    className="h-4 w-4 accent-brand"
+                  />
+                  <span className="font-medium">All my servers</span>
+                  <span className="ml-auto text-xs text-muted-foreground">
+                    including future ones
+                  </span>
+                </label>
+              ) : (
+                <p className="text-xs text-muted-foreground">
+                  This app connected with the TwinMCP URL for all accounts, which reaches one
+                  server. Pick it here; to change it later, connect again.
+                </p>
+              )}
+              {owned.length === 0 && (
+                <p className="text-xs text-muted-foreground">
+                  You have no server yet. Create one in the dashboard after connecting.
+                </p>
+              )}
+            </fieldset>
+          )}
 
           <div className="flex items-start gap-2 rounded-lg border border-warning/30 bg-warning/10 px-3 py-2 text-sm text-warning">
             <AlertTriangle aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />

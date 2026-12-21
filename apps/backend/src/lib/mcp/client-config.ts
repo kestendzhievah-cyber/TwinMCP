@@ -56,6 +56,16 @@ export function buildServerUrl(
   return opts.router ? `${base}?mode=router` : base;
 }
 
+/**
+ * The universal URL, the same for every account: /api/mcp, with the server
+ * taken from the credential (lib/mcp/universal.ts). For directory listings
+ * that need one URL; behaves like buildServerUrl() for the picked server.
+ */
+export function universalMcpUrl(origin: string, opts: { router?: boolean } = {}): string {
+  const base = API_URL ? `${API_URL}/mcp` : `${origin.replace(/\/$/, "")}/api/mcp`;
+  return opts.router ? `${base}?mode=router` : base;
+}
+
 /** The entry name of a whole-server connection in a client config. */
 export function serverConfigLabel(serverSlug: string): string {
   return `twinmcp-${serverSlug}`;

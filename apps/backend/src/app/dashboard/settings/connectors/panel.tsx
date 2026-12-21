@@ -53,6 +53,15 @@ function serverUrl(origin: string, slug: string): string {
   return `${origin}/api/mcp/${encodeURIComponent(slug)}`;
 }
 
+/**
+ * The universal endpoint, the same for every account (lib/mcp/universal.ts):
+ * the server is the one picked on the OAuth consent screen. Same origin as
+ * serverUrl(): the OAuth resource (RFC 9728) is described on this origin.
+ */
+function universalUrl(origin: string): string {
+  return `${origin}/api/mcp`;
+}
+
 export function ConnectorsPanel({
   initialConnections,
   servers,
@@ -69,8 +78,10 @@ export function ConnectorsPanel({
   const [revoking, setRevoking] = useState(false);
   const [slug, setSlug] = useState(servers[0]?.slug ?? "");
   const [copied, setCopied] = useState(false);
+  const [universalCopied, setUniversalCopied] = useState(false);
 
   const url = slug ? serverUrl(origin, slug) : `${origin}/api/mcp/<server-slug>`;
+  const anyServerUrl = universalUrl(origin);
 
   async function revoke(c: Connection) {
     setRevoking(true);
@@ -93,6 +104,16 @@ export function ConnectorsPanel({
       await navigator.clipboard.writeText(url);
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
+    } catch {
+      toast.error("Could not copy");
+    }
+  }
+
+  async function copyUniversal() {
+    try {
+      await navigator.clipboard.writeText(anyServerUrl);
+      setUniversalCopied(true);
+      setTimeout(() => setUniversalCopied(false), 1500);
     } catch {
       toast.error("Could not copy");
     }
@@ -223,6 +244,30 @@ export function ConnectorsPanel({
               )}
             </button>
           </div>
+          <div className="space-y-1.5 border-t border-border pt-4">
+            <p className="text-sm font-medium">Or the universal URL</p>
+            <div className="flex items-stretch gap-2">
+              <code className="flex-1 break-all rounded-lg border border-border bg-secondary px-3 py-2 font-mono text-sm">
+                {anyServerUrl}
+              </code>
+              <button
+                type="button"
+                onClick={copyUniversal}
+                aria-label="Copy universal URL"
+                className="grid w-10 shrink-0 place-items-center rounded-lg border border-input bg-card text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                {universalCopied ? (
+                  <Check aria-hidden className="h-4 w-4 text-success" />
+                ) : (
+                  <Copy aria-hidden className="h-4 w-4" />
+                )}
+              </button>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              The same for every account. It reaches one server: the one you pick when you sign in,
+              or your only server.
+            </p>
+          </div>
           {servers.length === 0 && (
             <p className="text-xs text-muted-foreground">
               Create a server first:{" "}
@@ -258,8 +303,8 @@ export function ConnectorsPanel({
             </li>
           </ol>
           <p className="text-xs text-muted-foreground">
-            Menu names can differ between app versions. Tool calls made by a connector count against
-            your plan&apos;s daily quota, like calls made with an API key.
+            Menu names can differ between app versions. Tool calls made by a connector are paid from
+            your TwinMCP balance, like calls made with an API key.
           </p>
         </CardContent>
       </Card>

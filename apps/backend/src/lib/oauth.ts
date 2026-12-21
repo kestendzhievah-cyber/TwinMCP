@@ -20,6 +20,9 @@ import { oauthClients, oauthCodes, oauthTokens } from "@/db/schema/oauth";
 // An access token authenticates the MCP proxy as an mcp_proxy principal bound
 // to the server the user picked on the consent screen (or to all servers), so
 // the management API stays closed to it (lib/auth.ts → AuthedContext.apiKey).
+// A grant for the universal URL (/api/mcp) is bound to one server whenever the
+// user has one (consentServerChoice): that binding is how the endpoint finds
+// the server (lib/mcp/universal.ts).
 //
 // Kill switch: OAUTH_DISABLED=1 turns every endpoint into a 404, stops the
 // proxy advertising discovery and makes issued tokens inert. Default: on.
@@ -264,6 +267,76 @@ export function resourceServerSlug(resource: string | null | undefined): string 
   } catch {
     return null;
   }
+}
+
+/**
+ * Does an RFC 8707 resource name the universal endpoint (…/api/mcp, no server
+ * in the path)? A grant for it must be bound to one server: the endpoint has
+ * no other way to know which server a request is for (lib/mcp/universal.ts).
+ */
+export function isUniversalResource(resource: string | null | undefined): boolean {
+  if (!resource) return false;
+  const u = parseUrl(resource);
+  if (!u) return false;
+  const path = u.pathname.replace(/\/+$/, "");
+  return path === "/api/mcp" || path === "/mcp";
+}
+
+/** A server the consent screen can offer (one the user owns, not destroyed). */
+export interface ConsentServer {
+  id: string;
+  slug: string;
+}
+
+export type ConsentServerChoice =
+  /**
+   * No picker: the grant is bound to `serverId`. On the universal URL with a
+   * single server that server; with none, null (the user's only server once
+   * there is one, resolved per request).
+   */
+  | { kind: "fixed"; serverId: string | null }
+  /** Radios: one server, or "all" when `allowAll` (never on the universal URL). */
+  | { kind: "pick"; allowAll: boolean; preselected: string };
+
+/**
+ * What the consent screen offers. Per-server URLs (and requests that name no
+ * resource) keep the full picker, "All my servers" included, with the server
+ * of the URL preselected. The universal URL needs one server: picked for the
+ * user when they have exactly one, chosen from their servers otherwise.
+ */
+export function consentServerChoice(
+  owned: readonly ConsentServer[],
+  opts: { serverSlug: string | null; universal: boolean }
+): ConsentServerChoice {
+  if (opts.universal && owned.length <= 1) {
+    return { kind: "fixed", serverId: owned[0]?.id ?? null };
+  }
+  // Least privilege by default: the server named in the connector URL, else
+  // the first server; "All my servers" is an explicit choice.
+  const fromResource = opts.serverSlug ? owned.find((s) => s.slug === opts.serverSlug) : undefined;
+  return {
+    kind: "pick",
+    allowAll: !opts.universal,
+    preselected: fromResource?.id ?? owned[0]?.id ?? "all",
+  };
+}
+
+/**
+ * The server a submitted consent form binds the grant to, re-derived from the
+ * user's servers at submit time: the `server` field must name one of them (or
+ * "all" where allowed); a fixed choice ignores the field. Not ok → show the
+ * consent screen again.
+ */
+export function resolveConsentServer(
+  field: string,
+  owned: readonly ConsentServer[],
+  opts: { serverSlug: string | null; universal: boolean }
+): { ok: true; serverId: string | null } | { ok: false } {
+  const choice = consentServerChoice(owned, opts);
+  if (choice.kind === "fixed") return { ok: true, serverId: choice.serverId };
+  if (field === "all") return choice.allowAll ? { ok: true, serverId: null } : { ok: false };
+  const server = owned.find((s) => s.id === field);
+  return server ? { ok: true, serverId: server.id } : { ok: false };
 }
 
 export function buildAuthorizationServerMetadata(issuer: string) {
@@ -624,6 +697,8 @@ export type ResolvedAuthorize =
       redirectUri: string;
       resource: string | null;
       serverSlug: string | null;
+      /** The resource is the universal URL /api/mcp (isUniversalResource). */
+      universal: boolean;
     };
 
 /** Full /authorize validation, shared by the GET route, the consent page and the POST. */
@@ -661,6 +736,7 @@ export async function resolveAuthorize(p: AuthorizeParams): Promise<ResolvedAuth
     redirectUri,
     resource: check.resource,
     serverSlug: check.serverSlug,
+    universal: isUniversalResource(check.resource),
   };
 }
 

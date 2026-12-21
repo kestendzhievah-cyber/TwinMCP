@@ -31,6 +31,7 @@ import {
   buildServerUrl,
   proxyUrl,
   serverConfigLabel,
+  universalMcpUrl,
   type IdeKey,
 } from "@/lib/mcp/client-config";
 import { sampleToolPrompt } from "@/lib/mcp/onboarding-catalog";
@@ -87,6 +88,7 @@ export function ConnectPanel({
   const [scope, setScope] = useState<ConnectScope>("server");
   const [router, setRouter] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [universalCopied, setUniversalCopied] = useState(false);
   const [keyCopied, setKeyCopied] = useState(false);
   // The panel lives on /dashboard/servers/[id]: the route param is the server id.
   const params = useParams<{ id?: string }>();
@@ -112,6 +114,9 @@ export function ConnectPanel({
       : mcpSlug
         ? proxyUrl(origin, serverSlug, mcpSlug)
         : "";
+  // The same URL for every account (/api/mcp): the server comes from the key
+  // or the OAuth sign-in. Shown next to the server's own URL.
+  const universalUrl = origin && scope === "server" ? universalMcpUrl(origin, { router }) : "";
   const configLabel = scope === "server" ? serverConfigLabel(serverSlug) : mcpSlug;
   const cfg = useMemo(
     () =>
@@ -150,6 +155,16 @@ export function ConnectPanel({
       await navigator.clipboard.writeText(url);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* ignore */
+    }
+  }
+
+  async function copyUniversalUrl() {
+    try {
+      await navigator.clipboard.writeText(universalUrl);
+      setUniversalCopied(true);
+      setTimeout(() => setUniversalCopied(false), 1800);
     } catch {
       /* ignore */
     }
@@ -385,6 +400,35 @@ export function ConnectPanel({
                   {copied ? "Copied" : "Copy URL"}
                 </Button>
               </div>
+              {universalUrl && (
+                <div className="space-y-1.5 border-t border-border pt-3">
+                  <div className="flex items-center gap-2">
+                    <p className="text-sm text-foreground">
+                      Universal URL{" "}
+                      <code className="break-all font-mono text-xs">{universalUrl}</code>
+                    </p>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      onClick={copyUniversalUrl}
+                      aria-label="Copy universal URL"
+                      className="h-9 w-9 shrink-0 text-muted-foreground hover:text-foreground"
+                    >
+                      {universalCopied ? (
+                        <Check className="h-4 w-4 text-success" />
+                      ) : (
+                        <Copy className="h-4 w-4" />
+                      )}
+                    </Button>
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    The same URL for every TwinMCP account. It reaches {label} with a key bound to
+                    it, such as one made here, or after an OAuth sign-in (Claude, ChatGPT) where you
+                    pick {label}.
+                  </p>
+                </div>
+              )}
             </div>
 
             <CodeSnippet code={cfg.code} language={cfg.language} filename={cfg.filename} />
