@@ -261,7 +261,8 @@ describe("deployment configuration", () => {
 
 describe("proxy routes read bodies through the cap", () => {
   it.each([
-    "src/app/api/mcp/[serverSlug]/route.ts",
+    // The server endpoint's handler, shared by /api/mcp/<server> and /api/mcp.
+    "src/lib/mcp/server-endpoint.ts",
     "src/app/api/mcp/[serverSlug]/[mcpSlug]/route.ts",
     "src/app/api/agent/respond/route.ts",
   ])("%s", (file) => {
@@ -269,4 +270,13 @@ describe("proxy routes read bodies through the cap", () => {
     expect(src).toContain("readRequestTextCapped");
     expect(src).not.toMatch(/await req\.(text|json)\(\)/);
   });
+
+  it.each(["src/app/api/mcp/[serverSlug]/route.ts", "src/app/api/mcp/route.ts"])(
+    "%s only delegates to the shared handler",
+    (file) => {
+      const src = read(resolve(APP, file));
+      expect(src).toContain("serverEndpointPost(req, {");
+      expect(src).not.toMatch(/req\.(text|json|body|arrayBuffer|formData)\b/);
+    }
+  );
 });

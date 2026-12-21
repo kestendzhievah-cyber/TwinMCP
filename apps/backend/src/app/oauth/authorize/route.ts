@@ -1,6 +1,6 @@
 import { randomBytes } from "crypto";
 import { type NextRequest, NextResponse } from "next/server";
-import { and, eq, ne } from "drizzle-orm";
+import { and, asc, eq, ne } from "drizzle-orm";
 import { getDb } from "@/db";
 import { servers } from "@/db/schema/platform";
 import { requireSessionUser } from "@/lib/session";
@@ -19,6 +19,7 @@ import {
   readAuthorizeParams,
   redirectTargetLabel,
   resolveAuthorize,
+  resolveConsentServer,
   safeEqual,
 } from "@/lib/oauth";
 
@@ -155,24 +156,22 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  // The server the connector may reach: one the user owns, or all of them.
-  const choice = formString(form, "server") ?? "";
-  let serverId: string | null = null;
-  if (choice !== "all") {
-    const [srv] = await getDb()
-      .select({ id: servers.id })
-      .from(servers)
-      .where(
-        and(
-          eq(servers.id, choice),
-          eq(servers.userId, user.userId),
-          ne(servers.status, "destroyed")
-        )
-      )
-      .limit(1);
-    if (!srv) return seeOther(consentPath(query));
-    serverId = srv.id;
-  }
+  // The server the connector may reach: one the user owns, or all of them
+  // where allowed (never on the universal URL, which needs one server and
+  // picks the user's only one by itself). Re-derived from the user's servers
+  // now, not trusted from the form.
+  const owned = await getDb()
+    .select({ id: servers.id, slug: servers.slug })
+    .from(servers)
+    .where(and(eq(servers.userId, user.userId), ne(servers.status, "destroyed")))
+    .orderBy(asc(servers.createdAt))
+    .limit(500);
+  const picked = resolveConsentServer(formString(form, "server") ?? "", owned, {
+    serverSlug: r.serverSlug,
+    universal: r.universal,
+  });
+  if (!picked.ok) return seeOther(consentPath(query));
+  const serverId = picked.serverId;
 
   const code = await createAuthorizationCode({
     clientRowId: r.client.id,
@@ -191,6 +190,7 @@ export async function POST(req: NextRequest) {
       clientName: r.client.clientName,
       redirectTo: redirectTargetLabel(r.redirectUri),
       serverId,
+      universal: r.universal,
       userAgent: req.headers.get("user-agent"),
     },
     trustedClientIp(req)
