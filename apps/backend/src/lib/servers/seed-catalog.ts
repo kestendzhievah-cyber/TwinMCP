@@ -5489,7 +5489,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     repoUrl: "https://github.com/PCfVW/mcp-arango-async",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "uvx mcp-arangodb-async@0.5.4",
+    startCmd: "uvx --with mcp~=1.0 mcp-arangodb-async@0.5.4",
     version: "0.5.4",
     configSchema: {
       properties: {
@@ -5513,7 +5513,8 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     repoUrl: "https://github.com/weijie-tan3/trino-mcp",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "uvx trino-mcp@0.2.7",
+    startCmd:
+      "TRINO_HTTP_SCHEME=${TRINO_HTTP_SCHEME:-https} TRINO_PORT=${TRINO_PORT:-443} uvx trino-mcp@0.2.7",
     version: "0.2.7",
     configSchema: {
       properties: {
@@ -5526,10 +5527,14 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
         TRINO_PASSWORD: {
           type: "string",
           secret: true,
-          description: "Password, if the cluster uses password authentication.",
+          description: "Password (password authentication over HTTPS, the default).",
         },
-        TRINO_PORT: { type: "string", description: "Port (default 8080; often 443 over HTTPS)." },
-        TRINO_HTTP_SCHEME: { type: "string", description: "http or https." },
+        AUTH_METHOD: {
+          type: "string",
+          description: "PASSWORD (default) or NONE for a cluster without authentication.",
+        },
+        TRINO_PORT: { type: "string", description: "Port (default 443)." },
+        TRINO_HTTP_SCHEME: { type: "string", description: "https (default) or http." },
         TRINO_CATALOG: { type: "string", description: "Default catalog." },
         TRINO_SCHEMA: { type: "string", description: "Default schema." },
       },
@@ -5544,7 +5549,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     repoUrl: "https://github.com/brunoprela/timescaledb-mcp",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "uvx timescaledb-mcp@0.1.0",
+    startCmd: "uvx --with mcp~=1.0 timescaledb-mcp@0.1.0",
     version: "0.1.0",
     configSchema: {
       properties: {
@@ -5711,7 +5716,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     repoUrl: "https://github.com/runekaagaard/mcp-redmine",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "uvx mcp-redmine@2026.10.15.204909",
+    startCmd: "uvx --python 3.12 mcp-redmine@2026.10.15.204909",
     version: "2026.10.15.204909",
     configSchema: {
       properties: {

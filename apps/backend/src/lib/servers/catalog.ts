@@ -1119,9 +1119,10 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "trino.TRINO_HOST": "Hôte joignable depuis Internet, ex. trino.example.com.",
   "trino.TRINO_USER": "Nom d’utilisateur.",
   "trino.TRINO_PASSWORD":
-    "Mot de passe, si le cluster utilise l’authentification par mot de passe.",
-  "trino.TRINO_PORT": "Port (8080 par défaut ; souvent 443 en HTTPS).",
-  "trino.TRINO_HTTP_SCHEME": "http ou https.",
+    "Mot de passe (authentification par mot de passe en HTTPS, le mode par défaut).",
+  "trino.TRINO_PORT": "Port (443 par défaut).",
+  "trino.AUTH_METHOD": "PASSWORD (par défaut) ou NONE pour un cluster sans authentification.",
+  "trino.TRINO_HTTP_SCHEME": "https (par défaut) ou http.",
   "trino.TRINO_CATALOG": "Catalogue par défaut.",
   "trino.TRINO_SCHEMA": "Schéma par défaut.",
   "timescaledb.TIMESCALEDB_HOST": "Hôte joignable depuis Internet.",
