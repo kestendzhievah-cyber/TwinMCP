@@ -4208,6 +4208,557 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
       },
     },
   },
+  // ── Added 2026-12-21 (niche batch 4) ──
+  {
+    // PyPI: mcp-superset, stdio.
+    slug: "superset",
+    name: "Apache Superset",
+    description:
+      "Explore Apache Superset — dashboards, charts, datasets and databases, run SQL Lab queries and read the results. Requires your Superset URL and a user name and password.",
+    repoUrl: "https://github.com/bintocher/mcp-superset",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mcp-superset@0.3.1 --transport stdio",
+    version: "0.3.1",
+    configSchema: {
+      properties: {
+        SUPERSET_BASE_URL: {
+          type: "string",
+          required: true,
+          description: "Your Superset URL, e.g. https://superset.example.com.",
+        },
+        SUPERSET_USERNAME: { type: "string", required: true, description: "Superset user name." },
+        SUPERSET_PASSWORD: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Password for that user.",
+        },
+        SUPERSET_AUTH_PROVIDER: { type: "string", description: "db (default) or ldap." },
+      },
+    },
+  },
+  {
+    // PyPI: mcp-server-mattermost.
+    slug: "mattermost",
+    name: "Mattermost",
+    description:
+      "Work in Mattermost — list teams and channels, read and search messages and threads, post and reply, react, and look up users. Requires your Mattermost URL and a bot or personal access token.",
+    repoUrl: "https://github.com/cloud-ru-tech/mcp-server-mattermost",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mcp-server-mattermost@0.6.1",
+    version: "0.6.1",
+    configSchema: {
+      properties: {
+        MATTERMOST_URL: {
+          type: "string",
+          required: true,
+          description: "Your Mattermost URL, e.g. https://chat.example.com.",
+        },
+        MATTERMOST_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description:
+            "Bot or personal access token (Profile → Security → Personal access tokens).",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: cockroachdb-mcp; read-only unless CRDB_READ_ONLY=false.
+    slug: "cockroachdb",
+    name: "CockroachDB",
+    description:
+      "Query a CockroachDB cluster — list databases, tables and schemas, run SQL, and check cluster and node status. Read-only by default; set CRDB_READ_ONLY to false to allow writes. Requires the cluster host and SQL credentials.",
+    repoUrl: "https://github.com/bpamiri/cockroachdb-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "CRDB_READ_ONLY=${CRDB_READ_ONLY:-true} uvx cockroachdb-mcp@0.1.1",
+    version: "0.1.1",
+    configSchema: {
+      properties: {
+        CRDB_HOST: {
+          type: "string",
+          required: true,
+          description: "Cluster host, e.g. my-cluster.cockroachlabs.cloud.",
+        },
+        CRDB_USER: { type: "string", required: true, description: "SQL user name." },
+        CRDB_PASSWORD: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "SQL user password.",
+        },
+        CRDB_DATABASE: {
+          type: "string",
+          required: true,
+          description: "Database to connect to, e.g. defaultdb.",
+        },
+        CRDB_CLUSTER: {
+          type: "string",
+          description: "Cluster ID, for CockroachDB Cloud serverless.",
+        },
+        CRDB_PORT: { type: "string", description: "SQL port (default 26257)." },
+        CRDB_READ_ONLY: {
+          type: "string",
+          description: "true (default) for read-only, false to allow writes.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: mcp-jenkins; URL and credentials are CLI flags.
+    slug: "jenkins",
+    name: "Jenkins",
+    description:
+      "Work with a Jenkins server — list jobs and their builds, read console logs and test results, follow the queue and nodes, and trigger builds with parameters. Requires your Jenkins URL, a user name and an API token.",
+    repoUrl: "https://github.com/lanbaoshen/mcp-jenkins",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd:
+      'uvx mcp-jenkins@3.6.0 --jenkins-url "$JENKINS_URL" --jenkins-username "$JENKINS_USERNAME" --jenkins-password "$JENKINS_API_TOKEN"',
+    version: "3.6.0",
+    configSchema: {
+      properties: {
+        JENKINS_URL: {
+          type: "string",
+          required: true,
+          description: "Jenkins URL reachable from the internet, e.g. https://ci.example.com.",
+        },
+        JENKINS_USERNAME: { type: "string", required: true, description: "Jenkins user name." },
+        JENKINS_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token (your user → Security → API Token).",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: mcp-hetzner.
+    slug: "hetzner",
+    name: "Hetzner Cloud",
+    description:
+      "Manage Hetzner Cloud — servers, volumes, networks, firewalls, load balancers, floating IPs and snapshots, plus Hetzner DNS zones and records. Requires a Hetzner Cloud API token.",
+    repoUrl: "https://github.com/bcanozgur/mcp-hetzner",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mcp-hetzner@0.3.0",
+    version: "0.3.0",
+    configSchema: {
+      properties: {
+        HCLOUD_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Hetzner Cloud API token (project → Security → API tokens).",
+        },
+        HETZNER_DNS_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "Hetzner DNS API token, only for the DNS tools.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: traefik-mcp, read-only.
+    slug: "traefik",
+    name: "Traefik",
+    description:
+      "Inspect a Traefik proxy, read-only — routers, services, middlewares, entry points and their health, for HTTP, TCP and UDP. Requires the URL of the Traefik API.",
+    repoUrl: "https://github.com/timo-reymann/traefik-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx traefik-mcp@1.1.0",
+    version: "1.1.0",
+    configSchema: {
+      properties: {
+        TRAEFIK_API_URL: {
+          type: "string",
+          required: true,
+          description:
+            "Traefik API URL reachable from the internet, e.g. https://traefik.example.com.",
+        },
+        TRAEFIK_API_BASE_PATH: {
+          type: "string",
+          description: "Value of Traefik’s api.basePath option, if set.",
+        },
+        TRAEFIK_API_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "Bearer token for the API.",
+        },
+        TRAEFIK_API_USERNAME: { type: "string", description: "User name for basic auth." },
+        TRAEFIK_API_PASSWORD: {
+          type: "string",
+          secret: true,
+          description: "Password for basic auth.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: mcp-vultr, `server` subcommand.
+    slug: "vultr",
+    name: "Vultr",
+    description:
+      "Manage Vultr infrastructure — instances, Kubernetes, block and object storage, load balancers, firewalls, DNS domains and records, and billing. Requires a Vultr API key.",
+    repoUrl: "https://git.supported.systems/MCP/mcp-vultr",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mcp-vultr@2026.9.21.1 server",
+    version: "2026.9.21.1",
+    configSchema: {
+      properties: {
+        VULTR_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Vultr API key (Account → API).",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: semantic-scholar-mcp.
+    slug: "semantic-scholar",
+    name: "Semantic Scholar",
+    description:
+      "Search academic papers on Semantic Scholar — papers, authors, citations and references, recommendations and paper details. Works without a key; an API key raises the rate limits.",
+    repoUrl: "https://github.com/hy20191108/semantic-scholar-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx semantic-scholar-mcp@0.4.1",
+    version: "0.4.1",
+    configSchema: {
+      properties: {
+        SEMANTIC_SCHOLAR_API_KEY: {
+          type: "string",
+          secret: true,
+          description: "Optional API key, for higher rate limits.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: rocketchat-mcp.
+    slug: "rocket-chat",
+    name: "Rocket.Chat",
+    description:
+      "Work in Rocket.Chat — list channels, groups and direct messages, read history and unread messages, search, and post messages. Requires your Rocket.Chat URL, user ID and a personal access token.",
+    repoUrl: "https://github.com/millerchou/rocketchat-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx rocketchat-mcp@0.1.0",
+    version: "0.1.0",
+    configSchema: {
+      properties: {
+        ROCKETCHAT_SERVER_URL: {
+          type: "string",
+          required: true,
+          description: "Your workspace URL, e.g. https://chat.example.com.",
+        },
+        ROCKETCHAT_USER_ID: {
+          type: "string",
+          required: true,
+          description: "Your user ID (shown when you create a personal access token).",
+        },
+        ROCKETCHAT_AUTH_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Personal access token (My account → Personal access tokens).",
+        },
+      },
+    },
+  },
+  {
+    // npm: wikijs-mcp.
+    slug: "wikijs",
+    name: "Wiki.js",
+    description:
+      "Search and read a Wiki.js knowledge base — full-text search, page content, page tree and recent changes. Requires your Wiki.js URL and an API key.",
+    repoUrl: "https://github.com/RicardoCenci/wikijs-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y wikijs-mcp@1.1.0",
+    version: "1.1.0",
+    configSchema: {
+      properties: {
+        WIKIJS_URL: {
+          type: "string",
+          required: true,
+          description: "Your Wiki.js URL, e.g. https://wiki.example.com.",
+        },
+        WIKIJS_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key (Administration → API Access).",
+        },
+      },
+    },
+  },
+  {
+    // npm: mcp-3d-printer-server (OctoPrint, Klipper, Duet, Repetier, Prusa, Bambu).
+    slug: "octoprint",
+    name: "OctoPrint & 3D printers",
+    description:
+      "Run 3D printers from the model — status, temperatures, files and print jobs, start, pause and cancel prints, on OctoPrint, Klipper (Moonraker), Duet, Repetier-Server and Prusa printers. Requires the printer’s address reachable from the internet and its API key.",
+    repoUrl: "https://github.com/DMontgomery40/mcp-3D-printer-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y mcp-3d-printer-server@1.2.98",
+    version: "1.2.98",
+    configSchema: {
+      properties: {
+        PRINTER_TYPE: {
+          type: "string",
+          required: true,
+          description: "octoprint, klipper, duet, repetier or prusa.",
+        },
+        PRINTER_HOST: {
+          type: "string",
+          required: true,
+          description: "Printer address or URL, e.g. https://printer.example.com.",
+        },
+        PRINTER_PORT: {
+          type: "string",
+          description: "Port, if not the default (e.g. 7125 for Moonraker).",
+        },
+        API_KEY: {
+          type: "string",
+          secret: true,
+          description: "API key of the printer software, e.g. from OctoPrint → Settings → API.",
+        },
+      },
+    },
+  },
+  {
+    // npm: gumroad-mcp.
+    slug: "gumroad",
+    name: "Gumroad",
+    description:
+      "Look after a Gumroad store — products, sales, subscribers, offer codes and licence keys. Requires a Gumroad access token.",
+    repoUrl: "https://github.com/rmarescu/gumroad-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y gumroad-mcp@0.0.8",
+    version: "0.0.8",
+    configSchema: {
+      properties: {
+        GUMROAD_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description:
+            "Access token of a Gumroad application (Settings → Advanced → Applications).",
+        },
+      },
+    },
+  },
+  {
+    // npm: wolfram-mcp.
+    slug: "wolfram-alpha",
+    name: "Wolfram|Alpha",
+    description:
+      "Ask Wolfram|Alpha — exact maths, unit conversions, science and engineering data, finance, dates and facts, computed rather than guessed. Requires a Wolfram|Alpha App ID.",
+    repoUrl: "https://www.npmjs.com/package/wolfram-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y wolfram-mcp@1.1.2",
+    version: "1.1.2",
+    configSchema: {
+      properties: {
+        WOLFRAM_APP_ID: {
+          type: "string",
+          required: true,
+          secret: true,
+          description:
+            "App ID from the Wolfram|Alpha developer portal (developer.wolframalpha.com).",
+        },
+      },
+    },
+  },
+  {
+    // npm: @firefly-iii-mcp/local (stdio).
+    slug: "firefly-iii",
+    name: "Firefly III",
+    description:
+      "Work with a Firefly III personal-finance manager — accounts, transactions, budgets, categories, bills, piggy banks and reports. Requires your Firefly III URL and a personal access token.",
+    repoUrl: "https://github.com/etnperlong/firefly-iii-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @firefly-iii-mcp/local@1.4.0",
+    version: "1.4.0",
+    configSchema: {
+      properties: {
+        FIREFLY_III_BASE_URL: {
+          type: "string",
+          required: true,
+          description: "Your Firefly III URL, e.g. https://money.example.com.",
+        },
+        FIREFLY_III_PAT: {
+          type: "string",
+          required: true,
+          secret: true,
+          description:
+            "Personal access token (Options → Profile → OAuth → Personal access tokens).",
+        },
+        FIREFLY_III_PRESET: {
+          type: "string",
+          description: "Tool preset: default, full, basic, budget or reporting.",
+        },
+      },
+    },
+  },
+  {
+    // npm: calendly-mcp-server.
+    slug: "calendly",
+    name: "Calendly",
+    description:
+      "Work with Calendly — your event types, scheduled events and invitees, availability, and cancelling events. Requires a Calendly personal access token.",
+    repoUrl: "https://github.com/meAmitPatil/calendly-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y calendly-mcp-server@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        CALENDLY_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Personal access token (Integrations → API & Webhooks).",
+        },
+      },
+    },
+  },
+  {
+    // npm: mcp-server-ntfy.
+    slug: "ntfy",
+    name: "ntfy",
+    description:
+      "Reach you on your phone through ntfy — the model sends push notifications to a topic and can wait for your reply, so a long task can ask before it goes on. Works with ntfy.sh or your own ntfy server.",
+    repoUrl: "https://github.com/BirajMainali/mcp-server-ntfy",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y mcp-server-ntfy@1.1.4",
+    version: "1.1.4",
+    configSchema: {
+      properties: {
+        NTFY_TOPIC: {
+          type: "string",
+          required: true,
+          description: "Topic name you subscribe to in the ntfy app; pick a hard-to-guess one.",
+        },
+        NTFY_SERVER_URL: { type: "string", description: "ntfy server (default: https://ntfy.sh)." },
+      },
+    },
+  },
+  {
+    // npm: ollama-mcp.
+    slug: "ollama",
+    name: "Ollama",
+    description:
+      "Use Ollama models from your client — list, pull and inspect models, and chat or generate text and embeddings with them, on Ollama Cloud or your own Ollama server. Requires the Ollama host.",
+    repoUrl: "https://github.com/rawveg/ollama-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y ollama-mcp@2.1.0",
+    version: "2.1.0",
+    configSchema: {
+      properties: {
+        OLLAMA_HOST: {
+          type: "string",
+          required: true,
+          description:
+            "Ollama server reachable from the internet, or https://ollama.com for Ollama Cloud.",
+        },
+        OLLAMA_API_KEY: { type: "string", secret: true, description: "API key, for Ollama Cloud." },
+      },
+    },
+  },
+  {
+    // npm: @wkronmiller/consul-mcp-server, read-only.
+    slug: "consul",
+    name: "Consul",
+    description:
+      "Inspect a HashiCorp Consul cluster, read-only — service catalog and health checks, nodes, and the key-value store. Requires the Consul address.",
+    repoUrl: "https://github.com/wkronmiller/mcp-server-consul",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @wkronmiller/consul-mcp-server@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        CONSUL_HOST: {
+          type: "string",
+          required: true,
+          description: "Consul URL reachable from the internet, e.g. https://consul.example.com.",
+        },
+      },
+    },
+  },
+  {
+    // npm: matomo-mcp.
+    slug: "matomo",
+    name: "Matomo",
+    description:
+      "Read Matomo web analytics — visits, page views, referrers, goals, events, devices and live visitors, for any of your sites. Requires your Matomo URL and an auth token.",
+    repoUrl: "https://github.com/bonus414/matomo-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y matomo-mcp@2.0.0",
+    version: "2.0.0",
+    configSchema: {
+      properties: {
+        MATOMO_URL: {
+          type: "string",
+          required: true,
+          description: "Your Matomo URL, e.g. https://analytics.example.com.",
+        },
+        MATOMO_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Auth token (Administration → Personal → Security → Auth tokens).",
+        },
+        MATOMO_SITE_ID: { type: "string", description: "Default site ID." },
+      },
+    },
+  },
+  {
+    // npm: @jperelli/graylog-mcp.
+    slug: "graylog",
+    name: "Graylog",
+    description:
+      "Search Graylog logs — run searches over a time range, read messages and fields, and list streams. Requires your Graylog URL and an API token.",
+    repoUrl: "https://github.com/jperelli/graylog-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @jperelli/graylog-mcp@1.3.0",
+    version: "1.3.0",
+    configSchema: {
+      properties: {
+        GRAYLOG_BASE_URL_INSTANCE_1: {
+          type: "string",
+          required: true,
+          description: "Graylog URL reachable from the internet, e.g. https://graylog.example.com.",
+        },
+        GRAYLOG_API_TOKEN_INSTANCE_1: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token (your profile → Edit tokens).",
+        },
+      },
+    },
+  },
 ];
 
 // Servers with no viable runtime in a Node box: github (Go/Docker-only) and the
@@ -4391,4 +4942,25 @@ export const CATEGORY: Record<string, string> = {
   freshrss: "utility",
   prefect: "data",
   toggl: "productivity",
+  // Added 2026-12-21 (niche batch 4)
+  superset: "data",
+  mattermost: "productivity",
+  cockroachdb: "data",
+  jenkins: "dev",
+  hetzner: "dev",
+  traefik: "dev",
+  vultr: "dev",
+  "semantic-scholar": "web",
+  "rocket-chat": "productivity",
+  wikijs: "productivity",
+  octoprint: "utility",
+  gumroad: "productivity",
+  "wolfram-alpha": "ai",
+  "firefly-iii": "productivity",
+  calendly: "productivity",
+  ntfy: "utility",
+  ollama: "ai",
+  consul: "dev",
+  matomo: "data",
+  graylog: "dev",
 };

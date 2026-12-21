@@ -4,7 +4,8 @@
 //
 // Source: simple-icons@16.35.0 (published 2026-10-11), pinned. The drawings are
 // CC0-1.0 except Git (CC-BY-3.0, credit Jason Long), Umami (MIT, credit
-// Umami Software) and Apache Airflow (Apache-2.0, credit the ASF). The trademarks remain the
+// Umami Software), Apache Airflow and Apache Superset (Apache-2.0, credit
+// the ASF) and Jenkins (CC-BY-SA-3.0, credit the Jenkins project). The trademarks remain the
 // property of their owners. There is NO npm dependency and NO runtime/CI CDN
 // call: this script is run by hand and its output file is committed.
 //
@@ -199,6 +200,34 @@ const LOGOS: Record<string, LogoSpec> = {
   freshrss: { si: "freshrss" },
   prefect: { si: "prefect", hex: null },
   toggl: { si: "toggl" },
+  superset: {
+    si: "apachesuperset",
+    credit:
+      "Apache Superset logo by The Apache Software Foundation, licensed under Apache-2.0 (https://superset.apache.org)",
+  },
+  mattermost: { si: "mattermost" },
+  cockroachdb: { si: "cockroachlabs" },
+  jenkins: {
+    si: "jenkins",
+    credit:
+      "Jenkins logo by the Jenkins project, licensed under CC-BY-SA-3.0 (https://www.jenkins.io/artwork/)",
+  },
+  hetzner: { si: "hetzner" },
+  traefik: { si: "traefikproxy" },
+  vultr: { si: "vultr" },
+  "semantic-scholar": { si: "semanticscholar" },
+  "rocket-chat": { si: "rocketdotchat" },
+  wikijs: { si: "wikidotjs" },
+  octoprint: { si: "octoprint" },
+  gumroad: { si: "gumroad" },
+  "wolfram-alpha": { si: "wolfram" },
+  "firefly-iii": { si: "fireflyiii" },
+  calendly: { si: "calendly" },
+  ntfy: { si: "ntfy" },
+  ollama: { si: "ollama", hex: null },
+  consul: { si: "consul" },
+  matomo: { si: "matomo" },
+  graylog: { si: "graylog" },
 };
 
 interface SiEntry {

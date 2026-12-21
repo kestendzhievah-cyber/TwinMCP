@@ -475,6 +475,45 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Pilote les workflows Prefect : flows, déploiements et exécutions, work pools et files, blocks et variables ; inspecter, déclencher des exécutions et suivre leur état. Nécessite l’URL de l’API Prefect, et une clé API pour Prefect Cloud.",
   toggl:
     "Suit le temps avec Toggl Track : démarrer et arrêter des chronos, lister et modifier les entrées de temps, gérer projets, clients, tags et espaces de travail. Nécessite un jeton API Toggl.",
+  superset:
+    "Explore Apache Superset : tableaux de bord, graphiques, jeux de données et bases, requêtes SQL Lab et lecture des résultats. Nécessite l’URL de Superset, un nom d’utilisateur et un mot de passe.",
+  mattermost:
+    "Travaille dans Mattermost : lister équipes et canaux, lire et chercher messages et fils, publier et répondre, réagir, consulter les utilisateurs. Nécessite l’URL de Mattermost et un jeton de bot ou d’accès personnel.",
+  cockroachdb:
+    "Interroge un cluster CockroachDB : lister bases, tables et schémas, lancer du SQL, consulter l’état du cluster et des nœuds. Lecture seule par défaut ; CRDB_READ_ONLY à false autorise les écritures. Nécessite l’hôte du cluster et des identifiants SQL.",
+  jenkins:
+    "Travaille avec un serveur Jenkins : lister jobs et builds, lire les logs de console et les résultats de tests, suivre la file et les nœuds, lancer des builds avec paramètres. Nécessite l’URL de Jenkins, un nom d’utilisateur et un jeton API.",
+  hetzner:
+    "Gère Hetzner Cloud : serveurs, volumes, réseaux, pare-feu, répartiteurs de charge, IP flottantes et instantanés, ainsi que les zones et enregistrements Hetzner DNS. Nécessite un jeton API Hetzner Cloud.",
+  traefik:
+    "Inspecte un proxy Traefik, en lecture seule : routeurs, services, middlewares, points d’entrée et leur santé, pour HTTP, TCP et UDP. Nécessite l’URL de l’API Traefik.",
+  vultr:
+    "Gère l’infrastructure Vultr : instances, Kubernetes, stockage bloc et objet, répartiteurs de charge, pare-feu, domaines et enregistrements DNS, facturation. Nécessite une clé API Vultr.",
+  "semantic-scholar":
+    "Recherche des articles scientifiques sur Semantic Scholar : articles, auteurs, citations et références, recommandations et détails des articles. Fonctionne sans clé ; une clé API relève les limites de débit.",
+  "rocket-chat":
+    "Travaille dans Rocket.Chat : lister canaux, groupes et messages directs, lire l’historique et les non-lus, chercher, publier des messages. Nécessite l’URL de Rocket.Chat, votre identifiant utilisateur et un jeton d’accès personnel.",
+  wikijs:
+    "Recherche et lit une base de connaissances Wiki.js : recherche plein texte, contenu des pages, arborescence et modifications récentes. Nécessite l’URL de Wiki.js et une clé API.",
+  octoprint:
+    "Pilote des imprimantes 3D depuis le modèle : état, températures, fichiers et impressions ; lancer, mettre en pause et annuler, sur OctoPrint, Klipper (Moonraker), Duet, Repetier-Server et Prusa. Nécessite l’adresse de l’imprimante joignable depuis Internet et sa clé API.",
+  gumroad:
+    "Gère une boutique Gumroad : produits, ventes, abonnés, codes promo et clés de licence. Nécessite un jeton d’accès Gumroad.",
+  "wolfram-alpha":
+    "Interroge Wolfram|Alpha : mathématiques exactes, conversions d’unités, données scientifiques et techniques, finance, dates et faits, calculés plutôt que devinés. Nécessite un App ID Wolfram|Alpha.",
+  "firefly-iii":
+    "Travaille avec le gestionnaire de finances personnelles Firefly III : comptes, transactions, budgets, catégories, factures, tirelires et rapports. Nécessite l’URL de Firefly III et un jeton d’accès personnel.",
+  calendly:
+    "Travaille avec Calendly : vos types d’événements, rendez-vous planifiés et invités, disponibilités, et annulation d’événements. Nécessite un jeton d’accès personnel Calendly.",
+  ntfy: "Vous joint sur votre téléphone via ntfy : le modèle envoie des notifications push sur un topic et peut attendre votre réponse, pour qu’une longue tâche demande avant de continuer. Fonctionne avec ntfy.sh ou votre propre serveur ntfy.",
+  ollama:
+    "Utilise des modèles Ollama depuis votre client : lister, télécharger et inspecter des modèles, discuter ou générer du texte et des embeddings, sur Ollama Cloud ou votre propre serveur Ollama. Nécessite l’hôte Ollama.",
+  consul:
+    "Inspecte un cluster HashiCorp Consul, en lecture seule : catalogue de services et contrôles de santé, nœuds et magasin clé-valeur. Nécessite l’adresse de Consul.",
+  matomo:
+    "Lit les statistiques Web de Matomo : visites, pages vues, sources, objectifs, événements, appareils et visiteurs en direct, pour chacun de vos sites. Nécessite l’URL de Matomo et un jeton d’authentification.",
+  graylog:
+    "Recherche dans les logs Graylog : recherches sur une période, lecture des messages et des champs, liste des flux. Nécessite l’URL de Graylog et un jeton API.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -863,6 +902,70 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "prefect.PREFECT_API_KEY": "Clé API, pour Prefect Cloud.",
   "toggl.TOGGL_API_TOKEN": "Jeton API Toggl (Profile settings → API Token).",
   "toggl.TOGGL_WORKSPACE_ID": "ID de l’espace de travail par défaut, si vous en avez plusieurs.",
+  "superset.SUPERSET_BASE_URL": "URL de votre Superset, ex. https://superset.example.com.",
+  "superset.SUPERSET_USERNAME": "Nom d’utilisateur Superset.",
+  "superset.SUPERSET_PASSWORD": "Mot de passe de cet utilisateur.",
+  "superset.SUPERSET_AUTH_PROVIDER": "db (par défaut) ou ldap.",
+  "mattermost.MATTERMOST_URL": "URL de votre Mattermost, ex. https://chat.example.com.",
+  "mattermost.MATTERMOST_TOKEN":
+    "Jeton de bot ou d’accès personnel (Profil → Sécurité → Jetons d’accès personnels).",
+  "cockroachdb.CRDB_HOST": "Hôte du cluster, ex. my-cluster.cockroachlabs.cloud.",
+  "cockroachdb.CRDB_USER": "Nom de l’utilisateur SQL.",
+  "cockroachdb.CRDB_PASSWORD": "Mot de passe de l’utilisateur SQL.",
+  "cockroachdb.CRDB_DATABASE": "Base à laquelle se connecter, ex. defaultdb.",
+  "cockroachdb.CRDB_CLUSTER": "Identifiant du cluster, pour CockroachDB Cloud serverless.",
+  "cockroachdb.CRDB_PORT": "Port SQL (par défaut 26257).",
+  "cockroachdb.CRDB_READ_ONLY":
+    "true (par défaut) pour la lecture seule, false pour autoriser les écritures.",
+  "jenkins.JENKINS_URL": "URL de Jenkins joignable depuis Internet, ex. https://ci.example.com.",
+  "jenkins.JENKINS_USERNAME": "Nom d’utilisateur Jenkins.",
+  "jenkins.JENKINS_API_TOKEN": "Jeton API (votre utilisateur → Security → API Token).",
+  "hetzner.HCLOUD_TOKEN": "Jeton API Hetzner Cloud (projet → Security → API tokens).",
+  "hetzner.HETZNER_DNS_TOKEN": "Jeton API Hetzner DNS, seulement pour les outils DNS.",
+  "traefik.TRAEFIK_API_URL":
+    "URL de l’API Traefik joignable depuis Internet, ex. https://traefik.example.com.",
+  "traefik.TRAEFIK_API_BASE_PATH":
+    "Valeur de l’option api.basePath de Traefik, si elle est définie.",
+  "traefik.TRAEFIK_API_TOKEN": "Jeton Bearer pour l’API.",
+  "traefik.TRAEFIK_API_USERNAME": "Nom d’utilisateur pour l’authentification basique.",
+  "traefik.TRAEFIK_API_PASSWORD": "Mot de passe pour l’authentification basique.",
+  "vultr.VULTR_API_KEY": "Clé API Vultr (Account → API).",
+  "semantic-scholar.SEMANTIC_SCHOLAR_API_KEY":
+    "Clé API facultative, pour des limites de débit plus hautes.",
+  "rocket-chat.ROCKETCHAT_SERVER_URL": "URL de votre espace, ex. https://chat.example.com.",
+  "rocket-chat.ROCKETCHAT_USER_ID":
+    "Votre identifiant utilisateur (affiché à la création d’un jeton d’accès personnel).",
+  "rocket-chat.ROCKETCHAT_AUTH_TOKEN":
+    "Jeton d’accès personnel (Mon compte → Jetons d’accès personnels).",
+  "wikijs.WIKIJS_URL": "URL de votre Wiki.js, ex. https://wiki.example.com.",
+  "wikijs.WIKIJS_API_KEY": "Clé API (Administration → API Access).",
+  "octoprint.PRINTER_TYPE": "octoprint, klipper, duet, repetier ou prusa.",
+  "octoprint.PRINTER_HOST": "Adresse ou URL de l’imprimante, ex. https://printer.example.com.",
+  "octoprint.PRINTER_PORT": "Port, si ce n’est pas celui par défaut (ex. 7125 pour Moonraker).",
+  "octoprint.API_KEY": "Clé API du logiciel de l’imprimante, ex. OctoPrint → Settings → API.",
+  "gumroad.GUMROAD_ACCESS_TOKEN":
+    "Jeton d’accès d’une application Gumroad (Settings → Advanced → Applications).",
+  "wolfram-alpha.WOLFRAM_APP_ID":
+    "App ID du portail développeur Wolfram|Alpha (developer.wolframalpha.com).",
+  "firefly-iii.FIREFLY_III_BASE_URL": "URL de votre Firefly III, ex. https://money.example.com.",
+  "firefly-iii.FIREFLY_III_PAT":
+    "Jeton d’accès personnel (Options → Profil → OAuth → Jetons d’accès personnels).",
+  "firefly-iii.FIREFLY_III_PRESET": "Jeu d’outils : default, full, basic, budget ou reporting.",
+  "calendly.CALENDLY_API_KEY": "Jeton d’accès personnel (Integrations → API & Webhooks).",
+  "ntfy.NTFY_TOPIC":
+    "Nom du topic auquel vous êtes abonné dans l’appli ntfy ; choisissez-en un difficile à deviner.",
+  "ntfy.NTFY_SERVER_URL": "Serveur ntfy (par défaut : https://ntfy.sh).",
+  "ollama.OLLAMA_HOST":
+    "Serveur Ollama joignable depuis Internet, ou https://ollama.com pour Ollama Cloud.",
+  "ollama.OLLAMA_API_KEY": "Clé API, pour Ollama Cloud.",
+  "consul.CONSUL_HOST": "URL de Consul joignable depuis Internet, ex. https://consul.example.com.",
+  "matomo.MATOMO_URL": "URL de votre Matomo, ex. https://analytics.example.com.",
+  "matomo.MATOMO_API_KEY":
+    "Jeton d’authentification (Administration → Personnel → Sécurité → Jetons d’authentification).",
+  "matomo.MATOMO_SITE_ID": "Identifiant du site par défaut.",
+  "graylog.GRAYLOG_BASE_URL_INSTANCE_1":
+    "URL de Graylog joignable depuis Internet, ex. https://graylog.example.com.",
+  "graylog.GRAYLOG_API_TOKEN_INSTANCE_1": "Jeton API (votre profil → Edit tokens).",
 };
 
 /** The server's description in a locale (French falls back to the seed's English). */
