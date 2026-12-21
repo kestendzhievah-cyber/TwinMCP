@@ -277,6 +277,26 @@ const LOGOS: Record<string, LogoSpec> = {
     credit:
       "Forgejo logo by the Forgejo authors, licensed under CC-BY-SA-4.0 (https://codeberg.org/forgejo/meta)",
   },
+  producthunt: { si: "producthunt" },
+  "better-stack": { si: "betterstack", hex: null },
+  square: { si: "square" },
+  make: { si: "make" },
+  zulip: { si: "zulip" },
+  "terraform-registry": { si: "terraform" },
+  sonarqube: { si: "sonarqubeserver" },
+  gemini: { si: "googlegemini" },
+  "lemon-squeezy": { si: "lemonsqueezy" },
+  databricks: { si: "databricks" },
+  lastfm: { si: "lastdotfm" },
+  lichess: { si: "lichess", hex: null },
+  "pi-hole": { si: "pihole" },
+  opnsense: { si: "opnsense" },
+  giphy: { si: "giphy" },
+  "cal-com": { si: "caldotcom" },
+  myanimelist: { si: "myanimelist" },
+  typeform: { si: "typeform" },
+  "uptime-kuma": { si: "uptimekuma" },
+  mixpanel: { si: "mixpanel" },
 };
 
 interface SiEntry {

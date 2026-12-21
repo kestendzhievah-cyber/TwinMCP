@@ -5828,6 +5828,526 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
       },
     },
   },
+  // ── Added 2026-12-21 (niche batch 7) ──
+  {
+    // npm: @yilin-jing/producthunt-mcp.
+    slug: "producthunt",
+    name: "Product Hunt",
+    description:
+      "Explore Product Hunt — today’s and past launches, a product’s votes, comments and makers, topics and collections, to watch a market or prepare a launch. Requires a Product Hunt API token.",
+    repoUrl: "https://github.com/Jing-yilin/producthunt-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @yilin-jing/producthunt-mcp@1.2.0",
+    version: "1.2.0",
+    configSchema: {
+      properties: {
+        PRODUCTHUNT_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Developer token (API dashboard → your app → Developer token).",
+        },
+      },
+    },
+  },
+  {
+    // npm: @blaze-money/betterstack-logs-mcp.
+    slug: "better-stack",
+    name: "Better Stack",
+    description:
+      "Search your Better Stack logs — list sources, query logs with SQL over a time range, and find errors and patterns. Requires a Better Stack API token and the ClickHouse query credentials of your sources.",
+    repoUrl: "https://github.com/blaze-xyz/betterstack-logs-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @blaze-money/betterstack-logs-mcp@1.0.10",
+    version: "1.0.10",
+    configSchema: {
+      properties: {
+        BETTERSTACK_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Telemetry API token (Integrations → API tokens).",
+        },
+        BETTERSTACK_CLICKHOUSE_USERNAME: {
+          type: "string",
+          required: true,
+          description: "ClickHouse username (Logs → Dashboards → Connect remotely).",
+        },
+        BETTERSTACK_CLICKHOUSE_PASSWORD: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "ClickHouse password.",
+        },
+        BETTERSTACK_CLICKHOUSE_QUERY_ENDPOINT: {
+          type: "string",
+          description: "ClickHouse query endpoint, if not the default.",
+        },
+      },
+    },
+  },
+  {
+    // npm: square-mcp-server, official; DISALLOW_WRITES defaults to true.
+    slug: "square",
+    name: "Square",
+    description:
+      "Look into your Square business, read-only by default — payments, orders, catalogue and inventory, customers, locations and team. Requires a Square access token.",
+    repoUrl: "https://github.com/square/square-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "DISALLOW_WRITES=${DISALLOW_WRITES:-true} npx -y square-mcp-server@0.1.2 start",
+    version: "0.1.2",
+    configSchema: {
+      properties: {
+        ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Access token (Developer Console → your app → Credentials).",
+        },
+        SANDBOX: { type: "string", description: "true to use the Square sandbox." },
+        DISALLOW_WRITES: {
+          type: "string",
+          description: "true (default) or false to allow changes.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @makehq/mcp-server, official.
+    slug: "make",
+    name: "Make",
+    description:
+      "Run your Make scenarios as tools — every on-demand scenario of your team becomes a tool the model can call, with its inputs, and returns the scenario output. Requires a Make API key, your zone and team ID.",
+    repoUrl: "https://github.com/integromat/make-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @makehq/mcp-server@0.5.0",
+    version: "0.5.0",
+    configSchema: {
+      properties: {
+        MAKE_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key (Profile → API access), with scenarios:read and scenarios:run.",
+        },
+        MAKE_ZONE: {
+          type: "string",
+          required: true,
+          description: "Your zone, e.g. eu1.make.com or us1.make.com.",
+        },
+        MAKE_TEAM: {
+          type: "string",
+          required: true,
+          description: "Team ID (in the URL of the Team page).",
+        },
+      },
+    },
+  },
+  {
+    // npm: zulip-mcp-server.
+    slug: "zulip",
+    name: "Zulip",
+    description:
+      "Work in Zulip — read and send messages in streams and topics, direct messages, search, reactions, and users and streams. Requires your Zulip URL and the e-mail and API key of a bot or user.",
+    repoUrl: "https://www.npmjs.com/package/zulip-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y zulip-mcp-server@2.2.0",
+    version: "2.2.0",
+    configSchema: {
+      properties: {
+        ZULIP_REALM: {
+          type: "string",
+          required: true,
+          description: "Your Zulip URL, e.g. https://example.zulipchat.com.",
+        },
+        ZULIP_EMAIL: { type: "string", required: true, description: "E-mail of the bot or user." },
+        ZULIP_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key (Settings → Account & privacy, or the bot’s settings).",
+        },
+      },
+    },
+  },
+  {
+    // npm: terraform-mcp-server; no key for the public registry.
+    slug: "terraform-registry",
+    name: "Terraform Registry",
+    description:
+      "Look things up in the Terraform Registry — providers and their resources and data sources, argument references and examples, and modules with their inputs and outputs. No key needed.",
+    repoUrl: "https://www.npmjs.com/package/terraform-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y terraform-mcp-server@0.13.0",
+    version: "0.13.0",
+    configSchema: {
+      properties: {
+        TFC_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "HCP Terraform token, only for the workspace and run tools.",
+        },
+      },
+    },
+  },
+  {
+    // npm: sonarqube-mcp-server.
+    slug: "sonarqube",
+    name: "SonarQube",
+    description:
+      "Check code quality with SonarQube or SonarCloud — projects, quality gates, issues and security hotspots, metrics and coverage. Requires your SonarQube URL and a token.",
+    repoUrl: "https://github.com/sapientpants/sonarqube-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y sonarqube-mcp-server@1.10.21",
+    version: "1.10.21",
+    configSchema: {
+      properties: {
+        SONARQUBE_URL: {
+          type: "string",
+          required: true,
+          description: "Server URL, e.g. https://sonarcloud.io or https://sonar.example.com.",
+        },
+        SONARQUBE_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "User token (My Account → Security).",
+        },
+        SONARQUBE_ORGANIZATION: {
+          type: "string",
+          description: "Organization key, for SonarCloud.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @houtini/gemini-mcp.
+    slug: "gemini",
+    name: "Google Gemini",
+    description:
+      "Use Google Gemini from your client — chat and second opinions, answers grounded in Google Search, image analysis and generation, and deep research. Requires a Gemini API key.",
+    repoUrl: "https://github.com/houtini-ai/gemini-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @houtini/gemini-mcp@2.10.1",
+    version: "2.10.1",
+    configSchema: {
+      properties: {
+        GEMINI_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key from aistudio.google.com.",
+        },
+        GEMINI_DEFAULT_MODEL: {
+          type: "string",
+          description: "Default model, e.g. gemini-2.5-flash.",
+        },
+      },
+    },
+  },
+  {
+    // npm: lemonsqueezy-mcp-server.
+    slug: "lemon-squeezy",
+    name: "Lemon Squeezy",
+    description:
+      "Look into your Lemon Squeezy store — orders, subscriptions, customers, products and variants, discounts and licence keys. Requires a Lemon Squeezy API key.",
+    repoUrl: "https://github.com/IntrepidServicesLLC/lemonsqueezy-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y lemonsqueezy-mcp-server@1.0.3",
+    version: "1.0.3",
+    configSchema: {
+      properties: {
+        LEMONSQUEEZY_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key (Settings → API).",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: databricks-mcp-server.
+    slug: "databricks",
+    name: "Databricks",
+    description:
+      "Work with Databricks — clusters, jobs and their runs, notebooks and the workspace, Unity Catalog, and SQL on a warehouse. Requires your workspace URL and a personal access token.",
+    repoUrl: "https://pypi.org/project/databricks-mcp-server/",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx databricks-mcp-server@0.4.4",
+    version: "0.4.4",
+    configSchema: {
+      properties: {
+        DATABRICKS_HOST: {
+          type: "string",
+          required: true,
+          description: "Workspace URL, e.g. https://adb-123.azuredatabricks.net.",
+        },
+        DATABRICKS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Personal access token (Settings → Developer → Access tokens).",
+        },
+        DATABRICKS_WAREHOUSE_ID: {
+          type: "string",
+          description: "SQL warehouse ID, for SQL queries.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: lastfm-mcp.
+    slug: "lastfm",
+    name: "Last.fm",
+    description:
+      "Explore music with Last.fm — artists, albums and tracks with similar picks and tags, charts, and a user’s listening history and top artists. Requires a free Last.fm API key.",
+    repoUrl: "https://pypi.org/project/lastfm-mcp/",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx lastfm-mcp@0.1.1",
+    version: "0.1.1",
+    configSchema: {
+      properties: {
+        LASTFM_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Free API key from last.fm/api/account/create.",
+        },
+      },
+    },
+  },
+  {
+    // npm: lichess-mcp.
+    slug: "lichess",
+    name: "Lichess",
+    description:
+      "Chess with Lichess — look up players, ratings and games, analyse positions with the cloud engine, solve puzzles, and browse the opening explorer. No key needed for public data.",
+    repoUrl: "https://www.npmjs.com/package/lichess-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y lichess-mcp@1.1.1",
+    version: "1.1.1",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: mcp-pihole-server (Pi-hole v6 API).
+    slug: "pi-hole",
+    name: "Pi-hole",
+    description:
+      "Manage Pi-hole — blocking status and statistics, top domains and clients, the query log, allow and block lists, and turning blocking off for a while. Requires your Pi-hole URL and an app password.",
+    repoUrl: "https://github.com/aplaceforallmystuff/mcp-pihole",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y mcp-pihole-server@1.1.0",
+    version: "1.1.0",
+    configSchema: {
+      properties: {
+        PIHOLE_URL: {
+          type: "string",
+          required: true,
+          description: "Pi-hole URL reachable from the internet, e.g. https://pihole.example.com.",
+        },
+        PIHOLE_PASSWORD: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "App password (Settings → Web interface / API).",
+        },
+      },
+    },
+  },
+  {
+    // npm: @richard-stovall/opnsense-mcp-server.
+    slug: "opnsense",
+    name: "OPNsense",
+    description:
+      "Administer an OPNsense firewall — interfaces, firewall rules and aliases, DHCP leases, routes, services, and system status. Requires your OPNsense URL and an API key and secret.",
+    repoUrl: "https://github.com/richard-stovall/opnsense-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @richard-stovall/opnsense-mcp-server@0.5.3",
+    version: "0.5.3",
+    configSchema: {
+      properties: {
+        OPNSENSE_URL: {
+          type: "string",
+          required: true,
+          description: "OPNsense URL reachable from the internet, e.g. https://fw.example.com.",
+        },
+        OPNSENSE_API_KEY: {
+          type: "string",
+          required: true,
+          description: "API key (System → Access → Users → API keys).",
+        },
+        OPNSENSE_API_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API secret.",
+        },
+        OPNSENSE_VERIFY_SSL: {
+          type: "string",
+          description: "false for a self-signed certificate.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: giphy-mcp.
+    slug: "giphy",
+    name: "GIPHY",
+    description:
+      "Find GIFs and stickers on GIPHY — search, trending and random picks, with links ready to paste. Requires a free GIPHY API key.",
+    repoUrl: "https://github.com/Szatek/giphy-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx giphy-mcp@2.0.0",
+    version: "2.0.0",
+    configSchema: {
+      properties: {
+        GIPHY_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Free API key from developers.giphy.com.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @calcom/cal-mcp, official.
+    slug: "cal-com",
+    name: "Cal.com",
+    description:
+      "Work with Cal.com scheduling — event types, availability and schedules, bookings to look up, reschedule or cancel. Requires a Cal.com API key.",
+    repoUrl: "https://github.com/calcom/cal-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @calcom/cal-mcp@0.0.6",
+    version: "0.0.6",
+    configSchema: {
+      properties: {
+        CAL_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key (Settings → Developer → API keys).",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: myanimelist-mcp.
+    slug: "myanimelist",
+    name: "MyAnimeList",
+    description:
+      "Explore anime and manga with MyAnimeList — search, details, rankings and seasonal anime, and, with a refresh token, your own lists. Requires a MyAnimeList client ID.",
+    repoUrl: "https://github.com/UmutKDev/myanimelist-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx myanimelist-mcp@0.5.1",
+    version: "0.5.1",
+    configSchema: {
+      properties: {
+        MAL_CLIENT_ID: {
+          type: "string",
+          required: true,
+          description: "Client ID (Account → API → Create ID).",
+        },
+        MAL_CLIENT_SECRET: {
+          type: "string",
+          secret: true,
+          description: "Client secret, for your lists.",
+        },
+        MAL_REFRESH_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "Refresh token, for your lists.",
+        },
+      },
+    },
+  },
+  {
+    // npm: typeform-mcp-server.
+    slug: "typeform",
+    name: "Typeform",
+    description:
+      "Work with Typeform — list and read your forms, create and update them, and fetch and analyse their responses. Requires a Typeform personal access token.",
+    repoUrl: "https://www.npmjs.com/package/typeform-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y typeform-mcp-server@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        TYPEFORM_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Personal access token (Account → Your settings → Personal tokens).",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: uptime-kuma-mcp-server.
+    slug: "uptime-kuma",
+    name: "Uptime Kuma",
+    description:
+      "Run Uptime Kuma from the model — list monitors and their status, add, pause and remove monitors, and read heartbeats. Requires your Uptime Kuma URL and an account.",
+    repoUrl: "https://github.com/camusama/uptime-kuma-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx uptime-kuma-mcp-server@0.1.15",
+    version: "0.1.15",
+    configSchema: {
+      properties: {
+        KUMA_URL: {
+          type: "string",
+          required: true,
+          description:
+            "Uptime Kuma URL reachable from the internet, e.g. https://status.example.com.",
+        },
+        KUMA_USERNAME: { type: "string", required: true, description: "Username." },
+        KUMA_PASSWORD: { type: "string", required: true, secret: true, description: "Password." },
+      },
+    },
+  },
+  {
+    // PyPI: mcp-mixpanel.
+    slug: "mixpanel",
+    name: "Mixpanel",
+    description:
+      "Query Mixpanel analytics — events and their properties, segmentation and funnels, retention and user profiles. Requires a Mixpanel API secret or a service account.",
+    repoUrl: "https://pypi.org/project/mcp-mixpanel/",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mcp-mixpanel@0.0.2",
+    version: "0.0.2",
+    configSchema: {
+      properties: {
+        MIXPANEL_API_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Project API secret (Project settings).",
+        },
+        MIXPANEL_PROJECT_ID: { type: "string", description: "Project ID." },
+      },
+    },
+  },
 ];
 
 // Servers with no viable runtime in a Node box: github (Go/Docker-only) and the
@@ -6073,4 +6593,25 @@ export const CATEGORY: Record<string, string> = {
   codecov: "dev",
   "x-twitter": "web",
   forgejo: "dev",
+  // Added 2026-12-21 (niche batch 7)
+  producthunt: "web",
+  "better-stack": "dev",
+  square: "productivity",
+  make: "productivity",
+  zulip: "productivity",
+  "terraform-registry": "dev",
+  sonarqube: "dev",
+  gemini: "ai",
+  "lemon-squeezy": "productivity",
+  databricks: "data",
+  lastfm: "creative",
+  lichess: "creative",
+  "pi-hole": "utility",
+  opnsense: "dev",
+  giphy: "creative",
+  "cal-com": "productivity",
+  myanimelist: "creative",
+  typeform: "productivity",
+  "uptime-kuma": "dev",
+  mixpanel: "data",
 };

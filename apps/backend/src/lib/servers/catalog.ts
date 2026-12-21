@@ -589,6 +589,45 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Publie et cherche sur X : publier des posts depuis votre compte et chercher des posts récents. Nécessite les quatre clés d’une application développeur X ; X facture l’usage de son API à part.",
   forgejo:
     "Travaille sur une instance Forgejo ou Gitea comme Codeberg : dépôts, fichiers et commits, tickets et étiquettes, pull requests et revues, versions et Actions. Nécessite l’URL de l’instance et un jeton d’accès.",
+  producthunt:
+    "Explore Product Hunt : lancements du jour et passés, votes, commentaires et créateurs d’un produit, sujets et collections, pour surveiller un marché ou préparer un lancement. Nécessite un jeton API Product Hunt.",
+  "better-stack":
+    "Fouille vos logs Better Stack : lister les sources, interroger les logs en SQL sur une période, trouver erreurs et tendances. Nécessite un jeton API Better Stack et les identifiants ClickHouse de vos sources.",
+  square:
+    "Consulte votre activité Square, en lecture seule par défaut : paiements, commandes, catalogue et stock, clients, points de vente et équipe. Nécessite un jeton d’accès Square.",
+  make: "Lance vos scénarios Make comme des outils : chaque scénario à la demande de votre équipe devient un outil que le modèle peut appeler, avec ses entrées, et renvoie le résultat du scénario. Nécessite une clé API Make, votre zone et l’ID d’équipe.",
+  zulip:
+    "Travaille dans Zulip : lire et envoyer des messages dans les canaux et sujets, messages privés, recherche, réactions, utilisateurs et canaux. Nécessite l’URL de votre Zulip et l’e-mail et la clé API d’un bot ou d’un utilisateur.",
+  "terraform-registry":
+    "Cherche dans le Terraform Registry : providers et leurs ressources et sources de données, références d’arguments et exemples, modules avec leurs entrées et sorties. Aucune clé nécessaire.",
+  sonarqube:
+    "Contrôle la qualité du code avec SonarQube ou SonarCloud : projets, quality gates, problèmes et points sensibles de sécurité, métriques et couverture. Nécessite l’URL de SonarQube et un jeton.",
+  gemini:
+    "Utilise Google Gemini depuis votre client : chat et second avis, réponses appuyées sur Google Search, analyse et génération d’images, recherche approfondie. Nécessite une clé API Gemini.",
+  "lemon-squeezy":
+    "Consulte votre boutique Lemon Squeezy : commandes, abonnements, clients, produits et variantes, réductions et clés de licence. Nécessite une clé API Lemon Squeezy.",
+  databricks:
+    "Travaille avec Databricks : clusters, jobs et leurs exécutions, notebooks et espace de travail, Unity Catalog, SQL sur un entrepôt. Nécessite l’URL de l’espace de travail et un jeton d’accès personnel.",
+  lastfm:
+    "Explore la musique avec Last.fm : artistes, albums et titres avec suggestions similaires et tags, classements, historique d’écoute et artistes favoris d’un utilisateur. Nécessite une clé API Last.fm gratuite.",
+  lichess:
+    "Les échecs avec Lichess : joueurs, classements et parties, analyse de positions avec le moteur en ligne, problèmes à résoudre et explorateur d’ouvertures. Aucune clé nécessaire pour les données publiques.",
+  "pi-hole":
+    "Gère Pi-hole : état du blocage et statistiques, domaines et clients les plus actifs, journal des requêtes, listes d’autorisation et de blocage, pause du blocage. Nécessite l’URL de Pi-hole et un mot de passe d’application.",
+  opnsense:
+    "Administre un pare-feu OPNsense : interfaces, règles et alias de pare-feu, baux DHCP, routes, services et état du système. Nécessite l’URL d’OPNsense et une clé et un secret API.",
+  giphy:
+    "Trouve des GIF et des stickers sur GIPHY : recherche, tendances et tirages au hasard, avec des liens prêts à coller. Nécessite une clé API GIPHY gratuite.",
+  "cal-com":
+    "Travaille avec les rendez-vous Cal.com : types d’événements, disponibilités et plannings, réservations à consulter, déplacer ou annuler. Nécessite une clé API Cal.com.",
+  myanimelist:
+    "Explore anime et mangas avec MyAnimeList : recherche, fiches, classements et anime de la saison, et vos propres listes avec un jeton de rafraîchissement. Nécessite un client ID MyAnimeList.",
+  typeform:
+    "Travaille avec Typeform : lister et lire vos formulaires, les créer et les modifier, récupérer et analyser leurs réponses. Nécessite un jeton d’accès personnel Typeform.",
+  "uptime-kuma":
+    "Pilote Uptime Kuma depuis le modèle : lister les sondes et leur état, ajouter, mettre en pause et supprimer des sondes, lire les battements. Nécessite l’URL d’Uptime Kuma et un compte.",
+  mixpanel:
+    "Interroge les analyses Mixpanel : événements et leurs propriétés, segmentation et entonnoirs, rétention et profils utilisateurs. Nécessite un secret API Mixpanel ou un compte de service.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -1154,6 +1193,56 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "x-twitter.ACCESS_TOKEN_SECRET": "Secret du jeton d’accès.",
   "forgejo.FORGEJO_URL": "URL de l’instance, ex. https://codeberg.org.",
   "forgejo.FORGEJO_TOKEN": "Jeton d’accès (Paramètres → Applications → Générer un jeton).",
+  "producthunt.PRODUCTHUNT_ACCESS_TOKEN":
+    "Jeton développeur (API dashboard → votre app → Developer token).",
+  "better-stack.BETTERSTACK_API_TOKEN": "Jeton API Telemetry (Integrations → API tokens).",
+  "better-stack.BETTERSTACK_CLICKHOUSE_USERNAME":
+    "Nom d’utilisateur ClickHouse (Logs → Dashboards → Connect remotely).",
+  "better-stack.BETTERSTACK_CLICKHOUSE_PASSWORD": "Mot de passe ClickHouse.",
+  "better-stack.BETTERSTACK_CLICKHOUSE_QUERY_ENDPOINT":
+    "Point d’accès ClickHouse, s’il diffère de celui par défaut.",
+  "square.ACCESS_TOKEN": "Jeton d’accès (Developer Console → votre app → Credentials).",
+  "square.SANDBOX": "true pour utiliser le bac à sable Square.",
+  "square.DISALLOW_WRITES": "true (par défaut) ou false pour autoriser les modifications.",
+  "make.MAKE_API_KEY": "Clé API (Profil → API access), avec scenarios:read et scenarios:run.",
+  "make.MAKE_ZONE": "Votre zone, ex. eu1.make.com ou us1.make.com.",
+  "make.MAKE_TEAM": "ID d’équipe (dans l’URL de la page Équipe).",
+  "zulip.ZULIP_REALM": "URL de votre Zulip, ex. https://example.zulipchat.com.",
+  "zulip.ZULIP_EMAIL": "E-mail du bot ou de l’utilisateur.",
+  "zulip.ZULIP_API_KEY": "Clé API (Paramètres → Compte et confidentialité, ou réglages du bot).",
+  "terraform-registry.TFC_TOKEN":
+    "Jeton HCP Terraform, seulement pour les outils d’espaces de travail et d’exécutions.",
+  "sonarqube.SONARQUBE_URL":
+    "URL du serveur, ex. https://sonarcloud.io ou https://sonar.example.com.",
+  "sonarqube.SONARQUBE_TOKEN": "Jeton utilisateur (My Account → Security).",
+  "sonarqube.SONARQUBE_ORGANIZATION": "Clé de l’organisation, pour SonarCloud.",
+  "gemini.GEMINI_API_KEY": "Clé API sur aistudio.google.com.",
+  "gemini.GEMINI_DEFAULT_MODEL": "Modèle par défaut, ex. gemini-2.5-flash.",
+  "lemon-squeezy.LEMONSQUEEZY_API_KEY": "Clé API (Settings → API).",
+  "databricks.DATABRICKS_HOST":
+    "URL de l’espace de travail, ex. https://adb-123.azuredatabricks.net.",
+  "databricks.DATABRICKS_TOKEN": "Jeton d’accès personnel (Settings → Developer → Access tokens).",
+  "databricks.DATABRICKS_WAREHOUSE_ID": "ID de l’entrepôt SQL, pour les requêtes SQL.",
+  "lastfm.LASTFM_API_KEY": "Clé API gratuite sur last.fm/api/account/create.",
+  "pi-hole.PIHOLE_URL": "URL de Pi-hole joignable depuis Internet, ex. https://pihole.example.com.",
+  "pi-hole.PIHOLE_PASSWORD": "Mot de passe d’application (Settings → Web interface / API).",
+  "opnsense.OPNSENSE_URL": "URL d’OPNsense joignable depuis Internet, ex. https://fw.example.com.",
+  "opnsense.OPNSENSE_API_KEY": "Clé API (System → Access → Users → API keys).",
+  "opnsense.OPNSENSE_API_SECRET": "Secret API.",
+  "opnsense.OPNSENSE_VERIFY_SSL": "false pour un certificat auto-signé.",
+  "giphy.GIPHY_API_KEY": "Clé API gratuite sur developers.giphy.com.",
+  "cal-com.CAL_API_KEY": "Clé API (Settings → Developer → API keys).",
+  "myanimelist.MAL_CLIENT_ID": "Client ID (Compte → API → Create ID).",
+  "myanimelist.MAL_CLIENT_SECRET": "Secret du client, pour vos listes.",
+  "myanimelist.MAL_REFRESH_TOKEN": "Jeton de rafraîchissement, pour vos listes.",
+  "typeform.TYPEFORM_ACCESS_TOKEN":
+    "Jeton d’accès personnel (Compte → Vos réglages → Personal tokens).",
+  "uptime-kuma.KUMA_URL":
+    "URL d’Uptime Kuma joignable depuis Internet, ex. https://status.example.com.",
+  "uptime-kuma.KUMA_USERNAME": "Nom d’utilisateur.",
+  "uptime-kuma.KUMA_PASSWORD": "Mot de passe.",
+  "mixpanel.MIXPANEL_API_SECRET": "Secret API du projet (Paramètres du projet).",
+  "mixpanel.MIXPANEL_PROJECT_ID": "ID du projet.",
 };
 
 /** The server's description in a locale (French falls back to the seed's English). */
