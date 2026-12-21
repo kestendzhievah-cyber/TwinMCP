@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { hasCronSecret } from "@/lib/auth/cron-secret";
 import { computeAttention } from "@/lib/admin/attention";
 import { buildDigestEmail } from "@/lib/admin/digest-email";
 import { sendAdminDigest } from "@/lib/email";
@@ -13,9 +14,7 @@ export const dynamic = "force-dynamic";
 //  - scheduled (QStash schedule / cron): Authorization: Bearer <CRON_SECRET>.
 //  - manual "send me now" from the cockpit: an admin session.
 async function authorize(req: NextRequest): Promise<null | NextResponse> {
-  const secret = process.env.CRON_SECRET;
-  const auth = req.headers.get("authorization");
-  if (secret && auth === `Bearer ${secret}`) return null; // scheduled path
+  if (hasCronSecret(req)) return null; // scheduled path
   const admin = await requireAdmin(req); // manual path → 401/403 if not admin
   return admin instanceof NextResponse ? admin : null;
 }

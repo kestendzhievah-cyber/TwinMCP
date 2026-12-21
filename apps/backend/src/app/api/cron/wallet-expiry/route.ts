@@ -1,5 +1,5 @@
-import { createHash, timingSafeEqual } from "crypto";
 import { type NextRequest, NextResponse } from "next/server";
+import { hasCronSecret } from "@/lib/auth/cron-secret";
 import { requireAdmin } from "@/lib/admin/prospects-lib";
 import { serverError } from "@/lib/errors";
 import { expirePromos, promosExpiringBetween } from "@/lib/wallet/ledger";
@@ -22,18 +22,6 @@ export const maxDuration = 60;
 // triggered by any link).
 
 const DAY_MS = 86_400_000;
-
-function safeEqual(a: string, b: string): boolean {
-  const ha = createHash("sha256").update(a).digest();
-  const hb = createHash("sha256").update(b).digest();
-  return timingSafeEqual(ha, hb);
-}
-
-function hasCronSecret(req: NextRequest): boolean {
-  const secret = process.env.CRON_SECRET;
-  if (!secret) return false;
-  return safeEqual(req.headers.get("authorization") ?? "", `Bearer ${secret}`);
-}
 
 async function run() {
   try {
