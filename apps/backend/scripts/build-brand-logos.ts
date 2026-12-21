@@ -3,8 +3,8 @@
 // docs/DESIGN.md "Logos and trademark rules").
 //
 // Source: simple-icons@16.35.0 (published 2026-10-11), pinned. The drawings are
-// CC0-1.0 except Git (CC-BY-3.0, credit Jason Long) and Umami (MIT, credit
-// Umami Software). The trademarks remain the
+// CC0-1.0 except Git (CC-BY-3.0, credit Jason Long), Umami (MIT, credit
+// Umami Software) and Apache Airflow (Apache-2.0, credit the ASF). The trademarks remain the
 // property of their owners. There is NO npm dependency and NO runtime/CI CDN
 // call: this script is run by hand and its output file is committed.
 //
@@ -155,6 +155,30 @@ const LOGOS: Record<string, LogoSpec> = {
   steam: { si: "steam", hex: null },
   pulumi: { si: "pulumi" },
   karakeep: { si: "karakeep", hex: null },
+  adyen: { si: "adyen" },
+  "roam-research": { si: "roamresearch", hex: null },
+  coda: { si: "coda" },
+  "help-scout": { si: "helpscout" },
+  coolify: { si: "coolify" },
+  bookstack: { si: "bookstack" },
+  "actual-budget": { si: "actualbudget" },
+  immich: { si: "immich" },
+  nextcloud: { si: "nextcloud" },
+  tailscale: { si: "tailscale", hex: null },
+  truenas: { si: "truenas" },
+  chatwoot: { si: "chatwoot" },
+  airflow: {
+    si: "apacheairflow",
+    credit:
+      "Apache Airflow logo by The Apache Software Foundation, licensed under Apache-2.0 (https://airflow.apache.org)",
+  },
+  rabbitmq: { si: "rabbitmq" },
+  outline: { si: "outline", hex: null },
+  paperless: { si: "paperlessngx" },
+  unraid: { si: "unraid" },
+  vikunja: { si: "vikunja" },
+  mealie: { si: "mealie" },
+  gitea: { si: "gitea" },
 };
 
 interface SiEntry {

@@ -397,6 +397,45 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Explore le registre Pulumi depuis le modèle : ressources et fonctions cloud de chaque fournisseur, avec leurs schémas et des exemples de code, pour écrire de l’infrastructure as code. Aucune clé API requise.",
   karakeep:
     "Recherche et range une bibliothèque de favoris Karakeep : trouver, lire, créer, étiqueter et supprimer des favoris, gérer listes et surlignages, sur votre propre instance Karakeep. Nécessite l’URL de Karakeep et une clé API.",
+  adyen:
+    "Travaille avec les paiements Adyen : créer des liens et sessions de paiement, consulter paiements et terminaux, gérer comptes marchands et webhooks. Nécessite une clé API Adyen ; fonctionne sur l’environnement de test par défaut.",
+  "roam-research":
+    "Lit et écrit dans un graphe Roam Research : chercher pages et blocs, suivre les références, ajouter blocs, plans et tâches, gérer les notes quotidiennes. Nécessite un jeton API de graphe Roam.",
+  coda: "Travaille dans des docs Coda : lister docs et pages, lire le contenu des pages, créer, renommer et remplacer des pages, consulter les tableaux. Nécessite un jeton API Coda.",
+  "help-scout":
+    "Recherche dans les conversations, clients et boîtes Help Scout, lit les fils de discussion et cherche dans votre base de connaissances Docs. Lecture seule par défaut. Nécessite une application OAuth Help Scout.",
+  coolify:
+    "Pilote une instance Coolify depuis le modèle : serveurs, projets, applications, bases de données et services ; déployer, redémarrer, lire les logs et gérer les variables d’environnement. Nécessite l’URL de Coolify et un jeton API.",
+  bookstack:
+    "Recherche et lit un wiki BookStack : étagères, livres, chapitres et pages, avec recherche plein texte. Lecture seule par défaut ; BOOKSTACK_ENABLE_WRITE permet de créer et modifier des pages. Nécessite l’URL de BookStack et un jeton API.",
+  "actual-budget":
+    "Interroge un budget Actual Budget : comptes, transactions, catégories, dépenses par catégorie et bilans mensuels, en lecture seule. Nécessite l’URL de votre serveur Actual, son mot de passe et l’identifiant de synchronisation du budget.",
+  immich:
+    "Recherche et parcourt une photothèque Immich : recherche intelligente, albums, personnes, lieux, chronologie et statistiques du serveur. Lecture seule par défaut. Nécessite l’URL de l’API Immich et une clé API.",
+  nextcloud:
+    "Travaille avec une instance Nextcloud : fichiers, notes, événements d’agenda, contacts et tableaux Deck. Nécessite l’URL de Nextcloud, le nom d’utilisateur et un mot de passe d’application.",
+  tailscale:
+    "Gère un tailnet Tailscale : appareils, routes, tags, clés, DNS et politique ACL, via l’API Tailscale. Nécessite une clé API Tailscale et le nom du tailnet.",
+  truenas:
+    "Surveille et gère un serveur TrueNAS : pools, datasets, instantanés, partages, applications, alertes et santé du système. Nécessite l’URL de TrueNAS et une clé API.",
+  chatwoot:
+    "Traite les conversations clients Chatwoot : lister et chercher des conversations, lire et envoyer des messages, assigner des agents, étiqueter et résoudre, consulter les contacts. Nécessite l’URL de Chatwoot, un jeton d’accès API et l’identifiant du compte.",
+  airflow:
+    "Pilote Apache Airflow via son API REST : lister et déclencher des DAG, suivre les exécutions et instances de tâches, lire les logs, gérer variables, connexions et pools. Nécessite l’URL d’Airflow et des identifiants.",
+  rabbitmq:
+    "Inspecte et pilote un broker RabbitMQ : files, exchanges, liaisons, connexions et messages, via AMQP et l’API de gestion. Nécessite l’hôte du broker et des identifiants.",
+  outline:
+    "Recherche, lit et modifie une base de connaissances Outline : documents, collections, commentaires et rétroliens, sur Outline Cloud ou auto-hébergé. Nécessite une clé API Outline.",
+  paperless:
+    "Recherche et organise une archive de documents Paperless-ngx : recherche plein texte, détails et contenu des documents, tags, correspondants et types de documents. Nécessite l’URL de Paperless et un jeton API.",
+  unraid:
+    "Surveille et gère un serveur Unraid : array et disques, conteneurs Docker, machines virtuelles, partages, notifications et infos système, via l’API Unraid. Nécessite l’URL de l’API Unraid et une clé API.",
+  vikunja:
+    "Gère les tâches Vikunja : projets, tâches, étiquettes, échéances, colonnes kanban et rappels, sur votre propre instance Vikunja. Nécessite l’URL de Vikunja et un jeton API.",
+  mealie:
+    "Cuisine avec Mealie : chercher et lire des recettes, planifier les repas et gérer les listes de courses, sur votre propre instance Mealie. Nécessite l’URL de Mealie et un jeton API.",
+  gitea:
+    "Travaille avec un serveur Gitea ou Forgejo : dépôts, fichiers, branches, tickets, pull requests et versions. Nécessite l’URL de Gitea et un jeton d’accès.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -642,6 +681,77 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "karakeep.KARAKEEP_API_ADDR":
     "URL de votre Karakeep, joignable depuis Internet, ex. https://karakeep.example.com.",
   "karakeep.KARAKEEP_API_KEY": "Clé API Karakeep (Paramètres utilisateur → API Keys).",
+  "adyen.ADYEN_API_KEY": "Clé API Adyen (Customer Area → Developers → API credentials).",
+  "adyen.ADYEN_ENVIRONMENT": "TEST (par défaut) ou LIVE.",
+  "adyen.ADYEN_LIVE_PREFIX":
+    "LIVE uniquement : le préfixe de vos URL live (Customer Area → Developers → API URLs).",
+  "roam-research.ROAM_API_TOKEN": "Jeton API du graphe (Roam → Settings → Graph → API tokens).",
+  "roam-research.ROAM_GRAPH_NAME": "Nom du graphe, comme dans roamresearch.com/#/app/<nom>.",
+  "coda.API_KEY": "Jeton API Coda (coda.io/account → API settings).",
+  "help-scout.HELPSCOUT_APP_ID":
+    "App ID d’une application OAuth Help Scout (Your Profile → My Apps).",
+  "help-scout.HELPSCOUT_APP_SECRET": "App secret de cette application.",
+  "help-scout.HELPSCOUT_DOCS_API_KEY":
+    "Clé API Docs, seulement pour chercher dans votre base de connaissances.",
+  "coolify.COOLIFY_BASE_URL": "URL de votre Coolify, ex. https://coolify.example.com.",
+  "coolify.COOLIFY_ACCESS_TOKEN": "Jeton API Coolify (Keys & Tokens → API tokens).",
+  "bookstack.BOOKSTACK_BASE_URL": "URL de votre BookStack, ex. https://wiki.example.com.",
+  "bookstack.BOOKSTACK_TOKEN_ID": "Identifiant du jeton API (votre profil → API Tokens).",
+  "bookstack.BOOKSTACK_TOKEN_SECRET": "Secret du jeton API.",
+  "bookstack.BOOKSTACK_ENABLE_WRITE":
+    "true pour autoriser la création et la modification (par défaut : lecture seule).",
+  "actual-budget.ACTUAL_SERVER_URL": "URL de votre serveur Actual, joignable depuis Internet.",
+  "actual-budget.ACTUAL_PASSWORD": "Mot de passe du serveur Actual.",
+  "actual-budget.ACTUAL_BUDGET_SYNC_ID":
+    "Identifiant de synchronisation du budget (Settings → Advanced settings).",
+  "actual-budget.ACTUAL_BUDGET_ENCRYPTION_PASSWORD":
+    "Uniquement si le budget est chiffré de bout en bout : son mot de passe de chiffrement.",
+  "immich.IMMICH_BASE_URL":
+    "URL de l’API Immich, terminée par /api, ex. https://photos.example.com/api.",
+  "immich.IMMICH_API_KEY": "Clé API (Account settings → API Keys).",
+  "immich.IMMICH_ALLOW_WRITES":
+    "true pour autoriser des modifications comme albums et favoris (par défaut : false).",
+  "nextcloud.NEXTCLOUD_HOST": "URL de votre Nextcloud, ex. https://cloud.example.com.",
+  "nextcloud.NEXTCLOUD_USERNAME": "Nom d’utilisateur Nextcloud.",
+  "nextcloud.NEXTCLOUD_PASSWORD":
+    "Mot de passe d’application (Paramètres personnels → Sécurité → Appareils et sessions).",
+  "tailscale.TAILSCALE_API_KEY":
+    "Jeton d’accès à l’API Tailscale (console d’admin → Settings → Keys).",
+  "tailscale.TAILSCALE_TAILNET": "Nom du tailnet, ex. example.com ou le nom de votre organisation.",
+  "truenas.TRUENAS_URL": "URL de TrueNAS joignable depuis Internet, ex. https://nas.example.com.",
+  "truenas.TRUENAS_API_KEY": "Clé API (Settings → API Keys → Add).",
+  "truenas.TRUENAS_VERIFY_SSL": "false pour accepter un certificat auto-signé.",
+  "chatwoot.CHATWOOT_URL": "URL de votre Chatwoot, ex. https://app.chatwoot.com.",
+  "chatwoot.CHATWOOT_API_TOKEN": "Jeton d’accès (Profile settings → Access Token).",
+  "chatwoot.CHATWOOT_ACCOUNT_ID":
+    "Identifiant du compte, le nombre après /accounts/ dans l’URL de Chatwoot.",
+  "airflow.AIRFLOW_HOST":
+    "URL d’Airflow joignable depuis Internet, ex. https://airflow.example.com.",
+  "airflow.AIRFLOW_USERNAME": "Nom d’utilisateur Airflow (authentification basique).",
+  "airflow.AIRFLOW_PASSWORD": "Mot de passe Airflow (authentification basique).",
+  "airflow.AIRFLOW_JWT_TOKEN": "Jeton JWT, à la place du nom d’utilisateur et du mot de passe.",
+  "airflow.READ_ONLY": "true pour ne proposer que les outils de lecture.",
+  "rabbitmq.RABBITMQ_HOST": "Nom d’hôte du broker, ex. rabbit.example.com.",
+  "rabbitmq.RABBITMQ_USERNAME": "Nom d’utilisateur RabbitMQ.",
+  "rabbitmq.RABBITMQ_PASSWORD": "Mot de passe RabbitMQ.",
+  "rabbitmq.RABBITMQ_PORT": "Port AMQP (par défaut 5671, TLS).",
+  "rabbitmq.RABBITMQ_USE_TLS": "true (par défaut) pour amqps, false pour amqp sans TLS.",
+  "outline.OUTLINE_API_KEY": "Clé API Outline (Settings → API).",
+  "outline.OUTLINE_API_URL":
+    "Auto-hébergé uniquement : https://votre-domaine/api (par défaut : Outline Cloud).",
+  "outline.OUTLINE_READ_ONLY": "true pour désactiver toutes les opérations d’écriture.",
+  "paperless.PAPERLESS_URL":
+    "URL de Paperless-ngx joignable depuis Internet, ex. https://docs.example.com.",
+  "paperless.PAPERLESS_TOKEN": "Jeton API (votre profil → API Auth Token).",
+  "unraid.UNRAID_API_URL":
+    "URL de l’API GraphQL Unraid joignable depuis Internet, ex. https://tower.example.com/graphql.",
+  "unraid.UNRAID_API_KEY": "Clé API Unraid (Settings → Management Access → API Keys).",
+  "vikunja.VIKUNJA_URL": "URL de votre Vikunja, ex. https://tasks.example.com.",
+  "vikunja.VIKUNJA_TOKEN": "Jeton API (Settings → API Tokens).",
+  "mealie.MEALIE_BASE_URL": "URL de votre Mealie, ex. https://mealie.example.com.",
+  "mealie.MEALIE_API_TOKEN": "Jeton API (votre profil → API Tokens).",
+  "gitea.GITEA_URL": "URL de votre Gitea, ex. https://git.example.com.",
+  "gitea.GITEA_TOKEN": "Jeton d’accès (Settings → Applications → Generate token).",
 };
 
 /** The server's description in a locale (French falls back to the seed's English). */

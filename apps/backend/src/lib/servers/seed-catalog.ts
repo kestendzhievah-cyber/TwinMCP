@@ -3023,6 +3023,599 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
       },
     },
   },
+  // ── Added 2026-12-21 (niche batch 2) ──
+  {
+    // npm: @adyen/mcp, official Adyen; TEST environment unless ADYEN_ENVIRONMENT=LIVE.
+    slug: "adyen",
+    name: "Adyen",
+    description:
+      "Work with Adyen payments — create payment links and sessions, look up payments and terminals, and manage merchant accounts and webhooks. Requires an Adyen API key; runs against the test environment by default.",
+    repoUrl: "https://github.com/Adyen/adyen-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd:
+      "npx -y @adyen/mcp@0.6.0 --env=${ADYEN_ENVIRONMENT:-TEST} ${ADYEN_LIVE_PREFIX:+--livePrefix=$ADYEN_LIVE_PREFIX}",
+    version: "0.6.0",
+    configSchema: {
+      properties: {
+        ADYEN_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Adyen API key (Customer Area → Developers → API credentials).",
+        },
+        ADYEN_ENVIRONMENT: { type: "string", description: "TEST (default) or LIVE." },
+        ADYEN_LIVE_PREFIX: {
+          type: "string",
+          description: "LIVE only: your live URL prefix (Customer Area → Developers → API URLs).",
+        },
+      },
+    },
+  },
+  {
+    // npm: roam-research-mcp.
+    slug: "roam-research",
+    name: "Roam Research",
+    description:
+      "Read and write a Roam Research graph — search pages and blocks, follow references, add blocks, outlines and to-dos, and manage daily notes. Requires a Roam graph API token.",
+    repoUrl: "https://github.com/2b3pro/roam-research-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y roam-research-mcp@6.5.0",
+    version: "6.5.0",
+    configSchema: {
+      properties: {
+        ROAM_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Graph API token (Roam → Settings → Graph → API tokens).",
+        },
+        ROAM_GRAPH_NAME: {
+          type: "string",
+          required: true,
+          description: "Name of the graph, as in roamresearch.com/#/app/<name>.",
+        },
+      },
+    },
+  },
+  {
+    // npm: coda-mcp.
+    slug: "coda",
+    name: "Coda",
+    description:
+      "Work in Coda docs — list docs and pages, read page content, create, rename and replace pages, and peek at tables. Requires a Coda API token.",
+    repoUrl: "https://github.com/orellazri/coda-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y coda-mcp@1.7.1",
+    version: "1.7.1",
+    configSchema: {
+      properties: {
+        API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Coda API token (coda.io/account → API settings).",
+        },
+      },
+    },
+  },
+  {
+    // npm: help-scout-mcp-server; read-only unless HELPSCOUT_ENABLE_WRITES.
+    slug: "help-scout",
+    name: "Help Scout",
+    description:
+      "Search Help Scout conversations, customers and mailboxes, read threads, and search your Docs knowledge base. Read-only by default. Requires a Help Scout OAuth app.",
+    repoUrl: "https://github.com/drewburchfield/help-scout-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y help-scout-mcp-server@2.1.0",
+    version: "2.1.0",
+    configSchema: {
+      properties: {
+        HELPSCOUT_APP_ID: {
+          type: "string",
+          required: true,
+          description: "App ID of a Help Scout OAuth app (Your Profile → My Apps).",
+        },
+        HELPSCOUT_APP_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "App secret of that app.",
+        },
+        HELPSCOUT_DOCS_API_KEY: {
+          type: "string",
+          secret: true,
+          description: "Docs API key, only to search your knowledge base.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @masonator/coolify-mcp.
+    slug: "coolify",
+    name: "Coolify",
+    description:
+      "Run a Coolify instance from the model — servers, projects, applications, databases and services: deploy, restart, read logs and manage environment variables. Requires your Coolify URL and an API token.",
+    repoUrl: "https://github.com/StuMason/coolify-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @masonator/coolify-mcp@3.10.2",
+    version: "3.10.2",
+    configSchema: {
+      properties: {
+        COOLIFY_BASE_URL: {
+          type: "string",
+          required: true,
+          description: "Your Coolify URL, e.g. https://coolify.example.com.",
+        },
+        COOLIFY_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Coolify API token (Keys & Tokens → API tokens).",
+        },
+      },
+    },
+  },
+  {
+    // npm: bookstack-mcp; read-only unless BOOKSTACK_ENABLE_WRITE=true.
+    slug: "bookstack",
+    name: "BookStack",
+    description:
+      "Search and read a BookStack wiki — shelves, books, chapters and pages, with full-text search. Read-only by default; set BOOKSTACK_ENABLE_WRITE to create and edit pages. Requires your BookStack URL and an API token.",
+    repoUrl: "https://github.com/ttpears/bookstack-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y bookstack-mcp@5.10.0",
+    version: "5.10.0",
+    configSchema: {
+      properties: {
+        BOOKSTACK_BASE_URL: {
+          type: "string",
+          required: true,
+          description: "Your BookStack URL, e.g. https://wiki.example.com.",
+        },
+        BOOKSTACK_TOKEN_ID: {
+          type: "string",
+          required: true,
+          description: "API token ID (your profile → API Tokens).",
+        },
+        BOOKSTACK_TOKEN_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token secret.",
+        },
+        BOOKSTACK_ENABLE_WRITE: {
+          type: "string",
+          description: "true to allow creating and editing content (default: read-only).",
+        },
+      },
+    },
+  },
+  {
+    // npm: actual-mcp; read-only (no --enable-write).
+    slug: "actual-budget",
+    name: "Actual Budget",
+    description:
+      "Ask questions about an Actual Budget file — accounts, transactions, categories, spending by category and monthly summaries, read-only. Requires your Actual server URL, password and budget sync ID.",
+    repoUrl: "https://github.com/s-stefanov/actual-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y actual-mcp@1.15.1",
+    version: "1.15.1",
+    configSchema: {
+      properties: {
+        ACTUAL_SERVER_URL: {
+          type: "string",
+          required: true,
+          description: "URL of your Actual server, reachable from the internet.",
+        },
+        ACTUAL_PASSWORD: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Password of the Actual server.",
+        },
+        ACTUAL_BUDGET_SYNC_ID: {
+          type: "string",
+          required: true,
+          description: "Sync ID of the budget (Settings → Advanced settings).",
+        },
+        ACTUAL_BUDGET_ENCRYPTION_PASSWORD: {
+          type: "string",
+          secret: true,
+          description: "Only if the budget is end-to-end encrypted: its encryption password.",
+        },
+      },
+    },
+  },
+  {
+    // npm: immich-mcp; read-only unless IMMICH_ALLOW_WRITES=true.
+    slug: "immich",
+    name: "Immich",
+    description:
+      "Search and browse an Immich photo library — smart search, albums, people, places, timeline and server stats. Read-only by default. Requires your Immich API URL and an API key.",
+    repoUrl: "https://github.com/lidless-labs/immichctrl",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y immich-mcp@0.5.2",
+    version: "0.5.2",
+    configSchema: {
+      properties: {
+        IMMICH_BASE_URL: {
+          type: "string",
+          required: true,
+          description: "Immich API URL, ending in /api, e.g. https://photos.example.com/api.",
+        },
+        IMMICH_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key (Account settings → API Keys).",
+        },
+        IMMICH_ALLOW_WRITES: {
+          type: "string",
+          description: "true to allow changes such as albums and favourites (default: false).",
+        },
+      },
+    },
+  },
+  {
+    // npm: mcp-nextcloud.
+    slug: "nextcloud",
+    name: "Nextcloud",
+    description:
+      "Work with a Nextcloud instance — files, notes, calendar events, contacts and Deck boards. Requires your Nextcloud URL, user name and an app password.",
+    repoUrl: "https://github.com/hithereiamaliff/mcp-nextcloud",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y mcp-nextcloud@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        NEXTCLOUD_HOST: {
+          type: "string",
+          required: true,
+          description: "Your Nextcloud URL, e.g. https://cloud.example.com.",
+        },
+        NEXTCLOUD_USERNAME: { type: "string", required: true, description: "Nextcloud user name." },
+        NEXTCLOUD_PASSWORD: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "App password (Personal settings → Security → Devices & sessions).",
+        },
+      },
+    },
+  },
+  {
+    // npm: tailscale-mcp.
+    slug: "tailscale",
+    name: "Tailscale",
+    description:
+      "Manage a Tailscale tailnet — devices, routes, tags, keys, DNS and ACL policy, through the Tailscale API. Requires a Tailscale API key and your tailnet name.",
+    repoUrl: "https://github.com/itunified-io/mcp-tailscale",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y tailscale-mcp@2026.4.10-1",
+    version: "2026.4.10-1",
+    configSchema: {
+      properties: {
+        TAILSCALE_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Tailscale API access token (admin console → Settings → Keys).",
+        },
+        TAILSCALE_TAILNET: {
+          type: "string",
+          required: true,
+          description: "Tailnet name, e.g. example.com or your organisation name.",
+        },
+      },
+    },
+  },
+  {
+    // npm: truenas-mcp.
+    slug: "truenas",
+    name: "TrueNAS",
+    description:
+      "Monitor and manage a TrueNAS server — pools, datasets, snapshots, shares, apps, alerts and system health. Requires your TrueNAS URL and an API key.",
+    repoUrl: "https://github.com/spranab/truenas-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y truenas-mcp@1.0.3",
+    version: "1.0.3",
+    configSchema: {
+      properties: {
+        TRUENAS_URL: {
+          type: "string",
+          required: true,
+          description: "TrueNAS URL reachable from the internet, e.g. https://nas.example.com.",
+        },
+        TRUENAS_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key (Settings → API Keys → Add).",
+        },
+        TRUENAS_VERIFY_SSL: {
+          type: "string",
+          description: "false to accept a self-signed certificate.",
+        },
+      },
+    },
+  },
+  {
+    // npm: chatwoot-mcp.
+    slug: "chatwoot",
+    name: "Chatwoot",
+    description:
+      "Handle Chatwoot customer conversations — list and search conversations, read and send messages, assign agents, label and resolve, and look up contacts. Requires your Chatwoot URL, an API access token and the account ID.",
+    repoUrl: "https://github.com/gobenpark/chatwoot-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y chatwoot-mcp@0.3.0",
+    version: "0.3.0",
+    configSchema: {
+      properties: {
+        CHATWOOT_URL: {
+          type: "string",
+          required: true,
+          description: "Your Chatwoot URL, e.g. https://app.chatwoot.com.",
+        },
+        CHATWOOT_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Access token (Profile settings → Access Token).",
+        },
+        CHATWOOT_ACCOUNT_ID: {
+          type: "string",
+          required: true,
+          description: "Account ID, the number in your Chatwoot URL after /accounts/.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: mcp-server-apache-airflow.
+    slug: "airflow",
+    name: "Apache Airflow",
+    description:
+      "Operate Apache Airflow through its REST API — list and trigger DAGs, follow DAG runs and task instances, read logs, and manage variables, connections and pools. Requires your Airflow URL and credentials.",
+    repoUrl: "https://github.com/yangkyeongmo/mcp-server-apache-airflow",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mcp-server-apache-airflow@0.2.11",
+    version: "0.2.11",
+    configSchema: {
+      properties: {
+        AIRFLOW_HOST: {
+          type: "string",
+          required: true,
+          description: "Airflow URL reachable from the internet, e.g. https://airflow.example.com.",
+        },
+        AIRFLOW_USERNAME: { type: "string", description: "Airflow user name (basic auth)." },
+        AIRFLOW_PASSWORD: {
+          type: "string",
+          secret: true,
+          description: "Airflow password (basic auth).",
+        },
+        AIRFLOW_JWT_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "JWT token, instead of user name and password.",
+        },
+        READ_ONLY: { type: "string", description: "true to offer read-only tools only." },
+      },
+    },
+  },
+  {
+    // PyPI: mcp-server-rabbitmq.
+    slug: "rabbitmq",
+    name: "RabbitMQ",
+    description:
+      "Inspect and operate a RabbitMQ broker — queues, exchanges, bindings, connections and messages, through AMQP and the management API. Requires the broker host and credentials.",
+    repoUrl: "https://github.com/kenliao94/mcp-server-rabbitmq",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd:
+      'uvx mcp-server-rabbitmq@2.2.0 --rabbitmq-host "$RABBITMQ_HOST" --port "${RABBITMQ_PORT:-5671}" --username "$RABBITMQ_USERNAME" --password "$RABBITMQ_PASSWORD" --use-tls "${RABBITMQ_USE_TLS:-true}"',
+    version: "2.2.0",
+    configSchema: {
+      properties: {
+        RABBITMQ_HOST: {
+          type: "string",
+          required: true,
+          description: "Broker host name, e.g. rabbit.example.com.",
+        },
+        RABBITMQ_USERNAME: { type: "string", required: true, description: "RabbitMQ user name." },
+        RABBITMQ_PASSWORD: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "RabbitMQ password.",
+        },
+        RABBITMQ_PORT: { type: "string", description: "AMQP port (default 5671, TLS)." },
+        RABBITMQ_USE_TLS: {
+          type: "string",
+          description: "true (default) for amqps, false for plain amqp.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: mcp-outline.
+    slug: "outline",
+    name: "Outline",
+    description:
+      "Search, read and edit an Outline knowledge base — documents, collections, comments and backlinks, on Outline Cloud or self-hosted. Requires an Outline API key.",
+    repoUrl: "https://github.com/Vortiago/mcp-outline",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mcp-outline@1.11.0",
+    version: "1.11.0",
+    configSchema: {
+      properties: {
+        OUTLINE_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Outline API key (Settings → API).",
+        },
+        OUTLINE_API_URL: {
+          type: "string",
+          description: "Self-hosted only: https://your-domain/api (default: Outline Cloud).",
+        },
+        OUTLINE_READ_ONLY: {
+          type: "string",
+          description: "true to disable every write operation.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: mcp-paperless.
+    slug: "paperless",
+    name: "Paperless-ngx",
+    description:
+      "Search and organise a Paperless-ngx document archive — full-text search, document details and content, tags, correspondents and document types. Requires your Paperless URL and an API token.",
+    repoUrl: "https://github.com/NamerekT/mcp-paperless",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mcp-paperless@1.1.0",
+    version: "1.1.0",
+    configSchema: {
+      properties: {
+        PAPERLESS_URL: {
+          type: "string",
+          required: true,
+          description:
+            "Paperless-ngx URL reachable from the internet, e.g. https://docs.example.com.",
+        },
+        PAPERLESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token (your profile → API Auth Token).",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: unraid-mcp, forced to stdio.
+    slug: "unraid",
+    name: "Unraid",
+    description:
+      "Monitor and manage an Unraid server — array and disks, Docker containers, virtual machines, shares, notifications and system info, through the Unraid API. Requires your Unraid API URL and an API key.",
+    repoUrl: "https://github.com/dinglebear-ai/unraid",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "UNRAID_MCP_TRANSPORT=stdio uvx unraid-mcp@2.10.3",
+    version: "2.10.3",
+    configSchema: {
+      properties: {
+        UNRAID_API_URL: {
+          type: "string",
+          required: true,
+          description:
+            "Unraid GraphQL API URL reachable from the internet, e.g. https://tower.example.com/graphql.",
+        },
+        UNRAID_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Unraid API key (Settings → Management Access → API Keys).",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: vikunja-mcp.
+    slug: "vikunja",
+    name: "Vikunja",
+    description:
+      "Manage Vikunja to-dos — projects, tasks, labels, due dates, kanban buckets and reminders, on your own Vikunja instance. Requires your Vikunja URL and an API token.",
+    repoUrl: "https://github.com/ivantohelpyou/vikunja-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx vikunja-mcp@0.10.3",
+    version: "0.10.3",
+    configSchema: {
+      properties: {
+        VIKUNJA_URL: {
+          type: "string",
+          required: true,
+          description: "Your Vikunja URL, e.g. https://tasks.example.com.",
+        },
+        VIKUNJA_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token (Settings → API Tokens).",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: mcp-mealie.
+    slug: "mealie",
+    name: "Mealie",
+    description:
+      "Cook with Mealie — search and read recipes, plan meals, and manage shopping lists, on your own Mealie instance. Requires your Mealie URL and an API token.",
+    repoUrl: "https://github.com/obrien-matthew/mcp-mealie",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mcp-mealie@0.7.1",
+    version: "0.7.1",
+    configSchema: {
+      properties: {
+        MEALIE_BASE_URL: {
+          type: "string",
+          required: true,
+          description: "Your Mealie URL, e.g. https://mealie.example.com.",
+        },
+        MEALIE_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token (your profile → API Tokens).",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: gitea-mcp.
+    slug: "gitea",
+    name: "Gitea",
+    description:
+      "Work with a Gitea or Forgejo server — repositories, files, branches, issues, pull requests and releases. Requires your Gitea URL and an access token.",
+    repoUrl: "https://github.com/werebear73/gitea-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx gitea-mcp@0.5.1",
+    version: "0.5.1",
+    configSchema: {
+      properties: {
+        GITEA_URL: {
+          type: "string",
+          required: true,
+          description: "Your Gitea URL, e.g. https://git.example.com.",
+        },
+        GITEA_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Access token (Settings → Applications → Generate token).",
+        },
+      },
+    },
+  },
 ];
 
 // Servers with no viable runtime in a Node box: github (Go/Docker-only) and the
@@ -3164,4 +3757,25 @@ export const CATEGORY: Record<string, string> = {
   steam: "utility",
   pulumi: "dev",
   karakeep: "productivity",
+  // Added 2026-12-21 (niche batch 2)
+  adyen: "dev",
+  "roam-research": "productivity",
+  coda: "productivity",
+  "help-scout": "productivity",
+  coolify: "dev",
+  bookstack: "productivity",
+  "actual-budget": "productivity",
+  immich: "creative",
+  nextcloud: "productivity",
+  tailscale: "dev",
+  truenas: "dev",
+  chatwoot: "productivity",
+  airflow: "data",
+  rabbitmq: "data",
+  outline: "productivity",
+  paperless: "productivity",
+  unraid: "dev",
+  vikunja: "productivity",
+  mealie: "utility",
+  gitea: "dev",
 };
