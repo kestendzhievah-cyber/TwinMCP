@@ -6,8 +6,8 @@
 // CC0-1.0 except Git (CC-BY-3.0, credit Jason Long), Umami (MIT, credit
 // Umami Software), Apache Airflow and Apache Superset (Apache-2.0, credit
 // the ASF), Jenkins (CC-BY-SA-3.0, credit the Jenkins project), Redmine
-// (CC-BY-SA-2.5, credit Martin Herr) and Forgejo (CC-BY-SA-4.0, credit the
-// Forgejo authors). The trademarks remain the
+// (CC-BY-SA-2.5, credit Martin Herr), Forgejo (CC-BY-SA-4.0, credit the
+// Forgejo authors) and Iconify (MIT, credit Iconify OÜ). The trademarks remain the
 // property of their owners. There is NO npm dependency and NO runtime/CI CDN
 // call: this script is run by hand and its output file is committed.
 //
@@ -297,6 +297,29 @@ const LOGOS: Record<string, LogoSpec> = {
   typeform: { si: "typeform" },
   "uptime-kuma": { si: "uptimekuma" },
   mixpanel: { si: "mixpanel" },
+  pixabay: { si: "pixabay" },
+  flightaware: { si: "flightaware" },
+  koyeb: { si: "koyeb", hex: null },
+  "artifact-hub": { si: "artifacthub" },
+  iconify: {
+    si: "iconify",
+    credit: "Iconify logo by Iconify OÜ, licensed under MIT (https://github.com/iconify)",
+  },
+  wallabag: { si: "wallabag" },
+  "stack-overflow": { si: "stackoverflow" },
+  pypi: { si: "pypi" },
+  pubmed: { si: "pubmed" },
+  kaggle: { si: "kaggle" },
+  npm: { si: "npm" },
+  mendeley: { si: "mendeley" },
+  malt: { si: "malt" },
+  dropbox: { si: "dropbox" },
+  "docker-hub": { si: "docker" },
+  baserow: { si: "baserow" },
+  airbyte: { si: "airbyte" },
+  wise: { si: "wise" },
+  drupal: { si: "drupal" },
+  zenodo: { si: "zenodo" },
 };
 
 interface SiEntry {

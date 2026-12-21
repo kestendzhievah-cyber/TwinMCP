@@ -8,6 +8,7 @@ Cleanup and fixes:
 - Hosting: transient box-status errors no longer flip healthy servers to error; the TwinMCP Docs logs tab shows real calls; the playground caps request bodies.
 - Hosting: changing an MCP's config (a new API key) now restarts it with the new env: each bridge runs in its own process group and stopping it kills the whole group, plus any old bridge still on its port.
 - Hosting: Upstash box names now carry a piece of the server id, so a reused slug can no longer fail provisioning with "Box name ... is already in use".
+- Marketplace: an eighth batch of 20 niche MCPs (Pixabay, FlightAware, Koyeb, Artifact Hub, Iconify, wallabag, Stack Overflow, PyPI, PubMed, Kaggle, npm, Mendeley, Malt, Dropbox, Docker Hub, Baserow, Airbyte, Wise, Drupal, Zenodo) with their logos.
 - Marketplace: a seventh batch of 20 niche MCPs (Product Hunt, Better Stack, Square, Make, Zulip, Terraform Registry, SonarQube, Google Gemini, Lemon Squeezy, Databricks, Last.fm, Lichess, Pi-hole, OPNsense, GIPHY, Cal.com, MyAnimeList, Typeform, Uptime Kuma, Mixpanel) with their logos.
 - Marketplace: a sixth batch of 20 niche MCPs (Shortcut, Canvas LMS, LangSmith, Tripadvisor, SurrealDB, GitBook, AccuWeather, Okta, ArangoDB, Trino, TimescaleDB, Moodle, Hasura, PocketBase, Strapi, DeepSeek, Redmine, Codecov, X, Forgejo) with their logos.
 - Marketplace: a fifth batch of 19 niche MCPs (Upstash, SNCF, Pexels, Sonarr, Radarr, OpenProject, TeamCity, Octopus Deploy, Opsgenie, New Relic, Jaeger, Rancher, Loops, Telegram, Mistral AI, Emby, Dynatrace, Vonage, Pusher) with their logos.

@@ -6349,6 +6349,460 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
       },
     },
   },
+  // ── Added 2026-12-22 (niche batch 8) ──
+  {
+    // npm: @hanoak/pixabay-mcp-server.
+    slug: "pixabay",
+    name: "Pixabay",
+    description:
+      "Find free images and videos on Pixabay — photos, illustrations, vectors and clips by keyword, colour, orientation and category, with download links. Requires a free Pixabay API key.",
+    repoUrl: "https://github.com/hanoak/pixabay-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @hanoak/pixabay-mcp-server@1.0.1",
+    version: "1.0.1",
+    configSchema: {
+      properties: {
+        PIXABAY_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Free API key from pixabay.com/api/docs.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @chrischall/flightaware-mcp (AeroAPI).
+    slug: "flightaware",
+    name: "FlightAware",
+    description:
+      "Track flights with FlightAware AeroAPI — a flight’s status and position, departures and arrivals at an airport, operators and aircraft. Requires an AeroAPI key; FlightAware bills queries per call.",
+    repoUrl: "https://github.com/chrischall/flightaware-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @chrischall/flightaware-mcp@1.5.0",
+    version: "1.5.0",
+    configSchema: {
+      properties: {
+        AEROAPI_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "AeroAPI key (flightaware.com/aeroapi → Portal → API keys).",
+        },
+      },
+    },
+  },
+  {
+    // npm: @koyeb/mcp-server, official.
+    slug: "koyeb",
+    name: "Koyeb",
+    description:
+      "Deploy and run apps on Koyeb — apps and services, deployments and their logs, instances, domains and secrets. Requires a Koyeb API token.",
+    repoUrl: "https://github.com/koyeb/mcp-server-koyeb",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @koyeb/mcp-server@1.0.9",
+    version: "1.0.9",
+    configSchema: {
+      properties: {
+        KOYEB_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token (Settings → API).",
+        },
+      },
+    },
+  },
+  {
+    // npm: artifact-hub-mcp; public API, no key.
+    slug: "artifact-hub",
+    name: "Artifact Hub",
+    description:
+      "Search Artifact Hub — Helm charts, operators and other cloud-native packages, with their versions, default values and templates. No key needed.",
+    repoUrl: "https://www.npmjs.com/package/artifact-hub-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y artifact-hub-mcp@1.0.7",
+    version: "1.0.7",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: iconify-mcp-server; public API, no key.
+    slug: "iconify",
+    name: "Iconify",
+    description:
+      "Find icons with Iconify — search over 200,000 open-source icons from sets such as Material, Lucide and Tabler, and get their SVG. No key needed.",
+    repoUrl: "https://github.com/imjac0b/iconify-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y iconify-mcp-server@1.0.4",
+    version: "1.0.4",
+    configSchema: { properties: {} },
+  },
+  {
+    // PyPI: wallabag-mcp.
+    slug: "wallabag",
+    name: "wallabag",
+    description:
+      "Work with your wallabag read-it-later library — save articles, search and read them, and manage tags, stars and archive. Requires your wallabag URL, an API client and your account.",
+    repoUrl: "https://pypi.org/project/wallabag-mcp/",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx wallabag-mcp@0.1.0",
+    version: "0.1.0",
+    configSchema: {
+      properties: {
+        WALLABAG_BASE_URL: {
+          type: "string",
+          required: true,
+          description: "Your wallabag URL, e.g. https://app.wallabag.it.",
+        },
+        WALLABAG_CLIENT_ID: {
+          type: "string",
+          required: true,
+          description: "API client ID (API clients management).",
+        },
+        WALLABAG_CLIENT_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API client secret.",
+        },
+        WALLABAG_USERNAME: { type: "string", required: true, description: "Username." },
+        WALLABAG_PASSWORD: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Password.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: stackoverflow-mcp.
+    slug: "stack-overflow",
+    name: "Stack Overflow",
+    description:
+      "Search Stack Overflow — questions and accepted answers by keyword, tag or error message, to find how others solved a problem. A free Stack Exchange key raises the rate limit.",
+    repoUrl: "https://github.com/CodexVeritax/stackoverflow-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx stackoverflow-mcp@0.1.3",
+    version: "0.1.3",
+    configSchema: {
+      properties: {
+        STACK_EXCHANGE_API_KEY: {
+          type: "string",
+          secret: true,
+          description: "Free key from stackapps.com, for a higher rate limit.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: pypi-query-mcp-server; public API, no key.
+    slug: "pypi",
+    name: "PyPI",
+    description:
+      "Look up Python packages on PyPI — versions and release history, dependencies, Python compatibility, download statistics and comparisons. No key needed.",
+    repoUrl: "https://github.com/loonghao/pypi-query-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --from pypi-query-mcp-server@0.6.5 pypi-query-mcp",
+    version: "0.6.5",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: mcp-pubmed-llm-server.
+    slug: "pubmed",
+    name: "PubMed",
+    description:
+      "Search the biomedical literature on PubMed — articles by topic, author or journal, abstracts and metadata, and related papers. An NCBI API key and e-mail raise the rate limit.",
+    repoUrl: "https://github.com/PancrePal-xiaoyibao/mcp-pubmed-server-pancrpal",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y mcp-pubmed-llm-server@3.0.0",
+    version: "3.0.0",
+    configSchema: {
+      properties: {
+        PUBMED_API_KEY: {
+          type: "string",
+          secret: true,
+          description: "NCBI API key (NCBI account → API Key Management).",
+        },
+        PUBMED_EMAIL: { type: "string", description: "Your e-mail, as NCBI asks." },
+      },
+    },
+  },
+  {
+    // PyPI: kaggle-mcp.
+    slug: "kaggle",
+    name: "Kaggle",
+    description:
+      "Work with Kaggle — search datasets and competitions, list their files, download data, and see leaderboards. Requires your Kaggle username and API key.",
+    repoUrl: "https://pypi.org/project/kaggle-mcp/",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx kaggle-mcp@0.1.0",
+    version: "0.1.0",
+    configSchema: {
+      properties: {
+        KAGGLE_USERNAME: { type: "string", required: true, description: "Kaggle username." },
+        KAGGLE_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key (Settings → API → Create New Token).",
+        },
+      },
+    },
+  },
+  {
+    // npm: @nekzus/npm-sentinel-mcp; public registry, no key.
+    slug: "npm",
+    name: "npm",
+    description:
+      "Look up npm packages — versions, dependencies, download trends, bundle size, known vulnerabilities and package comparisons. No key needed.",
+    repoUrl: "https://github.com/Nekzus/npm-sentinel-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @nekzus/npm-sentinel-mcp@1.12.28",
+    version: "1.12.28",
+    configSchema: { properties: {} },
+  },
+  {
+    // PyPI: mendeley-mcp.
+    slug: "mendeley",
+    name: "Mendeley",
+    description:
+      "Work with your Mendeley library — search documents, read their metadata and annotations, browse folders and groups, and search the Mendeley catalogue. Requires a Mendeley app and a refresh token.",
+    repoUrl: "https://github.com/pallaprolus/mendeley-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mendeley-mcp@0.9.0",
+    version: "0.9.0",
+    configSchema: {
+      properties: {
+        MENDELEY_CLIENT_ID: {
+          type: "string",
+          required: true,
+          description: "App ID (dev.mendeley.com → My Apps).",
+        },
+        MENDELEY_CLIENT_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "App secret.",
+        },
+        MENDELEY_REFRESH_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Refresh token, from the mendeley-auth login once.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @ialejandro/mcp-malt; read-only unless MALT_ALLOW_WRITES.
+    slug: "malt",
+    name: "Malt",
+    description:
+      "Handle your Malt back office — the invoices you issue, the commission Malt bills you, payment status and, for companies, user provisioning. Read-only unless you allow writes. Requires a Malt API token.",
+    repoUrl: "https://github.com/ialejandro/mcp-malt",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @ialejandro/mcp-malt@1.1.5",
+    version: "1.1.5",
+    configSchema: {
+      properties: {
+        MALT_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token (My account → API Keys).",
+        },
+        MALT_ALLOW_WRITES: { type: "string", description: "Set to true to allow changes." },
+      },
+    },
+  },
+  {
+    // npm: @fm-phibia/dropbox-mcp.
+    slug: "dropbox",
+    name: "Dropbox",
+    description:
+      "Use your Dropbox — list folders, search, download and upload files. Requires a Dropbox app key and secret and a refresh token for your account.",
+    repoUrl: "https://github.com/fm-phibia/dropbox-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @fm-phibia/dropbox-mcp@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        DROPBOX_APP_KEY: {
+          type: "string",
+          required: true,
+          description: "App key (dropbox.com/developers → App Console).",
+        },
+        DROPBOX_APP_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "App secret.",
+        },
+        DROPBOX_REFRESH_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Refresh token for your account (offline access).",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: docker-hub-mcp; public API, no key.
+    slug: "docker-hub",
+    name: "Docker Hub",
+    description:
+      "Look up images on Docker Hub — search by keyword, see pull and star counts, official and verified status, descriptions and tags. No key needed.",
+    repoUrl: "https://github.com/GeniusTechnoMystic/docker-hub-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx docker-hub-mcp@0.2.2",
+    version: "0.2.2",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: mcp-baserow-schema.
+    slug: "baserow",
+    name: "Baserow",
+    description:
+      "Work with Baserow databases — workspaces, databases and tables, fields and their types, and rows to read, create, update and delete. Requires your Baserow URL and account.",
+    repoUrl: "https://github.com/aficiomaquinas/mcp-baserow-schema",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y mcp-baserow-schema@2.0.2",
+    version: "2.0.2",
+    configSchema: {
+      properties: {
+        BASEROW_API_URL: {
+          type: "string",
+          required: true,
+          description: "Baserow URL, e.g. https://api.baserow.io.",
+        },
+        BASEROW_USERNAME: { type: "string", required: true, description: "Account e-mail." },
+        BASEROW_PASSWORD: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Password.",
+        },
+        BASEROW_TOTP_SECRET: {
+          type: "string",
+          secret: true,
+          description: "Two-factor secret (base32), if 2FA is on.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: airbyte-mcp.
+    slug: "airbyte",
+    name: "Airbyte",
+    description:
+      "Run Airbyte data pipelines — sources, destinations and connections, trigger and follow sync jobs, and workspaces. Requires your Airbyte API URL and an application’s client ID and secret.",
+    repoUrl: "https://github.com/trustxai/airbyte-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx airbyte-mcp@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        AIRBYTE_API_URL: {
+          type: "string",
+          required: true,
+          description:
+            "API URL, e.g. https://api.airbyte.com/v1 or https://airbyte.example.com/api/public/v1.",
+        },
+        AIRBYTE_CLIENT_ID: {
+          type: "string",
+          required: true,
+          description: "Application client ID (Settings → Applications).",
+        },
+        AIRBYTE_CLIENT_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Application client secret.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @blanketbyte/wise-mcp; WRITES_ENABLED defaults to false here.
+    slug: "wise",
+    name: "Wise",
+    description:
+      "Look into your Wise account, read-only by default — balances, card payments, transfers, conversions and recipients across your profiles. Transfers it prepares are still paid by you in the Wise app. Requires a Wise API token.",
+    repoUrl: "https://github.com/BlanketByte/wise-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "WRITES_ENABLED=${WRITES_ENABLED:-false} npx -y @blanketbyte/wise-mcp@1.1.1",
+    version: "1.1.1",
+    configSchema: {
+      properties: {
+        WISE_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Personal API token (Settings → API tokens); a Read only token is enough.",
+        },
+        WRITES_ENABLED: {
+          type: "string",
+          description: "false (default) or true to prepare quotes, recipients and transfers.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: drupal-mcp-server.
+    slug: "drupal",
+    name: "Drupal",
+    description:
+      "Manage a Drupal site — content and entities through JSON:API and GraphQL, content types and fields, users and taxonomy. Requires your Drupal URL and an account.",
+    repoUrl: "https://pypi.org/project/drupal-mcp-server/",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx drupal-mcp-server@0.3.8",
+    version: "0.3.8",
+    configSchema: {
+      properties: {
+        DRUPAL_BASE_URL: {
+          type: "string",
+          required: true,
+          description: "Your Drupal URL, e.g. https://www.example.com.",
+        },
+        DRUPAL_USERNAME: { type: "string", required: true, description: "Username." },
+        DRUPAL_PASSWORD: { type: "string", required: true, secret: true, description: "Password." },
+      },
+    },
+  },
+  {
+    // PyPI: mcp-zenodo; public API, no key.
+    slug: "zenodo",
+    name: "Zenodo",
+    description:
+      "Search Zenodo, CERN’s open research repository — datasets, papers, software and their versions, with DOIs, files and licences. No key needed.",
+    repoUrl: "https://github.com/MSKazemi/mcp-zenodo",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mcp-zenodo@0.2.6",
+    version: "0.2.6",
+    configSchema: { properties: {} },
+  },
 ];
 
 // Servers with no viable runtime in a Node box: github (Go/Docker-only) and the
@@ -6615,4 +7069,25 @@ export const CATEGORY: Record<string, string> = {
   typeform: "productivity",
   "uptime-kuma": "dev",
   mixpanel: "data",
+  // Added 2026-12-22 (niche batch 8)
+  pixabay: "creative",
+  flightaware: "utility",
+  koyeb: "dev",
+  "artifact-hub": "dev",
+  iconify: "creative",
+  wallabag: "productivity",
+  "stack-overflow": "dev",
+  pypi: "dev",
+  pubmed: "web",
+  kaggle: "data",
+  npm: "dev",
+  mendeley: "productivity",
+  malt: "productivity",
+  dropbox: "productivity",
+  "docker-hub": "dev",
+  baserow: "data",
+  airbyte: "data",
+  wise: "productivity",
+  drupal: "web",
+  zenodo: "web",
 };

@@ -628,6 +628,42 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Gère les sondes Uptime Kuma depuis le modèle : lister les sondes et leur état, en ajouter ou en supprimer. Nécessite l’URL d’Uptime Kuma et un compte.",
   mixpanel:
     "Interroge les analyses Mixpanel : événements, entonnoirs et profils utilisateurs, et ajout d’annotations sur vos graphiques. Nécessite un secret API Mixpanel.",
+  pixabay:
+    "Trouve des images et vidéos libres sur Pixabay : photos, illustrations, vecteurs et clips par mot-clé, couleur, orientation et catégorie, avec liens de téléchargement. Nécessite une clé API Pixabay gratuite.",
+  flightaware:
+    "Suit les vols avec FlightAware AeroAPI : statut et position d’un vol, départs et arrivées d’un aéroport, compagnies et appareils. Nécessite une clé AeroAPI ; FlightAware facture chaque requête.",
+  koyeb:
+    "Déploie et fait tourner des applications sur Koyeb : apps et services, déploiements et leurs logs, instances, domaines et secrets. Nécessite un jeton API Koyeb.",
+  "artifact-hub":
+    "Cherche dans Artifact Hub : charts Helm, opérateurs et autres paquets cloud-native, avec leurs versions, valeurs par défaut et templates. Aucune clé nécessaire.",
+  iconify:
+    "Trouve des icônes avec Iconify : recherche parmi plus de 200 000 icônes open source de jeux comme Material, Lucide et Tabler, et récupère leur SVG. Aucune clé nécessaire.",
+  wallabag:
+    "Travaille avec votre bibliothèque wallabag de lecture différée : enregistrer des articles, les chercher et les lire, gérer étiquettes, favoris et archives. Nécessite l’URL de wallabag, un client API et votre compte.",
+  "stack-overflow":
+    "Cherche sur Stack Overflow : questions et réponses acceptées par mot-clé, tag ou message d’erreur, pour voir comment d’autres ont résolu un problème. Une clé Stack Exchange gratuite relève la limite de requêtes.",
+  pypi: "Consulte les paquets Python sur PyPI : versions et historique, dépendances, compatibilité Python, statistiques de téléchargement et comparaisons. Aucune clé nécessaire.",
+  pubmed:
+    "Cherche dans la littérature biomédicale de PubMed : articles par sujet, auteur ou revue, résumés et métadonnées, articles liés. Une clé API NCBI et un e-mail relèvent la limite de requêtes.",
+  kaggle:
+    "Travaille avec Kaggle : chercher des jeux de données et des compétitions, lister leurs fichiers, télécharger les données, voir les classements. Nécessite votre nom d’utilisateur Kaggle et une clé API.",
+  npm: "Consulte les paquets npm : versions, dépendances, tendances de téléchargement, taille du bundle, vulnérabilités connues et comparaisons. Aucune clé nécessaire.",
+  mendeley:
+    "Travaille avec votre bibliothèque Mendeley : chercher des documents, lire leurs métadonnées et annotations, parcourir dossiers et groupes, chercher dans le catalogue Mendeley. Nécessite une application Mendeley et un jeton de rafraîchissement.",
+  malt: "Gère votre back-office Malt : les factures que vous émettez, la commission que Malt vous facture, l’état des paiements et, pour les entreprises, la gestion des utilisateurs. En lecture seule sauf si vous autorisez l’écriture. Nécessite un jeton API Malt.",
+  dropbox:
+    "Utilise votre Dropbox : lister les dossiers, chercher, télécharger et envoyer des fichiers. Nécessite la clé et le secret d’une application Dropbox et un jeton de rafraîchissement pour votre compte.",
+  "docker-hub":
+    "Consulte les images de Docker Hub : recherche par mot-clé, nombre de téléchargements et d’étoiles, statut officiel et vérifié, descriptions et tags. Aucune clé nécessaire.",
+  baserow:
+    "Travaille avec les bases Baserow : espaces de travail, bases et tables, champs et leurs types, lignes à lire, créer, modifier et supprimer. Nécessite l’URL de Baserow et votre compte.",
+  airbyte:
+    "Pilote les pipelines de données Airbyte : sources, destinations et connexions, lancer et suivre les synchronisations, espaces de travail. Nécessite l’URL de l’API Airbyte et l’ID et le secret d’une application.",
+  wise: "Consulte votre compte Wise, en lecture seule par défaut : soldes, paiements par carte, virements, conversions et bénéficiaires de vos profils. Les virements qu’il prépare restent à payer par vous dans l’app Wise. Nécessite un jeton API Wise.",
+  drupal:
+    "Gère un site Drupal : contenus et entités via JSON:API et GraphQL, types de contenu et champs, utilisateurs et taxonomie. Nécessite l’URL de Drupal et un compte.",
+  zenodo:
+    "Cherche dans Zenodo, le dépôt de recherche ouvert du CERN : jeux de données, articles, logiciels et leurs versions, avec DOI, fichiers et licences. Aucune clé nécessaire.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -1243,6 +1279,46 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "uptime-kuma.KUMA_PASSWORD": "Mot de passe.",
   "mixpanel.MIXPANEL_API_SECRET": "Secret API du projet (Paramètres du projet).",
   "mixpanel.MIXPANEL_PROJECT_ID": "ID du projet.",
+  "pixabay.PIXABAY_API_KEY": "Clé API gratuite sur pixabay.com/api/docs.",
+  "flightaware.AEROAPI_API_KEY": "Clé AeroAPI (flightaware.com/aeroapi → Portal → API keys).",
+  "koyeb.KOYEB_TOKEN": "Jeton API (Settings → API).",
+  "wallabag.WALLABAG_BASE_URL": "URL de votre wallabag, ex. https://app.wallabag.it.",
+  "wallabag.WALLABAG_CLIENT_ID": "ID du client API (Gestion des clients API).",
+  "wallabag.WALLABAG_CLIENT_SECRET": "Secret du client API.",
+  "wallabag.WALLABAG_USERNAME": "Nom d’utilisateur.",
+  "wallabag.WALLABAG_PASSWORD": "Mot de passe.",
+  "stack-overflow.STACK_EXCHANGE_API_KEY":
+    "Clé gratuite sur stackapps.com, pour une limite de requêtes plus haute.",
+  "pubmed.PUBMED_API_KEY": "Clé API NCBI (compte NCBI → API Key Management).",
+  "pubmed.PUBMED_EMAIL": "Votre e-mail, comme le demande le NCBI.",
+  "kaggle.KAGGLE_USERNAME": "Nom d’utilisateur Kaggle.",
+  "kaggle.KAGGLE_KEY": "Clé API (Settings → API → Create New Token).",
+  "mendeley.MENDELEY_CLIENT_ID": "ID de l’application (dev.mendeley.com → My Apps).",
+  "mendeley.MENDELEY_CLIENT_SECRET": "Secret de l’application.",
+  "mendeley.MENDELEY_REFRESH_TOKEN":
+    "Jeton de rafraîchissement, obtenu une fois avec mendeley-auth.",
+  "malt.MALT_API_TOKEN": "Jeton API (Mon compte → Clés API).",
+  "malt.MALT_ALLOW_WRITES": "Mettre true pour autoriser les modifications.",
+  "dropbox.DROPBOX_APP_KEY": "Clé de l’application (dropbox.com/developers → App Console).",
+  "dropbox.DROPBOX_APP_SECRET": "Secret de l’application.",
+  "dropbox.DROPBOX_REFRESH_TOKEN":
+    "Jeton de rafraîchissement pour votre compte (accès hors ligne).",
+  "baserow.BASEROW_API_URL": "URL de Baserow, ex. https://api.baserow.io.",
+  "baserow.BASEROW_USERNAME": "E-mail du compte.",
+  "baserow.BASEROW_PASSWORD": "Mot de passe.",
+  "baserow.BASEROW_TOTP_SECRET":
+    "Secret de double authentification (base32), si la 2FA est activée.",
+  "airbyte.AIRBYTE_API_URL":
+    "URL de l’API, ex. https://api.airbyte.com/v1 ou https://airbyte.example.com/api/public/v1.",
+  "airbyte.AIRBYTE_CLIENT_ID": "ID client de l’application (Settings → Applications).",
+  "airbyte.AIRBYTE_CLIENT_SECRET": "Secret client de l’application.",
+  "wise.WISE_API_TOKEN":
+    "Jeton API personnel (Paramètres → Jetons API) ; un jeton en lecture seule suffit.",
+  "wise.WRITES_ENABLED":
+    "false (par défaut) ou true pour préparer devis, bénéficiaires et virements.",
+  "drupal.DRUPAL_BASE_URL": "URL de votre Drupal, ex. https://www.example.com.",
+  "drupal.DRUPAL_USERNAME": "Nom d’utilisateur.",
+  "drupal.DRUPAL_PASSWORD": "Mot de passe.",
 };
 
 /** The server's description in a locale (French falls back to the seed's English). */
