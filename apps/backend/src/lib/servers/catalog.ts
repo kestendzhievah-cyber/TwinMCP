@@ -782,6 +782,44 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Lit les copies hors ligne de Wikipédia et d’autres sites depuis votre serveur Kiwix : lister les livres disponibles, y chercher et récupérer des articles. Nécessite une URL Kiwix joignable depuis le serveur.",
   openwrt:
     "Surveille un routeur OpenWrt : état du système et du réseau, logs ; peut aussi le redémarrer ou régler ses LED. Nécessite une adresse de routeur avec LuCI RPC joignable depuis le serveur et son mot de passe.",
+  asana:
+    "Pilote Asana : recherche, création, modification et suppression de tâches et sous-tâches, plus projets, sections, points d’avancement et commentaires. Nécessite un jeton d’accès personnel.",
+  posthog:
+    "Travaille avec PostHog : requêtes HogQL, lecture des insights, tableaux de bord, expériences, cohortes et personnes, gestion des feature flags. Compatible cloud ou auto-hébergé. Nécessite une clé API personnelle.",
+  railway:
+    "Gère Railway : déploiements, logs, retours arrière, services, variables, environnements, domaines et volumes. Nécessite un jeton API.",
+  leetcode:
+    "Parcourt LeetCode : défi du jour, recherche et énoncés de problèmes, solutions de la communauté, profils publics et classements de concours. Sans clé.",
+  zoom: "Consulte Zoom : réunions, participants, enregistrements, transcriptions, résumés IA, utilisateurs et messagerie d’équipe. Lecture seule sauf si vous activez l’écriture. Nécessite une app OAuth Server-to-Server.",
+  ticktick:
+    "Gère TickTick : liste des projets, création, modification, validation et suppression de tâches. Fonctionne aussi avec Dida365. Nécessite un jeton d’accès Open API.",
+  opentofu:
+    "Recherche dans le registre OpenTofu : providers, modules et documentation des ressources et sources de données. Serveur officiel, sans clé.",
+  phabricator:
+    "Travaille dans Phabricator ou Phorge : tâches, revues de code et commentaires en ligne, dépôts, commits, pages wiki et messagerie. Nécessite l’URL de votre serveur et un jeton API Conduit.",
+  modrinth:
+    "Recherche sur Modrinth : mods, modpacks et plugins Minecraft, avec leurs versions, loaders et dépendances. Un jeton donne accès à vos propres projets.",
+  osu: "Explore osu! : profils et scores des joueurs, recherche et détails des beatmaps, classements par pays, comparaisons de joueurs et actualités. Lecture seule. Nécessite une app OAuth osu!.",
+  splunk:
+    "Interroge et administre Splunk : recherches SPL, gestion des recherches enregistrées, alertes, tableaux de bord, lookups et index. Peut aussi les supprimer : utilisez un rôle aux droits limités. Nécessite l’API de gestion joignable depuis le serveur.",
+  docusaurus:
+    "Lit n’importe quel site Docusaurus public : structure, recherche dans la documentation et pages en Markdown. À pointer vers votre documentation ou celle d’un éditeur. Sans clé.",
+  coinmarketcap:
+    "Consulte les cryptomonnaies sur CoinMarketCap : recherche et fiches de jetons, derniers cours, plateformes d’échange et indicateurs globaux du marché. Lecture seule. Nécessite une clé API ; une offre gratuite existe.",
+  godaddy:
+    "Gère le DNS chez GoDaddy : liste, ajout, remplacement et suppression des enregistrements de vos domaines. Nécessite une clé API de production ; GoDaddy n’ouvre son API qu’à certains comptes.",
+  kaggle:
+    "Utilise Kaggle : compétitions et classements, jeux de données, notebooks, modèles et discussions. Peut aussi publier ou supprimer vos propres jeux de données. Nécessite un jeton API.",
+  hackmd:
+    "Travaille avec HackMD : liste, lecture, recherche, création, modification et suppression de vos notes Markdown et de celles de vos équipes. Nécessite un jeton API.",
+  syncthing:
+    "Surveille Syncthing : état des appareils et des dossiers, réplication, erreurs et demandes en attente. Lecture seule sauf si vous activez l’écriture. Nécessite une instance joignable depuis le serveur.",
+  hackerone:
+    "Suit votre activité de hacker sur HackerOne : rapports, programmes, périmètre, récompenses, gains et rapports publiés. Peut aussi soumettre, commenter et retirer vos rapports. Nécessite un jeton API hacker.",
+  devto:
+    "Écrit et lit sur DEV (dev.to) : création et modification de vos articles, consultation des articles, commentaires, tags, abonnés et organisations. Nécessite une clé API.",
+  cloudflare:
+    "Gère Cloudflare : DNS, zones, cache, Workers, KV, D1, R2 et statistiques, plus des audits de compte et le reste de l’API. Les suppressions restent bloquées sauf si vous les autorisez. Nécessite un jeton API.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -1596,6 +1634,59 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "openwrt.OPENWRT_HOST": "URL du routeur, ex. https://routeur.example.com.",
   "openwrt.OPENWRT_USERNAME": "Nom d’utilisateur, root par défaut.",
   "openwrt.OPENWRT_PASSWORD": "Mot de passe.",
+  "asana.ASANA_ACCESS_TOKEN": "Jeton d’accès personnel, depuis app.asana.com/0/my-apps.",
+  "asana.READ_ONLY_MODE": "Mettez true pour désactiver tous les outils qui modifient Asana.",
+  "posthog.POSTHOG_BASE_URL":
+    "URL PostHog : https://eu.posthog.com, https://us.posthog.com ou la vôtre.",
+  "posthog.POSTHOG_API_KEY": "Clé API personnelle (phx_…), avec les seules permissions utiles.",
+  "posthog.POSTHOG_PROJECT_ID": "ID du projet, 1 par défaut. À renseigner sur PostHog Cloud.",
+  "railway.RAILWAY_API_TOKEN":
+    "Jeton API. Préférez un jeton d’espace de travail à un jeton de compte.",
+  "leetcode.LEETCODE_SITE": "global (par défaut) pour leetcode.com, ou cn pour leetcode.cn.",
+  "zoom.ZOOM_ACCOUNT_ID": "ID de compte de l’app OAuth Server-to-Server.",
+  "zoom.ZOOM_CLIENT_ID": "Client ID de l’app.",
+  "zoom.ZOOM_CLIENT_SECRET": "Client secret de l’app.",
+  "zoom.ZOOM_MODE":
+    "readonly (par défaut), ou readwrite pour gérer les réunions et envoyer des messages.",
+  "ticktick.TICKTICK_ACCESS_TOKEN":
+    "Jeton d’accès d’une app créée sur developer.ticktick.com. À obtenir sur votre ordinateur avec : npx @oceanchen/ticktick-mcp auth.",
+  "ticktick.TICKTICK_BASE_URL": "Uniquement pour Dida365 : https://api.dida365.com/open/v1.",
+  "phabricator.PHABRICATOR_URL": "URL du serveur, ex. https://phabricator.example.com.",
+  "phabricator.PHABRICATOR_API_TOKEN": "Jeton API Conduit, depuis les réglages.",
+  "modrinth.MODRINTH_TOKEN":
+    "Jeton d’accès personnel, facultatif. Avec des droits d’écriture, il peut créer et modifier des projets.",
+  "osu.OSU_CLIENT_ID":
+    "Client ID de votre app OAuth, un nombre, depuis osu.ppy.sh/home/account/edit.",
+  "osu.OSU_CLIENT_SECRET": "Client secret de l’app.",
+  "splunk.SPLUNK_HOST": "Nom d’hôte seul, ex. splunk.example.com.",
+  "splunk.SPLUNK_PORT": "Port de gestion, 8089 par défaut.",
+  "splunk.SPLUNK_TOKEN": "Jeton d’authentification. À défaut, un identifiant et un mot de passe.",
+  "splunk.SPLUNK_USERNAME": "Identifiant, si vous n’avez pas de jeton.",
+  "splunk.SPLUNK_PASSWORD": "Mot de passe, si vous n’avez pas de jeton.",
+  "docusaurus.DOCUSAURUS_URL":
+    "URL du site, ex. https://docs.example.com. Il doit publier un sitemap.xml.",
+  "docusaurus.DOCUSAURUS_DESCRIPTION":
+    "Ce que couvre la documentation, pour aider l’assistant à choisir ce serveur.",
+  "coinmarketcap.COINMARKETCAP_API_KEY": "Clé API, depuis pro.coinmarketcap.com.",
+  "godaddy.GODADDY_API_KEY": "Clé API de production, depuis developer.godaddy.com/keys.",
+  "godaddy.GODADDY_API_SECRET": "Secret API.",
+  "kaggle.KAGGLE_API_TOKEN": "Jeton API (KGAT_…), depuis kaggle.com/settings.",
+  "hackmd.HACKMD_API_TOKEN": "Jeton API, depuis hackmd.io/settings#api.",
+  "syncthing.SYNCTHING_URL":
+    "URL de l’instance avec un certificat valide, ex. https://sync.example.com.",
+  "syncthing.SYNCTHING_API_KEY": "Clé API, depuis Actions > Configuration > Général.",
+  "syncthing.SYNCTHING_WRITE_ENABLED":
+    "Mettez true pour mettre en pause, analyser, partager et modifier les dossiers.",
+  "hackerone.H1_USERNAME": "Votre identifiant HackerOne.",
+  "hackerone.H1_API_TOKEN": "Jeton API, depuis hackerone.com/settings/api_token.",
+  "devto.DEVTO_API_KEY": "Clé API, depuis dev.to/settings/extensions.",
+  "cloudflare.CLOUDFLARE_API_TOKEN":
+    "Jeton API limité aux zones et droits utiles, depuis dash.cloudflare.com/profile/api-tokens.",
+  "cloudflare.CLOUDFLARE_ACCOUNT_ID":
+    "ID du compte, seulement si le jeton couvre plusieurs comptes.",
+  "cloudflare.CLOUDFLARE_READ_ONLY": "Mettez true pour ne garder que les outils de lecture.",
+  "cloudflare.CLOUDFLARE_ALLOW_DESTRUCTIVE":
+    "Mettez true pour autoriser les suppressions et la purge complète du cache.",
 };
 
 /** The server's description in a locale (French falls back to the seed's English). */

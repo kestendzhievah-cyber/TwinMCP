@@ -8309,6 +8309,518 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
       },
     },
   },
+  // ── Added 2026-12-22 (niche batch 12) ──
+  {
+    // npm: @roychri/mcp-server-asana.
+    slug: "asana",
+    name: "Asana",
+    description:
+      "Run Asana — search, create, update and delete tasks and subtasks, plus projects, sections, status updates and comments. Requires a personal access token.",
+    repoUrl: "https://github.com/roychri/mcp-server-asana",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @roychri/mcp-server-asana@1.8.0",
+    version: "1.8.0",
+    configSchema: {
+      properties: {
+        ASANA_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Personal access token, from app.asana.com/0/my-apps.",
+        },
+        READ_ONLY_MODE: {
+          type: "string",
+          description: "Set to true to turn off every tool that changes Asana.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @arvoretech/posthog-mcp.
+    slug: "posthog",
+    name: "PostHog",
+    description:
+      "Work with PostHog — run HogQL queries, read insights, dashboards, experiments, cohorts and persons, and manage feature flags. Works with cloud or self-hosted. Requires a personal API key.",
+    repoUrl: "https://github.com/arvoreeducacao/arvore-mcp-servers",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @arvoretech/posthog-mcp@1.1.0",
+    version: "1.1.0",
+    configSchema: {
+      properties: {
+        POSTHOG_BASE_URL: {
+          type: "string",
+          required: true,
+          description: "PostHog URL: https://eu.posthog.com, https://us.posthog.com or your own.",
+        },
+        POSTHOG_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Personal API key (phx_…), with only the scopes you need.",
+        },
+        POSTHOG_PROJECT_ID: {
+          type: "string",
+          description: "Project ID, 1 by default. Set it on PostHog Cloud.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @crisog/railway-mcp-server, community server.
+    slug: "railway",
+    name: "Railway",
+    description:
+      "Manage Railway — deployments, logs, rollbacks, services, variables, environments, domains and volumes. Requires an API token.",
+    repoUrl: "https://github.com/crisog/railway-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @crisog/railway-mcp-server@0.2.0",
+    version: "0.2.0",
+    configSchema: {
+      properties: {
+        RAILWAY_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token. Prefer a workspace token to an account token.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @jinzcdev/leetcode-mcp-server; the session cookie is not offered on purpose.
+    slug: "leetcode",
+    name: "LeetCode",
+    description:
+      "Browse LeetCode — daily challenge, problem search and statements, community solutions, public profiles and contest rankings. No key needed.",
+    repoUrl: "https://github.com/jinzcdev/leetcode-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @jinzcdev/leetcode-mcp-server@1.5.1",
+    version: "1.5.1",
+    configSchema: {
+      properties: {
+        LEETCODE_SITE: {
+          type: "string",
+          description: "global (default) for leetcode.com, or cn for leetcode.cn.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @kindflow/zoom-mcp-server.
+    slug: "zoom",
+    name: "Zoom",
+    description:
+      "Look into Zoom — meetings, participants, recordings, transcripts, AI summaries, users and team chat. Read-only unless you turn on writes. Requires a Server-to-Server OAuth app.",
+    repoUrl: "https://github.com/surajpratap/zoom-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @kindflow/zoom-mcp-server@1.0.6",
+    version: "1.0.6",
+    configSchema: {
+      properties: {
+        ZOOM_ACCOUNT_ID: {
+          type: "string",
+          required: true,
+          description: "Account ID of the Server-to-Server OAuth app.",
+        },
+        ZOOM_CLIENT_ID: { type: "string", required: true, description: "Client ID of the app." },
+        ZOOM_CLIENT_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Client secret of the app.",
+        },
+        ZOOM_MODE: {
+          type: "string",
+          description:
+            "readonly (default), or readwrite to manage meetings and send chat messages.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @oceanchen/ticktick-mcp.
+    slug: "ticktick",
+    name: "TickTick",
+    description:
+      "Manage TickTick — list projects, and create, update, complete or delete tasks. Also works with Dida365. Requires an Open API access token.",
+    repoUrl: "https://github.com/ChanChunSong/ticktick-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @oceanchen/ticktick-mcp@0.1.0",
+    version: "0.1.0",
+    configSchema: {
+      properties: {
+        TICKTICK_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description:
+            "Access token of an app from developer.ticktick.com. Get it on your computer with: npx @oceanchen/ticktick-mcp auth.",
+        },
+        TICKTICK_BASE_URL: {
+          type: "string",
+          description: "Only for Dida365: https://api.dida365.com/open/v1.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @opentofu/opentofu-mcp-server, official.
+    slug: "opentofu",
+    name: "OpenTofu",
+    description:
+      "Search the OpenTofu Registry — providers, modules, and the docs of resources and data sources. Official server, no key needed.",
+    repoUrl: "https://github.com/opentofu/opentofu-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @opentofu/opentofu-mcp-server@0.1.5",
+    version: "0.1.5",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: @freelancercom/phabricator-mcp.
+    slug: "phabricator",
+    name: "Phabricator",
+    description:
+      "Work in Phabricator or Phorge — tasks, code reviews and inline comments, repositories, commits, wiki pages and chat. Requires your server URL and a Conduit API token.",
+    repoUrl: "https://github.com/freelancer/phabricator-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @freelancercom/phabricator-mcp@2.7.1",
+    version: "2.7.1",
+    configSchema: {
+      properties: {
+        PHABRICATOR_URL: {
+          type: "string",
+          required: true,
+          description: "Server URL, e.g. https://phabricator.example.com.",
+        },
+        PHABRICATOR_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Conduit API token, from Settings.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @tarper24/modrinth-mcp; uploads read local files, so they do not work hosted.
+    slug: "modrinth",
+    name: "Modrinth",
+    description:
+      "Search Modrinth — Minecraft mods, modpacks and plugins, with their versions, loaders and dependencies. A token adds your own projects.",
+    repoUrl: "https://github.com/tarper24/modrinth-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @tarper24/modrinth-mcp@0.2.1",
+    version: "0.2.1",
+    configSchema: {
+      properties: {
+        MODRINTH_TOKEN: {
+          type: "string",
+          secret: true,
+          description:
+            "Optional personal access token. With write scopes it can create and edit projects.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: osu-mcp.
+    slug: "osu",
+    name: "osu!",
+    description:
+      "Explore osu! — player profiles and scores, beatmap search and details, rankings by country, player comparisons and news. Read-only. Requires an osu! OAuth app.",
+    repoUrl: "https://github.com/Osyanne/osu-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --with mcp~=1.0 osu-mcp@0.1.4",
+    version: "0.1.4",
+    configSchema: {
+      properties: {
+        OSU_CLIENT_ID: {
+          type: "string",
+          required: true,
+          description: "Client ID of your OAuth app, a number, from osu.ppy.sh/home/account/edit.",
+        },
+        OSU_CLIENT_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Client secret of the app.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: mcp-server-splunk; writes and deletes are not gated.
+    slug: "splunk",
+    name: "Splunk",
+    description:
+      "Search and administer Splunk — run SPL searches, and manage saved searches, alerts, dashboards, lookups and indexes. It can also delete them: use a role with limited rights. Requires the management API reachable from the server.",
+    repoUrl: "https://github.com/pahar0/mcp-server-splunk",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mcp-server-splunk@0.3.0",
+    version: "0.3.0",
+    configSchema: {
+      properties: {
+        SPLUNK_HOST: {
+          type: "string",
+          required: true,
+          description: "Host name only, e.g. splunk.example.com.",
+        },
+        SPLUNK_PORT: { type: "string", description: "Management port, 8089 by default." },
+        SPLUNK_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "Authentication token. Use this, or a username and password.",
+        },
+        SPLUNK_USERNAME: { type: "string", description: "Username, if you have no token." },
+        SPLUNK_PASSWORD: {
+          type: "string",
+          secret: true,
+          description: "Password, if you have no token.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: docusaurus-mcp.
+    slug: "docusaurus",
+    name: "Docusaurus",
+    description:
+      "Read any public Docusaurus site — browse its structure, search the docs and fetch pages as Markdown. Point it at your own or a vendor's documentation. No key needed.",
+    repoUrl: "https://github.com/mytsx/mcp-servers",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx docusaurus-mcp@2.0.0",
+    version: "2.0.0",
+    configSchema: {
+      properties: {
+        DOCUSAURUS_URL: {
+          type: "string",
+          required: true,
+          description: "Site URL, e.g. https://docs.example.com. It must publish a sitemap.xml.",
+        },
+        DOCUSAURUS_DESCRIPTION: {
+          type: "string",
+          description: "What the docs cover, to help the assistant pick this server.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: coinmarketcap-mcp.
+    slug: "coinmarketcap",
+    name: "CoinMarketCap",
+    description:
+      "Look up crypto on CoinMarketCap — token search and details, latest quotes, exchanges and global market metrics. Read-only. Requires an API key; a free plan exists.",
+    repoUrl: "https://github.com/YimingYAN/coinmarketcap-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx coinmarketcap-mcp@0.1.1",
+    version: "0.1.1",
+    configSchema: {
+      properties: {
+        COINMARKETCAP_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key, from pro.coinmarketcap.com.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: godaddy-mcp; needs mcp 1.x.
+    slug: "godaddy",
+    name: "GoDaddy",
+    description:
+      "Manage DNS at GoDaddy — list, add, replace and delete the records of your domains. Requires a production API key; GoDaddy only opens its API to some accounts.",
+    repoUrl: "https://github.com/davidcjw/godaddy-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --with mcp~=1.0 godaddy-mcp@0.1.0",
+    version: "0.1.0",
+    configSchema: {
+      properties: {
+        GODADDY_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Production API key, from developer.godaddy.com/keys.",
+        },
+        GODADDY_API_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API secret.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: kaggle-mcp-server; needs mcp 1.x.
+    slug: "kaggle",
+    name: "Kaggle",
+    description:
+      "Use Kaggle — competitions and leaderboards, datasets, notebooks, models and discussions. It can also publish or delete your own datasets. Requires an API token.",
+    repoUrl: "https://github.com/Galaxy-Dawn/kaggle-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --with mcp~=1.0 kaggle-mcp-server@0.2.0",
+    version: "0.2.0",
+    configSchema: {
+      properties: {
+        KAGGLE_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token (KGAT_…), from kaggle.com/settings.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: hackmd-mcp; needs mcp 1.x.
+    slug: "hackmd",
+    name: "HackMD",
+    description:
+      "Work with HackMD — list, read, search, create, update and delete your Markdown notes and those of your teams. Requires an API token.",
+    repoUrl: "https://pypi.org/project/hackmd-mcp/",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --with mcp~=1.0 hackmd-mcp@0.2.3",
+    version: "0.2.3",
+    configSchema: {
+      properties: {
+        HACKMD_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token, from hackmd.io/settings#api.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: syncthing-blade-mcp; needs mcp 1.x.
+    slug: "syncthing",
+    name: "Syncthing",
+    description:
+      "Watch over Syncthing — device and folder status, replication, errors and pending requests. Read-only unless you turn on writes. Requires an instance reachable from the server.",
+    repoUrl: "https://pypi.org/project/syncthing-blade-mcp/",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --with mcp~=1.0 syncthing-blade-mcp@0.9.0",
+    version: "0.9.0",
+    configSchema: {
+      properties: {
+        SYNCTHING_URL: {
+          type: "string",
+          required: true,
+          description: "Instance URL with a valid certificate, e.g. https://sync.example.com.",
+        },
+        SYNCTHING_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key, from Actions > Settings > General.",
+        },
+        SYNCTHING_WRITE_ENABLED: {
+          type: "string",
+          description: "Set to true to pause, scan, share and change folders.",
+        },
+      },
+    },
+  },
+  {
+    // npm: hackerone-mcp-server; hacker API.
+    slug: "hackerone",
+    name: "HackerOne",
+    description:
+      "Follow your HackerOne work as a hacker — reports, programs, scope, rewards, earnings and disclosed reports. It can also submit, comment on and withdraw your reports. Requires a hacker API token.",
+    repoUrl: "https://github.com/11philip22/hackerone-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y hackerone-mcp-server@1.1.0",
+    version: "1.1.0",
+    configSchema: {
+      properties: {
+        H1_USERNAME: { type: "string", required: true, description: "Your HackerOne username." },
+        H1_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token, from hackerone.com/settings/api_token.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @furkankoykiran/devto-mcp.
+    slug: "devto",
+    name: "DEV Community",
+    description:
+      "Write and read on DEV (dev.to) — create and update your articles, and browse articles, comments, tags, followers and organizations. Requires an API key.",
+    repoUrl: "https://github.com/furkankoykiran/DevTo-MCP",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @furkankoykiran/devto-mcp@1.0.3",
+    version: "1.0.3",
+    configSchema: {
+      properties: {
+        DEVTO_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key, from dev.to/settings/extensions.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: cloudflare-mcp-server, community server.
+    slug: "cloudflare",
+    name: "Cloudflare",
+    description:
+      "Manage Cloudflare — DNS, zones, cache, Workers, KV, D1, R2 and analytics, plus account reviews and the wider API. Deletes stay off unless you allow them. Requires an API token.",
+    repoUrl: "https://github.com/ry-ops/cloudflare-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx cloudflare-mcp-server@1.8.0",
+    version: "1.8.0",
+    configSchema: {
+      properties: {
+        CLOUDFLARE_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description:
+            "API token limited to the zones and rights you need, from dash.cloudflare.com/profile/api-tokens.",
+        },
+        CLOUDFLARE_ACCOUNT_ID: {
+          type: "string",
+          description: "Account ID, only if the token reaches several accounts.",
+        },
+        CLOUDFLARE_READ_ONLY: {
+          type: "string",
+          description: "Set to true to offer only tools that read.",
+        },
+        CLOUDFLARE_ALLOW_DESTRUCTIVE: {
+          type: "string",
+          description: "Set to true to allow deletes and full cache purges.",
+        },
+      },
+    },
+  },
 ];
 
 // Servers with no viable runtime in a Node box: github (Go/Docker-only) and the
@@ -8663,4 +9175,25 @@ export const CATEGORY: Record<string, string> = {
   kiwix: "web",
   // Added 2026-12-22 (niche batch 11, replacement)
   openwrt: "dev",
+  // Added 2026-12-22 (niche batch 12)
+  asana: "productivity",
+  posthog: "data",
+  railway: "dev",
+  leetcode: "dev",
+  zoom: "productivity",
+  ticktick: "productivity",
+  opentofu: "dev",
+  phabricator: "dev",
+  modrinth: "dev",
+  osu: "creative",
+  splunk: "data",
+  docusaurus: "dev",
+  coinmarketcap: "data",
+  godaddy: "web",
+  kaggle: "ai",
+  hackmd: "productivity",
+  syncthing: "utility",
+  hackerone: "dev",
+  devto: "web",
+  cloudflare: "web",
 };
