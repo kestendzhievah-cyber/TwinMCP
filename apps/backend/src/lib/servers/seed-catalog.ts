@@ -7633,11 +7633,11 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     },
   },
   {
-    // PyPI: mcp-server-roboflow; read-only unless ROBOFLOW_MCP_MODE.
+    // PyPI: mcp-server-roboflow; readonly mode still allows uploads and adding tags.
     slug: "roboflow",
     name: "Roboflow",
     description:
-      "Work with Roboflow computer vision projects, read-only by default — workspaces, projects, dataset versions, image search and exports. Requires a Roboflow private API key.",
+      "Work with Roboflow computer vision projects — browse projects and dataset versions, search and upload images, add tags and annotations. Deletes, tag replacement and new versions stay blocked unless you allow them. Requires a private API key.",
     repoUrl: "https://github.com/MayankD409/Roboflow-MCP-Server",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
@@ -7652,7 +7652,11 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
           description: "Private API key (Settings → API Keys).",
         },
         ROBOFLOW_WORKSPACE: { type: "string", description: "Default workspace." },
-        ROBOFLOW_MCP_MODE: { type: "string", description: "readonly (default), curate or full." },
+        ROBOFLOW_MCP_MODE: {
+          type: "string",
+          description:
+            "readonly (default) blocks deletes and replacements; curate or full allow them.",
+        },
       },
     },
   },
@@ -7734,7 +7738,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     slug: "simplenote",
     name: "Simplenote",
     description:
-      "Use your Simplenote notes — search, read, create and edit notes, manage tags, restore older versions, and publish. Requires your Simplenote e-mail and password.",
+      "Use your Simplenote notes, read-only by default — search and read notes, tags and older versions, and export them. With write mode on, create, edit, tag and publish notes. Requires your Simplenote e-mail and password.",
     repoUrl: "https://pypi.org/project/simplenote-mcp-server/",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
@@ -7749,6 +7753,10 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
           secret: true,
           description: "Password.",
         },
+        SIMPLENOTE_WRITE_MODE: {
+          type: "string",
+          description: "Set to true to allow writing.",
+        },
       },
     },
   },
@@ -7761,7 +7769,8 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     repoUrl: "https://github.com/euisuh/nginx-proxy-manager-mcp",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "NPM_READ_ONLY=${NPM_READ_ONLY:-true} uvx nginx-proxy-manager-mcp-server@0.6.0",
+    startCmd:
+      "MCP_TRANSPORT=stdio NPM_READ_ONLY=${NPM_READ_ONLY:-true} uvx nginx-proxy-manager-mcp-server@0.6.0",
     version: "0.6.0",
     configSchema: {
       properties: {

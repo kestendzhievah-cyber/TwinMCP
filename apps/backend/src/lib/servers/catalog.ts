@@ -729,7 +729,7 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
   pythonanywhere:
     "Gère votre compte PythonAnywhere : lire et envoyer des fichiers, créer, configurer et recharger applications web et sites, programmer des tâches. Nécessite votre nom d’utilisateur et un jeton API.",
   roboflow:
-    "Travaille avec des projets de vision par ordinateur Roboflow, en lecture seule par défaut : espaces de travail, projets, versions de jeux de données, recherche d’images et exports. Nécessite une clé API privée Roboflow.",
+    "Travaille avec des projets de vision par ordinateur Roboflow : parcourir projets et versions de jeux de données, chercher et envoyer des images, ajouter étiquettes et annotations. Suppressions, remplacement d’étiquettes et nouvelles versions restent bloqués sauf si vous les autorisez. Nécessite une clé API privée.",
   "srg-ssr":
     "Consulte les données des médias publics suisses SRG SSR : météo, émissions TV et radio, programme, directs, votations et élections. Nécessite des identifiants développeur SRG SSR gratuits.",
   favro:
@@ -737,7 +737,7 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
   transmission:
     "Pilote votre serveur Transmission : lister les torrents et leur avancement, en ajouter, démarrer, arrêter, déplacer et retirer, vérifier l’espace libre. Nécessite une URL Transmission joignable depuis le serveur.",
   simplenote:
-    "Utilise vos notes Simplenote : chercher, lire, créer et modifier des notes, gérer les étiquettes, restaurer d’anciennes versions, publier. Nécessite votre e-mail et votre mot de passe Simplenote.",
+    "Utilise vos notes Simplenote, en lecture seule par défaut : chercher et lire des notes, leurs étiquettes et leurs anciennes versions, les exporter. Avec le mode écriture, créer, modifier, étiqueter et publier des notes. Nécessite votre e-mail et votre mot de passe Simplenote.",
   "nginx-proxy-manager":
     "Consulte Nginx Proxy Manager, en lecture seule par défaut : hôtes proxy, certificats, streams et listes d’accès. Nécessite l’URL d’administration et votre compte.",
   "inspire-hep":
@@ -1489,7 +1489,8 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "pythonanywhere.PYTHONANYWHERE_SITE": "eu.pythonanywhere.com pour un compte européen.",
   "roboflow.ROBOFLOW_API_KEY": "Clé API privée (Settings → API Keys).",
   "roboflow.ROBOFLOW_WORKSPACE": "Espace de travail par défaut.",
-  "roboflow.ROBOFLOW_MCP_MODE": "readonly (par défaut), curate ou full.",
+  "roboflow.ROBOFLOW_MCP_MODE":
+    "readonly (par défaut) bloque suppressions et remplacements ; curate ou full les autorisent.",
   "srg-ssr.SRGSSR_CONSUMER_KEY": "Consumer key (developer.srgssr.ch).",
   "srg-ssr.SRGSSR_CONSUMER_SECRET": "Consumer secret.",
   "favro.FAVRO_EMAIL": "E-mail du compte.",
@@ -1499,6 +1500,7 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "transmission.TRANSMISSION_PASS": "Mot de passe.",
   "simplenote.SIMPLENOTE_EMAIL": "E-mail du compte.",
   "simplenote.SIMPLENOTE_PASSWORD": "Mot de passe.",
+  "simplenote.SIMPLENOTE_WRITE_MODE": "Mettre true pour autoriser l’écriture.",
   "nginx-proxy-manager.NPM_URL": "URL d’administration, ex. https://npm.example.com.",
   "nginx-proxy-manager.NPM_EMAIL": "E-mail du compte.",
   "nginx-proxy-manager.NPM_PASSWORD": "Mot de passe.",
