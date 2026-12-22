@@ -820,6 +820,42 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Gère Cloudflare : DNS, zones, cache, Workers, KV, D1, R2 et statistiques, plus des audits de compte et le reste de l’API. Les suppressions restent bloquées sauf si vous les autorisez. Nécessite un jeton API.",
   bandcamp:
     "Fouille Bandcamp : recherche d’artistes, d’albums, de labels et de morceaux, fiches détaillées et navigation par tag. Lit uniquement les pages publiques. Sans clé.",
+  brandfetch:
+    "Retrouve n’importe quelle marque sur Brandfetch : logos, couleurs, polices et informations d’entreprise, par nom, domaine ou symbole boursier, et rapproche une transaction bancaire d’une marque. Nécessite une clé API.",
+  buffer:
+    "Planifie vos réseaux sociaux avec Buffer : liste des comptes, création, programmation, lecture et suppression de publications et d’idées. Nécessite un jeton d’accès API.",
+  bunny:
+    "Pilote bunny.net : zones CDN, statistiques de trafic, erreurs d’origine, purge du cache, règles edge et pare-feu Shield. Nécessite une clé API de compte.",
+  civicrm:
+    "Travaille avec CiviCRM, le CRM des associations : contacts, relations, dons, adhésions et événements. Lecture seule sauf si vous activez l’écriture. Nécessite une clé API.",
+  civo: "Gère le cloud Civo : création, redimensionnement, redémarrage et suppression d’instances, de clusters Kubernetes et de réseaux. Les ressources créées sont facturées par Civo. Nécessite une clé API.",
+  cloudron:
+    "Administre un serveur Cloudron : installation, mise à jour, configuration, sauvegarde et suppression d’applications, logs, utilisateurs et domaines. Nécessite un jeton API.",
+  dataiku:
+    "Travaille dans Dataiku DSS : cartographie des flows, lecture, exécution et modification des jeux de données, recettes, jobs, scénarios et variables. Peut aussi les supprimer. Nécessite l’URL de votre instance et une clé API.",
+  drone:
+    "Suit Drone CI : derniers builds, logs des étapes, logs des étapes en échec et relance de builds. Nécessite l’URL de votre serveur et un jeton.",
+  gocd: "Surveille GoCD : tableau de bord, historique des pipelines et des étapes, sources, agents et artefacts ; peut aussi lancer, suspendre ou reprendre un pipeline. Nécessite un jeton d’accès.",
+  grav: "Modifie un site Grav : pages, traductions, médias, configuration, utilisateurs, plugins et mises à jour. Serveur officiel. Nécessite le plugin API de Grav et une clé.",
+  instatus:
+    "Gère des pages de statut Instatus : composants, incidents, mises à jour, maintenances et abonnés. Peut aussi supprimer des pages. Nécessite une clé API.",
+  "invoice-ninja":
+    "Utilise Invoice Ninja v5 : factures, devis, clients, paiements, dépenses et rapports, via toute son API. L’assistant doit confirmer chaque modification. Nécessite un jeton API.",
+  languagetool:
+    "Vérifie l’orthographe, la grammaire et le style avec LanguageTool, dans plus de 30 langues. Nécessite un compte LanguageTool Pro et sa clé API.",
+  "mercado-pago":
+    "Consulte Mercado Pago : paiements, commandes, préférences de paiement et signatures de webhooks. Lecture seule sauf si vous autorisez l’écriture. Nécessite un jeton d’accès.",
+  nats: "Dialogue avec un serveur NATS : publication et requêtes de messages, gestion des streams et consumers JetStream et des buckets clé-valeur. Peut aussi les supprimer. Nécessite un serveur joignable depuis Internet.",
+  personio:
+    "Utilise Personio pour les RH : employés, temps de travail, absences, documents, candidats et candidatures. Peut modifier les dossiers : n’accordez que les droits utiles. Nécessite des identifiants API.",
+  pterodactyl:
+    "Gère des serveurs de jeu sur un panel Pterodactyl : démarrage, console, fichiers, sauvegardes, tâches planifiées et bases de données. Une clé admin ajoute les nœuds, les utilisateurs et la création de serveurs. Nécessite une clé API client.",
+  ravelry:
+    "Tricot et crochet avec Ravelry : recherche de patrons, de laines, de créateurs et de boutiques, gestion de votre file d’attente, stock, favoris et projets. Nécessite des clés API personnelles.",
+  rundeck:
+    "Exploite Rundeck : lancement, relance et planification de jobs, suivi des exécutions et de leur sortie, gestion des projets et des nœuds. Peut aussi supprimer des jobs. Nécessite un jeton API.",
+  simplelocalize:
+    "Gère les traductions dans SimpleLocalize : clés de traduction, langues et textes d’un projet. Serveur officiel. Nécessite la clé API d’un projet.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -1683,6 +1719,65 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "cloudflare.CLOUDFLARE_READ_ONLY": "Mettez true pour ne garder que les outils de lecture.",
   "cloudflare.CLOUDFLARE_ALLOW_DESTRUCTIVE":
     "Mettez true pour autoriser les suppressions et la purge complète du cache.",
+  "brandfetch.BRANDFETCH_API_KEY": "Clé de la Brand API, depuis developers.brandfetch.com.",
+  "brandfetch.BRANDFETCH_CLIENT_ID":
+    "Client ID, nécessaire pour la recherche de marques et les liens de logos.",
+  "buffer.BUFFER_ACCESS_TOKEN": "Jeton d’accès API, depuis developers.buffer.com.",
+  "bunny.BUNNY_API_KEY": "Clé API du compte, depuis les réglages du compte.",
+  "bunny.BUNNY_READONLY": "Mettez 1 pour ne garder que les outils de lecture.",
+  "civicrm.CIVICRM_BASE_URL": "URL du site, ex. https://crm.example.org.",
+  "civicrm.CIVICRM_CMS": "drupal, wordpress, standalone ou backdrop.",
+  "civicrm.CIVICRM_API_KEY": "Clé API d’un contact CiviCRM.",
+  "civicrm.CIVICRM_SITE_KEY": "Clé de site, seulement si votre site la demande.",
+  "civicrm.CIVICRM_ALLOW_WRITES": "Mettez true pour autoriser la création et la modification.",
+  "civicrm.CIVICRM_ALLOW_DELETES": "Mettez true pour autoriser les suppressions.",
+  "civo.CIVO_API_KEY": "Clé API, depuis dashboard.civo.com/security.",
+  "cloudron.CLOUDRON_BASE_URL": "URL du tableau de bord, ex. https://my.example.com.",
+  "cloudron.CLOUDRON_API_TOKEN": "Jeton API, depuis votre profil Cloudron.",
+  "dataiku.DATAIKU_URL": "URL DSS, ex. https://dss.example.com.",
+  "dataiku.DATAIKU_API_KEY": "Clé API, avec les seuls droits utiles.",
+  "dataiku.DATAIKU_PROJECT_KEY": "Clé du projet par défaut.",
+  "drone.DRONE_SERVER": "URL du serveur, ex. https://drone.example.com.",
+  "drone.DRONE_TOKEN": "Jeton personnel, depuis la page de compte de Drone.",
+  "drone.DRONE_DEFAULT_REPO": "Dépôt par défaut, au format propriétaire/nom.",
+  "gocd.GOCD_BASE_URL": "URL du serveur se terminant par /go, ex. https://gocd.example.com/go.",
+  "gocd.GOCD_ACCESS_TOKEN": "Jeton d’accès personnel.",
+  "gocd.GOCD_READONLY": "Mettez 1 pour retirer les outils qui agissent sur les pipelines.",
+  "grav.GRAV_API_URL": "URL de l’API, ex. https://example.com/api.",
+  "grav.GRAV_API_KEY": "Clé API (grav_…).",
+  "grav.GRAV_MCP_CORE_TOOLS": "Groupes d’outils à charger, ex. pages,media. Tous par défaut.",
+  "instatus.INSTATUS_API_KEY": "Clé API, depuis les réglages développeur d’Instatus.",
+  "invoice-ninja.INVOICENINJA_BASE_URL":
+    "URL de l’instance sans /api/v1, ex. https://factures.example.com.",
+  "invoice-ninja.INVOICENINJA_API_TOKEN":
+    "Jeton API, depuis Réglages > Gestion du compte > Intégrations.",
+  "languagetool.LT_USERNAME": "E-mail de votre compte LanguageTool.",
+  "languagetool.LT_API_KEY": "Clé API, depuis les réglages du compte.",
+  "mercado-pago.MP_ACCESS_TOKEN": "Jeton d’accès (APP_USR-…). Commencez avec un jeton de test.",
+  "mercado-pago.MP_WEBHOOK_SECRET": "Secret du webhook, pour vérifier les signatures.",
+  "mercado-pago.MP_ALLOW_WRITES":
+    "Mettez true pour autoriser la création de préférences de paiement.",
+  "nats.NATS_URL": "URL du serveur, ex. tls://nats.example.com:4222.",
+  "nats.NATS_TOKEN": "Jeton. À défaut, un identifiant et un mot de passe.",
+  "nats.NATS_USER": "Identifiant, si vous n’avez pas de jeton.",
+  "nats.NATS_PASS": "Mot de passe, si vous n’avez pas de jeton.",
+  "personio.PERSONIO_CLIENT_ID":
+    "Client ID de l’API, depuis Paramètres > Intégrations > Identifiants API.",
+  "personio.PERSONIO_CLIENT_SECRET": "Client secret de l’API.",
+  "personio.PERSONIO_COMPANY_ID": "ID de l’entreprise, recommandé.",
+  "personio.PERSONIO_RECRUITING_TOKEN":
+    "Jeton de l’API de recrutement, uniquement pour créer des candidatures.",
+  "pterodactyl.PTERODACTYL_URL": "URL du panel, ex. https://panel.example.com.",
+  "pterodactyl.PTERODACTYL_CLIENT_KEY": "Clé API client (ptlc_…).",
+  "pterodactyl.PTERODACTYL_APP_KEY":
+    "Clé API application (ptla_…), uniquement pour les outils admin.",
+  "ravelry.RAVELRY_ACCESS_KEY":
+    "Clé d’accès d’une app personnelle, depuis ravelry.com/pro/developer.",
+  "ravelry.RAVELRY_PERSONAL_KEY": "Clé personnelle de l’app.",
+  "rundeck.RUNDECK_URL": "URL du serveur, ex. https://rundeck.example.com.",
+  "rundeck.RUNDECK_API_TOKEN": "Jeton API, depuis votre profil Rundeck.",
+  "rundeck.RUNDECK_API_VERSION": "Version de l’API, 41 par défaut.",
+  "simplelocalize.SIMPLELOCALIZE_API_KEY": "Clé API du projet.",
 };
 
 /** The server's description in a locale (French falls back to the seed's English). */

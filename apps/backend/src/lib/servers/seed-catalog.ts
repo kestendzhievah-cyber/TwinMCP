@@ -8810,6 +8810,564 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     version: "0.1.2",
     configSchema: { properties: {} },
   },
+  // ── Added 2026-12-22 (niche batch 13) ──
+  {
+    // npm: brandfetch-mcp-server.
+    slug: "brandfetch",
+    name: "Brandfetch",
+    description:
+      "Look up any brand on Brandfetch — logos, colors, fonts and company details, by name, domain or stock ticker, and match a bank transaction to a brand. Requires an API key.",
+    repoUrl: "https://github.com/Eyalm321/brandfetch-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y brandfetch-mcp-server@1.0.2",
+    version: "1.0.2",
+    configSchema: {
+      properties: {
+        BRANDFETCH_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Brand API key, from developers.brandfetch.com.",
+        },
+        BRANDFETCH_CLIENT_ID: {
+          type: "string",
+          description: "Client ID, needed for brand search and logo links.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @damusix/buffer-mcp.
+    slug: "buffer",
+    name: "Buffer",
+    description:
+      "Plan social media with Buffer — list your channels, and create, schedule, read or delete posts and ideas. Requires an API access token.",
+    repoUrl: "https://github.com/damusix/buffer-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @damusix/buffer-mcp@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        BUFFER_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API access token, from developers.buffer.com.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @fullfatthings/bunny-mcp.
+    slug: "bunny",
+    name: "bunny.net",
+    description:
+      "Run bunny.net — CDN pull zones, traffic statistics, origin errors, cache purges, edge rules and the Shield firewall. Requires an account API key.",
+    repoUrl: "https://github.com/fullfatthings/bunny-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @fullfatthings/bunny-mcp@1.0.1",
+    version: "1.0.1",
+    configSchema: {
+      properties: {
+        BUNNY_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Account API key, from the account settings.",
+        },
+        BUNNY_READONLY: { type: "string", description: "Set to 1 to offer only the read tools." },
+      },
+    },
+  },
+  {
+    // npm: civicrm-mcp.
+    slug: "civicrm",
+    name: "CiviCRM",
+    description:
+      "Work with CiviCRM, the CRM for non-profits — contacts, relationships, donations, memberships and events. Read-only unless you turn on writes. Requires an API key.",
+    repoUrl: "https://github.com/YogiAdhik/civicrm-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y civicrm-mcp@0.1.2",
+    version: "0.1.2",
+    configSchema: {
+      properties: {
+        CIVICRM_BASE_URL: {
+          type: "string",
+          required: true,
+          description: "Site URL, e.g. https://crm.example.org.",
+        },
+        CIVICRM_CMS: {
+          type: "string",
+          required: true,
+          description: "drupal, wordpress, standalone or backdrop.",
+        },
+        CIVICRM_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key of a CiviCRM contact.",
+        },
+        CIVICRM_SITE_KEY: {
+          type: "string",
+          secret: true,
+          description: "Site key, only if your site asks for it.",
+        },
+        CIVICRM_ALLOW_WRITES: {
+          type: "string",
+          description: "Set to true to allow creating and updating records.",
+        },
+        CIVICRM_ALLOW_DELETES: { type: "string", description: "Set to true to allow deletions." },
+      },
+    },
+  },
+  {
+    // npm: civo-mcp, community server.
+    slug: "civo",
+    name: "Civo",
+    description:
+      "Manage Civo cloud — create, resize, restart and delete instances, Kubernetes clusters and networks. Created resources are billed by Civo. Requires an API key.",
+    repoUrl: "https://github.com/tao12345666333/civo-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y civo-mcp@0.1.6",
+    version: "0.1.6",
+    configSchema: {
+      properties: {
+        CIVO_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key, from dashboard.civo.com/security.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @halecraft/mcp-cloudron, community server.
+    slug: "cloudron",
+    name: "Cloudron",
+    description:
+      "Administer a Cloudron server — install, update, configure, back up and remove apps, read logs, and manage users and domains. Requires an API token.",
+    repoUrl: "https://github.com/halecraft/mcp-cloudron",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @halecraft/mcp-cloudron@0.5.0",
+    version: "0.5.0",
+    configSchema: {
+      properties: {
+        CLOUDRON_BASE_URL: {
+          type: "string",
+          required: true,
+          description: "Dashboard URL, e.g. https://my.example.com.",
+        },
+        CLOUDRON_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token, from your Cloudron profile.",
+        },
+      },
+    },
+  },
+  {
+    // npm: dataiku-mcp.
+    slug: "dataiku",
+    name: "Dataiku",
+    description:
+      "Work in Dataiku DSS — map project flows, and read, run or edit datasets, recipes, jobs, scenarios and variables. It can also delete them. Requires your instance URL and an API key.",
+    repoUrl: "https://github.com/clssck/Dataiku_MCP",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y dataiku-mcp@1.1.1",
+    version: "1.1.1",
+    configSchema: {
+      properties: {
+        DATAIKU_URL: {
+          type: "string",
+          required: true,
+          description: "DSS URL, e.g. https://dss.example.com.",
+        },
+        DATAIKU_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key, with only the rights you need.",
+        },
+        DATAIKU_PROJECT_KEY: { type: "string", description: "Default project key." },
+      },
+    },
+  },
+  {
+    // npm: drone-mcp.
+    slug: "drone",
+    name: "Drone CI",
+    description:
+      "Follow Drone CI — latest builds, step logs, the logs of failed steps, and build restarts. Requires your server URL and a token.",
+    repoUrl: "https://github.com/dvd-rsnw/drone-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y drone-mcp@0.2.1",
+    version: "0.2.1",
+    configSchema: {
+      properties: {
+        DRONE_SERVER: {
+          type: "string",
+          required: true,
+          description: "Server URL, e.g. https://drone.example.com.",
+        },
+        DRONE_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Personal token, from the account page of Drone.",
+        },
+        DRONE_DEFAULT_REPO: { type: "string", description: "Default repository, as owner/name." },
+      },
+    },
+  },
+  {
+    // npm: gocd-mcp.
+    slug: "gocd",
+    name: "GoCD",
+    description:
+      "Watch GoCD — dashboard, pipeline and stage history, materials, agents and artifacts — and trigger, pause or resume pipelines. Requires an access token.",
+    repoUrl: "https://github.com/Sahilll15/gocd-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y gocd-mcp@0.1.2",
+    version: "0.1.2",
+    configSchema: {
+      properties: {
+        GOCD_BASE_URL: {
+          type: "string",
+          required: true,
+          description: "Server URL ending in /go, e.g. https://gocd.example.com/go.",
+        },
+        GOCD_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Personal access token.",
+        },
+        GOCD_READONLY: {
+          type: "string",
+          description: "Set to 1 to remove the tools that act on pipelines.",
+        },
+      },
+    },
+  },
+  {
+    // npm: grav-mcp, official.
+    slug: "grav",
+    name: "Grav",
+    description:
+      "Edit a Grav site — pages, translations, media, configuration, users, plugins and updates. Official server. Requires the Grav API plugin and a key.",
+    repoUrl: "https://github.com/getgrav/grav-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y grav-mcp@0.1.6",
+    version: "0.1.6",
+    configSchema: {
+      properties: {
+        GRAV_API_URL: {
+          type: "string",
+          required: true,
+          description: "API URL, e.g. https://example.com/api.",
+        },
+        GRAV_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key (grav_…).",
+        },
+        GRAV_MCP_CORE_TOOLS: {
+          type: "string",
+          description: "Tool groups to load, e.g. pages,media. All by default.",
+        },
+      },
+    },
+  },
+  {
+    // npm: instatus-mcp.
+    slug: "instatus",
+    name: "Instatus",
+    description:
+      "Run Instatus status pages — components, incidents, updates, maintenances and subscribers. It can also delete pages. Requires an API key.",
+    repoUrl: "https://github.com/TechnicalRhino/instatus-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y instatus-mcp@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        INSTATUS_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key, from your Instatus developer settings.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @nightsquawktech/invoiceninja-mcp-server.
+    slug: "invoice-ninja",
+    name: "Invoice Ninja",
+    description:
+      "Use Invoice Ninja v5 — invoices, quotes, clients, payments, expenses and reports, through its whole API. The assistant must confirm each change. Requires an API token.",
+    repoUrl: "https://github.com/NightSquawk/invoiceninja-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @nightsquawktech/invoiceninja-mcp-server@0.0.1",
+    version: "0.0.1",
+    configSchema: {
+      properties: {
+        INVOICENINJA_BASE_URL: {
+          type: "string",
+          required: true,
+          description: "Instance URL without /api/v1, e.g. https://invoices.example.com.",
+        },
+        INVOICENINJA_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token, from Settings > Account Management > Integrations.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @dpesch/languagetool-mcp-server.
+    slug: "languagetool",
+    name: "LanguageTool",
+    description:
+      "Check spelling, grammar and style with LanguageTool, in more than 30 languages. Requires a LanguageTool Pro account and its API key.",
+    repoUrl: "https://codeberg.org/dpesch/languagetool-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @dpesch/languagetool-mcp-server@1.1.0",
+    version: "1.1.0",
+    configSchema: {
+      properties: {
+        LT_USERNAME: {
+          type: "string",
+          required: true,
+          description: "Email of your LanguageTool account.",
+        },
+        LT_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key, from the account settings.",
+        },
+      },
+    },
+  },
+  {
+    // npm: mercadopago-mcp, community server.
+    slug: "mercado-pago",
+    name: "Mercado Pago",
+    description:
+      "Inspect Mercado Pago — payments, merchant orders, checkout preferences and webhook signatures. Read-only unless you allow writes. Requires an access token.",
+    repoUrl: "https://github.com/DevModee/mercadopago-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y mercadopago-mcp@0.2.0",
+    version: "0.2.0",
+    configSchema: {
+      properties: {
+        MP_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Access token (APP_USR-…). Start with a test token.",
+        },
+        MP_WEBHOOK_SECRET: {
+          type: "string",
+          secret: true,
+          description: "Webhook secret, to check signatures.",
+        },
+        MP_ALLOW_WRITES: {
+          type: "string",
+          description: "Set to true to allow creating checkout preferences.",
+        },
+      },
+    },
+  },
+  {
+    // npm: mcp-nats.
+    slug: "nats",
+    name: "NATS",
+    description:
+      "Talk to a NATS server — publish and request messages, and manage JetStream streams, consumers and key-value buckets. It can also delete them. Requires a server reachable from the internet.",
+    repoUrl: "https://github.com/Gooseus/mcp-nats",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y mcp-nats@0.1.7",
+    version: "0.1.7",
+    configSchema: {
+      properties: {
+        NATS_URL: {
+          type: "string",
+          required: true,
+          description: "Server URL, e.g. tls://nats.example.com:4222.",
+        },
+        NATS_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "Token. Use this, or a username and password.",
+        },
+        NATS_USER: { type: "string", description: "Username, if you have no token." },
+        NATS_PASS: { type: "string", secret: true, description: "Password, if you have no token." },
+      },
+    },
+  },
+  {
+    // npm: personio-mcp, community server.
+    slug: "personio",
+    name: "Personio",
+    description:
+      "Use Personio for HR — employees, attendance, time off, documents, candidates and applications. It can change records: grant only the rights you need. Requires API credentials.",
+    repoUrl: "https://github.com/gyopiazza/personio-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y personio-mcp@0.2.3",
+    version: "0.2.3",
+    configSchema: {
+      properties: {
+        PERSONIO_CLIENT_ID: {
+          type: "string",
+          required: true,
+          description: "API client ID, from Settings > Integrations > API credentials.",
+        },
+        PERSONIO_CLIENT_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API client secret.",
+        },
+        PERSONIO_COMPANY_ID: { type: "string", description: "Company ID, recommended." },
+        PERSONIO_RECRUITING_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "Recruiting API token, only to create applications.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @namkrub/pterodactyl-mcp.
+    slug: "pterodactyl",
+    name: "Pterodactyl",
+    description:
+      "Manage game servers on a Pterodactyl panel — power, console, files, backups, schedules and databases. An admin key adds nodes, users and server creation. Requires a client API key.",
+    repoUrl: "https://github.com/namnarak/Pterodactyl-MCP",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @namkrub/pterodactyl-mcp@0.2.0",
+    version: "0.2.0",
+    configSchema: {
+      properties: {
+        PTERODACTYL_URL: {
+          type: "string",
+          required: true,
+          description: "Panel URL, e.g. https://panel.example.com.",
+        },
+        PTERODACTYL_CLIENT_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Client API key (ptlc_…).",
+        },
+        PTERODACTYL_APP_KEY: {
+          type: "string",
+          secret: true,
+          description: "Application API key (ptla_…), only for admin tools.",
+        },
+      },
+    },
+  },
+  {
+    // npm: ravelry-mcp.
+    slug: "ravelry",
+    name: "Ravelry",
+    description:
+      "Knit and crochet with Ravelry — search patterns, yarns, designers and shops, and manage your queue, stash, favorites and projects. Requires personal API keys.",
+    repoUrl: "https://github.com/buzzsurfr/ravelry-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y ravelry-mcp@0.1.0",
+    version: "0.1.0",
+    configSchema: {
+      properties: {
+        RAVELRY_ACCESS_KEY: {
+          type: "string",
+          required: true,
+          description: "Access key of a personal app, from ravelry.com/pro/developer.",
+        },
+        RAVELRY_PERSONAL_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Personal key of the app.",
+        },
+      },
+    },
+  },
+  {
+    // npm: rundeck-mcp-server, community server.
+    slug: "rundeck",
+    name: "Rundeck",
+    description:
+      "Operate Rundeck — run, retry and schedule jobs, follow executions and their output, and manage projects and nodes. It can also delete jobs. Requires an API token.",
+    repoUrl: "https://github.com/mariomorenodev/rundeck-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y rundeck-mcp-server@1.0.4",
+    version: "1.0.4",
+    configSchema: {
+      properties: {
+        RUNDECK_URL: {
+          type: "string",
+          required: true,
+          description: "Server URL, e.g. https://rundeck.example.com.",
+        },
+        RUNDECK_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token, from your Rundeck profile.",
+        },
+        RUNDECK_API_VERSION: { type: "string", description: "API version, 41 by default." },
+      },
+    },
+  },
+  {
+    // npm: @simplelocalize/simplelocalize-mcp, official.
+    slug: "simplelocalize",
+    name: "SimpleLocalize",
+    description:
+      "Manage translations in SimpleLocalize — translation keys, languages and texts of a project. Official server. Requires a project API key.",
+    repoUrl: "https://github.com/simplelocalize/simplelocalize-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @simplelocalize/simplelocalize-mcp@1.1.0",
+    version: "1.1.0",
+    configSchema: {
+      properties: {
+        SIMPLELOCALIZE_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Project API key.",
+        },
+      },
+    },
+  },
 ];
 
 // Servers with no viable runtime in a Node box: github (Go/Docker-only) and the
@@ -9186,4 +9744,25 @@ export const CATEGORY: Record<string, string> = {
   cloudflare: "web",
   // Added 2026-12-22 (niche batch 12, replacement)
   bandcamp: "creative",
+  // Added 2026-12-22 (niche batch 13)
+  brandfetch: "creative",
+  buffer: "productivity",
+  bunny: "web",
+  civicrm: "productivity",
+  civo: "dev",
+  cloudron: "dev",
+  dataiku: "data",
+  drone: "dev",
+  gocd: "dev",
+  grav: "web",
+  instatus: "dev",
+  "invoice-ninja": "productivity",
+  languagetool: "productivity",
+  "mercado-pago": "productivity",
+  nats: "dev",
+  personio: "productivity",
+  pterodactyl: "dev",
+  ravelry: "creative",
+  rundeck: "dev",
+  simplelocalize: "dev",
 };
