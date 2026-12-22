@@ -376,7 +376,6 @@ const LOGOS: Record<string, LogoSpec> = {
   qualys: { si: "qualys" },
   mikrotik: { si: "mikrotik", hex: null },
   temporal: { si: "temporal", hex: null },
-  modal: { si: "modal" },
   siyuan: { si: "siyuan" },
   teamspeak: { si: "teamspeak" },
   matrix: { si: "matrix", hex: null },
@@ -389,6 +388,7 @@ const LOGOS: Record<string, LogoSpec> = {
   "google-fonts": { si: "googlefonts" },
   tangled: { si: "tangled", hex: null },
   keenetic: { si: "keenetic" },
+  openwrt: { si: "openwrt" },
   kiwix: {
     si: "kiwix",
     hex: null,

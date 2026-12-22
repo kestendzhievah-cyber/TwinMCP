@@ -750,13 +750,11 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
   grocy:
     "Gère la maison avec Grocy : consulter et mettre à jour le stock, les produits, les listes de courses, les recettes et les corvées. Nécessite une URL Grocy joignable depuis le serveur et une clé API.",
   qualys:
-    "Enquête sur la sécurité avec Qualys : priorités de la semaine, recherche de vulnérabilités et d’actifs, risque, contrôles de conformité et plans de remédiation. Nécessite un compte Qualys avec accès API.",
+    "Enquête sur la sécurité avec Qualys : vue d’ensemble, recherche de vulnérabilités et d’actifs, risque, contrôles de conformité, plans de remédiation et rapports. Nécessite un compte Qualys avec accès API.",
   mikrotik:
     "Gère un routeur MikroTik : lire sa configuration, son pare-feu, son NAT, son DNS et ses interfaces, modifier des règles. Nécessite une adresse d’API RouterOS joignable depuis le serveur et un utilisateur dédié.",
   temporal:
     "Pilote des workflows Temporal : démarrer, interroger, signaler, annuler et inspecter workflows et activités, lancer des lots, gérer les planifications. Nécessite une adresse Temporal joignable depuis le serveur.",
-  modal:
-    "Inspecte votre compte Modal, en lecture seule : applications, déploiements, conteneurs, sandboxes, volumes et logs, avec résumé des échecs. Nécessite un jeton Modal.",
   siyuan:
     "Utilise vos notes SiYuan : trouver carnets et documents, chercher et modifier des blocs, créer des documents, lire l’historique. Nécessite une URL SiYuan joignable depuis le serveur et son jeton API.",
   teamspeak:
@@ -782,6 +780,8 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Surveille un routeur Keenetic, en lecture seule par défaut : système, interfaces, appareils connectés, Wi-Fi, routes et débit WAN. Nécessite une adresse de routeur joignable depuis le serveur et ses identifiants.",
   kiwix:
     "Lit les copies hors ligne de Wikipédia et d’autres sites depuis votre serveur Kiwix : lister les livres disponibles, y chercher et récupérer des articles. Nécessite une URL Kiwix joignable depuis le serveur.",
+  openwrt:
+    "Surveille un routeur OpenWrt : état du système et du réseau, logs ; peut aussi le redémarrer ou régler ses LED. Nécessite une adresse de routeur avec LuCI RPC joignable depuis le serveur et son mot de passe.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -1562,9 +1562,6 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "temporal.TEMPORAL_NAMESPACE": "Namespace, default si vide.",
   "temporal.TEMPORAL_API_KEY": "Clé API Temporal Cloud.",
   "temporal.TEMPORAL_TLS_ENABLED": "true pour une connexion TLS.",
-  "modal.MODAL_TOKEN_ID": "Token ID (modal.com/settings/tokens).",
-  "modal.MODAL_TOKEN_SECRET": "Token secret.",
-  "modal.MODAL_ENVIRONMENT": "Environnement Modal.",
   "siyuan.SIYUAN_API_URL": "URL de SiYuan, ex. https://siyuan.example.com.",
   "siyuan.SIYUAN_API_TOKEN": "Jeton API (Settings → About).",
   "teamspeak.TEAMSPEAK_HOST": "Adresse du serveur.",
@@ -1596,6 +1593,9 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "keenetic.KEENETIC_PASS": "Mot de passe.",
   "keenetic.KEENETIC_SAFE_MODE": "true (par défaut) ou false pour autoriser les modifications.",
   "kiwix.KIWIX_BASE_URL": "URL de Kiwix, ex. https://kiwix.example.com.",
+  "openwrt.OPENWRT_HOST": "URL du routeur, ex. https://routeur.example.com.",
+  "openwrt.OPENWRT_USERNAME": "Nom d’utilisateur, root par défaut.",
+  "openwrt.OPENWRT_PASSWORD": "Mot de passe.",
 };
 
 /** The server's description in a locale (French falls back to the seed's English). */

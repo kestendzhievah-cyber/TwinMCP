@@ -7888,7 +7888,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     slug: "qualys",
     name: "Qualys",
     description:
-      "Investigate security with Qualys — weekly priorities, vulnerability and asset investigation, risk, compliance checks and remediation plans. Requires a Qualys account with API access.",
+      "Investigate security with Qualys — security overview, vulnerability and asset investigation, risk, compliance checks, remediation plans and reports. Requires a Qualys account with API access.",
     repoUrl: "https://github.com/nelssec/qualys-mcp",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
@@ -7961,34 +7961,6 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
         TEMPORAL_NAMESPACE: { type: "string", description: "Namespace, default if empty." },
         TEMPORAL_API_KEY: { type: "string", secret: true, description: "Temporal Cloud API key." },
         TEMPORAL_TLS_ENABLED: { type: "string", description: "true for a TLS connection." },
-      },
-    },
-  },
-  {
-    // PyPI: modal-mcp; read-only by default.
-    slug: "modal",
-    name: "Modal",
-    description:
-      "Inspect your Modal account, read-only — apps, deployments, containers, sandboxes, volumes and logs, with failure summaries. Requires a Modal token.",
-    repoUrl: "https://github.com/php-workx/modal-mcp",
-    runtime: "node",
-    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "uvx modal-mcp@0.1.0",
-    version: "0.1.0",
-    configSchema: {
-      properties: {
-        MODAL_TOKEN_ID: {
-          type: "string",
-          required: true,
-          description: "Token ID (modal.com/settings/tokens).",
-        },
-        MODAL_TOKEN_SECRET: {
-          type: "string",
-          required: true,
-          secret: true,
-          description: "Token secret.",
-        },
-        MODAL_ENVIRONMENT: { type: "string", description: "Modal environment." },
       },
     },
   },
@@ -8078,7 +8050,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     },
   },
   {
-    // PyPI: mqtt-mcp-server.
+    // PyPI: mqtt-mcp-server; its console script never awaits main, so run the module.
     slug: "mqtt",
     name: "MQTT",
     description:
@@ -8086,7 +8058,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     repoUrl: "https://pypi.org/project/mqtt-mcp-server/",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "uvx --with mcp~=1.0 mqtt-mcp-server@1.0.7",
+    startCmd: "uvx --with mcp~=1.0 --from mqtt-mcp-server@1.0.7 python -m mqtt_mcp.server",
     version: "1.0.7",
     configSchema: {
       properties: {
@@ -8304,6 +8276,35 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
           type: "string",
           required: true,
           description: "Kiwix URL, e.g. https://kiwix.example.com.",
+        },
+      },
+    },
+  },
+  // ── Added 2026-12-22 (niche batch 11, replacement) ──
+  {
+    // PyPI: openwrt-mcp; needs the LuCI RPC.
+    slug: "openwrt",
+    name: "OpenWrt",
+    description:
+      "Check on an OpenWrt router — system and network status, logs — and reboot it or set its LEDs. Requires a router address with LuCI RPC reachable from the server and its password.",
+    repoUrl: "https://pypi.org/project/openwrt-mcp/",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx openwrt-mcp@0.1.7",
+    version: "0.1.7",
+    configSchema: {
+      properties: {
+        OPENWRT_HOST: {
+          type: "string",
+          required: true,
+          description: "Router URL, e.g. https://router.example.com.",
+        },
+        OPENWRT_USERNAME: { type: "string", description: "Username, root by default." },
+        OPENWRT_PASSWORD: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Password.",
         },
       },
     },
@@ -8646,7 +8647,6 @@ export const CATEGORY: Record<string, string> = {
   qualys: "dev",
   mikrotik: "dev",
   temporal: "dev",
-  modal: "dev",
   siyuan: "productivity",
   teamspeak: "productivity",
   matrix: "productivity",
@@ -8661,4 +8661,6 @@ export const CATEGORY: Record<string, string> = {
   keenetic: "dev",
   // Added 2026-12-22 (niche batch 11, replacement)
   kiwix: "web",
+  // Added 2026-12-22 (niche batch 11, replacement)
+  openwrt: "dev",
 };
