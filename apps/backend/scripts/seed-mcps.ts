@@ -4,7 +4,7 @@ loadEnv();
 
 import postgres from "postgres";
 import { drizzle } from "drizzle-orm/postgres-js";
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, sql } from "drizzle-orm";
 import { randomUUID } from "node:crypto";
 import * as schema from "../src/db/schema";
 // The catalogue itself (entries, retired slugs, categories) lives in a pure
@@ -23,46 +23,53 @@ if (!url) {
 const client = postgres(url, { max: 1, ssl: process.env.DB_SSL === "disable" ? false : "require" });
 const db = drizzle(client, { schema });
 
+// The container opens the site only once the seed is done, so rows go in
+// batches: one round trip each instead of one per MCP.
+const BATCH_SIZE = 100;
+
 async function main() {
   console.log(`[seed] upserting ${OFFICIAL_MCPS.length} official MCPs…`);
-  for (const m of OFFICIAL_MCPS) {
+  const rows = OFFICIAL_MCPS.map((m) => ({
+    id: randomUUID(),
+    slug: m.slug,
+    name: m.name,
+    description: m.description,
+    repoUrl: m.repoUrl ?? null,
+    runtime: m.runtime,
+    installCmd: m.installCmd,
+    startCmd: m.startCmd,
+    version: m.version,
+    configSchema: m.configSchema,
+    hostMode: m.hostMode ?? "box",
+    category: m.category ?? CATEGORY[m.slug] ?? null,
+    isOfficial: true,
+    isPublic: true,
+  }));
+  for (let i = 0; i < rows.length; i += BATCH_SIZE) {
+    const batch = rows.slice(i, i + BATCH_SIZE);
     await db
       .insert(schema.mcpServers)
-      .values({
-        id: randomUUID(),
-        slug: m.slug,
-        name: m.name,
-        description: m.description,
-        repoUrl: m.repoUrl ?? null,
-        runtime: m.runtime,
-        installCmd: m.installCmd,
-        startCmd: m.startCmd,
-        version: m.version,
-        configSchema: m.configSchema,
-        hostMode: m.hostMode ?? "box",
-        category: m.category ?? CATEGORY[m.slug] ?? null,
-        isOfficial: true,
-        isPublic: true,
-      })
-      // Upsert so re-seeding actually updates install/start/version on existing rows.
+      .values(batch)
+      // Upsert so re-seeding actually updates install/start/version on existing
+      // rows. `excluded` is the row that was about to be inserted; the id stays.
       .onConflictDoUpdate({
         target: schema.mcpServers.slug,
         set: {
-          name: m.name,
-          description: m.description,
-          repoUrl: m.repoUrl ?? null,
-          runtime: m.runtime,
-          installCmd: m.installCmd,
-          startCmd: m.startCmd,
-          version: m.version,
-          configSchema: m.configSchema,
-          hostMode: m.hostMode ?? "box",
-          category: m.category ?? CATEGORY[m.slug] ?? null,
-          isOfficial: true,
-          isPublic: true,
+          name: sql`excluded.name`,
+          description: sql`excluded.description`,
+          repoUrl: sql`excluded.repo_url`,
+          runtime: sql`excluded.runtime`,
+          installCmd: sql`excluded.install_cmd`,
+          startCmd: sql`excluded.start_cmd`,
+          version: sql`excluded.version`,
+          configSchema: sql`excluded.config_schema`,
+          hostMode: sql`excluded.host_mode`,
+          category: sql`excluded.category`,
+          isOfficial: sql`excluded.is_official`,
+          isPublic: sql`excluded.is_public`,
         },
       });
-    console.log(`  ✓ ${m.slug}@${m.version}`);
+    console.log(`  ✓ ${i + batch.length}/${rows.length}`);
   }
 
   // Hide deprecated/archived official entries from the catalog (keep rows for FK).

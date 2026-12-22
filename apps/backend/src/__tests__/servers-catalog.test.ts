@@ -16,6 +16,13 @@ describe("public server catalogue", () => {
     expect(retired.has("github")).toBe(true);
   });
 
+  // The seed upserts in batches: Postgres rejects a whole batch that holds the
+  // same slug twice, so one duplicate would block up to 100 entries.
+  it("never repeats a slug", () => {
+    const slugs = OFFICIAL_MCPS.map((m) => m.slug);
+    expect(slugs.filter((s, i) => slugs.indexOf(s) !== i)).toEqual([]);
+  });
+
   it("only lists installable MCPs", () => {
     for (const s of SERVERS) {
       expect(seeded.has(s.slug), `${s.slug} is not in the seed`).toBe(true);
