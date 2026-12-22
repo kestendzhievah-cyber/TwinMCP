@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import {
   CREDIT_DOCS_URL,
   CREDIT_EXHAUSTED_MESSAGE,
@@ -134,8 +134,11 @@ describe("proxyRateLimited (per-minute abuse limiter)", () => {
   };
 
   it("same text, headers and window fields as rateLimited(), plus the JSON-RPC envelope", async () => {
+    // Retry-After is counted from now: freeze the clock so both read the same second.
+    const now = vi.spyOn(Date, "now").mockReturnValue(Date.now());
     const plain = rateLimited(true, info);
     const proxied = proxyRateLimited(RID, 9, true, info);
+    now.mockRestore();
     expect(proxied.status).toBe(429);
     for (const h of ["Retry-After", "X-RateLimit-Limit", "X-RateLimit-Remaining"]) {
       expect(proxied.headers.get(h)).toBe(plain.headers.get(h));
