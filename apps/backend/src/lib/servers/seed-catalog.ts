@@ -6745,7 +6745,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     slug: "gerrit",
     name: "Gerrit",
     description:
-      "Review code on Gerrit — search changes, read their files, diffs and comments, and see projects and reviewers. Read-only unless you allow writes. Requires your Gerrit URL, username and HTTP password.",
+      "Review code on Gerrit — search changes, read their files, diffs and comments, and get reviewer suggestions. Read-only unless you allow writes. Requires your Gerrit URL, username and HTTP password.",
     repoUrl: "https://github.com/GyeongHoKim/gerrit-mcp-server",
     runtime: "node",
     installCmd: "true",

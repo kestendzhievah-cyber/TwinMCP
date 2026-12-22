@@ -659,7 +659,7 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
   pinboard:
     "Cherche dans vos favoris Pinboard, en lecture seule : retrouver des liens enregistrés par texte ou étiquette, lister les favoris récents et vos étiquettes. Nécessite votre jeton API Pinboard.",
   gerrit:
-    "Fait la revue de code sur Gerrit : chercher des changements, lire leurs fichiers, diffs et commentaires, voir projets et relecteurs. En lecture seule sauf si vous autorisez l’écriture. Nécessite l’URL de Gerrit, votre identifiant et votre mot de passe HTTP.",
+    "Fait la revue de code sur Gerrit : chercher des changements, lire leurs fichiers, diffs et commentaires, obtenir des suggestions de relecteurs. En lecture seule sauf si vous autorisez l’écriture. Nécessite l’URL de Gerrit, votre identifiant et votre mot de passe HTTP.",
   audiobookshelf:
     "Parcourt votre serveur Audiobookshelf : bibliothèques, livres audio et podcasts, leurs détails et chapitres, votre progression d’écoute. Nécessite l’URL d’Audiobookshelf et un jeton API.",
   caddy:
