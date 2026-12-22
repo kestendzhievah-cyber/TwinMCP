@@ -664,6 +664,45 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Parcourt votre serveur Audiobookshelf : bibliothèques, livres audio et podcasts, leurs détails et chapitres, votre progression d’écoute. Nécessite l’URL d’Audiobookshelf et un jeton API.",
   caddy:
     "Gère un serveur web Caddy par son API d’administration : lire et modifier la configuration, les routes, les reverse proxies et le TLS, recharger sans risque. Nécessite une API d’administration Caddy joignable depuis le serveur.",
+  codacy:
+    "Suit la qualité du code avec Codacy : notes des dépôts, problèmes, duplication et couverture, résultats des pull requests et alertes de sécurité. Nécessite un jeton de compte Codacy.",
+  unsplash:
+    "Trouve des photos sur Unsplash : recherche de photos, collections et photographes, thèmes, chaque photo avec son attribution. Nécessite une clé d’accès Unsplash gratuite.",
+  mainwp:
+    "Gère plusieurs sites WordPress depuis votre tableau de bord MainWP : état des sites, extensions, thèmes, mises à jour disponibles et synchronisations. Le mode sûr, actif par défaut, bloque les actions destructrices. Nécessite l’URL du tableau de bord et un mot de passe d’application.",
+  "onlyoffice-docspace":
+    "Travaille dans ONLYOFFICE DocSpace : salles, dossiers et fichiers, partage et niveaux d’accès, personnes. Nécessite l’URL de votre DocSpace et une clé API.",
+  kibana:
+    "Travaille avec Kibana : chercher dans les données Elasticsearch, trouver et modifier tableaux de bord et autres objets enregistrés, contrôler leur état, appeler l’API Kibana. Nécessite l’URL de Kibana et une clé API.",
+  appsignal:
+    "Analyse vos applications avec AppSignal : exceptions, requêtes lentes, incidents de performance et anomalies, logs, métriques et déploiements. Nécessite une clé API AppSignal.",
+  "pagespeed-insights":
+    "Mesure des pages web avec Google PageSpeed Insights : Core Web Vitals, diagnostics Lighthouse, analyses par lot et comparaisons. Une clé API Google gratuite relève le quota et donne accès aux données de terrain.",
+  cratedb:
+    "Interroge CrateDB en SQL, en lecture seule : examiner tables et colonnes, contrôler l’état du cluster, chercher dans la documentation CrateDB. Nécessite l’URL de votre cluster.",
+  ghostfolio:
+    "Consulte votre portefeuille Ghostfolio, en lecture seule par défaut : positions, performance, dividendes, opérations, comptes et liste de suivi. Nécessite l’URL de Ghostfolio et votre jeton de sécurité.",
+  greptimedb:
+    "Interroge métriques, logs et traces dans GreptimeDB : requêtes SQL et de style PromQL, description des tables, plans de requête, pipelines et tableaux de bord. SQL en lecture seule par défaut. Nécessite l’adresse de GreptimeDB.",
+  limesurvey:
+    "Pilote des enquêtes LimeSurvey : créer et modifier questionnaires et questions, gérer les participants, envoyer des invitations, exporter les réponses. Nécessite l’API RemoteControl 2 en mode JSON-RPC et un compte.",
+  mastodon:
+    "Utilise votre compte Mastodon, en lecture seule par défaut : fils, notifications, signets, listes, recherche et tendances ; activez l’écriture pour publier et répondre. Nécessite votre instance et un jeton d’accès.",
+  "deutsche-bahn":
+    "Prépare des trajets en train en Allemagne avec les données en direct de la Deutsche Bahn : itinéraires, départs en gare, retards, perturbations, grèves et solutions de rechange. Aucune clé nécessaire.",
+  nixos:
+    "Consulte paquets et options Nix : nixpkgs, réglages NixOS, Home Manager et nix-darwin, et les versions passées d’un paquet. Aucune clé nécessaire.",
+  nextcloud:
+    "Travaille avec votre Nextcloud : fichiers, notes, agendas et tâches, contacts, tableaux Deck. Nécessite l’URL de Nextcloud, votre identifiant et un mot de passe d’application.",
+  porkbun:
+    "Gère vos domaines chez Porkbun, en lecture seule par défaut : enregistrements DNS et DNSSEC, serveurs de noms, redirections, certificats SSL, disponibilité et prix. Nécessite une clé API Porkbun et son secret.",
+  scaleway:
+    "Gère des ressources cloud Scaleway : par défaut instances, Kubernetes, bases de données, stockage objet, conteneurs, domaines et facturation. Les suppressions restent bloquées sauf si vous les autorisez. Nécessite une clé API Scaleway.",
+  migadu:
+    "Gère votre hébergement e-mail chez Migadu : domaines, boîtes, alias, identités, transferts, réécritures et réponses automatiques. Nécessite votre e-mail d’administration Migadu et une clé API.",
+  orcid:
+    "Cherche des chercheurs sur ORCID : profils, affiliations et publications, avec export BibTeX et RIS. Aucune clé nécessaire ; des identifiants gratuits relèvent la limite quotidienne.",
+  osu: "Explore osu! : statistiques et scores des joueurs, classements, recherche et détails de beatmaps, comparaison de joueurs. Nécessite une application OAuth osu! gratuite.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -1324,6 +1363,64 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "caddy.CADDY_ADMIN_URL":
     "URL de l’API d’administration, ex. https://caddy-admin.example.com (Caddy écoute sur localhost:2019 par défaut).",
   "caddy.CADDY_API_TOKEN": "Jeton Bearer, si votre point d’administration en demande un.",
+  "codacy.CODACY_ACCOUNT_TOKEN": "Jeton API du compte (My account → Access management).",
+  "unsplash.UNSPLASH_ACCESS_KEY": "Clé d’accès (unsplash.com/oauth/applications).",
+  "unsplash.UNSPLASH_APP_NAME": "Nom de votre application, utilisé dans les liens d’attribution.",
+  "mainwp.MAINWP_URL": "URL du tableau de bord MainWP, ex. https://dashboard.example.com.",
+  "mainwp.MAINWP_USER": "Nom d’utilisateur WordPress.",
+  "mainwp.MAINWP_APP_PASSWORD": "Mot de passe d’application (Comptes → Profil).",
+  "mainwp.MAINWP_SAFE_MODE": "true (par défaut) ou false pour autoriser les actions destructrices.",
+  "onlyoffice-docspace.DOCSPACE_BASE_URL": "URL de DocSpace, ex. https://example.onlyoffice.com.",
+  "onlyoffice-docspace.DOCSPACE_API_KEY": "Clé API (Outils de développement → Clés API).",
+  "kibana.KIBANA_URL": "URL de Kibana, ex. https://kibana.example.com.",
+  "kibana.KIBANA_API_KEY":
+    "Clé API (Stack Management → API keys). Ses droits fixent ce que le serveur peut modifier.",
+  "kibana.KIBANA_DEFAULT_SPACE": "Espace par défaut.",
+  "appsignal.APPSIGNAL_API_KEY": "Clé API personnelle (Account settings → API).",
+  "appsignal.APPSIGNAL_APP_ID": "ID de l’application, pour travailler sur une seule.",
+  "pagespeed-insights.GOOGLE_API_KEY":
+    "Clé API Google Cloud avec l’API PageSpeed Insights activée.",
+  "cratedb.CRATEDB_CLUSTER_URL":
+    "URL du cluster avec identifiants, ex. https://utilisateur:motdepasse@example.cratedb.net:4200.",
+  "ghostfolio.GHOSTFOLIO_URL": "URL de Ghostfolio, ex. https://ghostfol.io.",
+  "ghostfolio.GHOSTFOLIO_TOKEN": "Votre jeton de sécurité.",
+  "ghostfolio.READ_ONLY_MODE": "true (par défaut) ou false pour autoriser les modifications.",
+  "greptimedb.GREPTIMEDB_HOST": "Nom d’hôte.",
+  "greptimedb.GREPTIMEDB_PORT": "Port du protocole MySQL (4002 par défaut).",
+  "greptimedb.GREPTIMEDB_HTTP_PORT": "Port de l’API HTTP (4000 par défaut).",
+  "greptimedb.GREPTIMEDB_USER": "Nom d’utilisateur.",
+  "greptimedb.GREPTIMEDB_PASSWORD": "Mot de passe.",
+  "greptimedb.GREPTIMEDB_DATABASE": "Base de données (public par défaut).",
+  "limesurvey.LIMESURVEY_URL":
+    "URL RemoteControl, ex. https://enquete.example.com/index.php/admin/remotecontrol.",
+  "limesurvey.LIMESURVEY_USERNAME": "Nom d’utilisateur.",
+  "limesurvey.LIMESURVEY_PASSWORD": "Mot de passe.",
+  "mastodon.MASTODON_INSTANCE": "URL de l’instance, ex. https://mastodon.social.",
+  "mastodon.MASTODON_ACCESS_TOKEN":
+    "Jeton d’accès (Préférences → Développement → votre application).",
+  "mastodon.READ_ONLY": "true (par défaut) ou false pour autoriser publications et modifications.",
+  "nextcloud.NEXTCLOUD_HOST": "URL de Nextcloud, ex. https://cloud.example.com.",
+  "nextcloud.NEXTCLOUD_USERNAME": "Nom d’utilisateur.",
+  "nextcloud.NEXTCLOUD_PASSWORD": "Mot de passe d’application (Paramètres → Sécurité).",
+  "porkbun.PORKBUN_API_KEY":
+    "Clé API (porkbun.com/account/api) ; activez l’accès API pour chaque domaine.",
+  "porkbun.PORKBUN_SECRET_KEY": "Clé secrète.",
+  "porkbun.PORKBUN_GET_MUDDY": "Mettre true pour autoriser les modifications.",
+  "scaleway.SCW_ACCESS_KEY": "Clé d’accès (IAM → Clés API).",
+  "scaleway.SCW_SECRET_KEY": "Clé secrète.",
+  "scaleway.SCW_DEFAULT_PROJECT_ID": "ID du projet.",
+  "scaleway.SCW_DEFAULT_REGION": "Région, ex. fr-par.",
+  "scaleway.SCW_ENABLED_PRODUCTS":
+    "Liste de produits séparés par des virgules ; par défaut instance,k8s,rdb,object_storage,container,domain,billing.",
+  "scaleway.SCW_ENABLE_DELETE":
+    "Mettre true pour autoriser les suppressions, uniquement des ressources créées par ce serveur.",
+  "migadu.MIGADU_EMAIL": "E-mail du compte d’administration.",
+  "migadu.MIGADU_API_KEY": "Clé API (admin.migadu.com → My Account → API Keys).",
+  "migadu.MIGADU_DOMAIN": "Domaine par défaut.",
+  "orcid.ORCID_CLIENT_ID": "ID client de l’API publique (orcid.org/developer-tools).",
+  "orcid.ORCID_CLIENT_SECRET": "Secret client de l’API publique.",
+  "osu.OSU_CLIENT_ID": "ID client OAuth (osu.ppy.sh/home/account/edit → OAuth).",
+  "osu.OSU_CLIENT_SECRET": "Secret client OAuth.",
 };
 
 /** The server's description in a locale (French falls back to the seed's English). */

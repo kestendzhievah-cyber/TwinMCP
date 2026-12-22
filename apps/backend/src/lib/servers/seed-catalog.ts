@@ -6830,6 +6830,522 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
       },
     },
   },
+  // ── Added 2026-12-22 (niche batch 9) ──
+  {
+    // npm: @codacy/codacy-mcp, official.
+    slug: "codacy",
+    name: "Codacy",
+    description:
+      "Follow code quality with Codacy — repository grades, issues, duplication and coverage, pull request results and security findings. Requires a Codacy account token.",
+    repoUrl: "https://github.com/codacy/codacy-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @codacy/codacy-mcp@0.7.7",
+    version: "0.7.7",
+    configSchema: {
+      properties: {
+        CODACY_ACCOUNT_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Account API token (My account → Access management).",
+        },
+      },
+    },
+  },
+  {
+    // npm: @hanoak/unsplash-mcp-server.
+    slug: "unsplash",
+    name: "Unsplash",
+    description:
+      "Find photos on Unsplash — search photos, collections and photographers, browse topics, and get each photo with its attribution. Requires a free Unsplash access key.",
+    repoUrl: "https://github.com/hanoak/unsplash-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @hanoak/unsplash-mcp-server@1.2.1",
+    version: "1.2.1",
+    configSchema: {
+      properties: {
+        UNSPLASH_ACCESS_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Access key (unsplash.com/oauth/applications).",
+        },
+        UNSPLASH_APP_NAME: {
+          type: "string",
+          description: "Your registered app name, used in attribution links.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @mainwp/mcp, official; MAINWP_SAFE_MODE defaults to true here.
+    slug: "mainwp",
+    name: "MainWP",
+    description:
+      "Manage many WordPress sites from your MainWP Dashboard — site status, plugins, themes, available updates and syncs. Safe mode, on by default, blocks destructive actions. Requires your Dashboard URL and an application password.",
+    repoUrl: "https://github.com/mainwp/mainwp-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "MAINWP_SAFE_MODE=${MAINWP_SAFE_MODE:-true} npx -y @mainwp/mcp@1.10.0",
+    version: "1.10.0",
+    configSchema: {
+      properties: {
+        MAINWP_URL: {
+          type: "string",
+          required: true,
+          description: "MainWP Dashboard URL, e.g. https://dashboard.example.com.",
+        },
+        MAINWP_USER: { type: "string", required: true, description: "WordPress username." },
+        MAINWP_APP_PASSWORD: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Application password (Users → Profile).",
+        },
+        MAINWP_SAFE_MODE: {
+          type: "string",
+          description: "true (default) or false to allow destructive actions.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @onlyoffice/docspace-mcp, official.
+    slug: "onlyoffice-docspace",
+    name: "ONLYOFFICE DocSpace",
+    description:
+      "Work in ONLYOFFICE DocSpace — rooms, folders and files, sharing and access levels, and people. Requires your DocSpace URL and an API key.",
+    repoUrl: "https://github.com/ONLYOFFICE/docspace-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @onlyoffice/docspace-mcp@3.5.1",
+    version: "3.5.1",
+    configSchema: {
+      properties: {
+        DOCSPACE_BASE_URL: {
+          type: "string",
+          required: true,
+          description: "DocSpace URL, e.g. https://example.onlyoffice.com.",
+        },
+        DOCSPACE_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key (Developer Tools → API keys).",
+        },
+      },
+    },
+  },
+  {
+    // npm: @tocharianou/mcp-server-kibana.
+    slug: "kibana",
+    name: "Kibana",
+    description:
+      "Work with Kibana — search Elasticsearch data, find and edit dashboards and other saved objects, check dashboard health, and call the Kibana API. Requires your Kibana URL and an API key.",
+    repoUrl: "https://github.com/TocharianOU/mcp-server-kibana",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @tocharianou/mcp-server-kibana@0.12.2",
+    version: "0.12.2",
+    configSchema: {
+      properties: {
+        KIBANA_URL: {
+          type: "string",
+          required: true,
+          description: "Kibana URL, e.g. https://kibana.example.com.",
+        },
+        KIBANA_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description:
+            "API key (Stack Management → API keys). Its rights set what the server can change.",
+        },
+        KIBANA_DEFAULT_SPACE: { type: "string", description: "Default space." },
+      },
+    },
+  },
+  {
+    // npm: appsignal-mcp-server.
+    slug: "appsignal",
+    name: "AppSignal",
+    description:
+      "Investigate your apps with AppSignal — exceptions, slow requests, performance and anomaly incidents, logs, metrics and deploys. Requires an AppSignal API key.",
+    repoUrl: "https://github.com/pulsemcp/mcp-servers",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y appsignal-mcp-server@0.5.4",
+    version: "0.5.4",
+    configSchema: {
+      properties: {
+        APPSIGNAL_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Personal API key (Account settings → API).",
+        },
+        APPSIGNAL_APP_ID: { type: "string", description: "App ID, to work on one app." },
+      },
+    },
+  },
+  {
+    // npm: pagespeed-insights-mcp.
+    slug: "pagespeed-insights",
+    name: "PageSpeed Insights",
+    description:
+      "Measure web pages with Google PageSpeed Insights — Core Web Vitals, Lighthouse diagnostics, batches and page comparisons. A free Google API key raises the quota and unlocks field data.",
+    repoUrl: "https://github.com/ruslanlap/pagespeed-insights-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y pagespeed-insights-mcp@2.5.0",
+    version: "2.5.0",
+    configSchema: {
+      properties: {
+        GOOGLE_API_KEY: {
+          type: "string",
+          secret: true,
+          description: "Google Cloud API key with the PageSpeed Insights API enabled.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: cratedb-mcp, official; read-only by default.
+    slug: "cratedb",
+    name: "CrateDB",
+    description:
+      "Query CrateDB in SQL, read-only — inspect tables and columns, check cluster health, and look things up in the CrateDB documentation. Requires your cluster URL.",
+    repoUrl: "https://github.com/crate/cratedb-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx cratedb-mcp@0.1.3 serve",
+    version: "0.1.3",
+    configSchema: {
+      properties: {
+        CRATEDB_CLUSTER_URL: {
+          type: "string",
+          required: true,
+          secret: true,
+          description:
+            "Cluster URL with credentials, e.g. https://user:password@example.cratedb.net:4200.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: ghostfolio-mcp; READ_ONLY_MODE defaults to true here.
+    slug: "ghostfolio",
+    name: "Ghostfolio",
+    description:
+      "Look into your Ghostfolio portfolio, read-only by default — holdings, performance, dividends, activities, accounts and watchlist. Requires your Ghostfolio URL and security token.",
+    repoUrl: "https://github.com/mhajder/ghostfolio-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "READ_ONLY_MODE=${READ_ONLY_MODE:-true} uvx ghostfolio-mcp@1.10.2",
+    version: "1.10.2",
+    configSchema: {
+      properties: {
+        GHOSTFOLIO_URL: {
+          type: "string",
+          required: true,
+          description: "Ghostfolio URL, e.g. https://ghostfol.io.",
+        },
+        GHOSTFOLIO_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Your security token.",
+        },
+        READ_ONLY_MODE: {
+          type: "string",
+          description: "true (default) or false to allow changes.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: greptimedb-mcp-server, official; read-only unless GREPTIMEDB_ALLOW_WRITE.
+    slug: "greptimedb",
+    name: "GreptimeDB",
+    description:
+      "Query metrics, logs and traces in GreptimeDB — SQL and PromQL-style queries, table descriptions, query plans, pipelines and dashboards. Read-only SQL by default. Requires your GreptimeDB host.",
+    repoUrl: "https://github.com/GreptimeTeam/greptimedb-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx greptimedb-mcp-server@0.6.2",
+    version: "0.6.2",
+    configSchema: {
+      properties: {
+        GREPTIMEDB_HOST: { type: "string", required: true, description: "Host name." },
+        GREPTIMEDB_PORT: { type: "string", description: "MySQL protocol port (default 4002)." },
+        GREPTIMEDB_HTTP_PORT: { type: "string", description: "HTTP API port (default 4000)." },
+        GREPTIMEDB_USER: { type: "string", description: "Username." },
+        GREPTIMEDB_PASSWORD: { type: "string", secret: true, description: "Password." },
+        GREPTIMEDB_DATABASE: { type: "string", description: "Database (default public)." },
+      },
+    },
+  },
+  {
+    // PyPI: limesurvey-mcp.
+    slug: "limesurvey",
+    name: "LimeSurvey",
+    description:
+      "Run surveys on LimeSurvey — create and edit surveys and questions, manage participants, send invitations, and export responses. Requires the RemoteControl 2 API in JSON-RPC mode and an account.",
+    repoUrl: "https://github.com/pmanciniq/limesurvey-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --from limesurvey-mcp@1.0.0 limesurvey-mcp-server",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        LIMESURVEY_URL: {
+          type: "string",
+          required: true,
+          description:
+            "RemoteControl URL, e.g. https://survey.example.com/index.php/admin/remotecontrol.",
+        },
+        LIMESURVEY_USERNAME: { type: "string", required: true, description: "Username." },
+        LIMESURVEY_PASSWORD: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Password.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: mastodon-mcp-server; read-only unless READ_ONLY=false.
+    slug: "mastodon",
+    name: "Mastodon",
+    description:
+      "Use your Mastodon account, read-only by default — timelines, notifications, bookmarks, lists, search and trends; turn writes on to post and reply. Requires your instance and an access token.",
+    repoUrl: "https://github.com/VitexSoftware/mastodon-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --from mastodon-mcp-server@1.0.5 mastodon-mcp",
+    version: "1.0.5",
+    configSchema: {
+      properties: {
+        MASTODON_INSTANCE: {
+          type: "string",
+          required: true,
+          description: "Instance URL, e.g. https://mastodon.social.",
+        },
+        MASTODON_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Access token (Preferences → Development → your app).",
+        },
+        READ_ONLY: {
+          type: "string",
+          description: "true (default) or false to allow posting and other changes.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: mcp-deutsche-bahn; public pages, no key.
+    slug: "deutsche-bahn",
+    name: "Deutsche Bahn",
+    description:
+      "Plan train trips in Germany with live Deutsche Bahn data — journeys, station departures, delays, disruptions, strikes and alternatives. No key needed.",
+    repoUrl: "https://github.com/heykay/mcp-deutsche-bahn",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --with mcp~=1.0 mcp-deutsche-bahn@0.2.0",
+    version: "0.2.0",
+    configSchema: { properties: {} },
+  },
+  {
+    // PyPI: mcp-nixos; public data, no key.
+    slug: "nixos",
+    name: "NixOS",
+    description:
+      "Look up Nix packages and options — nixpkgs, NixOS, Home Manager and nix-darwin settings, and the versions a package has had. No key needed.",
+    repoUrl: "https://github.com/utensils/mcp-nixos",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mcp-nixos@3.2.0",
+    version: "3.2.0",
+    configSchema: { properties: {} },
+  },
+  {
+    // PyPI: nextcloud-mcp-server; five apps enabled, all of them would be over 110 tools.
+    slug: "nextcloud",
+    name: "Nextcloud",
+    description:
+      "Work with your Nextcloud — files, notes, calendars and tasks, contacts, and Deck boards. Requires your Nextcloud URL, username and an app password.",
+    repoUrl: "https://github.com/cbcoutinho/nextcloud-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd:
+      "uvx nextcloud-mcp-server@0.276.0 run --transport stdio --enable-app webdav --enable-app notes --enable-app calendar --enable-app contacts --enable-app deck",
+    version: "0.276.0",
+    configSchema: {
+      properties: {
+        NEXTCLOUD_HOST: {
+          type: "string",
+          required: true,
+          description: "Nextcloud URL, e.g. https://cloud.example.com.",
+        },
+        NEXTCLOUD_USERNAME: { type: "string", required: true, description: "Username." },
+        NEXTCLOUD_PASSWORD: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "App password (Settings → Security).",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: porkbun-mcp; read-only unless PORKBUN_GET_MUDDY.
+    slug: "porkbun",
+    name: "Porkbun",
+    description:
+      "Manage domains at Porkbun, read-only by default — DNS and DNSSEC records, nameservers, URL forwards, SSL bundles, availability and prices. Requires a Porkbun API key and secret.",
+    repoUrl: "https://github.com/major/porkbun-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx porkbun-mcp@1.1.2",
+    version: "1.1.2",
+    configSchema: {
+      properties: {
+        PORKBUN_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key (porkbun.com/account/api); turn on API access for each domain.",
+        },
+        PORKBUN_SECRET_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Secret key.",
+        },
+        PORKBUN_GET_MUDDY: { type: "string", description: "Set to true to allow changes." },
+      },
+    },
+  },
+  {
+    // PyPI: scaleway-mcp; product subset by default, deletes off unless SCW_ENABLE_DELETE.
+    slug: "scaleway",
+    name: "Scaleway",
+    description:
+      "Manage Scaleway cloud resources — instances, Kubernetes, databases, object storage, containers, domains and billing by default. Deletes stay off unless you allow them. Requires a Scaleway API key.",
+    repoUrl: "https://github.com/sndpl/scaleway-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd:
+      "SCW_ENABLED_PRODUCTS=${SCW_ENABLED_PRODUCTS:-instance,k8s,rdb,object_storage,container,domain,billing} uvx scaleway-mcp@0.1.0",
+    version: "0.1.0",
+    configSchema: {
+      properties: {
+        SCW_ACCESS_KEY: {
+          type: "string",
+          required: true,
+          description: "Access key (IAM → API keys).",
+        },
+        SCW_SECRET_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Secret key.",
+        },
+        SCW_DEFAULT_PROJECT_ID: { type: "string", required: true, description: "Project ID." },
+        SCW_DEFAULT_REGION: { type: "string", description: "Region, e.g. fr-par." },
+        SCW_ENABLED_PRODUCTS: {
+          type: "string",
+          description:
+            "Comma list of products; default instance,k8s,rdb,object_storage,container,domain,billing.",
+        },
+        SCW_ENABLE_DELETE: {
+          type: "string",
+          description: "Set to true to allow deletes, of resources this server created only.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: migadu-mcp.
+    slug: "migadu",
+    name: "Migadu",
+    description:
+      "Manage email hosting at Migadu — domains, mailboxes, aliases, identities, forwardings, rewrites and autoresponders. Requires your Migadu admin email and an API key.",
+    repoUrl: "https://github.com/Michaelzag/migadu-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx migadu-mcp@3.6.1",
+    version: "3.6.1",
+    configSchema: {
+      properties: {
+        MIGADU_EMAIL: { type: "string", required: true, description: "Admin account e-mail." },
+        MIGADU_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key (admin.migadu.com → My Account → API Keys).",
+        },
+        MIGADU_DOMAIN: { type: "string", description: "Default domain." },
+      },
+    },
+  },
+  {
+    // PyPI: orcid-mcp-server; public API, no key needed.
+    slug: "orcid",
+    name: "ORCID",
+    description:
+      "Search researchers on ORCID — profiles, affiliations and publications, with BibTeX and RIS exports. No key needed; free credentials raise the daily limit.",
+    repoUrl: "https://github.com/SMABoundless/orcid-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --with mcp~=1.0 orcid-mcp-server@1.0.2",
+    version: "1.0.2",
+    configSchema: {
+      properties: {
+        ORCID_CLIENT_ID: {
+          type: "string",
+          description: "Public API client ID (orcid.org/developer-tools).",
+        },
+        ORCID_CLIENT_SECRET: {
+          type: "string",
+          secret: true,
+          description: "Public API client secret.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: osu-mcp.
+    slug: "osu",
+    name: "osu!",
+    description:
+      "Explore osu! — player stats and scores, rankings, beatmap search and details, and player comparisons. Requires a free osu! OAuth application.",
+    repoUrl: "https://github.com/Osyanne/osu-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --with mcp~=1.0 osu-mcp@0.1.4",
+    version: "0.1.4",
+    configSchema: {
+      properties: {
+        OSU_CLIENT_ID: {
+          type: "string",
+          required: true,
+          description: "OAuth client ID (osu.ppy.sh/home/account/edit → OAuth).",
+        },
+        OSU_CLIENT_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "OAuth client secret.",
+        },
+      },
+    },
+  },
 ];
 
 // Servers with no viable runtime in a Node box: github (Go/Docker-only) and the
@@ -7118,4 +7634,25 @@ export const CATEGORY: Record<string, string> = {
   gerrit: "dev",
   audiobookshelf: "creative",
   caddy: "dev",
+  // Added 2026-12-22 (niche batch 9)
+  codacy: "dev",
+  unsplash: "creative",
+  mainwp: "web",
+  "onlyoffice-docspace": "productivity",
+  kibana: "data",
+  appsignal: "dev",
+  "pagespeed-insights": "web",
+  cratedb: "data",
+  ghostfolio: "data",
+  greptimedb: "data",
+  limesurvey: "productivity",
+  mastodon: "web",
+  "deutsche-bahn": "utility",
+  nixos: "dev",
+  nextcloud: "productivity",
+  porkbun: "dev",
+  scaleway: "dev",
+  migadu: "productivity",
+  orcid: "web",
+  osu: "utility",
 };

@@ -7,7 +7,8 @@
 // Umami Software), Apache Airflow and Apache Superset (Apache-2.0, credit
 // the ASF), Jenkins (CC-BY-SA-3.0, credit the Jenkins project), Redmine
 // (CC-BY-SA-2.5, credit Martin Herr), Forgejo (CC-BY-SA-4.0, credit the
-// Forgejo authors) and Iconify (MIT, credit Iconify OÜ). The trademarks remain the
+// Forgejo authors), Iconify (MIT, credit Iconify OÜ) and NixOS (CC-BY-4.0,
+// credit Tim Cuthbertson and the NixOS project). The trademarks remain the
 // property of their owners. There is NO npm dependency and NO runtime/CI CDN
 // call: this script is run by hand and its output file is committed.
 //
@@ -320,6 +321,30 @@ const LOGOS: Record<string, LogoSpec> = {
   gerrit: { si: "gerrit", hex: null },
   audiobookshelf: { si: "audiobookshelf" },
   caddy: { si: "caddy" },
+  codacy: { si: "codacy", hex: null },
+  unsplash: { si: "unsplash", hex: null },
+  mainwp: { si: "mainwp" },
+  "onlyoffice-docspace": { si: "onlyoffice", hex: null },
+  kibana: { si: "kibana" },
+  appsignal: { si: "appsignal" },
+  "pagespeed-insights": { si: "pagespeedinsights" },
+  cratedb: { si: "cratedb" },
+  ghostfolio: { si: "ghostfolio" },
+  greptimedb: { si: "greptimedb" },
+  limesurvey: { si: "limesurvey" },
+  mastodon: { si: "mastodon" },
+  "deutsche-bahn": { si: "deutschebahn" },
+  nixos: {
+    si: "nixos",
+    credit:
+      "NixOS logo by Tim Cuthbertson and the NixOS project, licensed under CC BY 4.0 (https://brand.nixos.org)",
+  },
+  nextcloud: { si: "nextcloud" },
+  porkbun: { si: "porkbun" },
+  scaleway: { si: "scaleway" },
+  migadu: { si: "migadu" },
+  orcid: { si: "orcid" },
+  osu: { si: "osu" },
 };
 
 interface SiEntry {
