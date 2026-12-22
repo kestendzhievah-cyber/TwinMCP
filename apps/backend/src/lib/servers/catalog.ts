@@ -704,6 +704,45 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Cherche des chercheurs sur ORCID : profils, affiliations et publications, avec export BibTeX et RIS. Aucune clé nécessaire ; des identifiants gratuits relèvent la limite quotidienne.",
   changedetection:
     "Surveille les changements de pages web avec changedetection.io : ajouter et modifier des surveillances, revérifier une page, voir son historique et les différences entre versions, classer par étiquette. Nécessite l’URL de changedetection.io et une clé API.",
+  "antv-chart":
+    "Dessine des graphiques avec AntV : courbes, barres, camemberts, radars, Sankey, treemaps, cartes, cartes mentales, organigrammes et diagrammes de flux. Aucune clé nécessaire. Les données du graphique sont envoyées au service de rendu public d’AntV.",
+  vuetify:
+    "Construit des interfaces Vue avec Vuetify : API des composants et directives par version, guides de fonctionnalités et d’installation, notes de version et plans de migration. Aucune clé nécessaire pour lire la documentation.",
+  "chakra-ui":
+    "Construit des interfaces React avec Chakra UI : lister les composants, lire leurs props et exemples, personnaliser le thème, relire du code qui passe de la v2 à la v3. Aucune clé nécessaire.",
+  "shadcn-ui":
+    "Travaille avec shadcn/ui : code source, démos et métadonnées des composants, blocs prêts à l’emploi et thèmes. Un jeton GitHub relève la limite de requêtes.",
+  tailscale:
+    "Surveille votre réseau Tailscale, en lecture seule par défaut : appareils, règles d’accès, DNS, clés d’authentification, utilisateurs et journal d’audit. Nécessite une clé API Tailscale.",
+  "google-tag-manager":
+    "Gère Google Tag Manager : comptes, conteneurs, balises, déclencheurs et variables, espaces de travail et versions. Nécessite un compte de service Google ajouté à votre conteneur GTM.",
+  testrail:
+    "Gère les tests dans TestRail : cas, suites, sections, campagnes, plans et résultats. Les suppressions restent bloquées sauf si vous les autorisez. Nécessite l’URL de TestRail, votre e-mail et une clé API.",
+  hashnode:
+    "Tient votre blog Hashnode : écrire, programmer et publier des brouillons, modifier des articles, gérer les séries, chercher dans les publications. Nécessite un jeton d’accès Hashnode.",
+  "sumo-logic":
+    "Enquête avec Sumo Logic : chercher dans les logs, interroger les métriques, gérer moniteurs, alertes, tableaux de bord et collecteurs. Nécessite un identifiant et une clé d’accès.",
+  codemagic:
+    "Lance des builds mobiles sur Codemagic : démarrer, suivre et annuler des builds, lire les logs, récupérer les artefacts, gérer applications, variables, webhooks et caches. Nécessite un jeton API Codemagic.",
+  printables:
+    "Trouve des modèles 3D sur Printables : recherche par mot-clé et catégorie, fiches et licences des modèles, liste des fichiers, auteurs, liens de téléchargement. Aucune clé nécessaire.",
+  pythonanywhere:
+    "Gère votre compte PythonAnywhere : lire et envoyer des fichiers, créer, configurer et recharger applications web et sites, programmer des tâches. Nécessite votre nom d’utilisateur et un jeton API.",
+  roboflow:
+    "Travaille avec des projets de vision par ordinateur Roboflow, en lecture seule par défaut : espaces de travail, projets, versions de jeux de données, recherche d’images et exports. Nécessite une clé API privée Roboflow.",
+  "srg-ssr":
+    "Consulte les données des médias publics suisses SRG SSR : météo, émissions TV et radio, programme, directs, votations et élections. Nécessite des identifiants développeur SRG SSR gratuits.",
+  favro:
+    "Organise le travail dans Favro : tableaux, colonnes et couloirs, créer, déplacer, attribuer et étiqueter des cartes, commentaires et collections. Nécessite votre e-mail Favro et un jeton API.",
+  transmission:
+    "Pilote votre serveur Transmission : lister les torrents et leur avancement, en ajouter, démarrer, arrêter, déplacer et retirer, vérifier l’espace libre. Nécessite une URL Transmission joignable depuis le serveur.",
+  simplenote:
+    "Utilise vos notes Simplenote : chercher, lire, créer et modifier des notes, gérer les étiquettes, restaurer d’anciennes versions, publier. Nécessite votre e-mail et votre mot de passe Simplenote.",
+  "nginx-proxy-manager":
+    "Consulte Nginx Proxy Manager, en lecture seule par défaut : hôtes proxy, certificats, streams et listes d’accès. Nécessite l’URL d’administration et votre compte.",
+  "inspire-hep":
+    "Cherche dans la littérature de physique des hautes énergies sur INSPIRE : articles, citations et références, auteurs, expériences, conférences, séminaires et offres d’emploi, avec export des citations. Aucune clé nécessaire.",
+  hevy: "Suit votre entraînement dans Hevy : séances, routines et exercices, estimation du maximum sur une répétition, volume par groupe musculaire et progression. Nécessite un abonnement Hevy PRO et sa clé API.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -1423,6 +1462,49 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "changedetection.CHANGEDETECTION_BASE_URL":
     "URL de changedetection.io, ex. https://veille.example.com.",
   "changedetection.CHANGEDETECTION_API_KEY": "Clé API (Settings → API).",
+  "vuetify.VUETIFY_API_KEY":
+    "Clé API Vuetify, seulement pour gérer vos propres bins et playgrounds.",
+  "chakra-ui.CHAKRA_PRO_API_KEY": "Clé Chakra UI Pro, seulement pour les modèles Pro.",
+  "shadcn-ui.GITHUB_PERSONAL_ACCESS_TOKEN": "Jeton GitHub, sans aucune permission.",
+  "tailscale.TAILSCALE_API_KEY": "Jeton d’accès API (Settings → Keys).",
+  "tailscale.TAILSCALE_READONLY": "1 (par défaut), ou 0 pour autoriser les modifications.",
+  "tailscale.TAILSCALE_PROFILE": "Jeu d’outils : minimal, core (par défaut) ou full.",
+  "google-tag-manager.GOOGLE_SERVICE_ACCOUNT_KEY":
+    "Contenu de la clé JSON du compte de service. Ses droits GTM fixent ce que le serveur peut modifier.",
+  "testrail.TESTRAIL_INSTANCE_URL": "URL de TestRail, ex. https://example.testrail.io.",
+  "testrail.TESTRAIL_USERNAME": "E-mail du compte.",
+  "testrail.TESTRAIL_API_KEY": "Clé API (My Settings → API Keys).",
+  "testrail.TESTRAIL_ALLOW_WRITE_OPERATIONS":
+    "true (par défaut) ou false pour un accès en lecture seule.",
+  "testrail.TESTRAIL_ALLOW_DELETE_OPERATIONS": "Mettre true pour autoriser les suppressions.",
+  "hashnode.HASHNODE_API_TOKEN": "Jeton d’accès personnel (Settings → Developer).",
+  "sumo-logic.SUMOLOGIC_ACCESS_ID": "Identifiant d’accès (Preferences → My Access Keys).",
+  "sumo-logic.SUMOLOGIC_ACCESS_KEY": "Clé d’accès. Son rôle fixe ce que le serveur peut modifier.",
+  "sumo-logic.SUMOLOGIC_ENDPOINT":
+    "Point d’accès API de votre région, ex. https://api.eu.sumologic.com.",
+  "codemagic.CODEMAGIC_API_KEY": "Jeton API (User settings → Integrations → Codemagic API).",
+  "codemagic.CODEMAGIC_DEFAULT_APP_ID": "ID de l’application par défaut.",
+  "pythonanywhere.PYTHONANYWHERE_USERNAME": "Nom d’utilisateur.",
+  "pythonanywhere.API_TOKEN": "Jeton API (Account → API token).",
+  "pythonanywhere.PYTHONANYWHERE_SITE": "eu.pythonanywhere.com pour un compte européen.",
+  "roboflow.ROBOFLOW_API_KEY": "Clé API privée (Settings → API Keys).",
+  "roboflow.ROBOFLOW_WORKSPACE": "Espace de travail par défaut.",
+  "roboflow.ROBOFLOW_MCP_MODE": "readonly (par défaut), curate ou full.",
+  "srg-ssr.SRGSSR_CONSUMER_KEY": "Consumer key (developer.srgssr.ch).",
+  "srg-ssr.SRGSSR_CONSUMER_SECRET": "Consumer secret.",
+  "favro.FAVRO_EMAIL": "E-mail du compte.",
+  "favro.FAVRO_API_TOKEN": "Jeton API (Mon profil → API Tokens).",
+  "transmission.TRANSMISSION_URL": "URL de Transmission, ex. https://transmission.example.com.",
+  "transmission.TRANSMISSION_USER": "Nom d’utilisateur.",
+  "transmission.TRANSMISSION_PASS": "Mot de passe.",
+  "simplenote.SIMPLENOTE_EMAIL": "E-mail du compte.",
+  "simplenote.SIMPLENOTE_PASSWORD": "Mot de passe.",
+  "nginx-proxy-manager.NPM_URL": "URL d’administration, ex. https://npm.example.com.",
+  "nginx-proxy-manager.NPM_EMAIL": "E-mail du compte.",
+  "nginx-proxy-manager.NPM_PASSWORD": "Mot de passe.",
+  "nginx-proxy-manager.NPM_READ_ONLY":
+    "true (par défaut) ou false pour autoriser les modifications.",
+  "hevy.HEVY_API_KEY": "Clé API (hevy.com/settings?developer).",
 };
 
 /** The server's description in a locale (French falls back to the seed's English). */

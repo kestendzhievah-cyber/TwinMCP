@@ -7,8 +7,9 @@
 // Umami Software), Apache Airflow and Apache Superset (Apache-2.0, credit
 // the ASF), Jenkins (CC-BY-SA-3.0, credit the Jenkins project), Redmine
 // (CC-BY-SA-2.5, credit Martin Herr), Forgejo (CC-BY-SA-4.0, credit the
-// Forgejo authors), Iconify (MIT, credit Iconify OÜ) and NixOS (CC-BY-4.0,
-// credit Tim Cuthbertson and the NixOS project). The trademarks remain the
+// Forgejo authors), Iconify (MIT, credit Iconify OÜ), NixOS (CC-BY-4.0,
+// credit Tim Cuthbertson and the NixOS project) and Vuetify (MIT, credit the
+// Vuetify team). The trademarks remain the
 // property of their owners. There is NO npm dependency and NO runtime/CI CDN
 // call: this script is run by hand and its output file is committed.
 //
@@ -345,6 +346,30 @@ const LOGOS: Record<string, LogoSpec> = {
   migadu: { si: "migadu" },
   orcid: { si: "orcid" },
   changedetection: { si: "changedetection" },
+  "antv-chart": { si: "antv" },
+  vuetify: {
+    si: "vuetify",
+    credit:
+      "Vuetify logo by the Vuetify team, licensed under MIT (https://vuetifyjs.com/resources/brand-kit)",
+  },
+  "chakra-ui": { si: "chakraui" },
+  "shadcn-ui": { si: "shadcnui", hex: null },
+  tailscale: { si: "tailscale", hex: null },
+  "google-tag-manager": { si: "googletagmanager" },
+  testrail: { si: "testrail" },
+  hashnode: { si: "hashnode" },
+  "sumo-logic": { si: "sumologic" },
+  codemagic: { si: "codemagic" },
+  printables: { si: "printables" },
+  pythonanywhere: { si: "pythonanywhere" },
+  roboflow: { si: "roboflow" },
+  "srg-ssr": { si: "srgssr" },
+  favro: { si: "favro" },
+  transmission: { si: "transmission" },
+  simplenote: { si: "simplenote" },
+  "nginx-proxy-manager": { si: "nginxproxymanager" },
+  "inspire-hep": { si: "inspire" },
+  hevy: { si: "hevy", hex: null },
 };
 
 interface SiEntry {

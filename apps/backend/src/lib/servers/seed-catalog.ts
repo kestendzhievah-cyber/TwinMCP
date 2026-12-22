@@ -7351,6 +7351,466 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
       },
     },
   },
+  // ── Added 2026-12-22 (niche batch 10) ──
+  {
+    // npm: @antv/mcp-server-chart, official; renders on AntV's public service.
+    slug: "antv-chart",
+    name: "AntV Chart",
+    description:
+      "Draw charts with AntV — line, bar, pie, radar, Sankey and treemap charts, maps, mind maps, flow and organisation diagrams. No key needed. The chart data is sent to AntV’s public rendering service.",
+    repoUrl: "https://github.com/antvis/mcp-server-chart",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @antv/mcp-server-chart@0.9.10",
+    version: "0.9.10",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: @vuetify/mcp, official.
+    slug: "vuetify",
+    name: "Vuetify",
+    description:
+      "Build Vue interfaces with Vuetify — component and directive APIs by version, feature and installation guides, release notes and upgrade plans. No key needed to read the docs.",
+    repoUrl: "https://github.com/vuetifyjs/mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @vuetify/mcp@0.12.2",
+    version: "0.12.2",
+    configSchema: {
+      properties: {
+        VUETIFY_API_KEY: {
+          type: "string",
+          secret: true,
+          description: "Vuetify API key, only to manage your own bins and playgrounds.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @chakra-ui/react-mcp, official.
+    slug: "chakra-ui",
+    name: "Chakra UI",
+    description:
+      "Build React interfaces with Chakra UI — list components, read their props and examples, customise the theme, and review code moving from v2 to v3. No key needed.",
+    repoUrl: "https://github.com/chakra-ui/chakra-ui",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @chakra-ui/react-mcp@2.1.1",
+    version: "2.1.1",
+    configSchema: {
+      properties: {
+        CHAKRA_PRO_API_KEY: {
+          type: "string",
+          secret: true,
+          description: "Chakra UI Pro key, only for the Pro templates.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @jpisnice/shadcn-ui-mcp-server.
+    slug: "shadcn-ui",
+    name: "shadcn/ui",
+    description:
+      "Work with shadcn/ui — component source code, demos and metadata, ready-made blocks and themes. A GitHub token raises the rate limit.",
+    repoUrl: "https://github.com/Jpisnice/shadcn-ui-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @jpisnice/shadcn-ui-mcp-server@3.0.0",
+    version: "3.0.0",
+    configSchema: {
+      properties: {
+        GITHUB_PERSONAL_ACCESS_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "GitHub token, no scope needed.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @yawlabs/tailscale-mcp; core profile and read-only by default here.
+    slug: "tailscale",
+    name: "Tailscale",
+    description:
+      "Look after your Tailscale network, read-only by default — devices, access rules, DNS, auth keys, users and the audit log. Requires a Tailscale API key.",
+    repoUrl: "https://github.com/YawLabs/tailscale-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd:
+      "TAILSCALE_PROFILE=${TAILSCALE_PROFILE:-core} TAILSCALE_READONLY=${TAILSCALE_READONLY:-1} npx -y @yawlabs/tailscale-mcp@0.29.2",
+    version: "0.29.2",
+    configSchema: {
+      properties: {
+        TAILSCALE_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API access token (Settings → Keys).",
+        },
+        TAILSCALE_READONLY: { type: "string", description: "1 (default), or 0 to allow changes." },
+        TAILSCALE_PROFILE: {
+          type: "string",
+          description: "Tool set: minimal, core (default) or full.",
+        },
+      },
+    },
+  },
+  {
+    // npm: google-tag-manager-mcp-server.
+    slug: "google-tag-manager",
+    name: "Google Tag Manager",
+    description:
+      "Manage Google Tag Manager — accounts, containers, tags, triggers and variables, workspaces and versions. Requires a Google service account added to your GTM container.",
+    repoUrl: "https://github.com/stape-io/google-tag-manager-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y google-tag-manager-mcp-server@7.0.0",
+    version: "7.0.0",
+    configSchema: {
+      properties: {
+        GOOGLE_SERVICE_ACCOUNT_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description:
+            "Contents of the service account JSON key. Its GTM rights set what the server can change.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @uarlouski/testrail-mcp-server; deletes off by default.
+    slug: "testrail",
+    name: "TestRail",
+    description:
+      "Manage tests in TestRail — cases, suites, sections, runs, plans and results. Deletes stay off unless you allow them. Requires your TestRail URL, e-mail and an API key.",
+    repoUrl: "https://github.com/uarlouski/testrail-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @uarlouski/testrail-mcp-server@3.4.0",
+    version: "3.4.0",
+    configSchema: {
+      properties: {
+        TESTRAIL_INSTANCE_URL: {
+          type: "string",
+          required: true,
+          description: "TestRail URL, e.g. https://example.testrail.io.",
+        },
+        TESTRAIL_USERNAME: { type: "string", required: true, description: "Account e-mail." },
+        TESTRAIL_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key (My Settings → API Keys).",
+        },
+        TESTRAIL_ALLOW_WRITE_OPERATIONS: {
+          type: "string",
+          description: "true (default) or false for read-only access.",
+        },
+        TESTRAIL_ALLOW_DELETE_OPERATIONS: {
+          type: "string",
+          description: "Set to true to allow deletes.",
+        },
+      },
+    },
+  },
+  {
+    // npm: hashnode-mcp.
+    slug: "hashnode",
+    name: "Hashnode",
+    description:
+      "Run your Hashnode blog — write, schedule and publish drafts, update posts, manage series, and search publications. Requires a Hashnode access token.",
+    repoUrl: "https://github.com/rawveg/hashnode-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y hashnode-mcp@1.0.1",
+    version: "1.0.1",
+    configSchema: {
+      properties: {
+        HASHNODE_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Personal access token (Settings → Developer).",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: sumo-logic-mcp.
+    slug: "sumo-logic",
+    name: "Sumo Logic",
+    description:
+      "Investigate with Sumo Logic — search logs, query metrics, and manage monitors, alerts, dashboards and collectors. Requires an access ID and key.",
+    repoUrl: "https://github.com/rajfirke/sumo-logic-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx sumo-logic-mcp@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        SUMOLOGIC_ACCESS_ID: {
+          type: "string",
+          required: true,
+          description: "Access ID (Preferences → My Access Keys).",
+        },
+        SUMOLOGIC_ACCESS_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Access key. Its role sets what the server can change.",
+        },
+        SUMOLOGIC_ENDPOINT: {
+          type: "string",
+          required: true,
+          description: "API endpoint of your region, e.g. https://api.eu.sumologic.com.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: codemagicmcp.
+    slug: "codemagic",
+    name: "Codemagic",
+    description:
+      "Run mobile builds on Codemagic — start, follow and cancel builds, read logs, get artifacts, and manage apps, variables, webhooks and caches. Requires a Codemagic API token.",
+    repoUrl: "https://pypi.org/project/codemagicmcp/",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --with mcp~=1.0 --from codemagicmcp@0.7.1 codemagic-mcp",
+    version: "0.7.1",
+    configSchema: {
+      properties: {
+        CODEMAGIC_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token (User settings → Integrations → Codemagic API).",
+        },
+        CODEMAGIC_DEFAULT_APP_ID: { type: "string", description: "Default app ID." },
+      },
+    },
+  },
+  {
+    // PyPI: printables-mcp; public API, no key, read-only.
+    slug: "printables",
+    name: "Printables",
+    description:
+      "Find 3D models on Printables — search by keyword and category, read model pages and licences, list files, browse authors, and get download links. No key needed.",
+    repoUrl: "https://github.com/feodor-ra/printables-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx printables-mcp@0.1.2",
+    version: "0.1.2",
+    configSchema: { properties: {} },
+  },
+  {
+    // PyPI: pythonanywhere-mcp-server, official.
+    slug: "pythonanywhere",
+    name: "PythonAnywhere",
+    description:
+      "Manage your PythonAnywhere account — read and upload files, create, configure and reload web apps and websites, and schedule tasks. Requires your username and an API token.",
+    repoUrl: "https://github.com/pythonanywhere/pythonanywhere-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx pythonanywhere-mcp-server@0.0.14",
+    version: "0.0.14",
+    configSchema: {
+      properties: {
+        PYTHONANYWHERE_USERNAME: { type: "string", required: true, description: "Username." },
+        API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token (Account → API token).",
+        },
+        PYTHONANYWHERE_SITE: {
+          type: "string",
+          description: "eu.pythonanywhere.com for an EU account.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: mcp-server-roboflow; read-only unless ROBOFLOW_MCP_MODE.
+    slug: "roboflow",
+    name: "Roboflow",
+    description:
+      "Work with Roboflow computer vision projects, read-only by default — workspaces, projects, dataset versions, image search and exports. Requires a Roboflow private API key.",
+    repoUrl: "https://github.com/MayankD409/Roboflow-MCP-Server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --with mcp~=1.0 mcp-server-roboflow@0.4.0",
+    version: "0.4.0",
+    configSchema: {
+      properties: {
+        ROBOFLOW_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Private API key (Settings → API Keys).",
+        },
+        ROBOFLOW_WORKSPACE: { type: "string", description: "Default workspace." },
+        ROBOFLOW_MCP_MODE: { type: "string", description: "readonly (default), curate or full." },
+      },
+    },
+  },
+  {
+    // PyPI: srgssr-mcp.
+    slug: "srg-ssr",
+    name: "SRG SSR",
+    description:
+      "Get Swiss public media data from SRG SSR — weather, TV and radio shows, programme guide, livestreams, votes and elections. Requires free SRG SSR developer credentials.",
+    repoUrl: "https://github.com/malkreide/srgssr-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx srgssr-mcp@2.3.0",
+    version: "2.3.0",
+    configSchema: {
+      properties: {
+        SRGSSR_CONSUMER_KEY: {
+          type: "string",
+          required: true,
+          description: "Consumer key (developer.srgssr.ch).",
+        },
+        SRGSSR_CONSUMER_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Consumer secret.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: favro-mcp.
+    slug: "favro",
+    name: "Favro",
+    description:
+      "Plan work in Favro — boards, columns and lanes, create, move, assign and tag cards, comments and collections. Requires your Favro e-mail and an API token.",
+    repoUrl: "https://pypi.org/project/favro-mcp/",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx favro-mcp@0.8.0",
+    version: "0.8.0",
+    configSchema: {
+      properties: {
+        FAVRO_EMAIL: { type: "string", required: true, description: "Account e-mail." },
+        FAVRO_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token (My profile → API Tokens).",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: transmission-mcp.
+    slug: "transmission",
+    name: "Transmission",
+    description:
+      "Control your Transmission server — list torrents and their progress, add, start, stop, move and remove them, and check free space. Requires a Transmission URL reachable from the server.",
+    repoUrl: "https://github.com/philogicae/transmission-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx transmission-mcp@1.1.0",
+    version: "1.1.0",
+    configSchema: {
+      properties: {
+        TRANSMISSION_URL: {
+          type: "string",
+          required: true,
+          description: "Transmission URL, e.g. https://transmission.example.com.",
+        },
+        TRANSMISSION_USER: { type: "string", description: "Username." },
+        TRANSMISSION_PASS: { type: "string", secret: true, description: "Password." },
+      },
+    },
+  },
+  {
+    // PyPI: simplenote-mcp-server.
+    slug: "simplenote",
+    name: "Simplenote",
+    description:
+      "Use your Simplenote notes — search, read, create and edit notes, manage tags, restore older versions, and publish. Requires your Simplenote e-mail and password.",
+    repoUrl: "https://pypi.org/project/simplenote-mcp-server/",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx simplenote-mcp-server@1.18.9",
+    version: "1.18.9",
+    configSchema: {
+      properties: {
+        SIMPLENOTE_EMAIL: { type: "string", required: true, description: "Account e-mail." },
+        SIMPLENOTE_PASSWORD: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Password.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: nginx-proxy-manager-mcp-server; NPM_READ_ONLY defaults to true here.
+    slug: "nginx-proxy-manager",
+    name: "Nginx Proxy Manager",
+    description:
+      "Look into Nginx Proxy Manager, read-only by default — proxy hosts, certificates, streams and access lists. Requires your admin URL and account.",
+    repoUrl: "https://github.com/euisuh/nginx-proxy-manager-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "NPM_READ_ONLY=${NPM_READ_ONLY:-true} uvx nginx-proxy-manager-mcp-server@0.6.0",
+    version: "0.6.0",
+    configSchema: {
+      properties: {
+        NPM_URL: {
+          type: "string",
+          required: true,
+          description: "Admin URL, e.g. https://npm.example.com.",
+        },
+        NPM_EMAIL: { type: "string", required: true, description: "Account e-mail." },
+        NPM_PASSWORD: { type: "string", required: true, secret: true, description: "Password." },
+        NPM_READ_ONLY: { type: "string", description: "true (default) or false to allow changes." },
+      },
+    },
+  },
+  {
+    // PyPI: inspire-mcp; public API, no key.
+    slug: "inspire-hep",
+    name: "INSPIRE HEP",
+    description:
+      "Search high-energy physics literature on INSPIRE — papers, citations and references, authors, experiments, conferences, seminars and jobs, with citation export. No key needed.",
+    repoUrl: "https://github.com/JacopoTorasso/inspire-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx inspire-mcp@0.6.0",
+    version: "0.6.0",
+    configSchema: { properties: {} },
+  },
+  {
+    // PyPI: hevy-mcp.
+    slug: "hevy",
+    name: "Hevy",
+    description:
+      "Follow your training in Hevy — workouts, routines and exercises, one-rep max estimates, volume by muscle group and progress. Requires a Hevy PRO subscription and its API key.",
+    repoUrl: "https://github.com/Vellarasan/hevy-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --with mcp~=1.0 hevy-mcp@0.1.2",
+    version: "0.1.2",
+    configSchema: {
+      properties: {
+        HEVY_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key (hevy.com/settings?developer).",
+        },
+      },
+    },
+  },
 ];
 
 // Servers with no viable runtime in a Node box: github (Go/Docker-only) and the
@@ -7661,4 +8121,25 @@ export const CATEGORY: Record<string, string> = {
   orcid: "web",
   // Added 2026-12-22 (niche batch 9, replacement)
   changedetection: "web",
+  // Added 2026-12-22 (niche batch 10)
+  "antv-chart": "creative",
+  vuetify: "dev",
+  "chakra-ui": "dev",
+  "shadcn-ui": "dev",
+  tailscale: "dev",
+  "google-tag-manager": "web",
+  testrail: "dev",
+  hashnode: "web",
+  "sumo-logic": "data",
+  codemagic: "dev",
+  printables: "creative",
+  pythonanywhere: "dev",
+  roboflow: "ai",
+  "srg-ssr": "web",
+  favro: "productivity",
+  transmission: "utility",
+  simplenote: "productivity",
+  "nginx-proxy-manager": "dev",
+  "inspire-hep": "web",
+  hevy: "utility",
 };
