@@ -131,6 +131,20 @@ describe("parseLaunch", () => {
     });
   });
 
+  it("skips uvx options and reads the pinned Python package", () => {
+    expect(parseLaunch("uvx --with mcp~=1.0 wallabag-mcp@0.1.0")).toMatchObject({
+      packageName: "wallabag-mcp",
+      pinnedVersion: "0.1.0",
+    });
+    expect(parseLaunch("uvx --python 3.12 mcp-redmine@2026.10.15")).toMatchObject({
+      packageName: "mcp-redmine",
+      pinnedVersion: "2026.10.15",
+    });
+    expect(
+      parseLaunch("A=${A:-1} uvx --with mcp~=1.0 --from limesurvey-mcp@1.0.0 limesurvey-mcp-server")
+    ).toMatchObject({ packageName: "limesurvey-mcp", pinnedVersion: "1.0.0", fromGit: false });
+  });
+
   it("reads a uvx --from git source", () => {
     expect(
       parseLaunch("uvx --from git+https://example.com/repo.git@main#subdirectory=x revit-mcp")
@@ -144,6 +158,10 @@ describe("parseLaunch", () => {
       expect(l.packageName, s.slug).toBeTruthy();
       // An npm pin in the command matches the seed's version field.
       if (l.launcher === "npx") expect(l.pinnedVersion, s.slug).toBe(s.seed.version);
+      if (l.launcher === "uvx") {
+        expect(l.packageName, s.slug).not.toMatch(/^-/);
+        if (l.pinnedVersion) expect(l.pinnedVersion, s.slug).toBe(s.seed.version);
+      }
     }
   });
 });

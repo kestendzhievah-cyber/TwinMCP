@@ -108,7 +108,7 @@ export interface LaunchInfo {
   command: string;
 }
 
-/** What a seed `startCmd` runs: `npx -y pkg@1.2.3 …`, `uvx pkg …`, `uvx --from git+… cmd`. */
+/** What a seed `startCmd` runs: `npx -y pkg@1.2.3 …`, `uvx --with dep pkg@1.2.3 …`, `uvx --from git+… cmd`. */
 export function parseLaunch(startCmd: string): LaunchInfo {
   const command = startCmd.trim();
   const npx = command.match(/\bnpx\s+-y\s+((?:@[^\s@/]+\/)?[^\s@]+)(?:@(\S+))?/);
@@ -123,25 +123,21 @@ export function parseLaunch(startCmd: string): LaunchInfo {
       command,
     };
   }
-  const uvxGit = command.match(/\buvx\s+--from\s+(\S+)\s+([A-Za-z0-9._-]+)/);
-  if (uvxGit) {
-    return {
-      runtime: "python",
-      launcher: "uvx",
-      packageName: uvxGit[2]!,
-      pinnedVersion: null,
-      fromGit: uvxGit[1]!.startsWith("git+"),
-      command,
-    };
-  }
-  const uvx = command.match(/\buvx\s+([A-Za-z0-9._-]+)(?:==(\S+))?/);
+  // Every uvx option used in the seed (--from, --with, --python) takes a value.
+  const uvx = command.match(/\buvx\s+((?:--\S+\s+\S+\s+)*)([A-Za-z0-9._-]+)(?:(?:==|@)(\S+))?/);
   if (uvx) {
+    const from = uvx[1]!.match(/--from\s+(\S+)/)?.[1];
+    const fromGit = from?.startsWith("git+") ?? false;
+    // `--from pkg@1.2.3 cmd`: the package is the source, not the command it runs.
+    const source =
+      from && !fromGit ? from.match(/^([A-Za-z0-9._-]+)(?:\[[^\]]*\])?(?:(?:==|@)(\S+))?$/) : null;
+    const version = (source ? source[2] : uvx[3]) ?? null;
     return {
       runtime: "python",
       launcher: "uvx",
-      packageName: uvx[1]!,
-      pinnedVersion: uvx[2] ?? null,
-      fromGit: false,
+      packageName: source ? source[1]! : uvx[2]!,
+      pinnedVersion: version === "latest" ? null : version,
+      fromGit,
       command,
     };
   }
