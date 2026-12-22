@@ -8563,7 +8563,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     slug: "splunk",
     name: "Splunk",
     description:
-      "Search and administer Splunk — run SPL searches, and manage saved searches, alerts, dashboards, lookups and indexes. It can also delete them: use a role with limited rights. Requires the management API reachable from the server.",
+      "Search and administer Splunk — run SPL searches, and manage saved searches, alerts, dashboards, indexes, users and roles. It can also delete them: use an account with limited rights. Requires the management API reachable from the server.",
     repoUrl: "https://github.com/pahar0/mcp-server-splunk",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
@@ -8587,31 +8587,6 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
           type: "string",
           secret: true,
           description: "Password, if you have no token.",
-        },
-      },
-    },
-  },
-  {
-    // PyPI: docusaurus-mcp.
-    slug: "docusaurus",
-    name: "Docusaurus",
-    description:
-      "Read any public Docusaurus site — browse its structure, search the docs and fetch pages as Markdown. Point it at your own or a vendor's documentation. No key needed.",
-    repoUrl: "https://github.com/mytsx/mcp-servers",
-    runtime: "node",
-    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "uvx docusaurus-mcp@2.0.0",
-    version: "2.0.0",
-    configSchema: {
-      properties: {
-        DOCUSAURUS_URL: {
-          type: "string",
-          required: true,
-          description: "Site URL, e.g. https://docs.example.com. It must publish a sitemap.xml.",
-        },
-        DOCUSAURUS_DESCRIPTION: {
-          type: "string",
-          description: "What the docs cover, to help the assistant pick this server.",
         },
       },
     },
@@ -8671,7 +8646,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     slug: "kaggle",
     name: "Kaggle",
     description:
-      "Use Kaggle — competitions and leaderboards, datasets, notebooks, models and discussions. It can also publish or delete your own datasets. Requires an API token.",
+      "Use Kaggle — competitions and leaderboards, datasets, notebooks, models and discussions. It can also publish or delete your own datasets and models. Requires an API token.",
     repoUrl: "https://github.com/Galaxy-Dawn/kaggle-mcp",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
@@ -8820,6 +8795,20 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
         },
       },
     },
+  },
+  // ── Added 2026-12-22 (niche batch 12, replacement) ──
+  {
+    // npm: bandcamp-mcp; reads public pages.
+    slug: "bandcamp",
+    name: "Bandcamp",
+    description:
+      "Dig through Bandcamp — search artists, albums, labels and tracks, read their details and browse by tag. Reads public pages only. No key needed.",
+    repoUrl: "https://github.com/Venut-Technologies/bandcamp-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y bandcamp-mcp@0.1.2",
+    version: "0.1.2",
+    configSchema: { properties: {} },
   },
 ];
 
@@ -9187,7 +9176,6 @@ export const CATEGORY: Record<string, string> = {
   modrinth: "dev",
   osu: "creative",
   splunk: "data",
-  docusaurus: "dev",
   coinmarketcap: "data",
   godaddy: "web",
   kaggle: "ai",
@@ -9196,4 +9184,6 @@ export const CATEGORY: Record<string, string> = {
   hackerone: "dev",
   devto: "web",
   cloudflare: "web",
+  // Added 2026-12-22 (niche batch 12, replacement)
+  bandcamp: "creative",
 };

@@ -801,15 +801,13 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Recherche sur Modrinth : mods, modpacks et plugins Minecraft, avec leurs versions, loaders et dépendances. Un jeton donne accès à vos propres projets.",
   osu: "Explore osu! : profils et scores des joueurs, recherche et détails des beatmaps, classements par pays, comparaisons de joueurs et actualités. Lecture seule. Nécessite une app OAuth osu!.",
   splunk:
-    "Interroge et administre Splunk : recherches SPL, gestion des recherches enregistrées, alertes, tableaux de bord, lookups et index. Peut aussi les supprimer : utilisez un rôle aux droits limités. Nécessite l’API de gestion joignable depuis le serveur.",
-  docusaurus:
-    "Lit n’importe quel site Docusaurus public : structure, recherche dans la documentation et pages en Markdown. À pointer vers votre documentation ou celle d’un éditeur. Sans clé.",
+    "Interroge et administre Splunk : recherches SPL, gestion des recherches enregistrées, alertes, tableaux de bord, index, utilisateurs et rôles. Peut aussi les supprimer : utilisez un compte aux droits limités. Nécessite l’API de gestion joignable depuis le serveur.",
   coinmarketcap:
     "Consulte les cryptomonnaies sur CoinMarketCap : recherche et fiches de jetons, derniers cours, plateformes d’échange et indicateurs globaux du marché. Lecture seule. Nécessite une clé API ; une offre gratuite existe.",
   godaddy:
     "Gère le DNS chez GoDaddy : liste, ajout, remplacement et suppression des enregistrements de vos domaines. Nécessite une clé API de production ; GoDaddy n’ouvre son API qu’à certains comptes.",
   kaggle:
-    "Utilise Kaggle : compétitions et classements, jeux de données, notebooks, modèles et discussions. Peut aussi publier ou supprimer vos propres jeux de données. Nécessite un jeton API.",
+    "Utilise Kaggle : compétitions et classements, jeux de données, notebooks, modèles et discussions. Peut aussi publier ou supprimer vos propres jeux de données et modèles. Nécessite un jeton API.",
   hackmd:
     "Travaille avec HackMD : liste, lecture, recherche, création, modification et suppression de vos notes Markdown et de celles de vos équipes. Nécessite un jeton API.",
   syncthing:
@@ -820,6 +818,8 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Écrit et lit sur DEV (dev.to) : création et modification de vos articles, consultation des articles, commentaires, tags, abonnés et organisations. Nécessite une clé API.",
   cloudflare:
     "Gère Cloudflare : DNS, zones, cache, Workers, KV, D1, R2 et statistiques, plus des audits de compte et le reste de l’API. Les suppressions restent bloquées sauf si vous les autorisez. Nécessite un jeton API.",
+  bandcamp:
+    "Fouille Bandcamp : recherche d’artistes, d’albums, de labels et de morceaux, fiches détaillées et navigation par tag. Lit uniquement les pages publiques. Sans clé.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -1663,10 +1663,6 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "splunk.SPLUNK_TOKEN": "Jeton d’authentification. À défaut, un identifiant et un mot de passe.",
   "splunk.SPLUNK_USERNAME": "Identifiant, si vous n’avez pas de jeton.",
   "splunk.SPLUNK_PASSWORD": "Mot de passe, si vous n’avez pas de jeton.",
-  "docusaurus.DOCUSAURUS_URL":
-    "URL du site, ex. https://docs.example.com. Il doit publier un sitemap.xml.",
-  "docusaurus.DOCUSAURUS_DESCRIPTION":
-    "Ce que couvre la documentation, pour aider l’assistant à choisir ce serveur.",
   "coinmarketcap.COINMARKETCAP_API_KEY": "Clé API, depuis pro.coinmarketcap.com.",
   "godaddy.GODADDY_API_KEY": "Clé API de production, depuis developer.godaddy.com/keys.",
   "godaddy.GODADDY_API_SECRET": "Secret API.",

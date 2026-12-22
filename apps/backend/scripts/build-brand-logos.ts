@@ -400,7 +400,6 @@ const LOGOS: Record<string, LogoSpec> = {
   modrinth: { si: "modrinth" },
   osu: { si: "osu" },
   splunk: { si: "splunk", hex: null },
-  docusaurus: { si: "docusaurus" },
   coinmarketcap: { si: "coinmarketcap", hex: null },
   godaddy: { si: "godaddy" },
   kaggle: { si: "kaggle" },
@@ -409,6 +408,7 @@ const LOGOS: Record<string, LogoSpec> = {
   hackerone: { si: "hackerone" },
   devto: { si: "devdotto", hex: null },
   cloudflare: { si: "cloudflare" },
+  bandcamp: { si: "bandcamp" },
   kiwix: {
     si: "kiwix",
     hex: null,
