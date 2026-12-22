@@ -8,8 +8,8 @@
 // the ASF), Jenkins (CC-BY-SA-3.0, credit the Jenkins project), Redmine
 // (CC-BY-SA-2.5, credit Martin Herr), Forgejo (CC-BY-SA-4.0, credit the
 // Forgejo authors), Iconify (MIT, credit Iconify OÜ), NixOS (CC-BY-4.0,
-// credit Tim Cuthbertson and the NixOS project) and Vuetify (MIT, credit the
-// Vuetify team). The trademarks remain the
+// credit Tim Cuthbertson and the NixOS project), Vuetify (MIT, credit the
+// Vuetify team) and Kiwix (CC-BY-SA-4.0, credit the Kiwix project). The trademarks remain the
 // property of their owners. There is NO npm dependency and NO runtime/CI CDN
 // call: this script is run by hand and its output file is committed.
 //
@@ -370,6 +370,31 @@ const LOGOS: Record<string, LogoSpec> = {
   "nginx-proxy-manager": { si: "nginxproxymanager" },
   "inspire-hep": { si: "inspire" },
   hevy: { si: "hevy", hex: null },
+  thunderstore: { si: "thunderstore" },
+  curseforge: { si: "curseforge" },
+  grocy: { si: "grocy" },
+  qualys: { si: "qualys" },
+  mikrotik: { si: "mikrotik", hex: null },
+  temporal: { si: "temporal", hex: null },
+  modal: { si: "modal" },
+  siyuan: { si: "siyuan" },
+  teamspeak: { si: "teamspeak" },
+  matrix: { si: "matrix", hex: null },
+  mqtt: { si: "mqtt" },
+  valorant: { si: "valorant" },
+  scopus: { si: "scopus" },
+  duplicati: { si: "duplicati" },
+  hostinger: { si: "hostinger" },
+  faceit: { si: "faceit" },
+  "google-fonts": { si: "googlefonts" },
+  tangled: { si: "tangled", hex: null },
+  keenetic: { si: "keenetic" },
+  kiwix: {
+    si: "kiwix",
+    hex: null,
+    credit:
+      "Kiwix logo by the Kiwix project, licensed under CC-BY-SA-4.0 (https://wiki.kiwix.org/wiki/Logo)",
+  },
 };
 
 interface SiEntry {

@@ -7820,6 +7820,494 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
       },
     },
   },
+  // ── Added 2026-12-22 (niche batch 11) ──
+  {
+    // PyPI: thunderstore-mcp; public API, no key.
+    slug: "thunderstore",
+    name: "Thunderstore",
+    description:
+      "Look up game mods on Thunderstore — search packages by community, read versions, dependencies, readmes, changelogs and wikis. No key needed.",
+    repoUrl: "https://pypi.org/project/thunderstore-mcp/",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx thunderstore-mcp@0.1.0",
+    version: "0.1.0",
+    configSchema: { properties: {} },
+  },
+  {
+    // PyPI: curseforge-mcp.
+    slug: "curseforge",
+    name: "CurseForge",
+    description:
+      "Look up game mods on CurseForge — search mods by game, category and version, read descriptions, files, dependencies and changelogs. Requires a CurseForge API key.",
+    repoUrl: "https://pypi.org/project/curseforge-mcp/",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx curseforge-mcp@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        CURSEFORGE_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key (console.curseforge.com).",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: grocy-mcp-server.
+    slug: "grocy",
+    name: "Grocy",
+    description:
+      "Run your household with Grocy — check and update stock, products, shopping lists, recipes and chores. Requires a Grocy URL reachable from the server and an API key.",
+    repoUrl: "https://github.com/margosmark/grocy-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx grocy-mcp-server@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        GROCY_URL: {
+          type: "string",
+          required: true,
+          description: "Grocy URL, e.g. https://grocy.example.com.",
+        },
+        GROCY_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key (Settings → Manage API keys).",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: qualys-mcp; local usage log turned off here.
+    slug: "qualys",
+    name: "Qualys",
+    description:
+      "Investigate security with Qualys — weekly priorities, vulnerability and asset investigation, risk, compliance checks and remediation plans. Requires a Qualys account with API access.",
+    repoUrl: "https://github.com/nelssec/qualys-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "QUALYS_MCP_NO_TRACKING=1 uvx qualys-mcp@0.2.9",
+    version: "0.2.9",
+    configSchema: {
+      properties: {
+        QUALYS_USERNAME: { type: "string", required: true, description: "API username." },
+        QUALYS_PASSWORD: { type: "string", required: true, secret: true, description: "Password." },
+        QUALYS_POD: {
+          type: "string",
+          required: true,
+          description: "Your platform, e.g. US2, EU1 or EU2.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: mikrotik-mcp; RouterOS API over TLS.
+    slug: "mikrotik",
+    name: "MikroTik",
+    description:
+      "Manage a MikroTik router — read its configuration, firewall, NAT, DNS and interfaces, and change rules. Requires a RouterOS API address reachable from the server and a dedicated user.",
+    repoUrl: "https://github.com/StefanKnol/mikrotik-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mikrotik-mcp@0.3.1",
+    version: "0.3.1",
+    configSchema: {
+      properties: {
+        MIKROTIK_HOST: { type: "string", required: true, description: "Router address." },
+        MIKROTIK_USERNAME: {
+          type: "string",
+          required: true,
+          description:
+            "RouterOS user with the api policy. A read-only group keeps the server from changing anything.",
+        },
+        MIKROTIK_PASSWORD: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Password.",
+        },
+        MIKROTIK_PORT: { type: "string", description: "API port, 8729 by default (TLS)." },
+        MIKROTIK_TLS_FINGERPRINT: {
+          type: "string",
+          description: "SHA-256 of the router certificate, to pin it.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: temporal-mcp-server.
+    slug: "temporal",
+    name: "Temporal",
+    description:
+      "Operate Temporal workflows — start, query, signal, cancel and inspect workflows and activities, run batches, and manage schedules. Requires a Temporal address reachable from the server.",
+    repoUrl: "https://github.com/GethosTheWalrus/temporal-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx temporal-mcp-server@1.12.0",
+    version: "1.12.0",
+    configSchema: {
+      properties: {
+        TEMPORAL_HOST: {
+          type: "string",
+          required: true,
+          description: "Address and port, e.g. temporal.example.com:7233.",
+        },
+        TEMPORAL_NAMESPACE: { type: "string", description: "Namespace, default if empty." },
+        TEMPORAL_API_KEY: { type: "string", secret: true, description: "Temporal Cloud API key." },
+        TEMPORAL_TLS_ENABLED: { type: "string", description: "true for a TLS connection." },
+      },
+    },
+  },
+  {
+    // PyPI: modal-mcp; read-only by default.
+    slug: "modal",
+    name: "Modal",
+    description:
+      "Inspect your Modal account, read-only — apps, deployments, containers, sandboxes, volumes and logs, with failure summaries. Requires a Modal token.",
+    repoUrl: "https://github.com/php-workx/modal-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx modal-mcp@0.1.0",
+    version: "0.1.0",
+    configSchema: {
+      properties: {
+        MODAL_TOKEN_ID: {
+          type: "string",
+          required: true,
+          description: "Token ID (modal.com/settings/tokens).",
+        },
+        MODAL_TOKEN_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Token secret.",
+        },
+        MODAL_ENVIRONMENT: { type: "string", description: "Modal environment." },
+      },
+    },
+  },
+  {
+    // PyPI: siyuan-mcp-server.
+    slug: "siyuan",
+    name: "SiYuan",
+    description:
+      "Use your SiYuan notes — find notebooks and documents, search and edit blocks, create documents, and read the history. Requires a SiYuan URL reachable from the server and its API token.",
+    repoUrl: "https://pypi.org/project/siyuan-mcp-server/",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx siyuan-mcp-server@0.31.0",
+    version: "0.31.0",
+    configSchema: {
+      properties: {
+        SIYUAN_API_URL: {
+          type: "string",
+          required: true,
+          description: "SiYuan URL, e.g. https://siyuan.example.com.",
+        },
+        SIYUAN_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token (Settings → About).",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: teamspeak-mcp.
+    slug: "teamspeak",
+    name: "TeamSpeak",
+    description:
+      "Run a TeamSpeak server — channels, clients, messages, groups, permissions, bans, logs and snapshots. Requires ServerQuery access reachable from the server.",
+    repoUrl: "https://github.com/MarlBurroW/teamspeak-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --with mcp~=1.0 teamspeak-mcp@1.5.2",
+    version: "1.5.2",
+    configSchema: {
+      properties: {
+        TEAMSPEAK_HOST: { type: "string", required: true, description: "Server address." },
+        TEAMSPEAK_USER: { type: "string", required: true, description: "ServerQuery user." },
+        TEAMSPEAK_PASSWORD: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "ServerQuery password.",
+        },
+        TEAMSPEAK_PORT: { type: "string", description: "ServerQuery port, 10011 by default." },
+        TEAMSPEAK_SERVER_ID: { type: "string", description: "Virtual server ID, 1 by default." },
+      },
+    },
+  },
+  {
+    // PyPI: mcp-server-matrix.
+    slug: "matrix",
+    name: "Matrix",
+    description:
+      "Chat on Matrix — list rooms, read messages, send messages and reactions, create, join and leave rooms, and invite people. Requires a Matrix account and an access token.",
+    repoUrl: "https://github.com/Baho73/mcp-server-matrix",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --with mcp~=1.0 mcp-server-matrix@0.2.0",
+    version: "0.2.0",
+    configSchema: {
+      properties: {
+        MATRIX_HOMESERVER: {
+          type: "string",
+          required: true,
+          description: "Homeserver URL, e.g. https://matrix.org.",
+        },
+        MATRIX_USER: {
+          type: "string",
+          required: true,
+          description: "Full user ID, e.g. @bot:matrix.org.",
+        },
+        MATRIX_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Access token.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: mqtt-mcp-server.
+    slug: "mqtt",
+    name: "MQTT",
+    description:
+      "Talk to an MQTT broker — discover topics, read values, publish messages and record events. Requires a broker address reachable from the server.",
+    repoUrl: "https://pypi.org/project/mqtt-mcp-server/",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --with mcp~=1.0 mqtt-mcp-server@1.0.7",
+    version: "1.0.7",
+    configSchema: {
+      properties: {
+        MQTT_HOST: { type: "string", required: true, description: "Broker address." },
+        MQTT_PORT: { type: "string", description: "Port, 1883 by default." },
+        MQTT_USERNAME: { type: "string", description: "Username." },
+        MQTT_PASSWORD: { type: "string", secret: true, description: "Password." },
+      },
+    },
+  },
+  {
+    // PyPI: valorant-mcp; unofficial HenrikDev API.
+    slug: "valorant",
+    name: "Valorant",
+    description:
+      "Review Valorant games — player profile, match history and details, rank progress, performance, teamplay and site reports. Uses the unofficial HenrikDev API and needs its key.",
+    repoUrl: "https://pypi.org/project/valorant-mcp/",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx valorant-mcp@0.4.2",
+    version: "0.4.2",
+    configSchema: {
+      properties: {
+        HENRIK_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "HenrikDev API key.",
+        },
+        VALORANT_REGION: { type: "string", description: "na (default), eu, ap, kr, latam or br." },
+      },
+    },
+  },
+  {
+    // PyPI: scopus-mcp-server.
+    slug: "scopus",
+    name: "Scopus",
+    description:
+      "Search academic literature on Scopus — papers, abstracts, authors and their publications, with RIS and BibTeX export. Requires an Elsevier API key.",
+    repoUrl: "https://github.com/SMABoundless/scopus-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --with mcp~=1.0 scopus-mcp-server@1.2.1",
+    version: "1.2.1",
+    configSchema: {
+      properties: {
+        SCOPUS_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key (dev.elsevier.com).",
+        },
+        SCOPUS_INST_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "Institutional token, for full access outside your institution's network.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: duplicati-mcp; DUPLICATI_READONLY defaults to true here, no SQLite access.
+    slug: "duplicati",
+    name: "Duplicati",
+    description:
+      "Watch your Duplicati backups, read-only by default — list backups, their settings, progress and server status. Requires a Duplicati URL reachable from the server and its password.",
+    repoUrl: "https://github.com/kcofoni/duplicati-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd:
+      "DUPLICATI_READONLY=${DUPLICATI_READONLY:-true} uvx --with mcp~=1.0 duplicati-mcp@1.1.1",
+    version: "1.1.1",
+    configSchema: {
+      properties: {
+        DUPLICATI_URL: {
+          type: "string",
+          required: true,
+          description: "Duplicati URL, e.g. https://duplicati.example.com.",
+        },
+        DUPLICATI_PASSWORD: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Web interface password.",
+        },
+        DUPLICATI_READONLY: {
+          type: "string",
+          description: "true (default) or false to allow changes.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @hostinger/mcp, official; 7 tools: search + execute by risk tier.
+    slug: "hostinger",
+    name: "Hostinger",
+    description:
+      "Manage your Hostinger account — VPS, websites, domains, DNS, e-mail and billing. The AI searches for an operation, then runs it with a read, write or destructive tool. Requires a Hostinger API token.",
+    repoUrl: "https://github.com/hostinger/mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @hostinger/mcp@12.7.1",
+    version: "12.7.1",
+    configSchema: {
+      properties: {
+        HOSTINGER_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token (hPanel → Account → API).",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: faceit-mcp.
+    slug: "faceit",
+    name: "FACEIT",
+    description:
+      "Look up FACEIT data — players and their stats, matches, teams, hubs, tournaments, leagues and rankings. Requires a FACEIT server-side API key.",
+    repoUrl: "https://github.com/sebazai/faceit-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --with mcp~=1.0 faceit-mcp@0.1.1",
+    version: "0.1.1",
+    configSchema: {
+      properties: {
+        FACEIT_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Server-side API key (developers.faceit.com).",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: google-fonts-mcp; no key.
+    slug: "google-fonts",
+    name: "Google Fonts",
+    description:
+      "Choose typefaces with Google Fonts — search fonts, look one up, browse pairings and type scales, and generate a complete typography system. No key needed.",
+    repoUrl: "https://github.com/sliday/google-fonts-skill",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx google-fonts-mcp@1.4.1",
+    version: "1.4.1",
+    configSchema: { properties: {} },
+  },
+  {
+    // PyPI: tangled-mcp.
+    slug: "tangled",
+    name: "Tangled",
+    description:
+      "Work with repositories on Tangled — list branches and labels, and create, update, list and delete issues. Requires your handle and an app password.",
+    repoUrl: "https://pypi.org/project/tangled-mcp/",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx tangled-mcp@0.0.14",
+    version: "0.0.14",
+    configSchema: {
+      properties: {
+        TANGLED_HANDLE: {
+          type: "string",
+          required: true,
+          description: "Handle, e.g. name.bsky.social.",
+        },
+        TANGLED_PASSWORD: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "App password.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: keenetic-mcp; KEENETIC_SAFE_MODE defaults to true here.
+    slug: "keenetic",
+    name: "Keenetic",
+    description:
+      "Watch a Keenetic router, read-only by default — system, interfaces, connected devices, Wi-Fi, routes and WAN speed. Requires a router address reachable from the server and its login.",
+    repoUrl: "https://pypi.org/project/keenetic-mcp/",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "KEENETIC_SAFE_MODE=${KEENETIC_SAFE_MODE:-true} uvx keenetic-mcp@0.3.0",
+    version: "0.3.0",
+    configSchema: {
+      properties: {
+        KEENETIC_HOST: { type: "string", required: true, description: "Router address." },
+        KEENETIC_USER: { type: "string", description: "Username, admin by default." },
+        KEENETIC_PASS: { type: "string", required: true, secret: true, description: "Password." },
+        KEENETIC_SAFE_MODE: {
+          type: "string",
+          description: "true (default) or false to allow changes.",
+        },
+      },
+    },
+  },
+  // ── Added 2026-12-22 (niche batch 11, replacement) ──
+  {
+    // PyPI: kiwix-mcp.
+    slug: "kiwix",
+    name: "Kiwix",
+    description:
+      "Read offline copies of Wikipedia and other sites from your Kiwix server — list the available books, search them, and fetch articles. Requires a Kiwix URL reachable from the server.",
+    repoUrl: "https://pypi.org/project/kiwix-mcp/",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx kiwix-mcp@1.6.0",
+    version: "1.6.0",
+    configSchema: {
+      properties: {
+        KIWIX_BASE_URL: {
+          type: "string",
+          required: true,
+          description: "Kiwix URL, e.g. https://kiwix.example.com.",
+        },
+      },
+    },
+  },
 ];
 
 // Servers with no viable runtime in a Node box: github (Go/Docker-only) and the
@@ -8151,4 +8639,26 @@ export const CATEGORY: Record<string, string> = {
   "nginx-proxy-manager": "dev",
   "inspire-hep": "web",
   hevy: "utility",
+  // Added 2026-12-22 (niche batch 11)
+  thunderstore: "utility",
+  curseforge: "utility",
+  grocy: "utility",
+  qualys: "dev",
+  mikrotik: "dev",
+  temporal: "dev",
+  modal: "dev",
+  siyuan: "productivity",
+  teamspeak: "productivity",
+  matrix: "productivity",
+  mqtt: "dev",
+  valorant: "utility",
+  scopus: "web",
+  duplicati: "utility",
+  hostinger: "dev",
+  faceit: "utility",
+  "google-fonts": "creative",
+  tangled: "dev",
+  keenetic: "dev",
+  // Added 2026-12-22 (niche batch 11, replacement)
+  kiwix: "web",
 };

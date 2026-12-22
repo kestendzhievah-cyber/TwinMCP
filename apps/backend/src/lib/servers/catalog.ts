@@ -743,6 +743,45 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
   "inspire-hep":
     "Cherche dans la littérature de physique des hautes énergies sur INSPIRE : articles, citations et références, auteurs, expériences, conférences, séminaires et offres d’emploi, avec export des citations. Aucune clé nécessaire.",
   hevy: "Suit votre entraînement dans Hevy : séances, routines et exercices, estimation du maximum sur une répétition, volume par groupe musculaire et progression. Nécessite un abonnement Hevy PRO et sa clé API.",
+  thunderstore:
+    "Consulte les mods de jeux sur Thunderstore : rechercher des paquets par communauté, lire versions, dépendances, présentations, journaux de changements et wikis. Aucune clé nécessaire.",
+  curseforge:
+    "Consulte les mods de jeux sur CurseForge : rechercher par jeu, catégorie et version, lire descriptions, fichiers, dépendances et journaux de changements. Nécessite une clé API CurseForge.",
+  grocy:
+    "Gère la maison avec Grocy : consulter et mettre à jour le stock, les produits, les listes de courses, les recettes et les corvées. Nécessite une URL Grocy joignable depuis le serveur et une clé API.",
+  qualys:
+    "Enquête sur la sécurité avec Qualys : priorités de la semaine, recherche de vulnérabilités et d’actifs, risque, contrôles de conformité et plans de remédiation. Nécessite un compte Qualys avec accès API.",
+  mikrotik:
+    "Gère un routeur MikroTik : lire sa configuration, son pare-feu, son NAT, son DNS et ses interfaces, modifier des règles. Nécessite une adresse d’API RouterOS joignable depuis le serveur et un utilisateur dédié.",
+  temporal:
+    "Pilote des workflows Temporal : démarrer, interroger, signaler, annuler et inspecter workflows et activités, lancer des lots, gérer les planifications. Nécessite une adresse Temporal joignable depuis le serveur.",
+  modal:
+    "Inspecte votre compte Modal, en lecture seule : applications, déploiements, conteneurs, sandboxes, volumes et logs, avec résumé des échecs. Nécessite un jeton Modal.",
+  siyuan:
+    "Utilise vos notes SiYuan : trouver carnets et documents, chercher et modifier des blocs, créer des documents, lire l’historique. Nécessite une URL SiYuan joignable depuis le serveur et son jeton API.",
+  teamspeak:
+    "Administre un serveur TeamSpeak : salons, clients, messages, groupes, permissions, bannissements, logs et sauvegardes. Nécessite un accès ServerQuery joignable depuis le serveur.",
+  matrix:
+    "Discute sur Matrix : lister les salons, lire les messages, envoyer messages et réactions, créer, rejoindre et quitter des salons, inviter des personnes. Nécessite un compte Matrix et un jeton d’accès.",
+  mqtt: "Dialogue avec un broker MQTT : découvrir les topics, lire des valeurs, publier des messages et enregistrer des événements. Nécessite une adresse de broker joignable depuis le serveur.",
+  valorant:
+    "Analyse des parties de Valorant : profil de joueur, historique et détail des matchs, progression de rang, rapports de performance, de jeu d’équipe et de sites. Utilise l’API non officielle HenrikDev et demande sa clé.",
+  scopus:
+    "Cherche dans la littérature scientifique sur Scopus : articles, résumés, auteurs et leurs publications, avec export RIS et BibTeX. Nécessite une clé API Elsevier.",
+  duplicati:
+    "Surveille vos sauvegardes Duplicati, en lecture seule par défaut : lister les sauvegardes, leurs réglages, leur avancement et l’état du serveur. Nécessite une URL Duplicati joignable depuis le serveur et son mot de passe.",
+  hostinger:
+    "Gère votre compte Hostinger : VPS, sites, domaines, DNS, e-mail et facturation. L’IA cherche une opération, puis l’exécute avec un outil de lecture, d’écriture ou de suppression. Nécessite un jeton API Hostinger.",
+  faceit:
+    "Consulte les données FACEIT : joueurs et statistiques, matchs, équipes, hubs, tournois, ligues et classements. Nécessite une clé API FACEIT côté serveur.",
+  "google-fonts":
+    "Choisit des polices avec Google Fonts : chercher et consulter des polices, parcourir associations et échelles typographiques, générer un système typographique complet. Aucune clé nécessaire.",
+  tangled:
+    "Travaille avec des dépôts sur Tangled : lister branches et étiquettes, créer, modifier, lister et supprimer des tickets. Nécessite votre identifiant et un mot de passe d’application.",
+  keenetic:
+    "Surveille un routeur Keenetic, en lecture seule par défaut : système, interfaces, appareils connectés, Wi-Fi, routes et débit WAN. Nécessite une adresse de routeur joignable depuis le serveur et ses identifiants.",
+  kiwix:
+    "Lit les copies hors ligne de Wikipédia et d’autres sites depuis votre serveur Kiwix : lister les livres disponibles, y chercher et récupérer des articles. Nécessite une URL Kiwix joignable depuis le serveur.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -1507,6 +1546,56 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "nginx-proxy-manager.NPM_READ_ONLY":
     "true (par défaut) ou false pour autoriser les modifications.",
   "hevy.HEVY_API_KEY": "Clé API (hevy.com/settings?developer).",
+  "curseforge.CURSEFORGE_API_KEY": "Clé API (console.curseforge.com).",
+  "grocy.GROCY_URL": "URL de Grocy, ex. https://grocy.example.com.",
+  "grocy.GROCY_KEY": "Clé API (Settings → Manage API keys).",
+  "qualys.QUALYS_USERNAME": "Nom d’utilisateur API.",
+  "qualys.QUALYS_PASSWORD": "Mot de passe.",
+  "qualys.QUALYS_POD": "Votre plateforme, ex. US2, EU1 ou EU2.",
+  "mikrotik.MIKROTIK_HOST": "Adresse du routeur.",
+  "mikrotik.MIKROTIK_USERNAME":
+    "Utilisateur RouterOS avec la policy api. Un groupe en lecture seule empêche toute modification.",
+  "mikrotik.MIKROTIK_PASSWORD": "Mot de passe.",
+  "mikrotik.MIKROTIK_PORT": "Port de l’API, 8729 par défaut (TLS).",
+  "mikrotik.MIKROTIK_TLS_FINGERPRINT": "SHA-256 du certificat du routeur, pour l’épingler.",
+  "temporal.TEMPORAL_HOST": "Adresse et port, ex. temporal.example.com:7233.",
+  "temporal.TEMPORAL_NAMESPACE": "Namespace, default si vide.",
+  "temporal.TEMPORAL_API_KEY": "Clé API Temporal Cloud.",
+  "temporal.TEMPORAL_TLS_ENABLED": "true pour une connexion TLS.",
+  "modal.MODAL_TOKEN_ID": "Token ID (modal.com/settings/tokens).",
+  "modal.MODAL_TOKEN_SECRET": "Token secret.",
+  "modal.MODAL_ENVIRONMENT": "Environnement Modal.",
+  "siyuan.SIYUAN_API_URL": "URL de SiYuan, ex. https://siyuan.example.com.",
+  "siyuan.SIYUAN_API_TOKEN": "Jeton API (Settings → About).",
+  "teamspeak.TEAMSPEAK_HOST": "Adresse du serveur.",
+  "teamspeak.TEAMSPEAK_USER": "Utilisateur ServerQuery.",
+  "teamspeak.TEAMSPEAK_PASSWORD": "Mot de passe ServerQuery.",
+  "teamspeak.TEAMSPEAK_PORT": "Port ServerQuery, 10011 par défaut.",
+  "teamspeak.TEAMSPEAK_SERVER_ID": "ID du serveur virtuel, 1 par défaut.",
+  "matrix.MATRIX_HOMESERVER": "URL du homeserver, ex. https://matrix.org.",
+  "matrix.MATRIX_USER": "Identifiant complet, ex. @bot:matrix.org.",
+  "matrix.MATRIX_ACCESS_TOKEN": "Jeton d’accès.",
+  "mqtt.MQTT_HOST": "Adresse du broker.",
+  "mqtt.MQTT_PORT": "Port, 1883 par défaut.",
+  "mqtt.MQTT_USERNAME": "Nom d’utilisateur.",
+  "mqtt.MQTT_PASSWORD": "Mot de passe.",
+  "valorant.HENRIK_API_KEY": "Clé API HenrikDev.",
+  "valorant.VALORANT_REGION": "na (par défaut), eu, ap, kr, latam ou br.",
+  "scopus.SCOPUS_API_KEY": "Clé API (dev.elsevier.com).",
+  "scopus.SCOPUS_INST_TOKEN":
+    "Jeton d’établissement, pour un accès complet hors du réseau de votre établissement.",
+  "duplicati.DUPLICATI_URL": "URL de Duplicati, ex. https://duplicati.example.com.",
+  "duplicati.DUPLICATI_PASSWORD": "Mot de passe de l’interface web.",
+  "duplicati.DUPLICATI_READONLY": "true (par défaut) ou false pour autoriser les modifications.",
+  "hostinger.HOSTINGER_API_TOKEN": "Jeton API (hPanel → Compte → API).",
+  "faceit.FACEIT_API_KEY": "Clé API côté serveur (developers.faceit.com).",
+  "tangled.TANGLED_HANDLE": "Identifiant, ex. nom.bsky.social.",
+  "tangled.TANGLED_PASSWORD": "Mot de passe d’application.",
+  "keenetic.KEENETIC_HOST": "Adresse du routeur.",
+  "keenetic.KEENETIC_USER": "Nom d’utilisateur, admin par défaut.",
+  "keenetic.KEENETIC_PASS": "Mot de passe.",
+  "keenetic.KEENETIC_SAFE_MODE": "true (par défaut) ou false pour autoriser les modifications.",
+  "kiwix.KIWIX_BASE_URL": "URL de Kiwix, ex. https://kiwix.example.com.",
 };
 
 /** The server's description in a locale (French falls back to the seed's English). */
