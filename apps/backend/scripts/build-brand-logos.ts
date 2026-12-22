@@ -344,7 +344,7 @@ const LOGOS: Record<string, LogoSpec> = {
   scaleway: { si: "scaleway" },
   migadu: { si: "migadu" },
   orcid: { si: "orcid" },
-  osu: { si: "osu" },
+  changedetection: { si: "changedetection" },
 };
 
 interface SiEntry {

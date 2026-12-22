@@ -693,7 +693,7 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
   nixos:
     "Consulte paquets et options Nix : nixpkgs, réglages NixOS, Home Manager et nix-darwin, et les versions passées d’un paquet. Aucune clé nécessaire.",
   nextcloud:
-    "Travaille avec votre Nextcloud : fichiers, notes, agendas et tâches, contacts, tableaux Deck. Nécessite l’URL de Nextcloud, votre identifiant et un mot de passe d’application.",
+    "Travaille avec votre Nextcloud : fichiers, notes, agendas et tâches, contacts. Nécessite l’URL de Nextcloud, votre identifiant et un mot de passe d’application.",
   porkbun:
     "Gère vos domaines chez Porkbun, en lecture seule par défaut : enregistrements DNS et DNSSEC, serveurs de noms, redirections, certificats SSL, disponibilité et prix. Nécessite une clé API Porkbun et son secret.",
   scaleway:
@@ -702,7 +702,8 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Gère votre hébergement e-mail chez Migadu : domaines, boîtes, alias, identités, transferts, réécritures et réponses automatiques. Nécessite votre e-mail d’administration Migadu et une clé API.",
   orcid:
     "Cherche des chercheurs sur ORCID : profils, affiliations et publications, avec export BibTeX et RIS. Aucune clé nécessaire ; des identifiants gratuits relèvent la limite quotidienne.",
-  osu: "Explore osu! : statistiques et scores des joueurs, classements, recherche et détails de beatmaps, comparaison de joueurs. Nécessite une application OAuth osu! gratuite.",
+  changedetection:
+    "Surveille les changements de pages web avec changedetection.io : ajouter et modifier des surveillances, revérifier une page, voir son historique et les différences entre versions, classer par étiquette. Nécessite l’URL de changedetection.io et une clé API.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -1377,7 +1378,7 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
     "Clé API (Stack Management → API keys). Ses droits fixent ce que le serveur peut modifier.",
   "kibana.KIBANA_DEFAULT_SPACE": "Espace par défaut.",
   "appsignal.APPSIGNAL_API_KEY": "Clé API personnelle (Account settings → API).",
-  "appsignal.APPSIGNAL_APP_ID": "ID de l’application, pour travailler sur une seule.",
+  "appsignal.APPSIGNAL_APP_ID": "ID de l’application, visible dans son URL sur AppSignal.",
   "pagespeed-insights.GOOGLE_API_KEY":
     "Clé API Google Cloud avec l’API PageSpeed Insights activée.",
   "cratedb.CRATEDB_CLUSTER_URL":
@@ -1419,8 +1420,9 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "migadu.MIGADU_DOMAIN": "Domaine par défaut.",
   "orcid.ORCID_CLIENT_ID": "ID client de l’API publique (orcid.org/developer-tools).",
   "orcid.ORCID_CLIENT_SECRET": "Secret client de l’API publique.",
-  "osu.OSU_CLIENT_ID": "ID client OAuth (osu.ppy.sh/home/account/edit → OAuth).",
-  "osu.OSU_CLIENT_SECRET": "Secret client OAuth.",
+  "changedetection.CHANGEDETECTION_BASE_URL":
+    "URL de changedetection.io, ex. https://veille.example.com.",
+  "changedetection.CHANGEDETECTION_API_KEY": "Clé API (Settings → API).",
 };
 
 /** The server's description in a locale (French falls back to the seed's English). */

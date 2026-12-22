@@ -6986,7 +6986,11 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
           secret: true,
           description: "Personal API key (Account settings → API).",
         },
-        APPSIGNAL_APP_ID: { type: "string", description: "App ID, to work on one app." },
+        APPSIGNAL_APP_ID: {
+          type: "string",
+          required: true,
+          description: "App ID, shown in its AppSignal URL.",
+        },
       },
     },
   },
@@ -7174,16 +7178,16 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     configSchema: { properties: {} },
   },
   {
-    // PyPI: nextcloud-mcp-server; five apps enabled, all of them would be over 110 tools.
+    // PyPI: nextcloud-mcp-server; four apps enabled (63 tools), Deck alone adds about 40.
     slug: "nextcloud",
     name: "Nextcloud",
     description:
-      "Work with your Nextcloud — files, notes, calendars and tasks, contacts, and Deck boards. Requires your Nextcloud URL, username and an app password.",
+      "Work with your Nextcloud — files, notes, calendars and tasks, and contacts. Requires your Nextcloud URL, username and an app password.",
     repoUrl: "https://github.com/cbcoutinho/nextcloud-mcp-server",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
     startCmd:
-      "uvx nextcloud-mcp-server@0.276.0 run --transport stdio --enable-app webdav --enable-app notes --enable-app calendar --enable-app contacts --enable-app deck",
+      "uvx nextcloud-mcp-server@0.276.0 run --transport stdio --enable-app webdav --enable-app notes --enable-app calendar --enable-app contacts",
     version: "0.276.0",
     configSchema: {
       properties: {
@@ -7319,29 +7323,30 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
       },
     },
   },
+  // ── Added 2026-12-22 (niche batch 9, replacement) ──
   {
-    // PyPI: osu-mcp.
-    slug: "osu",
-    name: "osu!",
+    // PyPI: changedetection-mcp.
+    slug: "changedetection",
+    name: "changedetection.io",
     description:
-      "Explore osu! — player stats and scores, rankings, beatmap search and details, and player comparisons. Requires a free osu! OAuth application.",
-    repoUrl: "https://github.com/Osyanne/osu-mcp",
+      "Watch web pages for changes with changedetection.io — add and edit watches, recheck a page, see its history and the difference between snapshots, and organise by tag. Requires your changedetection.io URL and an API key.",
+    repoUrl: "https://pypi.org/project/changedetection-mcp/",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
-    startCmd: "uvx --with mcp~=1.0 osu-mcp@0.1.4",
-    version: "0.1.4",
+    startCmd: "uvx --with mcp~=1.0 changedetection-mcp@0.1.0",
+    version: "0.1.0",
     configSchema: {
       properties: {
-        OSU_CLIENT_ID: {
+        CHANGEDETECTION_BASE_URL: {
           type: "string",
           required: true,
-          description: "OAuth client ID (osu.ppy.sh/home/account/edit → OAuth).",
+          description: "changedetection.io URL, e.g. https://watch.example.com.",
         },
-        OSU_CLIENT_SECRET: {
+        CHANGEDETECTION_API_KEY: {
           type: "string",
           required: true,
           secret: true,
-          description: "OAuth client secret.",
+          description: "API key (Settings → API).",
         },
       },
     },
@@ -7654,5 +7659,6 @@ export const CATEGORY: Record<string, string> = {
   scaleway: "dev",
   migadu: "productivity",
   orcid: "web",
-  osu: "utility",
+  // Added 2026-12-22 (niche batch 9, replacement)
+  changedetection: "web",
 };
