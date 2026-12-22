@@ -836,7 +836,7 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
   drone:
     "Suit Drone CI : derniers builds, logs des étapes, logs des étapes en échec et relance de builds. Nécessite l’URL de votre serveur et un jeton.",
   gocd: "Surveille GoCD : tableau de bord, historique des pipelines et des étapes, sources, agents et artefacts ; peut aussi lancer, suspendre ou reprendre un pipeline. Nécessite un jeton d’accès.",
-  grav: "Modifie un site Grav : pages, traductions, médias, configuration, utilisateurs, plugins et mises à jour. Serveur officiel. Nécessite le plugin API de Grav et une clé.",
+  grav: "Modifie un site Grav : pages, traductions, médias, configuration, utilisateurs, plugins et mises à jour. Peut aussi supprimer du contenu. Serveur officiel. Nécessite le plugin API de Grav et une clé.",
   instatus:
     "Gère des pages de statut Instatus : composants, incidents, mises à jour, maintenances et abonnés. Peut aussi supprimer des pages. Nécessite une clé API.",
   "invoice-ninja":
@@ -847,15 +847,15 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Consulte Mercado Pago : paiements, commandes, préférences de paiement et signatures de webhooks. Lecture seule sauf si vous autorisez l’écriture. Nécessite un jeton d’accès.",
   nats: "Dialogue avec un serveur NATS : publication et requêtes de messages, gestion des streams et consumers JetStream et des buckets clé-valeur. Peut aussi les supprimer. Nécessite un serveur joignable depuis Internet.",
   personio:
-    "Utilise Personio pour les RH : employés, temps de travail, absences, documents, candidats et candidatures. Peut modifier les dossiers : n’accordez que les droits utiles. Nécessite des identifiants API.",
+    "Utilise Personio pour les RH : employés, temps de travail, absences, documents, candidats et candidatures. Peut modifier et supprimer des dossiers : n’accordez que les droits utiles. Nécessite des identifiants API.",
   pterodactyl:
-    "Gère des serveurs de jeu sur un panel Pterodactyl : démarrage, console, fichiers, sauvegardes, tâches planifiées et bases de données. Une clé admin ajoute les nœuds, les utilisateurs et la création de serveurs. Nécessite une clé API client.",
+    "Gère des serveurs de jeu sur un panel Pterodactyl : démarrage, console, fichiers, sauvegardes, tâches planifiées et bases de données. Peut aussi les supprimer. Une clé admin ajoute les nœuds, les utilisateurs et la création de serveurs. Nécessite une clé API client.",
   ravelry:
     "Tricot et crochet avec Ravelry : recherche de patrons, de laines, de créateurs et de boutiques, gestion de votre file d’attente, stock, favoris et projets. Nécessite des clés API personnelles.",
   rundeck:
-    "Exploite Rundeck : lancement, relance et planification de jobs, suivi des exécutions et de leur sortie, gestion des projets et des nœuds. Peut aussi supprimer des jobs. Nécessite un jeton API.",
+    "Exploite Rundeck : lancement, relance et planification de jobs, suivi des exécutions et de leur sortie, gestion des projets et des nœuds. Peut aussi supprimer des jobs et des projets. Nécessite un jeton API.",
   simplelocalize:
-    "Gère les traductions dans SimpleLocalize : clés de traduction, langues et textes d’un projet. Serveur officiel. Nécessite la clé API d’un projet.",
+    "Gère les traductions dans SimpleLocalize : clés de traduction, langues, traduction automatique et publication. Peut aussi supprimer des clés. Serveur officiel. Nécessite la clé API d’un projet.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -1772,7 +1772,7 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "pterodactyl.PTERODACTYL_APP_KEY":
     "Clé API application (ptla_…), uniquement pour les outils admin.",
   "ravelry.RAVELRY_ACCESS_KEY":
-    "Clé d’accès d’une app personnelle, depuis ravelry.com/pro/developer.",
+    "Clé d’accès d’une app « Basic Auth (read/write) », depuis ravelry.com/pro/developer.",
   "ravelry.RAVELRY_PERSONAL_KEY": "Clé personnelle de l’app.",
   "rundeck.RUNDECK_URL": "URL du serveur, ex. https://rundeck.example.com.",
   "rundeck.RUNDECK_API_TOKEN": "Jeton API, depuis votre profil Rundeck.",

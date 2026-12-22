@@ -9065,7 +9065,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     slug: "grav",
     name: "Grav",
     description:
-      "Edit a Grav site — pages, translations, media, configuration, users, plugins and updates. Official server. Requires the Grav API plugin and a key.",
+      "Edit a Grav site — pages, translations, media, configuration, users, plugins and updates. It can also delete content. Official server. Requires the Grav API plugin and a key.",
     repoUrl: "https://github.com/getgrav/grav-mcp",
     runtime: "node",
     installCmd: "true",
@@ -9231,7 +9231,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     slug: "personio",
     name: "Personio",
     description:
-      "Use Personio for HR — employees, attendance, time off, documents, candidates and applications. It can change records: grant only the rights you need. Requires API credentials.",
+      "Use Personio for HR — employees, attendance, time off, documents, candidates and applications. It can change and delete records: grant only the rights you need. Requires API credentials.",
     repoUrl: "https://github.com/gyopiazza/personio-mcp",
     runtime: "node",
     installCmd: "true",
@@ -9264,7 +9264,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     slug: "pterodactyl",
     name: "Pterodactyl",
     description:
-      "Manage game servers on a Pterodactyl panel — power, console, files, backups, schedules and databases. An admin key adds nodes, users and server creation. Requires a client API key.",
+      "Manage game servers on a Pterodactyl panel — power, console, files, backups, schedules and databases. It can also delete them. An admin key adds nodes, users and server creation. Requires a client API key.",
     repoUrl: "https://github.com/namnarak/Pterodactyl-MCP",
     runtime: "node",
     installCmd: "true",
@@ -9307,7 +9307,8 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
         RAVELRY_ACCESS_KEY: {
           type: "string",
           required: true,
-          description: "Access key of a personal app, from ravelry.com/pro/developer.",
+          description:
+            "Access key of a “Basic Auth (read/write)” app, from ravelry.com/pro/developer.",
         },
         RAVELRY_PERSONAL_KEY: {
           type: "string",
@@ -9323,7 +9324,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     slug: "rundeck",
     name: "Rundeck",
     description:
-      "Operate Rundeck — run, retry and schedule jobs, follow executions and their output, and manage projects and nodes. It can also delete jobs. Requires an API token.",
+      "Operate Rundeck — run, retry and schedule jobs, follow executions and their output, and manage projects and nodes. It can also delete jobs and projects. Requires an API token.",
     repoUrl: "https://github.com/mariomorenodev/rundeck-mcp-server",
     runtime: "node",
     installCmd: "true",
@@ -9351,7 +9352,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     slug: "simplelocalize",
     name: "SimpleLocalize",
     description:
-      "Manage translations in SimpleLocalize — translation keys, languages and texts of a project. Official server. Requires a project API key.",
+      "Manage translations in SimpleLocalize — translation keys, languages, automatic translation and publishing. It can also delete keys. Official server. Requires a project API key.",
     repoUrl: "https://github.com/simplelocalize/simplelocalize-mcp-server",
     runtime: "node",
     installCmd: "true",
