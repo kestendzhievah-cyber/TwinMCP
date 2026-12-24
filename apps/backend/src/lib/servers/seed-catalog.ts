@@ -1936,7 +1936,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     slug: "odoo",
     name: "Odoo",
     description:
-      "Work with Odoo records — search and read customers, products, invoices and any other model, and create or update records. Requires an Odoo URL and an API key.",
+      "Work with Odoo records — search and read customers, products, invoices and any other model, and create or update records. Requires an Odoo URL and an API key. On Odoo Online, the external API needs the Custom plan.",
     repoUrl: "https://github.com/ivnvxd/mcp-server-odoo",
     runtime: "node",
     installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
@@ -1958,7 +1958,12 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
         ODOO_USER: {
           type: "string",
           description:
-            "Login of the user the API key belongs to (needed without the MCP Server module).",
+            "Login of the user the API key belongs to. Needed with ODOO_YOLO on Odoo 18 and older (XML-RPC); optional on Odoo 19+.",
+        },
+        ODOO_YOLO: {
+          type: "string",
+          description:
+            'Only for Odoo Online, or any instance without the MCP Server module: "read" for read-only access, "true" for read and write. Leave empty when the module is installed: its per-model permissions then apply.',
         },
         ODOO_DB: {
           type: "string",

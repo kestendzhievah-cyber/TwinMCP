@@ -318,7 +318,7 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Interroge une base MySQL : inspecter les schémas et exécuter du SQL en lecture seule (écritures désactivées). Nécessite un hôte MySQL joignable par la box et un utilisateur de la base.",
   atlassian:
     "Jira et Confluence d’Atlassian : rechercher, créer et modifier des tickets Jira, et rechercher, lire et modifier des pages Confluence. Nécessite un jeton API Atlassian.",
-  odoo: "Travaille avec les enregistrements Odoo : rechercher et lire clients, produits, factures et tout autre modèle, et créer ou modifier des enregistrements. Nécessite une URL Odoo et une clé API.",
+  odoo: "Travaille avec les enregistrements Odoo : rechercher et lire clients, produits, factures et tout autre modèle, et créer ou modifier des enregistrements. Nécessite une URL Odoo et une clé API. Sur Odoo Online, l’API externe nécessite l’offre Custom.",
   meilisearch:
     "Recherche et gère une instance Meilisearch : créer des index, ajouter et rechercher des documents, ajuster les réglages et les clés API. Nécessite une URL Meilisearch joignable par la box.",
   huggingface:
@@ -987,7 +987,9 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "odoo.ODOO_URL": "URL de l’instance Odoo, ex. https://votre-entreprise.odoo.com.",
   "odoo.ODOO_API_KEY": "Clé API Odoo (Préférences → Sécurité du compte → Nouvelle clé API).",
   "odoo.ODOO_USER":
-    "Identifiant de l’utilisateur à qui appartient la clé (nécessaire sans le module MCP Server).",
+    "Identifiant de l’utilisateur à qui appartient la clé API. Nécessaire avec ODOO_YOLO sur Odoo 18 et antérieur (XML-RPC) ; facultatif sur Odoo 19 et plus.",
+  "odoo.ODOO_YOLO":
+    "Uniquement pour Odoo Online ou une instance sans le module MCP Server : « read » pour la lecture seule, « true » pour la lecture et l’écriture. Laissez vide si le module est installé : ses droits par modèle s’appliquent alors.",
   "odoo.ODOO_DB": "Nom de la base (seulement si l’instance en héberge plusieurs).",
   "meilisearch.MEILI_HTTP_ADDR": "URL de Meilisearch, ex. https://ms-xxxx.meilisearch.io.",
   "meilisearch.MEILI_MASTER_KEY": "Clé maître ou clé API admin (vide pour une instance sans clé).",
