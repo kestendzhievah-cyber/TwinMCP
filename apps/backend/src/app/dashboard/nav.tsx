@@ -36,6 +36,7 @@ import {
   BookOpen,
   Boxes,
   Building2,
+  HandCoins,
   ListChecks,
   LayoutGrid,
   LogOut,
@@ -63,6 +64,7 @@ const links: NavItem[] = [
   { href: "/dashboard/usage", label: "Usage", icon: Activity },
   { href: "/dashboard/audit-logs", label: "Audit logs", icon: ScrollText },
   { href: "/dashboard/billing", label: "Credits", icon: CreditCard },
+  { href: "/dashboard/affiliates", label: "Affiliates", icon: HandCoins },
   { href: "/dashboard/settings", label: "Settings", icon: Settings },
 ];
 
@@ -188,6 +190,7 @@ export function DashboardNav({
           badge: prospectsDue,
         },
         { href: "/dashboard/admin/social", label: "Social", icon: Megaphone },
+        { href: "/dashboard/admin/affiliates", label: "Affiliés", icon: HandCoins },
       ]
     : [];
   const router = useRouter();

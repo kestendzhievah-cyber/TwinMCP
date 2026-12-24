@@ -14,6 +14,7 @@ import { dropAgentsForUser } from "@/lib/agent/registry";
 import { meterBoxBeforeDelete } from "@/lib/wallet/compute-meter";
 import { credit, getWallet } from "@/lib/wallet/ledger";
 import { formatEur } from "@/lib/wallet/pricing";
+import { syncCommissions } from "@/lib/affiliates/store";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -92,6 +93,10 @@ export async function DELETE(req: NextRequest) {
         console.error("[account DELETE] subscription cancel failed:", err);
       }
     }
+
+    // Deleting the user unlinks their ledger rows: record the commission their
+    // top-ups earned an affiliate while the link is still there.
+    await syncCommissions({ referredUserId: session.userId });
 
     // These are independent; only the users row must go last (FKs).
     await Promise.all([
