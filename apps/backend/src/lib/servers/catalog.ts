@@ -856,6 +856,46 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Exploite Rundeck : lancement, relance et planification de jobs, suivi des exécutions et de leur sortie, gestion des projets et des nœuds. Peut aussi supprimer des jobs et des projets. Nécessite un jeton API.",
   simplelocalize:
     "Gère les traductions dans SimpleLocalize : clés de traduction, langues, traduction automatique et publication. Peut aussi supprimer des clés. Serveur officiel. Nécessite la clé API d’un projet.",
+  aftership:
+    "Suit vos colis avec AfterShip : détection du transporteur, liste, création, modification et suppression de suivis, gestion des retours. Nécessite une clé API.",
+  airbrake:
+    "Analyse les erreurs dans Airbrake : projets, groupes d’erreurs, occurrences, déploiements et performances. Peut aussi résoudre, masquer ou supprimer, sauf en mode lecture seule. Nécessite un jeton utilisateur.",
+  "apache-druid":
+    "Interroge Apache Druid en SQL : liste des sources de données, colonnes et métadonnées, exécution de requêtes. Utilisez un compte limité à la lecture. Nécessite un serveur joignable depuis Internet.",
+  "buy-me-a-coffee":
+    "Consulte votre page Buy Me a Coffee : soutiens, abonnements, achats supplémentaires et résumé de vos revenus. Lecture seule. Nécessite un jeton d’accès.",
+  "campaign-monitor":
+    "Gère l’e-mailing dans Campaign Monitor : clients, listes, abonnés, modèles, campagnes, parcours et rapports. Peut envoyer des campagnes et supprimer des données. Nécessite une clé API.",
+  "google-ads":
+    "Analyse et modifie Google Ads : requêtes sur les campagnes, mots-clés, termes de recherche et coûts, modification des campagnes, annonces et budgets. Les modifications peuvent augmenter vos dépenses ; le mode lecture seule les retire. Nécessite un jeton développeur et des identifiants OAuth.",
+  hibob:
+    "Interroge HiBob sur votre équipe : employés, effectifs, ancienneté, absents et soldes de congés. Lit des données RH : limitez l’utilisateur de service au nécessaire. Nécessite un utilisateur de service API.",
+  intercom:
+    "Parcourt Intercom : liste et recherche de conversations, lecture des échanges complets et recherche de contacts. Nécessite un jeton d’accès.",
+  jsdelivr:
+    "Explore le CDN jsDelivr : fichiers, versions et points d’entrée des paquets npm et GitHub, statistiques de téléchargement et usage des navigateurs. Sans clé.",
+  "noun-project":
+    "Trouve des icônes sur Noun Project : recherche d’icônes et de collections, détails et licence, liens de téléchargement dans la couleur et la taille voulues. Nécessite une clé API.",
+  opencritic:
+    "Consulte les critiques de jeux vidéo sur OpenCritic : notes, part des critiques qui recommandent un jeu, plateformes et extraits. Nécessite une clé RapidAPI.",
+  openverse:
+    "Cherche des images sous licence libre sur Openverse : filtres par licence et source, mention à afficher et images similaires. Sans clé.",
+  penpot:
+    "Lit les maquettes Penpot : tableaux avec calques et styles, et design tokens d’un fichier, pour les transformer en code. Nécessite un jeton d’accès.",
+  prestashop:
+    "Gère une boutique PrestaShop : produits, commandes et clients, à lister, lire, créer, modifier et supprimer. Ne donnez à la clé que les droits utiles. Nécessite une clé webservice.",
+  qiita:
+    "Lit et écrit sur Qiita, la communauté japonaise de développeurs : recherche d’articles, publication et modification des vôtres, commentaires, tags et articles enregistrés. Nécessite un jeton d’accès.",
+  sefaria:
+    "Lit la bibliothèque de textes juifs Sefaria : Torah, Talmud, Michna et commentaires, avec recherche, renvois, section hebdomadaire et étude quotidienne. Sans clé.",
+  "sonatype-nexus":
+    "Gère un serveur Sonatype Nexus : dépôts, composants, envois, tâches et état du système. Peut aussi supprimer, sauf en mode lecture seule. Nécessite un serveur joignable depuis Internet.",
+  "start-gg":
+    "Suit les tournois e-sport sur start.gg : recherche d’événements, inscrits, classements, matchs, joueurs et file de diffusion. Lecture seule. Nécessite un jeton API.",
+  ticketmaster:
+    "Cherche des événements, des salles et des artistes sur Ticketmaster : par mot-clé, ville, pays, date ou catégorie. N’achète pas de billets. Nécessite une clé de l’API Discovery.",
+  turso:
+    "Interroge une base de données Turso : lecture des tables et requêtes SELECT. Les écritures sont refusées. Nécessite l’URL de la base et un jeton.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -1780,6 +1820,51 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "rundeck.RUNDECK_API_TOKEN": "Jeton API, depuis votre profil Rundeck.",
   "rundeck.RUNDECK_API_VERSION": "Version de l’API, 41 par défaut.",
   "simplelocalize.SIMPLELOCALIZE_API_KEY": "Clé API du projet.",
+  "aftership.AFTERSHIP_API_KEY": "Clé API, depuis les réglages d’AfterShip.",
+  "airbrake.AIRBRAKE_USER_TOKEN": "Jeton utilisateur, depuis votre profil Airbrake.",
+  "airbrake.AIRBRAKE_READ_ONLY": "Mettez 1 pour bloquer toute modification.",
+  "airbrake.AIRBRAKE_HOST":
+    "Adresse de l’API, uniquement pour un Airbrake ou un Errbit auto-hébergé.",
+  "apache-druid.DRUID_URL": "URL du routeur, ex. https://druid.example.com.",
+  "apache-druid.DRUID_USERNAME": "Identifiant, si votre cluster en demande un.",
+  "apache-druid.DRUID_PASSWORD": "Mot de passe, si votre cluster en demande un.",
+  "buy-me-a-coffee.BMAC_TOKEN": "Jeton d’accès, depuis developers.buymeacoffee.com.",
+  "campaign-monitor.CM_API_KEY": "Clé API, depuis Account settings > API keys.",
+  "campaign-monitor.CM_ENABLED_CATEGORIES":
+    "Groupes d’outils à charger, ex. campaigns,lists,subscribers. Tous par défaut.",
+  "google-ads.GOOGLE_ADS_DEVELOPER_TOKEN":
+    "Jeton développeur, depuis le Centre API d’un compte administrateur.",
+  "google-ads.GOOGLE_ADS_CLIENT_ID": "Client ID OAuth, depuis Google Cloud.",
+  "google-ads.GOOGLE_ADS_CLIENT_SECRET": "Client secret OAuth.",
+  "google-ads.GOOGLE_ADS_REFRESH_TOKEN": "Jeton d’actualisation OAuth.",
+  "google-ads.GOOGLE_ADS_READ_ONLY":
+    "Mettez true pour retirer l’outil qui modifie les campagnes. Recommandé pour commencer.",
+  "google-ads.GOOGLE_ADS_LOGIN_CUSTOMER_ID":
+    "ID du compte administrateur, 10 chiffres sans tirets.",
+  "google-ads.GOOGLE_ADS_DEFAULT_CUSTOMER_ID": "ID du compte par défaut, 10 chiffres sans tirets.",
+  "hibob.HIBOB_SERVICE_USER_ID":
+    "ID de l’utilisateur de service, depuis Settings > Integrations > Automation.",
+  "hibob.HIBOB_SERVICE_USER_TOKEN": "Jeton de l’utilisateur de service.",
+  "intercom.INTERCOM_ACCESS_TOKEN": "Jeton d’accès d’une app, depuis l’Intercom Developer Hub.",
+  "noun-project.NOUN_PROJECT_API_KEY": "Clé API, depuis thenounproject.com/developers.",
+  "noun-project.NOUN_PROJECT_API_SECRET": "Secret de l’API.",
+  "opencritic.RAPIDAPI_KEY": "Clé RapidAPI abonnée à l’API OpenCritic.",
+  "penpot.PENPOT_ACCESS_TOKEN": "Jeton d’accès, depuis votre compte Penpot.",
+  "penpot.PENPOT_API_URL":
+    "URL de l’API, uniquement pour un Penpot auto-hébergé. https://design.penpot.app/api par défaut.",
+  "prestashop.PRESTASHOP_API_URL": "URL de la boutique, ex. https://boutique.example.com.",
+  "prestashop.PRESTASHOP_API_KEY": "Clé webservice, depuis Paramètres avancés > Webservice.",
+  "qiita.QIITA_ACCESS_TOKEN": "Jeton d’accès, depuis vos réglages Qiita.",
+  "qiita.QIITA_ENABLED_GROUPS":
+    "Groupes d’outils à charger, ex. items:read,tags:read. Tous par défaut.",
+  "sonatype-nexus.NEXUS_BASE_URL": "URL du serveur, ex. https://nexus.example.com.",
+  "sonatype-nexus.NEXUS_USERNAME": "Identifiant.",
+  "sonatype-nexus.NEXUS_PASSWORD": "Mot de passe.",
+  "sonatype-nexus.READ_ONLY_MODE": "Mettez true pour refuser toute modification.",
+  "start-gg.STARTGG_TOKEN": "Jeton API, depuis les réglages développeur de start.gg.",
+  "ticketmaster.TICKETMASTER_API_KEY": "Consumer key, depuis developer.ticketmaster.com.",
+  "turso.TURSO_DATABASE_URL": "URL de la base, ex. libsql://ma-base-moi.turso.io.",
+  "turso.TURSO_AUTH_TOKEN": "Jeton de la base. Créez-en un en lecture seule.",
 };
 
 /** The server's description in a locale (French falls back to the seed's English). */

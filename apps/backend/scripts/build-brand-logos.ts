@@ -9,7 +9,9 @@
 // (CC-BY-SA-2.5, credit Martin Herr), Forgejo (CC-BY-SA-4.0, credit the
 // Forgejo authors), Iconify (MIT, credit Iconify OÜ), NixOS (CC-BY-4.0,
 // credit Tim Cuthbertson and the NixOS project), Vuetify (MIT, credit the
-// Vuetify team) and Kiwix (CC-BY-SA-4.0, credit the Kiwix project). The trademarks remain the
+// Vuetify team), Kiwix (CC-BY-SA-4.0, credit the Kiwix project), Airbrake
+// (Apache-2.0, credit Airbrake) and Apache Druid (Apache-2.0, credit the ASF).
+// The trademarks remain the
 // property of their owners. There is NO npm dependency and NO runtime/CI CDN
 // call: this script is run by hand and its output file is committed.
 //
@@ -409,6 +411,33 @@ const LOGOS: Record<string, LogoSpec> = {
   devto: { si: "devdotto", hex: null },
   cloudflare: { si: "cloudflare" },
   bandcamp: { si: "bandcamp" },
+  aftership: { si: "aftership" },
+  airbrake: {
+    si: "airbrake",
+    credit: "Airbrake logo by Airbrake, licensed under Apache-2.0 (https://github.com/airbrake)",
+  },
+  "apache-druid": {
+    si: "apachedruid",
+    credit:
+      "Apache Druid logo by the Apache Software Foundation, licensed under Apache-2.0 (https://druid.apache.org)",
+  },
+  "buy-me-a-coffee": { si: "buymeacoffee" },
+  "campaign-monitor": { si: "campaignmonitor", hex: null },
+  "google-ads": { si: "googleads" },
+  hibob: { si: "hibob" },
+  intercom: { si: "intercom" },
+  jsdelivr: { si: "jsdelivr" },
+  "noun-project": { si: "nounproject", hex: null },
+  opencritic: { si: "opencritic" },
+  openverse: { si: "openverse" },
+  penpot: { si: "penpot", hex: null },
+  prestashop: { si: "prestashop" },
+  qiita: { si: "qiita" },
+  sefaria: { si: "sefaria", hex: null },
+  "sonatype-nexus": { si: "sonatype", hex: null },
+  "start-gg": { si: "startdotgg" },
+  ticketmaster: { si: "ticketmaster" },
+  turso: { si: "turso" },
   brandfetch: { si: "brandfetch" },
   buffer: { si: "buffer", hex: null },
   bunny: { si: "bunnydotnet" },

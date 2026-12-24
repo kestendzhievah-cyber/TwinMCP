@@ -9374,6 +9374,494 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
       },
     },
   },
+  // ── Added 2026-12-24 (niche batch 14) ──
+  {
+    // npm: aftership-mcp, community server.
+    slug: "aftership",
+    name: "AfterShip",
+    description:
+      "Follow parcels with AfterShip — detect the courier, list, create, update or delete trackings, and handle returns. Requires an API key.",
+    repoUrl: "https://github.com/robbiewahl-Vibe-Dev/aftership-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y aftership-mcp@0.1.0",
+    version: "0.1.0",
+    configSchema: {
+      properties: {
+        AFTERSHIP_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key, from your AfterShip settings.",
+        },
+      },
+    },
+  },
+  {
+    // npm: airbrake-mcp, community server.
+    slug: "airbrake",
+    name: "Airbrake",
+    description:
+      "Investigate errors in Airbrake — projects, error groups, occurrences, deploys and performance. It can also resolve, mute or delete, unless you turn on read-only mode. Requires a user token.",
+    repoUrl: "https://github.com/francktrouillez/airbrake-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y airbrake-mcp@0.2.0",
+    version: "0.2.0",
+    configSchema: {
+      properties: {
+        AIRBRAKE_USER_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "User token, from your Airbrake profile.",
+        },
+        AIRBRAKE_READ_ONLY: { type: "string", description: "Set to 1 to block every change." },
+        AIRBRAKE_HOST: {
+          type: "string",
+          description: "API address, only for a self-hosted Airbrake or Errbit.",
+        },
+      },
+    },
+  },
+  {
+    // npm: apache-druid-mcp, community server.
+    slug: "apache-druid",
+    name: "Apache Druid",
+    description:
+      "Query Apache Druid with SQL — list datasources, read their columns and metadata, and run queries. Use an account limited to reading. Requires a server reachable from the internet.",
+    repoUrl: "https://github.com/AnilPuram/apache-druid-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y apache-druid-mcp@1.0.1",
+    version: "1.0.1",
+    configSchema: {
+      properties: {
+        DRUID_URL: {
+          type: "string",
+          required: true,
+          description: "Router URL, e.g. https://druid.example.com.",
+        },
+        DRUID_USERNAME: { type: "string", description: "Username, if your cluster asks for one." },
+        DRUID_PASSWORD: {
+          type: "string",
+          secret: true,
+          description: "Password, if your cluster asks for one.",
+        },
+      },
+    },
+  },
+  {
+    // npm: buymeacoffee-mcp.
+    slug: "buy-me-a-coffee",
+    name: "Buy Me a Coffee",
+    description:
+      "Read your Buy Me a Coffee page — supporters, memberships, extra purchases and a summary of your income. Read-only. Requires an access token.",
+    repoUrl: "https://github.com/mayeu20/buymeacoffee-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y buymeacoffee-mcp@0.1.2",
+    version: "0.1.2",
+    configSchema: {
+      properties: {
+        BMAC_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Access token, from developers.buymeacoffee.com.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @kanopi/campaign-monitor-mcp, community server.
+    slug: "campaign-monitor",
+    name: "Campaign Monitor",
+    description:
+      "Run email marketing in Campaign Monitor — clients, lists, subscribers, templates, campaigns, journeys and reports. It can send campaigns and delete data. Requires an API key.",
+    repoUrl: "https://github.com/kanopi/campaign-monitor-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @kanopi/campaign-monitor-mcp@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        CM_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key, from Account settings > API keys.",
+        },
+        CM_ENABLED_CATEGORIES: {
+          type: "string",
+          description: "Tool groups to load, e.g. campaigns,lists,subscribers. All by default.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @channel47/google-ads-mcp, community server.
+    slug: "google-ads",
+    name: "Google Ads",
+    description:
+      "Analyze and edit Google Ads — query campaigns, keywords, search terms and costs, and change campaigns, ads or budgets. Changes can raise your spending; read-only mode removes them. Requires a developer token and OAuth credentials.",
+    repoUrl: "https://github.com/channel47/mcps",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @channel47/google-ads-mcp@1.2.0",
+    version: "1.2.0",
+    configSchema: {
+      properties: {
+        GOOGLE_ADS_DEVELOPER_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Developer token, from the API Center of a manager account.",
+        },
+        GOOGLE_ADS_CLIENT_ID: {
+          type: "string",
+          required: true,
+          description: "OAuth client ID, from Google Cloud.",
+        },
+        GOOGLE_ADS_CLIENT_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "OAuth client secret.",
+        },
+        GOOGLE_ADS_REFRESH_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "OAuth refresh token.",
+        },
+        GOOGLE_ADS_READ_ONLY: {
+          type: "string",
+          description: "Set to true to remove the tool that edits campaigns. Recommended to start.",
+        },
+        GOOGLE_ADS_LOGIN_CUSTOMER_ID: {
+          type: "string",
+          description: "Manager account ID, 10 digits without dashes.",
+        },
+        GOOGLE_ADS_DEFAULT_CUSTOMER_ID: {
+          type: "string",
+          description: "Default account ID, 10 digits without dashes.",
+        },
+      },
+    },
+  },
+  {
+    // npm: hibob-mcp-server, community server, no public repository.
+    slug: "hibob",
+    name: "HiBob",
+    description:
+      "Ask HiBob about your team — employees, headcount, tenure, who is out and time-off balances. It reads HR data: limit the service user to what you need. Requires an API service user.",
+    repoUrl: "https://www.npmjs.com/package/hibob-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y hibob-mcp-server@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        HIBOB_SERVICE_USER_ID: {
+          type: "string",
+          required: true,
+          description: "Service user ID, from Settings > Integrations > Automation.",
+        },
+        HIBOB_SERVICE_USER_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Service user token.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @vineethnkrishnan/intercom-mcp, community server.
+    slug: "intercom",
+    name: "Intercom",
+    description:
+      "Look through Intercom — list and search conversations, read full threads, and find contacts. Requires an access token.",
+    repoUrl: "https://github.com/vineethkrishnan/mcp-pool",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @vineethnkrishnan/intercom-mcp@0.1.5",
+    version: "0.1.5",
+    configSchema: {
+      properties: {
+        INTERCOM_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Access token of an app, from the Intercom Developer Hub.",
+        },
+      },
+    },
+  },
+  {
+    // npm: jsdelivr-mcp, community server.
+    slug: "jsdelivr",
+    name: "jsDelivr",
+    description:
+      "Explore the jsDelivr CDN — files, versions and entry points of npm and GitHub packages, download statistics, and browser usage. No key needed.",
+    repoUrl: "https://github.com/anvme/jsdelivr-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y jsdelivr-mcp@1.0.1",
+    version: "1.0.1",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: noun-project-mcp, community server.
+    slug: "noun-project",
+    name: "Noun Project",
+    description:
+      "Find icons on the Noun Project — search icons and collections, see their details and license, and get download links in the color and size you want. Requires an API key.",
+    repoUrl: "https://github.com/sgup/noun-project-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y noun-project-mcp@1.1.0",
+    version: "1.1.0",
+    configSchema: {
+      properties: {
+        NOUN_PROJECT_API_KEY: {
+          type: "string",
+          required: true,
+          description: "API key, from thenounproject.com/developers.",
+        },
+        NOUN_PROJECT_API_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API secret.",
+        },
+      },
+    },
+  },
+  {
+    // npm: opencritic-mcp.
+    slug: "opencritic",
+    name: "OpenCritic",
+    description:
+      "Look up video game reviews on OpenCritic — scores, share of critics who recommend a game, platforms and review excerpts. Requires a RapidAPI key.",
+    repoUrl: "https://github.com/brandikun/opencritic-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y opencritic-mcp@1.0.3",
+    version: "1.0.3",
+    configSchema: {
+      properties: {
+        RAPIDAPI_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "RapidAPI key subscribed to the OpenCritic API.",
+        },
+      },
+    },
+  },
+  {
+    // npm: mcp-openverse.
+    slug: "openverse",
+    name: "Openverse",
+    description:
+      "Search Openverse for openly licensed images — filter by license and source, get the credit line, and find related images. No key needed.",
+    repoUrl: "https://github.com/neno-is-ooo/mcp-openverse",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y mcp-openverse@0.1.1",
+    version: "0.1.1",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: penpot-mcp-server, community server.
+    slug: "penpot",
+    name: "Penpot",
+    description:
+      "Read Penpot designs — boards with their layers and styles, and the design tokens of a file, to turn them into code. Requires an access token.",
+    repoUrl: "https://github.com/Mart1M/penpot-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y penpot-mcp-server@1.0.2",
+    version: "1.0.2",
+    configSchema: {
+      properties: {
+        PENPOT_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Access token, from your Penpot account.",
+        },
+        PENPOT_API_URL: {
+          type: "string",
+          description:
+            "API URL, only for a self-hosted Penpot. https://design.penpot.app/api by default.",
+        },
+      },
+    },
+  },
+  {
+    // npm: prestashop-mcp-server, community server, no public repository.
+    slug: "prestashop",
+    name: "PrestaShop",
+    description:
+      "Manage a PrestaShop store — products, orders and customers: list, read, create, update and delete. Give the key only the rights you need. Requires a webservice key.",
+    repoUrl: "https://www.npmjs.com/package/prestashop-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y prestashop-mcp-server@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        PRESTASHOP_API_URL: {
+          type: "string",
+          required: true,
+          description: "Store URL, e.g. https://shop.example.com.",
+        },
+        PRESTASHOP_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Webservice key, from Advanced Parameters > Webservice.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @sunu-py-jp/qiita-mcp, community server.
+    slug: "qiita",
+    name: "Qiita",
+    description:
+      "Read and write on Qiita, the Japanese developer community — search articles, publish or edit yours, and handle comments, tags and stocks. Requires an access token.",
+    repoUrl: "https://github.com/sunu-py-jp/Qiita-MCP",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @sunu-py-jp/qiita-mcp@0.1.2",
+    version: "0.1.2",
+    configSchema: {
+      properties: {
+        QIITA_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Access token, from your Qiita settings.",
+        },
+        QIITA_ENABLED_GROUPS: {
+          type: "string",
+          description: "Tool groups to load, e.g. items:read,tags:read. All by default.",
+        },
+      },
+    },
+  },
+  {
+    // npm: sefaria-mcp-server, community server.
+    slug: "sefaria",
+    name: "Sefaria",
+    description:
+      "Read the Sefaria library of Jewish texts — Torah, Talmud, Mishnah and commentaries, with search, cross-references, the weekly portion and daily study. No key needed.",
+    repoUrl: "https://github.com/abeperl/sefaria-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y sefaria-mcp-server@1.0.0",
+    version: "1.0.0",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: @brianveltman/sonatype-mcp, community server.
+    slug: "sonatype-nexus",
+    name: "Sonatype Nexus",
+    description:
+      "Manage a Sonatype Nexus repository manager — repositories, components, uploads, tasks and system status. It can also delete, unless you turn on read-only mode. Requires a server reachable from the internet.",
+    repoUrl: "https://github.com/brianveltman/sonatype-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @brianveltman/sonatype-mcp@1.4.0",
+    version: "1.4.0",
+    configSchema: {
+      properties: {
+        NEXUS_BASE_URL: {
+          type: "string",
+          required: true,
+          description: "Server URL, e.g. https://nexus.example.com.",
+        },
+        NEXUS_USERNAME: { type: "string", required: true, description: "Username." },
+        NEXUS_PASSWORD: { type: "string", required: true, secret: true, description: "Password." },
+        READ_ONLY_MODE: { type: "string", description: "Set to true to refuse every change." },
+      },
+    },
+  },
+  {
+    // npm: startgg-mcp-server, community server.
+    slug: "start-gg",
+    name: "start.gg",
+    description:
+      "Follow esports tournaments on start.gg — search events, entrants, standings, sets, players and stream queues. Read-only. Requires an API token.",
+    repoUrl: "https://github.com/tomo789/startgg-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y startgg-mcp-server@0.1.0",
+    version: "0.1.0",
+    configSchema: {
+      properties: {
+        STARTGG_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token, from your start.gg developer settings.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @delorenj/mcp-server-ticketmaster, community server.
+    slug: "ticketmaster",
+    name: "Ticketmaster",
+    description:
+      "Search Ticketmaster for events, venues and artists — by keyword, city, country, date or category. It cannot buy tickets. Requires a Discovery API key.",
+    repoUrl: "https://github.com/delorenj/mcp-server-ticketmaster",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @delorenj/mcp-server-ticketmaster@0.2.5",
+    version: "0.2.5",
+    configSchema: {
+      properties: {
+        TICKETMASTER_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Consumer key, from developer.ticketmaster.com.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @prama13/turso-mcp, community server.
+    slug: "turso",
+    name: "Turso",
+    description:
+      "Query a Turso database — read its tables and run SELECT statements. Writes are refused. Requires the database URL and a token.",
+    repoUrl: "https://github.com/PramaAditya/turso-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @prama13/turso-mcp@0.1.1",
+    version: "0.1.1",
+    configSchema: {
+      properties: {
+        TURSO_DATABASE_URL: {
+          type: "string",
+          required: true,
+          description: "Database URL, e.g. libsql://my-db-me.turso.io.",
+        },
+        TURSO_AUTH_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Database token. Create a read-only one.",
+        },
+      },
+    },
+  },
 ];
 
 // Servers with no viable runtime in a Node box: github (Go/Docker-only) and the
@@ -9771,4 +10259,25 @@ export const CATEGORY: Record<string, string> = {
   ravelry: "creative",
   rundeck: "dev",
   simplelocalize: "dev",
+  // Added 2026-12-24 (niche batch 14)
+  aftership: "productivity",
+  airbrake: "dev",
+  "apache-druid": "data",
+  "buy-me-a-coffee": "creative",
+  "campaign-monitor": "productivity",
+  "google-ads": "productivity",
+  hibob: "productivity",
+  intercom: "productivity",
+  jsdelivr: "dev",
+  "noun-project": "creative",
+  opencritic: "utility",
+  openverse: "creative",
+  penpot: "creative",
+  prestashop: "productivity",
+  qiita: "dev",
+  sefaria: "data",
+  "sonatype-nexus": "dev",
+  "start-gg": "utility",
+  ticketmaster: "utility",
+  turso: "data",
 };
