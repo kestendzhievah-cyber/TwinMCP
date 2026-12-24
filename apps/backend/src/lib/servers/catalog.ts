@@ -935,6 +935,45 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Trouvez des missions sur Freelancer.com : recherche de projets, suivi des offres et des messages, gestion du profil. Peut aussi déposer des offres et envoyer des messages en votre nom. Nécessite un jeton d’accès.",
   "fish-audio":
     "Transformez du texte en voix avec Fish Audio, avec une voix de sa bibliothèque ou la vôtre. L’audio est facturé par Fish Audio. Nécessite une clé API.",
+  gravatar:
+    "Consultez les profils publics Gravatar à partir d’une adresse e-mail ou d’un identifiant : nom, bio, liens, avatar et centres d’intérêt déduits par Gravatar. En lecture seule.",
+  "google-forms":
+    "Créez des formulaires Google Forms et analysez les réponses : ajout et modification de questions, copie, lecture et export des réponses, tableaux croisés. Peut aussi supprimer des formulaires. Nécessite des identifiants OAuth Google.",
+  "google-classroom":
+    "Suivez vos cours Google Classroom : devoirs, échéances, supports, annonces et notes. Peut aussi créer un devoir. Nécessite des identifiants OAuth Google.",
+  "google-jules":
+    "Confiez des tâches de code à Jules, l’agent de Google : lancez une session sur un dépôt, approuvez son plan, envoyez des messages et suivez l’avancement. Nécessite une clé API Jules.",
+  honeybadger:
+    "Analysez les erreurs relevées par Honeybadger : erreurs, détails, occurrences, utilisateurs touchés et déploiements, avec une analyse de chaque problème. En lecture seule. Nécessite un jeton.",
+  langflow:
+    "Pilotez une instance Langflow : création, modification et exécution de flows, gestion des projets, variables, fichiers et bases de connaissances. Peut aussi les supprimer. Nécessite une clé API.",
+  livewire:
+    "Cherchez et lisez la documentation de Livewire, l’outil de pages dynamiques pour Laravel, avec une liste de bonnes pratiques. Aucune clé nécessaire.",
+  medusa:
+    "Gérez une boutique Medusa v2 : commandes, paiements, retours, produits, stock, clients et rapports de vente. Peut encaisser ou rembourser et supprimer des données, sauf en mode lecture seule. Nécessite une clé API secrète.",
+  postiz:
+    "Planifiez vos publications avec Postiz : liste des comptes et des posts, créneaux libres et statistiques. En lecture seule, sauf si vous activez l’écriture. Nécessite une clé API.",
+  rakuten:
+    "Cherchez sur Rakuten Japon : produits Ichiba, livres, hôtels, recettes et e-books Kobo, avec les classements. En lecture seule. Nécessite une app Rakuten Web Service.",
+  ikea: "Cherchez des produits IKEA et vérifiez le stock des magasins proches, pour un article ou toute une liste. En lecture seule. Aucune clé nécessaire.",
+  openstreetmap:
+    "Lisez OpenStreetMap : éléments de la carte et leur historique, groupes de modifications, notes et traces GPS. Avec un jeton d’accès, peut aussi modifier la carte publique en votre nom.",
+  sketchfab:
+    "Cherchez des modèles 3D sur Sketchfab, lisez leurs détails et téléchargez ceux qui le permettent. Nécessite un jeton API.",
+  snowflake:
+    "Explorez un entrepôt Snowflake : bases, schémas, tables et exemples de lignes, et lancez des requêtes SQL. La lecture seule bloque les modifications courantes, mais un rôle limité à la lecture est plus sûr. Nécessite un nom d’utilisateur et un mot de passe.",
+  squarespace:
+    "Travaillez avec une boutique Squarespace : produits, stock, commandes, contacts, remises et transactions. En lecture seule, sauf si vous activez l’écriture. Ne modifie pas les pages. Nécessite une clé API.",
+  threads:
+    "Publiez sur Threads et lisez vos propres posts, avec leurs statistiques et votre limite de publication. Nécessite un jeton d’accès longue durée.",
+  trakt:
+    "Trouvez des films et séries sur Trakt et gérez votre compte : tendances, calendrier, historique, collection, liste à voir et notes. Nécessite une app API et un jeton d’accès.",
+  ultralytics:
+    "Gérez vos modèles de vision sur Ultralytics Platform : projets, jeux de données, modèles, entraînement, prédictions et déploiements. Les entraînements et exports sont facturés par Ultralytics ; peut supprimer des données. Nécessite une clé API.",
+  vueuse:
+    "Trouvez la bonne fonction VueUse pour un projet Vue : recherche, catégories, documentation ou description de votre besoin. Aucune clé nécessaire.",
+  preact:
+    "Cherchez dans la documentation de Preact, l’alternative légère à React, et lisez les guides de ses paquets associés. Aucune clé nécessaire.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -1953,6 +1992,56 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "fish-audio.FISH_API_KEY": "Clé API, depuis votre compte Fish Audio.",
   "fish-audio.FISH_REFERENCE_ID": "Identifiant de la voix à utiliser par défaut.",
   "fish-audio.FISH_MODEL_ID": "Modèle de voix, par ex. s1.",
+  "gravatar.GRAVATAR_API_KEY":
+    "Clé API, pour des limites plus hautes et des profils plus complets.",
+  "google-forms.GOOGLE_CLIENT_ID": "Identifiant client OAuth, depuis la console Google Cloud.",
+  "google-forms.GOOGLE_CLIENT_SECRET": "Clé secrète OAuth.",
+  "google-forms.GOOGLE_REFRESH_TOKEN": "Jeton d’actualisation OAuth de votre compte Google.",
+  "google-classroom.GOOGLE_CLIENT_ID": "Identifiant client OAuth, depuis la console Google Cloud.",
+  "google-classroom.GOOGLE_CLIENT_SECRET": "Clé secrète OAuth.",
+  "google-classroom.GOOGLE_REFRESH_TOKEN": "Jeton d’actualisation OAuth de votre compte Google.",
+  "google-jules.JULES_API_KEY": "Clé API, depuis les réglages de Jules.",
+  "honeybadger.HONEYBADGER_API_KEY":
+    "Jeton personnel, depuis les réglages utilisateur de Honeybadger.",
+  "honeybadger.HONEYBADGER_PROJECT_ID": "Identifiant du projet à utiliser par défaut.",
+  "langflow.LANGFLOW_BASE_URL":
+    "Adresse publique de votre Langflow, par ex. https://langflow.example.com.",
+  "langflow.LANGFLOW_API_KEY": "Clé API, depuis les réglages de Langflow.",
+  "medusa.MEDUSA_BACKEND_URL":
+    "Adresse publique de votre serveur Medusa, par ex. https://api.example.com.",
+  "medusa.MEDUSA_API_KEY": "Clé API secrète, depuis l’administration de Medusa.",
+  "medusa.MEDUSA_READ_ONLY": "Mettez true pour n’autoriser que la lecture.",
+  "postiz.POSTIZ_URL": "Adresse publique de votre Postiz, par ex. https://postiz.example.com.",
+  "postiz.POSTIZ_API_KEY": "Clé API, depuis les réglages de Postiz.",
+  "postiz.POSTIZ_ENABLE_WRITE":
+    "Mettez true pour autoriser la création et la modification de posts.",
+  "postiz.POSTIZ_ENABLE_DELETE":
+    "Mettez true, avec l’écriture activée, pour autoriser la suppression de posts.",
+  "rakuten.RAKUTEN_APP_ID": "Identifiant d’application, depuis Rakuten Web Service.",
+  "rakuten.RAKUTEN_ACCESS_KEY": "Clé d’accès de la même app, commençant par pk_.",
+  "rakuten.RAKUTEN_AFFILIATE_ID": "Identifiant d’affiliation à ajouter aux liens.",
+  "openstreetmap.OSM_ACCESS_TOKEN": "Jeton d’accès OAuth 2, seulement pour modifier la carte.",
+  "sketchfab.SKETCHFAB_API_KEY":
+    "Jeton API, depuis les réglages de mot de passe et d’API de Sketchfab.",
+  "snowflake.SNOWFLAKE_ACCOUNT": "Identifiant de compte, par ex. monorg-moncompte.",
+  "snowflake.SNOWFLAKE_USERNAME": "Nom d’utilisateur.",
+  "snowflake.SNOWFLAKE_PASSWORD": "Mot de passe de cet utilisateur.",
+  "snowflake.SNOWFLAKE_AUTHENTICATOR":
+    "Saisissez snowflake pour vous connecter avec le mot de passe.",
+  "snowflake.SNOWFLAKE_READONLY":
+    "Mettez true pour bloquer les requêtes INSERT, UPDATE, DELETE et similaires.",
+  "snowflake.SNOWFLAKE_WAREHOUSE": "Entrepôt à utiliser.",
+  "snowflake.SNOWFLAKE_ROLE":
+    "Rôle à utiliser. Choisissez-en un limité à la lecture si vous ne voulez aucune modification.",
+  "squarespace.SQUARESPACE_API_KEY":
+    "Clé API, depuis les outils développeur de votre site Squarespace.",
+  "squarespace.SQUARESPACE_MCP_READ_ONLY": "Mettez false pour autoriser les modifications.",
+  "threads.THREADS_ACCESS_TOKEN": "Jeton d’accès longue durée, depuis votre app Meta.",
+  "threads.THREADS_USER_ID": "Identifiant numérique, si ce n’est pas le compte du jeton.",
+  "trakt.MCP_TRAKT_CLIENT_ID": "Identifiant client de votre app API Trakt.",
+  "trakt.MCP_TRAKT_ACCESS_TOKEN": "Jeton d’accès de votre compte Trakt.",
+  "ultralytics.ULTRALYTICS_API_KEY":
+    "Clé API, commençant par ul_, depuis les réglages d’Ultralytics.",
 };
 
 /** The server's description in a locale (French falls back to the seed's English). */

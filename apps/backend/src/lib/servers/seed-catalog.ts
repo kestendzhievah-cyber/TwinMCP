@@ -10327,6 +10327,501 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
       },
     },
   },
+  // ── Added 2026-12-25 (niche batch 16) ──
+  {
+    // npm: @automattic/mcp-server-gravatar, by Automattic.
+    slug: "gravatar",
+    name: "Gravatar",
+    description:
+      "Look up public Gravatar profiles from an email address or ID — name, bio, links, avatar and the interests Gravatar infers. Read-only.",
+    repoUrl: "https://github.com/Automattic/mcp-server-gravatar",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @automattic/mcp-server-gravatar@0.1.0-beta.4",
+    version: "0.1.0-beta.4",
+    configSchema: {
+      properties: {
+        GRAVATAR_API_KEY: {
+          type: "string",
+          secret: true,
+          description: "API key, for higher limits and fuller profiles.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @matthewwolff/google-forms-mcp, community server.
+    slug: "google-forms",
+    name: "Google Forms",
+    description:
+      "Build Google Forms and study the answers — add and edit questions, copy a form, read and export responses, and cross-tabulate results. It can also delete forms. Requires Google OAuth details.",
+    repoUrl: "https://github.com/MatthewWolff/google-forms-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @matthewwolff/google-forms-mcp@1.0.2",
+    version: "1.0.2",
+    configSchema: {
+      properties: {
+        GOOGLE_CLIENT_ID: {
+          type: "string",
+          required: true,
+          description: "OAuth client ID, from the Google Cloud console.",
+        },
+        GOOGLE_CLIENT_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "OAuth client secret.",
+        },
+        GOOGLE_REFRESH_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "OAuth refresh token for your Google account.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @salshah20/google-classroom-mcp, community server.
+    slug: "google-classroom",
+    name: "Google Classroom",
+    description:
+      "Follow your Google Classroom courses — assignments, due dates, materials, announcements and grades. It can also create an assignment. Requires Google OAuth details.",
+    repoUrl: "https://github.com/SalShah20/classroom_mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @salshah20/google-classroom-mcp@1.0.1",
+    version: "1.0.1",
+    configSchema: {
+      properties: {
+        GOOGLE_CLIENT_ID: {
+          type: "string",
+          required: true,
+          description: "OAuth client ID, from the Google Cloud console.",
+        },
+        GOOGLE_CLIENT_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "OAuth client secret.",
+        },
+        GOOGLE_REFRESH_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "OAuth refresh token for your Google account.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @amitdeshmukh/google-jules-mcp, community server.
+    slug: "google-jules",
+    name: "Google Jules",
+    description:
+      "Hand coding tasks to Jules, Google's coding agent — start a session on a repository, approve its plan, send messages and follow its progress. Requires a Jules API key.",
+    repoUrl: "https://github.com/amitdeshmukh/google-jules-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @amitdeshmukh/google-jules-mcp@0.1.6",
+    version: "0.1.6",
+    configSchema: {
+      properties: {
+        JULES_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key, from your Jules settings.",
+        },
+      },
+    },
+  },
+  {
+    // npm: honeybadger-mcp, community server.
+    slug: "honeybadger",
+    name: "Honeybadger",
+    description:
+      "Investigate the errors Honeybadger caught — faults, notices, occurrences, affected users and deploys, with an analysis of each issue. Read-only. Requires an auth token.",
+    repoUrl: "https://github.com/vishalzambre/honeybadger-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y honeybadger-mcp@0.4.0",
+    version: "0.4.0",
+    configSchema: {
+      properties: {
+        HONEYBADGER_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Personal auth token, from your Honeybadger user settings.",
+        },
+        HONEYBADGER_PROJECT_ID: {
+          type: "string",
+          description: "ID of the project to use by default.",
+        },
+      },
+    },
+  },
+  {
+    // npm: langflow-mcp-server, community server.
+    slug: "langflow",
+    name: "Langflow",
+    description:
+      "Drive a Langflow instance — create, edit and run flows, and manage projects, variables, files and knowledge bases. It can also delete them. Requires an API key.",
+    repoUrl: "https://github.com/nobrainer-tech/langflow-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y langflow-mcp-server@4.13.6",
+    version: "4.13.6",
+    configSchema: {
+      properties: {
+        LANGFLOW_BASE_URL: {
+          type: "string",
+          required: true,
+          description: "Public address of your Langflow, e.g. https://langflow.example.com.",
+        },
+        LANGFLOW_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key, from your Langflow settings.",
+        },
+      },
+    },
+  },
+  {
+    // npm: livewire-mcp, community server.
+    slug: "livewire",
+    name: "Livewire Docs",
+    description:
+      "Search and read the Livewire documentation, the framework for dynamic Laravel pages, with a list of good practices. No key needed.",
+    repoUrl: "https://github.com/ajaymahato431/livewire-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y livewire-mcp@2.0.1",
+    version: "2.0.1",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: medusa-mcp, community server.
+    slug: "medusa",
+    name: "Medusa",
+    description:
+      "Run a Medusa v2 store — orders, payments, returns, products, stock, customers and sales reports. It can take or give back payments and delete data, unless you turn on read-only mode. Requires a secret API key.",
+    repoUrl: "https://github.com/trhonpavel/medusa-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y medusa-mcp@0.4.0",
+    version: "0.4.0",
+    configSchema: {
+      properties: {
+        MEDUSA_BACKEND_URL: {
+          type: "string",
+          required: true,
+          description: "Public address of your Medusa backend, e.g. https://api.example.com.",
+        },
+        MEDUSA_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Secret API key, from the Medusa admin.",
+        },
+        MEDUSA_READ_ONLY: { type: "string", description: "Set to true to allow reading only." },
+      },
+    },
+  },
+  {
+    // npm: postiz-mcp, community server.
+    slug: "postiz",
+    name: "Postiz",
+    description:
+      "Plan social media posts with Postiz — list channels and posts, find a free slot and read the statistics. Read-only unless you turn writes on. Requires an API key.",
+    repoUrl: "https://github.com/solomonneas/postiz-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y postiz-mcp@0.2.0",
+    version: "0.2.0",
+    configSchema: {
+      properties: {
+        POSTIZ_URL: {
+          type: "string",
+          required: true,
+          description: "Public address of your Postiz, e.g. https://postiz.example.com.",
+        },
+        POSTIZ_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key, from your Postiz settings.",
+        },
+        POSTIZ_ENABLE_WRITE: {
+          type: "string",
+          description: "Set to true to allow creating and editing posts.",
+        },
+        POSTIZ_ENABLE_DELETE: {
+          type: "string",
+          description: "Set to true, with writes on, to allow deleting posts.",
+        },
+      },
+    },
+  },
+  {
+    // npm: rakuten-mcp, community server.
+    slug: "rakuten",
+    name: "Rakuten",
+    description:
+      "Search Rakuten Japan — products on Ichiba, books, hotels, recipes and Kobo e-books, with rankings. Read-only. Requires a Rakuten Web Service app.",
+    repoUrl: "https://github.com/mrslbt/rakuten-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y rakuten-mcp@1.3.0",
+    version: "1.3.0",
+    configSchema: {
+      properties: {
+        RAKUTEN_APP_ID: {
+          type: "string",
+          required: true,
+          description: "Application ID, from Rakuten Web Service.",
+        },
+        RAKUTEN_ACCESS_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Access key of the same app, starting with pk_.",
+        },
+        RAKUTEN_AFFILIATE_ID: {
+          type: "string",
+          description: "Affiliate ID to add to product links.",
+        },
+      },
+    },
+  },
+  {
+    // npm: ikea-mcp, community server.
+    slug: "ikea",
+    name: "IKEA",
+    description:
+      "Search IKEA products and check the stock of nearby stores, for one item or a whole shopping list. Read-only. No key needed.",
+    repoUrl: "https://github.com/taejin5314/ikea-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y ikea-mcp@2.1.0",
+    version: "2.1.0",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: openstreetmap-mcp, community server.
+    slug: "openstreetmap",
+    name: "OpenStreetMap",
+    description:
+      "Read OpenStreetMap — map elements and their history, changesets, notes and GPS traces. With an access token, it can also edit the public map in your name.",
+    repoUrl: "https://github.com/TracksideTransport/OpenStreetMap-MCP",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y openstreetmap-mcp@0.3.0",
+    version: "0.3.0",
+    configSchema: {
+      properties: {
+        OSM_ACCESS_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "OAuth 2 access token, only to edit the map.",
+        },
+      },
+    },
+  },
+  {
+    // npm: sketchfab-mcp-server, community server.
+    slug: "sketchfab",
+    name: "Sketchfab",
+    description:
+      "Search 3D models on Sketchfab, read their details and download the ones that allow it. Requires an API token.",
+    repoUrl: "https://github.com/gregkop/sketchfab-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y sketchfab-mcp-server@1.0.10",
+    version: "1.0.10",
+    configSchema: {
+      properties: {
+        SKETCHFAB_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token, from your Sketchfab password and API settings.",
+        },
+      },
+    },
+  },
+  {
+    // npm: snowflake-mcp, community server.
+    slug: "snowflake",
+    name: "Snowflake",
+    description:
+      "Explore a Snowflake warehouse — databases, schemas, tables and sample rows — and run SQL queries. Read-only mode blocks the usual change queries, but a role limited to reading is safer. Requires a username and password.",
+    repoUrl: "https://github.com/faressoft/snowflake-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y snowflake-mcp@1.1.0",
+    version: "1.1.0",
+    configSchema: {
+      properties: {
+        SNOWFLAKE_ACCOUNT: {
+          type: "string",
+          required: true,
+          description: "Account identifier, e.g. myorg-myaccount.",
+        },
+        SNOWFLAKE_USERNAME: { type: "string", required: true, description: "Username." },
+        SNOWFLAKE_PASSWORD: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Password of that user.",
+        },
+        SNOWFLAKE_AUTHENTICATOR: {
+          type: "string",
+          required: true,
+          description: "Enter snowflake to sign in with the password.",
+        },
+        SNOWFLAKE_READONLY: {
+          type: "string",
+          description: "Set to true to block INSERT, UPDATE, DELETE and similar queries.",
+        },
+        SNOWFLAKE_WAREHOUSE: { type: "string", description: "Warehouse to use." },
+        SNOWFLAKE_ROLE: {
+          type: "string",
+          description: "Role to use. Choose one that can only read, if you do not want any change.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @florasync/squarespace-mcp, community server.
+    slug: "squarespace",
+    name: "Squarespace",
+    description:
+      "Work with a Squarespace shop — products, stock, orders, contacts, discounts and transactions. Read-only unless you turn writes on. It does not edit pages. Requires an API key.",
+    repoUrl: "https://github.com/FloraSync/squarespace-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @florasync/squarespace-mcp@0.1.0",
+    version: "0.1.0",
+    configSchema: {
+      properties: {
+        SQUARESPACE_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key, from the developer tools of your Squarespace site.",
+        },
+        SQUARESPACE_MCP_READ_ONLY: {
+          type: "string",
+          description: "Set to false to allow changes.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @andreaselmi/threads-mcp, community server.
+    slug: "threads",
+    name: "Threads",
+    description:
+      "Publish on Threads and read your own posts with their statistics and your publishing limit. Requires a long-lived access token.",
+    repoUrl: "https://github.com/andreaselmi/threads-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @andreaselmi/threads-mcp@0.1.0",
+    version: "0.1.0",
+    configSchema: {
+      properties: {
+        THREADS_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Long-lived access token, from your Meta app.",
+        },
+        THREADS_USER_ID: {
+          type: "string",
+          description: "Numeric user ID, if it is not the token's own account.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @kud/mcp-trakt, community server.
+    slug: "trakt",
+    name: "Trakt",
+    description:
+      "Find films and shows on Trakt and manage your account — trending titles, calendar, history, collection, watchlist and ratings. Requires an API app and an access token.",
+    repoUrl: "https://github.com/kud/mcp-trakt",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @kud/mcp-trakt@1.5.3",
+    version: "1.5.3",
+    configSchema: {
+      properties: {
+        MCP_TRAKT_CLIENT_ID: {
+          type: "string",
+          required: true,
+          description: "Client ID of your Trakt API app.",
+        },
+        MCP_TRAKT_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Access token of your Trakt account.",
+        },
+      },
+    },
+  },
+  {
+    // npm: ultralytics-mcp, community server.
+    slug: "ultralytics",
+    name: "Ultralytics",
+    description:
+      "Manage vision AI on the Ultralytics Platform — projects, datasets, models, training, predictions and deployments. Training and exports are billed by Ultralytics, and it can delete data. Requires an API key.",
+    repoUrl: "https://github.com/amanharshx/ultralytics-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y ultralytics-mcp@0.1.17",
+    version: "0.1.17",
+    configSchema: {
+      properties: {
+        ULTRALYTICS_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key, starting with ul_, from your Ultralytics settings.",
+        },
+      },
+    },
+  },
+  {
+    // npm: vueuse-mcp, community server.
+    slug: "vueuse",
+    name: "VueUse Docs",
+    description:
+      "Find the right VueUse function for a Vue project — search, browse by category, read the docs or describe what you need. No key needed.",
+    repoUrl: "https://github.com/kovoor/vueuse-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y vueuse-mcp@1.0.0",
+    version: "1.0.0",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: preact-mcp, community server.
+    slug: "preact",
+    name: "Preact Docs",
+    description:
+      "Search the documentation of Preact, the small alternative to React, and read the guides of its related packages. No key needed.",
+    repoUrl: "https://github.com/JoviDeCroock/preact-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y preact-mcp@0.1.1",
+    version: "0.1.1",
+    configSchema: { properties: {} },
+  },
 ];
 
 // Servers with no viable runtime in a Node box: github (Go/Docker-only) and the
@@ -10766,4 +11261,25 @@ export const CATEGORY: Record<string, string> = {
   checkmarx: "dev",
   freelancer: "productivity",
   "fish-audio": "ai",
+  // Added 2026-12-25 (niche batch 16)
+  gravatar: "web",
+  "google-forms": "productivity",
+  "google-classroom": "productivity",
+  "google-jules": "dev",
+  honeybadger: "dev",
+  langflow: "ai",
+  livewire: "dev",
+  medusa: "data",
+  postiz: "productivity",
+  rakuten: "data",
+  ikea: "utility",
+  openstreetmap: "data",
+  sketchfab: "creative",
+  snowflake: "data",
+  squarespace: "data",
+  threads: "productivity",
+  trakt: "data",
+  ultralytics: "ai",
+  vueuse: "dev",
+  preact: "dev",
 };
