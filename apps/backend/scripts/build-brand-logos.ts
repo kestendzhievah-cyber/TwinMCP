@@ -10,7 +10,8 @@
 // Forgejo authors), Iconify (MIT, credit Iconify OÜ), NixOS (CC-BY-4.0,
 // credit Tim Cuthbertson and the NixOS project), Vuetify (MIT, credit the
 // Vuetify team), Kiwix (CC-BY-SA-4.0, credit the Kiwix project), Airbrake
-// (Apache-2.0, credit Airbrake) and Apache Druid (Apache-2.0, credit the ASF).
+// (Apache-2.0, credit Airbrake), Apache Druid (Apache-2.0, credit the ASF)
+// and OpenTelemetry (CC-BY-4.0, credit the OpenTelemetry Authors).
 // The trademarks remain the
 // property of their owners. There is NO npm dependency and NO runtime/CI CDN
 // call: this script is run by hand and its output file is committed.
@@ -411,6 +412,31 @@ const LOGOS: Record<string, LogoSpec> = {
   devto: { si: "devdotto", hex: null },
   cloudflare: { si: "cloudflare" },
   bandcamp: { si: "bandcamp" },
+  opentelemetry: {
+    si: "opentelemetry",
+    hex: null,
+    credit:
+      "OpenTelemetry logo by the OpenTelemetry Authors, licensed under CC-BY-4.0 (https://github.com/cncf/artwork)",
+  },
+  "pine-script": { si: "pinescript" },
+  "protocols-io": { si: "protocolsdotio" },
+  "facebook-pages": { si: "facebook" },
+  coze: { si: "coze" },
+  camunda: { si: "camunda" },
+  dovetail: { si: "dovetail", hex: null },
+  daisyui: { si: "daisyui" },
+  firewalla: { si: "firewalla" },
+  eraser: { si: "eraser" },
+  codechef: { si: "codechef" },
+  django: { si: "django", hex: null },
+  filament: { si: "filament" },
+  faker: { si: "faker" },
+  blogger: { si: "blogger" },
+  untappd: { si: "untappd" },
+  semrush: { si: "semrush" },
+  checkmarx: { si: "checkmarx" },
+  freelancer: { si: "freelancer" },
+  "fish-audio": { si: "fishaudio" },
   aftership: { si: "aftership" },
   airbrake: {
     si: "airbrake",

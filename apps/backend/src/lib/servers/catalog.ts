@@ -896,6 +896,45 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Cherche des événements, des salles et des artistes sur Ticketmaster : par mot-clé, ville, pays, date ou catégorie. N’achète pas de billets. Nécessite une clé de l’API Discovery.",
   turso:
     "Interroge une base de données Turso : lecture des tables et requêtes SELECT. Les écritures sont refusées. Nécessite l’URL de la base et un jeton.",
+  opentelemetry:
+    "Interrogez les traces de vos applications IA : recherche de spans, erreurs, appels de modèles lents ou coûteux. En lecture seule. Se connecte à Jaeger, Tempo ou Traceloop.",
+  "pine-script":
+    "Écrivez des indicateurs TradingView avec la documentation de Pine Script v6 : recherche, vérification des fonctions et explication des erreurs. Aucune clé nécessaire.",
+  "protocols-io":
+    "Cherchez des protocoles de laboratoire sur protocols.io, lisez leurs étapes, créez ou modifiez les vôtres. Nécessite un jeton d’accès.",
+  "facebook-pages":
+    "Gérez une page Facebook : publication ou programmation de posts, photos et reels, commentaires et statistiques. Peut aussi supprimer des posts et des commentaires. Nécessite un jeton d’accès de page.",
+  coze: "Travaillez avec vos bots Coze : liste des espaces et des bots, discussion avec un bot ou un workflow, création, modification et publication. Nécessite un jeton API.",
+  camunda:
+    "Inspectez un moteur Camunda 7 : définitions de processus, instances en cours, tâches, incidents, jobs en échec et historique. En lecture seule, sauf si vous activez l’écriture.",
+  dovetail:
+    "Lisez vos recherches utilisateurs dans Dovetail : projets, insights et données, avec le contenu de chacun. En lecture seule. Nécessite un jeton API.",
+  daisyui:
+    "Consultez les composants daisyUI pour React : recherche dans la documentation, propriétés et exemples de chaque composant, détails des thèmes. Aucune clé nécessaire.",
+  firewalla:
+    "Surveillez votre réseau avec Firewalla MSP : alertes, flux, appareils, règles et bande passante. En lecture seule, sauf si vous activez l’écriture. Nécessite un jeton MSP.",
+  eraser:
+    "Dessinez des schémas avec Eraser : organigrammes, séquences, entités-relations, cloud et BPMN, et gérez vos fichiers. Peut aussi archiver des fichiers et supprimer des schémas. Nécessite un jeton API.",
+  codechef:
+    "Consultez les profils publics de CodeChef : classement, historique des concours, activité et problèmes résolus, et comparez plusieurs utilisateurs. En lecture seule. Aucune clé nécessaire.",
+  django:
+    "Vérifiez la documentation de Django avant d’écrire du code : réglages, balises de gabarit, recherches, classes et méthodes, section par section. Aucune clé nécessaire.",
+  filament:
+    "Cherchez et lisez la documentation de Filament v5, l’outil de panneaux d’administration pour Laravel, avec une liste de bonnes pratiques. Aucune clé nécessaire.",
+  faker:
+    "Générez des données de test réalistes : personnes, entreprises, jeux de données liés ou vos propres modèles, pour remplir une base ou une démo. Aucune clé nécessaire.",
+  blogger:
+    "Lisez des blogs Blogger publics avec une clé API : articles, recherche et libellés. Avec des identifiants OAuth Google, peut aussi écrire, modifier et supprimer vos articles.",
+  untappd:
+    "Explorez les bières sur Untappd : recherche de bières, brasseries et lieux, tendances, check-ins, badges et listes d’envies. En lecture seule. Nécessite un client API.",
+  semrush:
+    "Analysez le référencement avec Semrush : mots-clés, concurrents, liens et trafic d’un domaine, difficulté des mots-clés. Chaque appel consomme des unités API de votre compte Semrush. Nécessite une clé API.",
+  checkmarx:
+    "Consultez les analyses de sécurité de Checkmarx One : projets, analyses, failles détaillées et comparaison de deux analyses. Peut aussi lancer une analyse. Nécessite une clé API.",
+  freelancer:
+    "Trouvez des missions sur Freelancer.com : recherche de projets, suivi des offres et des messages, gestion du profil. Peut aussi déposer des offres et envoyer des messages en votre nom. Nécessite un jeton d’accès.",
+  "fish-audio":
+    "Transformez du texte en voix avec Fish Audio, avec une voix de sa bibliothèque ou la vôtre. L’audio est facturé par Fish Audio. Nécessite une clé API.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -1865,6 +1904,55 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "ticketmaster.TICKETMASTER_API_KEY": "Consumer key, depuis developer.ticketmaster.com.",
   "turso.TURSO_DATABASE_URL": "URL de la base, ex. libsql://ma-base-moi.turso.io.",
   "turso.TURSO_AUTH_TOKEN": "Jeton de la base. Créez-en un en lecture seule.",
+  "opentelemetry.BACKEND_TYPE": "Système de traces : jaeger, tempo ou traceloop.",
+  "opentelemetry.BACKEND_URL":
+    "Adresse publique du système de traces, par ex. https://jaeger.example.com.",
+  "opentelemetry.BACKEND_API_KEY": "Clé API, nécessaire pour Traceloop.",
+  "protocols-io.PROTOCOLS_IO_CLIENT_ACCESS_TOKEN":
+    "Jeton d’accès client, depuis protocols.io/developers.",
+  "facebook-pages.FB_PAGE_ID": "Identifiant de votre page Facebook.",
+  "facebook-pages.FB_PAGE_ACCESS_TOKEN":
+    "Jeton d’accès de la page, depuis les outils développeur de Meta.",
+  "facebook-pages.FB_APP_SECRET":
+    "Clé secrète de l’app, si votre app Meta exige des appels signés.",
+  "coze.COZE_API_TOKEN": "Jeton d’accès personnel, depuis les réglages de Coze.",
+  "coze.COZE_API_BASE": "https://api.coze.com, ou https://api.coze.cn pour la plateforme chinoise.",
+  "camunda.CAMUNDA_BASE_URL":
+    "Adresse publique de l’API REST, par ex. https://camunda.example.com/engine-rest.",
+  "camunda.CAMUNDA_USERNAME": "Nom d’utilisateur, si l’API utilise l’authentification basique.",
+  "camunda.CAMUNDA_PASSWORD": "Mot de passe de cet utilisateur.",
+  "camunda.CAMUNDA_TOKEN": "Jeton Bearer, à la place du nom d’utilisateur et du mot de passe.",
+  "camunda.CAMUNDA_ALLOW_WRITE":
+    "Mettez true pour autoriser les modifications, comme démarrer un processus ou terminer une tâche.",
+  "dovetail.DOVETAIL_API_TOKEN":
+    "Clé API personnelle, depuis les réglages de votre compte Dovetail.",
+  "firewalla.FIREWALLA_MSP_TOKEN":
+    "Jeton d’accès, depuis les réglages de votre compte Firewalla MSP.",
+  "firewalla.FIREWALLA_MSP_ID": "Votre domaine MSP, par ex. votredomaine.firewalla.net.",
+  "firewalla.FIREWALLA_BOX_ID":
+    "Identifiant d’un boîtier Firewalla, pour ne regarder que celui-ci.",
+  "firewalla.FIREWALLA_ENABLE_WRITE_TOOLS":
+    "Mettez true pour autoriser les modifications des règles, alertes et listes.",
+  "eraser.ERASER_API_TOKEN": "Jeton API, depuis les réglages d’Eraser.",
+  "blogger.BLOGGER_API_KEY": "Clé API Google avec l’API Blogger activée.",
+  "blogger.GOOGLE_CLIENT_ID": "Identifiant client OAuth, seulement pour écrire des articles.",
+  "blogger.GOOGLE_CLIENT_SECRET": "Clé secrète OAuth, seulement pour écrire des articles.",
+  "blogger.GOOGLE_REFRESH_TOKEN":
+    "Jeton d’actualisation OAuth, seulement pour écrire des articles.",
+  "untappd.UNTAPPD_CLIENT_ID": "Identifiant client de votre app API Untappd.",
+  "untappd.UNTAPPD_CLIENT_SECRET": "Clé secrète de la même app.",
+  "untappd.UNTAPPD_ACCESS_TOKEN": "Jeton d’accès, seulement pour le fil de vos amis.",
+  "untappd.UNTAPPD_USERNAME": "Nom d’utilisateur à utiliser par défaut.",
+  "semrush.SEMRUSH_API_KEY": "Clé API, depuis la page d’abonnement de Semrush.",
+  "checkmarx.CHECKMARX_API_KEY": "Clé API, depuis la page de gestion des accès de Checkmarx One.",
+  "checkmarx.CHECKMARX_TENANT": "Nom de votre tenant.",
+  "checkmarx.CHECKMARX_BASE_URL": "Adresse de l’API, si vous n’êtes pas dans la région US.",
+  "checkmarx.CHECKMARX_IAM_URL": "Adresse de connexion de la même région.",
+  "freelancer.FREELANCER_OAUTH_TOKEN":
+    "Jeton d’accès personnel, depuis la page développeur de Freelancer.com.",
+  "fish-audio.FISH_API_KEY": "Clé API, depuis votre compte Fish Audio.",
+  "fish-audio.FISH_REFERENCE_ID": "Identifiant de la voix à utiliser par défaut.",
+  "fish-audio.FISH_MODEL_ID": "Modèle de voix, par ex. s1.",
 };
 
 /** The server's description in a locale (French falls back to the seed's English). */

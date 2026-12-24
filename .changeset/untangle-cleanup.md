@@ -3,6 +3,7 @@
 ---
 
 Cleanup and fixes:
+
 - Security: API keys can no longer delete the account; admin access needs a confirmed email; all cron routes check CRON_SECRET in constant time and accept an admin session on POST only.
 - Wallet: auto-recharge receipts are no longer lost on a Stripe retry; refunds and disputes are clawed back even when the Stripe customer no longer maps to a user; a won dispute restores the credit to the right wallet; expired promo credit no longer delays auto-recharge retries.
 - Hosting: transient box-status errors no longer flip healthy servers to error; the TwinMCP Docs logs tab shows real calls; the playground caps request bodies.
@@ -10,6 +11,7 @@ Cleanup and fixes:
 - Hosting: Upstash box names now carry a piece of the server id, so a reused slug can no longer fail provisioning with "Box name ... is already in use".
 - Hosting: the catalogue seed that runs at container start sends 100 MCPs per query instead of one, so a restart no longer keeps the site down longer with each batch.
 - Fix: the dashboard marketplace showed only the 200 newest MCPs; it now lists the whole catalogue. The home page and sign-up counts follow it (380+).
+- Marketplace: a fifteenth batch of 20 MCPs (Blogger, Camunda 7, Checkmarx One, CodeChef, Coze, daisyUI, Django Docs, Dovetail, Eraser, Facebook Pages, Faker, Filament Docs, Firewalla, Fish Audio, Freelancer, OpenTelemetry, Pine Script, protocols.io, Semrush, Untappd) with their logos.
 - Marketplace: a fourteenth batch of 20 MCPs (AfterShip, Airbrake, Apache Druid, Buy Me a Coffee, Campaign Monitor, Google Ads, HiBob, Intercom, jsDelivr, Noun Project, OpenCritic, Openverse, Penpot, PrestaShop, Qiita, Sefaria, Sonatype Nexus, start.gg, Ticketmaster, Turso) with their logos.
 - Marketplace: the Odoo entry now works without the MCP Server module (new optional ODOO_YOLO setting).
 - Marketplace: a thirteenth batch of 20 MCPs (Brandfetch, Buffer, bunny.net, CiviCRM, Civo, Cloudron, Dataiku, Drone CI, GoCD, Grav, Instatus, Invoice Ninja, LanguageTool, Mercado Pago, NATS, Personio, Pterodactyl, Ravelry, Rundeck, SimpleLocalize) with their logos.

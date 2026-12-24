@@ -9862,6 +9862,471 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
       },
     },
   },
+  // ── Added 2026-12-24 (niche batch 15) ──
+  {
+    // PyPI: opentelemetry-mcp, by Traceloop.
+    slug: "opentelemetry",
+    name: "OpenTelemetry",
+    description:
+      "Query the traces of your AI apps — search spans, find errors, and spot slow or expensive model calls. Read-only. Connects to a Jaeger, Tempo or Traceloop backend.",
+    repoUrl: "https://github.com/traceloop/opentelemetry-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx opentelemetry-mcp@0.2.2",
+    version: "0.2.2",
+    configSchema: {
+      properties: {
+        BACKEND_TYPE: {
+          type: "string",
+          required: true,
+          description: "Trace backend: jaeger, tempo or traceloop.",
+        },
+        BACKEND_URL: {
+          type: "string",
+          required: true,
+          description: "Public address of the backend, e.g. https://jaeger.example.com.",
+        },
+        BACKEND_API_KEY: {
+          type: "string",
+          secret: true,
+          description: "API key, needed for Traceloop.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: pinescript-mcp, community server.
+    slug: "pine-script",
+    name: "Pine Script",
+    description:
+      "Write TradingView indicators with the Pine Script v6 documentation at hand — search the docs, check that a function exists, and explain an error. No key needed.",
+    repoUrl: "https://github.com/paulieb89/pinescript-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx pinescript-mcp@0.7.7",
+    version: "0.7.7",
+    configSchema: { properties: {} },
+  },
+  {
+    // PyPI: protocols-io-mcp, community server.
+    slug: "protocols-io",
+    name: "protocols.io",
+    description:
+      "Search the lab protocols shared on protocols.io, read their steps, and create or edit your own. Requires an access token.",
+    repoUrl: "https://github.com/hqn21/protocols-io-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx protocols-io-mcp@1.0.3",
+    version: "1.0.3",
+    configSchema: {
+      properties: {
+        PROTOCOLS_IO_CLIENT_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Client access token, from protocols.io/developers.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: facebook-mcp, community server.
+    slug: "facebook-pages",
+    name: "Facebook Pages",
+    description:
+      "Run a Facebook Page — publish or schedule posts, photos and reels, handle comments, and read the statistics. It can also delete posts and comments. Requires a Page access token.",
+    repoUrl: "https://github.com/SalindaHulangamuwa/facebook-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx facebook-mcp@0.4.0",
+    version: "0.4.0",
+    configSchema: {
+      properties: {
+        FB_PAGE_ID: { type: "string", required: true, description: "ID of your Facebook Page." },
+        FB_PAGE_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Page access token, from the Meta developer tools.",
+        },
+        FB_APP_SECRET: {
+          type: "string",
+          secret: true,
+          description: "App secret, if your Meta app requires signed calls.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: coze-mcp-server, by the Coze team.
+    slug: "coze",
+    name: "Coze",
+    description:
+      "Work with your Coze bots — list workspaces and bots, chat with a bot or a workflow, and create, update or publish bots. Requires an API token.",
+    repoUrl: "https://github.com/coze-dev/coze-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --with mcp~=1.0 coze-mcp-server@0.0.4",
+    version: "0.0.4",
+    configSchema: {
+      properties: {
+        COZE_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Personal access token, from your Coze settings.",
+        },
+        COZE_API_BASE: {
+          type: "string",
+          required: true,
+          description: "https://api.coze.com, or https://api.coze.cn for the Chinese platform.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @deitum/camunda-mcp, community server.
+    slug: "camunda",
+    name: "Camunda 7",
+    description:
+      "Inspect a Camunda 7 engine — process definitions, running instances, tasks, incidents, failed jobs and history. Read-only unless you turn writes on.",
+    repoUrl: "https://github.com/deitum/camunda-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @deitum/camunda-mcp@0.3.0",
+    version: "0.3.0",
+    configSchema: {
+      properties: {
+        CAMUNDA_BASE_URL: {
+          type: "string",
+          required: true,
+          description:
+            "Public address of the REST API, e.g. https://camunda.example.com/engine-rest.",
+        },
+        CAMUNDA_USERNAME: {
+          type: "string",
+          description: "Username, if the API uses basic authentication.",
+        },
+        CAMUNDA_PASSWORD: { type: "string", secret: true, description: "Password of that user." },
+        CAMUNDA_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "Bearer token, instead of a username and password.",
+        },
+        CAMUNDA_ALLOW_WRITE: {
+          type: "string",
+          description:
+            "Set to true to allow changes, such as starting a process or completing a task.",
+        },
+      },
+    },
+  },
+  {
+    // npm: dovetail-mcp-server, community server.
+    slug: "dovetail",
+    name: "Dovetail",
+    description:
+      "Read your user research in Dovetail — list projects, insights and data, and open the content of each one. Read-only. Requires an API token.",
+    repoUrl: "https://github.com/tomgutt/dovetail-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y dovetail-mcp-server@0.1.3",
+    version: "0.1.3",
+    configSchema: {
+      properties: {
+        DOVETAIL_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Personal API key, from your Dovetail account settings.",
+        },
+      },
+    },
+  },
+  {
+    // npm: daisyui-mcp-server, community server.
+    slug: "daisyui",
+    name: "daisyUI",
+    description:
+      "Look up daisyUI components for React — search the docs, read a component's props and examples, and get the theme details. No key needed.",
+    repoUrl: "https://github.com/matracey/daisyui-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y daisyui-mcp-server@5.5.19",
+    version: "5.5.19",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: firewalla-mcp-server, community server.
+    slug: "firewalla",
+    name: "Firewalla",
+    description:
+      "Watch your network through Firewalla MSP — alarms, traffic flows, devices, rules and bandwidth. Read-only unless you turn writes on. Requires an MSP token.",
+    repoUrl: "https://github.com/amittell/firewalla-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y firewalla-mcp-server@2.1.1",
+    version: "2.1.1",
+    configSchema: {
+      properties: {
+        FIREWALLA_MSP_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Access token, from your Firewalla MSP account settings.",
+        },
+        FIREWALLA_MSP_ID: {
+          type: "string",
+          required: true,
+          description: "Your MSP domain, e.g. yourdomain.firewalla.net.",
+        },
+        FIREWALLA_BOX_ID: {
+          type: "string",
+          description: "ID of one Firewalla box, to look only at that box.",
+        },
+        FIREWALLA_ENABLE_WRITE_TOOLS: {
+          type: "string",
+          description: "Set to true to allow changes to rules, alarms and lists.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @eraserlabs/eraser-mcp, by Eraser.
+    slug: "eraser",
+    name: "Eraser",
+    description:
+      "Draw diagrams with Eraser — flowcharts, sequence, entity-relationship, cloud and BPMN diagrams — and manage your files. It can also archive files and delete diagrams. Requires an API token.",
+    repoUrl: "https://github.com/eraserlabs/eraser-io",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @eraserlabs/eraser-mcp@0.8.0",
+    version: "0.8.0",
+    configSchema: {
+      properties: {
+        ERASER_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token, from your Eraser settings.",
+        },
+      },
+    },
+  },
+  {
+    // npm: codechef-mcp, community server.
+    slug: "codechef",
+    name: "CodeChef",
+    description:
+      "Read public CodeChef profiles — rating, contest history, activity and solved problems — and compare several users. Read-only. No key needed.",
+    repoUrl: "https://github.com/sarthaksec/codechef-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y codechef-mcp@0.1.2",
+    version: "0.1.2",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: django-mcp, community server.
+    slug: "django",
+    name: "Django Docs",
+    description:
+      "Check Django's own documentation before writing code — settings, template tags, field lookups, classes and methods, one section at a time. No key needed.",
+    repoUrl: "https://github.com/ajaymahato431/django-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y django-mcp@2.0.1",
+    version: "2.0.1",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: filament-mcp, community server.
+    slug: "filament",
+    name: "Filament Docs",
+    description:
+      "Search and read the Filament v5 documentation, the admin panel builder for Laravel, with a list of good practices. No key needed.",
+    repoUrl: "https://github.com/ajaymahato431/filament-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y filament-mcp@2.0.1",
+    version: "2.0.1",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: faker-mcp-server, community server.
+    slug: "faker",
+    name: "Faker",
+    description:
+      "Generate realistic test data — people, companies, linked datasets or your own patterns — to fill a database or a demo. No key needed.",
+    repoUrl: "https://github.com/funsjanssen/faker-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y faker-mcp-server@1.0.3",
+    version: "1.0.3",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: @dalcontak/blogger-mcp-server, community server.
+    slug: "blogger",
+    name: "Blogger",
+    description:
+      "Read public Blogger blogs — posts, search and labels — with an API key. With Google OAuth details, it can also write, update and delete your posts.",
+    repoUrl: "https://github.com/dalcontak/blogger-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @dalcontak/blogger-mcp-server@1.0.3",
+    version: "1.0.3",
+    configSchema: {
+      properties: {
+        BLOGGER_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Google API key with the Blogger API turned on.",
+        },
+        GOOGLE_CLIENT_ID: { type: "string", description: "OAuth client ID, only to write posts." },
+        GOOGLE_CLIENT_SECRET: {
+          type: "string",
+          secret: true,
+          description: "OAuth client secret, only to write posts.",
+        },
+        GOOGLE_REFRESH_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "OAuth refresh token, only to write posts.",
+        },
+      },
+    },
+  },
+  {
+    // npm: untappd-mcp-server, community server.
+    slug: "untappd",
+    name: "Untappd",
+    description:
+      "Explore beers on Untappd — search beers, breweries and venues, see what is trending, and read check-ins, badges and wishlists. Read-only. Requires an API client.",
+    repoUrl: "https://github.com/darrenjrobinson/untappd-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y untappd-mcp-server@2.1.0",
+    version: "2.1.0",
+    configSchema: {
+      properties: {
+        UNTAPPD_CLIENT_ID: {
+          type: "string",
+          required: true,
+          description: "Client ID of your Untappd API app.",
+        },
+        UNTAPPD_CLIENT_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Client secret of the same app.",
+        },
+        UNTAPPD_ACCESS_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "Access token, only for your friends' feed.",
+        },
+        UNTAPPD_USERNAME: { type: "string", description: "Username to use by default." },
+      },
+    },
+  },
+  {
+    // npm: semrush-mcp, community server.
+    slug: "semrush",
+    name: "Semrush",
+    description:
+      "Study search rankings with Semrush — a domain's keywords, competitors, backlinks and traffic, and keyword difficulty. Each call uses API units from your Semrush account. Requires an API key.",
+    repoUrl: "https://github.com/superseoworld/semrush-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y semrush-mcp@0.1.5",
+    version: "0.1.5",
+    configSchema: {
+      properties: {
+        SEMRUSH_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key, from your Semrush subscription page.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @nntndfrk/checkmarx-mcp, community server.
+    slug: "checkmarx",
+    name: "Checkmarx One",
+    description:
+      "Review security scans in Checkmarx One — projects, scans, findings and their details, and a comparison of two scans. It can also start a scan. Requires an API key.",
+    repoUrl: "https://github.com/nntndfrk/checkmarx-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @nntndfrk/checkmarx-mcp@0.4.0",
+    version: "0.4.0",
+    configSchema: {
+      properties: {
+        CHECKMARX_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key, from the identity and access page of Checkmarx One.",
+        },
+        CHECKMARX_TENANT: { type: "string", required: true, description: "Name of your tenant." },
+        CHECKMARX_BASE_URL: {
+          type: "string",
+          description: "API address, if you are not on the US region.",
+        },
+        CHECKMARX_IAM_URL: { type: "string", description: "Sign-in address of the same region." },
+      },
+    },
+  },
+  {
+    // npm: freelancer-mcp-server, community server.
+    slug: "freelancer",
+    name: "Freelancer",
+    description:
+      "Find work on Freelancer.com — search projects, follow your bids and messages, and manage your profile. It can also place bids and send messages in your name. Requires an access token.",
+    repoUrl: "https://github.com/godesigntech/freelancer-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y freelancer-mcp-server@2.0.0",
+    version: "2.0.0",
+    configSchema: {
+      properties: {
+        FREELANCER_OAUTH_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Personal access token, from the Freelancer.com developer page.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @alanse/fish-audio-mcp-server, community server.
+    slug: "fish-audio",
+    name: "Fish Audio",
+    description:
+      "Turn text into speech with Fish Audio, using a voice from its library or your own. Audio is billed by Fish Audio. Requires an API key.",
+    repoUrl: "https://github.com/da-okazaki/mcp-fish-audio-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @alanse/fish-audio-mcp-server@0.6.1",
+    version: "0.6.1",
+    configSchema: {
+      properties: {
+        FISH_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key, from your Fish Audio account.",
+        },
+        FISH_REFERENCE_ID: { type: "string", description: "ID of the voice to use by default." },
+        FISH_MODEL_ID: { type: "string", description: "Speech model, e.g. s1." },
+      },
+    },
+  },
 ];
 
 // Servers with no viable runtime in a Node box: github (Go/Docker-only) and the
@@ -10280,4 +10745,25 @@ export const CATEGORY: Record<string, string> = {
   "start-gg": "utility",
   ticketmaster: "utility",
   turso: "data",
+  // Added 2026-12-24 (niche batch 15)
+  opentelemetry: "dev",
+  "pine-script": "dev",
+  "protocols-io": "data",
+  "facebook-pages": "productivity",
+  coze: "ai",
+  camunda: "productivity",
+  dovetail: "data",
+  daisyui: "dev",
+  firewalla: "utility",
+  eraser: "creative",
+  codechef: "dev",
+  django: "dev",
+  filament: "dev",
+  faker: "dev",
+  blogger: "productivity",
+  untappd: "data",
+  semrush: "web",
+  checkmarx: "dev",
+  freelancer: "productivity",
+  "fish-audio": "ai",
 };
