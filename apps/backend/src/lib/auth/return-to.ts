@@ -118,13 +118,15 @@ export function postAuthRedirect(opts: {
 /**
  * Dashboard paths the onboarding gate never leaves: Billing (checkout start,
  * Stripe success / cancel / portal returns, the Google Ads conversion) and
- * Settings (email preferences, account deletion). /onboarding is outside the
+ * Settings (email preferences, account deletion), and Affiliates (a creator who
+ * only wants their link does not need a server). /onboarding is outside the
  * dashboard layout, so the gate cannot loop on it; it is listed for safety.
  */
 export const ONBOARDING_GATE_EXEMPT_PREFIXES: readonly string[] = [
   ONBOARDING_PATH,
   "/dashboard/billing",
   "/dashboard/settings",
+  "/dashboard/affiliates",
 ];
 
 export interface OnboardingGateState {
