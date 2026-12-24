@@ -10822,6 +10822,420 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     version: "0.1.1",
     configSchema: { properties: {} },
   },
+  // ── Added 2026-12-25 (niche batch 17) ──
+  {
+    // npm: primereact-mcp, community server.
+    slug: "primereact",
+    name: "PrimeReact Docs",
+    description:
+      "Look up PrimeReact v10 components for a React project — properties, events, examples and comparisons between components. No key needed.",
+    repoUrl: "https://github.com/wisdomrock/primereact-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y primereact-mcp@1.2.4",
+    version: "1.2.4",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: @osaidrajput9/gsap-mcp, community server.
+    slug: "gsap",
+    name: "GSAP",
+    description:
+      "Get help writing GSAP web animations — guidance, code checks, ready-made patterns and performance advice. No key needed.",
+    repoUrl: "https://github.com/osaidrajput9/gsap-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @osaidrajput9/gsap-mcp@2.0.5",
+    version: "2.0.5",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: activitypub-mcp, community server.
+    slug: "activitypub",
+    name: "ActivityPub (Fediverse)",
+    description:
+      "Explore the Fediverse — Mastodon, Misskey, Lemmy, PeerTube and more: profiles, timelines, threads and trends. Some servers only answer signed-in accounts. Read-only unless you turn writes on. No key needed to read.",
+    repoUrl: "https://github.com/cameronrye/activitypub-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y activitypub-mcp@3.2.1",
+    version: "3.2.1",
+    configSchema: {
+      properties: {
+        ACTIVITYPUB_DEFAULT_INSTANCE: {
+          type: "string",
+          description: "Your instance, e.g. mastodon.social.",
+        },
+        ACTIVITYPUB_DEFAULT_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "Access token of your account, only to act in your name.",
+        },
+        ACTIVITYPUB_ENABLE_WRITES: {
+          type: "string",
+          description: "Set to true to allow posting, replying, following and deleting.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @nasdigitaluk/etsy-mcp, community server.
+    slug: "etsy",
+    name: "Etsy",
+    description:
+      "Look up public Etsy data — listings, shops, reviews and categories. It cannot open a seller account's private data here. Requires an Etsy API key.",
+    repoUrl: "https://github.com/N-Graves/etsy-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @nasdigitaluk/etsy-mcp@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        ETSY_KEYSTRING: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key (keystring) of your Etsy app.",
+        },
+        ETSY_SHARED_SECRET: {
+          type: "string",
+          secret: true,
+          description: "Shared secret of the same app.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @dranem05/google-tasks-mcp, community server.
+    slug: "google-tasks",
+    name: "Google Tasks",
+    description:
+      "Manage your Google Tasks — read your lists, add, edit, reorder and complete tasks. It can also delete them. Requires Google OAuth details.",
+    repoUrl: "https://github.com/dranem05/mcp-servers",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @dranem05/google-tasks-mcp@0.1.0",
+    version: "0.1.0",
+    configSchema: {
+      properties: {
+        GOOGLE_CLIENT_ID: {
+          type: "string",
+          required: true,
+          description: "OAuth client ID, from the Google Cloud console.",
+        },
+        GOOGLE_CLIENT_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "OAuth client secret.",
+        },
+        GOOGLE_REFRESH_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "OAuth refresh token for your Google account.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @arvoretech/google-chat-mcp, community server.
+    slug: "google-chat",
+    name: "Google Chat",
+    description:
+      "Read Google Chat spaces, members and messages, and send or delete messages. It only sees spaces the bot was added to, unless it acts for a user. Requires a service account.",
+    repoUrl: "https://github.com/arvoreeducacao/arvore-mcp-servers",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @arvoretech/google-chat-mcp@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        GOOGLE_CHAT_CREDENTIALS_JSON: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Full content of the service account's JSON key.",
+        },
+        GOOGLE_CHAT_USER_EMAIL: {
+          type: "string",
+          description: "Email of the user to act for, with domain-wide delegation.",
+        },
+      },
+    },
+  },
+  {
+    // npm: stackblitz-mcp, community server.
+    slug: "stackblitz",
+    name: "StackBlitz",
+    description:
+      "Read public StackBlitz projects — list the files, open them and search the code. Read-only. No key needed.",
+    repoUrl: "https://github.com/sxzz/stackblitz-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y stackblitz-mcp@0.1.0",
+    version: "0.1.0",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: @serhii.zghama/viber-mcp, community server.
+    slug: "viber",
+    name: "Viber",
+    description:
+      "Send messages with a Viber bot — text, pictures, files, links and locations, to one subscriber or many — and read account details. Requires a bot token.",
+    repoUrl: "https://github.com/serhiizghama/viber-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @serhii.zghama/viber-mcp@0.3.0",
+    version: "0.3.0",
+    configSchema: {
+      properties: {
+        VIBER_AUTH_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Bot token, from the Viber admin panel.",
+        },
+        VIBER_SENDER_NAME: { type: "string", description: "Name shown as the sender." },
+      },
+    },
+  },
+  {
+    // npm: vtex-mcp-server, community server.
+    slug: "vtex",
+    name: "VTEX",
+    description:
+      "Work with a VTEX store through its APIs — catalogue, products, prices, stock and orders. It can change store data. Requires an app key and token.",
+    repoUrl: "https://github.com/Volve-Tech/vtex-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y vtex-mcp-server@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        VTEX_ACCOUNT_NAME: {
+          type: "string",
+          required: true,
+          description: "Account name, e.g. mystore.",
+        },
+        VTEX_API_KEY: {
+          type: "string",
+          required: true,
+          description: "App key, from the VTEX admin.",
+        },
+        VTEX_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "App token that goes with the key.",
+        },
+        VTEX_ENVIRONMENT: { type: "string", description: "Usually vtexcommercestable." },
+      },
+    },
+  },
+  {
+    // npm: @getdig/stellar-mcp, community server.
+    slug: "stellar",
+    name: "Stellar DeFi",
+    description:
+      "Follow decentralised finance on Stellar — protocols, pools, amounts deposited, fees and network figures, from the public Dig API. Read-only, no wallet. No key needed.",
+    repoUrl: "https://github.com/Mael-wnb/dig-stellar",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @getdig/stellar-mcp@0.1.0",
+    version: "0.1.0",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: @buffq/substack-mcp, community server.
+    slug: "substack",
+    name: "Substack",
+    description:
+      "Read public Substack newsletters — search, author profiles, posts as clean text and category rankings. Read-only. No key needed.",
+    repoUrl: "https://github.com/buffq/substack-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @buffq/substack-mcp@1.0.0 serve",
+    version: "1.0.0",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: @g7aro/tanstack-mcp, community server.
+    slug: "tanstack",
+    name: "TanStack Docs",
+    description:
+      "Search and read the documentation of the TanStack libraries — Query, Router, Table, Form, Start — and list their add-ons and partners. No key needed.",
+    repoUrl: "https://github.com/zPeppOz/tanstack-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @g7aro/tanstack-mcp@1.1.1",
+    version: "1.1.1",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: @erplinker/bigcommerce-mcp, community server.
+    slug: "bigcommerce-docs",
+    name: "BigCommerce Docs",
+    description:
+      "Build on BigCommerce with the right details — endpoints, webhooks, permissions, GraphQL, error codes and code examples. It does not connect to a store. No key needed.",
+    repoUrl: "https://github.com/ackm04/bigcommerce-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @erplinker/bigcommerce-mcp@1.0.1",
+    version: "1.0.1",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: @b1uesky/binance-mcp, community server.
+    slug: "binance",
+    name: "Binance Market Data",
+    description:
+      "Read public Binance prices — current and past prices, order books, recent trades and daily figures. It cannot trade or see an account. Binance refuses requests from some countries. No key needed.",
+    repoUrl: "https://github.com/ab0uts/binance-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @b1uesky/binance-mcp@1.0.3",
+    version: "1.0.3",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: @theyahia/salla-mcp, community server.
+    slug: "salla",
+    name: "Salla",
+    description:
+      "Run a Salla shop, the Saudi e-commerce platform — products, stock, categories, orders, customers, coupons and abandoned carts. It can also delete products. Requires an access token.",
+    repoUrl: "https://github.com/theYahia/mcp-servers",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @theyahia/salla-mcp@3.1.0",
+    version: "3.1.0",
+    configSchema: {
+      properties: {
+        SALLA_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Access token of your Salla app.",
+        },
+      },
+    },
+  },
+  {
+    // npm: mcp-brex, community server.
+    slug: "brex",
+    name: "Brex",
+    description:
+      "Review company spending on Brex — accounts, transactions, expenses, budgets and limits. It can also edit an expense and attach receipts, but not move money. Requires an API token.",
+    repoUrl: "https://github.com/dennisonbertram/mcp-brex",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y mcp-brex@0.4.0",
+    version: "0.4.0",
+    configSchema: {
+      properties: {
+        BREX_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "User token, from the Brex developer settings.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @ui5/webcomponents-mcp-server, by the UI5 team at SAP.
+    slug: "ui5-web-components",
+    name: "UI5 Web Components",
+    description:
+      "Use SAP's UI5 Web Components in a project — component API, documentation and usage guidelines. No key needed.",
+    repoUrl: "https://github.com/UI5/webcomponents-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @ui5/webcomponents-mcp-server@0.1.2",
+    version: "0.1.2",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: @cesteral/snapchat-mcp, community server.
+    slug: "snapchat-ads",
+    name: "Snapchat Ads",
+    description:
+      "Manage Snapchat Ads — campaigns, ad squads, ads, audiences and reports. It can create, change and delete campaigns, which can spend money. Requires an ad account and an access token.",
+    repoUrl: "https://github.com/cesteral/mcp-open-advertising",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @cesteral/snapchat-mcp@5.0.0",
+    version: "5.0.0",
+    configSchema: {
+      properties: {
+        SNAPCHAT_AD_ACCOUNT_ID: { type: "string", required: true, description: "Ad account ID." },
+        SNAPCHAT_APP_ID: {
+          type: "string",
+          description: "App ID, for a connection that renews itself.",
+        },
+        SNAPCHAT_APP_SECRET: {
+          type: "string",
+          secret: true,
+          description: "App secret, with the app ID.",
+        },
+        SNAPCHAT_REFRESH_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "Refresh token, with the app ID and secret.",
+        },
+        SNAPCHAT_ACCESS_TOKEN: {
+          type: "string",
+          secret: true,
+          description:
+            "Access token, if you do not use the three fields above. It expires quickly.",
+        },
+        SNAPCHAT_ORG_ID: {
+          type: "string",
+          description: "Organisation ID, to list its ad accounts.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @theyahia/ifood-mcp, community server.
+    slug: "ifood",
+    name: "iFood",
+    description:
+      "Run a restaurant on iFood, the Brazilian delivery app — follow, confirm, dispatch and cancel orders, and manage the store and its menu. Requires a merchant app.",
+    repoUrl: "https://github.com/theYahia/ifood-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @theyahia/ifood-mcp@1.1.0",
+    version: "1.1.0",
+    configSchema: {
+      properties: {
+        IFOOD_CLIENT_ID: {
+          type: "string",
+          required: true,
+          description: "Client ID, from the iFood developer portal.",
+        },
+        IFOOD_CLIENT_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Client secret of the same app.",
+        },
+      },
+    },
+  },
+  {
+    // npm: buefy-mcp, by the Buefy team.
+    slug: "buefy",
+    name: "Buefy Docs",
+    description:
+      "Find Buefy components for a Vue project, with their properties, examples and install steps. No key needed.",
+    repoUrl: "https://github.com/buefy/buefy-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y buefy-mcp@0.0.1",
+    version: "0.0.1",
+    configSchema: { properties: {} },
+  },
 ];
 
 // Servers with no viable runtime in a Node box: github (Go/Docker-only) and the
@@ -11282,4 +11696,25 @@ export const CATEGORY: Record<string, string> = {
   ultralytics: "ai",
   vueuse: "dev",
   preact: "dev",
+  // Added 2026-12-25 (niche batch 17)
+  primereact: "dev",
+  gsap: "dev",
+  activitypub: "productivity",
+  etsy: "data",
+  "google-tasks": "productivity",
+  "google-chat": "productivity",
+  stackblitz: "dev",
+  viber: "productivity",
+  vtex: "data",
+  stellar: "data",
+  substack: "web",
+  tanstack: "dev",
+  "bigcommerce-docs": "dev",
+  binance: "data",
+  salla: "data",
+  brex: "data",
+  "ui5-web-components": "dev",
+  "snapchat-ads": "data",
+  ifood: "data",
+  buefy: "dev",
 };

@@ -974,6 +974,42 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Trouvez la bonne fonction VueUse pour un projet Vue : recherche, catégories, documentation ou description de votre besoin. Aucune clé nécessaire.",
   preact:
     "Cherchez dans la documentation de Preact, l’alternative légère à React, et lisez les guides de ses paquets associés. Aucune clé nécessaire.",
+  primereact:
+    "Consultez les composants PrimeReact v10 pour un projet React : propriétés, événements, exemples et comparaisons entre composants. Aucune clé nécessaire.",
+  gsap: "Obtenez de l’aide pour vos animations web GSAP : conseils, vérification du code, modèles prêts à l’emploi et performances. Aucune clé nécessaire.",
+  activitypub:
+    "Explorez le Fediverse (Mastodon, Misskey, Lemmy, PeerTube…) : profils, fils, conversations et tendances. Certains serveurs ne répondent qu’aux comptes connectés. En lecture seule, sauf si vous activez l’écriture. Aucune clé nécessaire pour lire.",
+  etsy: "Consultez les données publiques d’Etsy : annonces, boutiques, avis et catégories. Ne donne pas accès ici aux données privées d’un vendeur. Nécessite une clé API Etsy.",
+  "google-tasks":
+    "Gérez vos tâches Google Tasks : lecture des listes, ajout, modification, tri et validation. Peut aussi en supprimer. Nécessite des identifiants OAuth Google.",
+  "google-chat":
+    "Lisez les espaces, membres et messages Google Chat, et envoyez ou supprimez des messages. Ne voit que les espaces où le bot est ajouté, sauf s’il agit pour un utilisateur. Nécessite un compte de service.",
+  stackblitz:
+    "Lisez des projets StackBlitz publics : liste des fichiers, lecture et recherche dans le code. En lecture seule. Aucune clé nécessaire.",
+  viber:
+    "Envoyez des messages avec un bot Viber : texte, images, fichiers, liens et positions, à un ou plusieurs abonnés, et consultez les infos du compte. Nécessite un jeton de bot.",
+  vtex: "Travaillez avec une boutique VTEX via ses API : catalogue, produits, prix, stock et commandes. Peut modifier les données de la boutique. Nécessite une clé et un jeton d’application.",
+  stellar:
+    "Suivez la finance décentralisée sur Stellar : protocoles, pools, montants déposés, frais et chiffres du réseau, via l’API publique de Dig. En lecture seule, sans portefeuille. Aucune clé nécessaire.",
+  substack:
+    "Lisez les newsletters Substack publiques : recherche, profils d’auteurs, articles en texte clair et classements par catégorie. En lecture seule. Aucune clé nécessaire.",
+  tanstack:
+    "Cherchez et lisez la documentation des bibliothèques TanStack (Query, Router, Table, Form, Start), avec leurs modules et partenaires. Aucune clé nécessaire.",
+  "bigcommerce-docs":
+    "Développez pour BigCommerce avec les bonnes informations : points d’accès, webhooks, permissions, GraphQL, codes d’erreur et exemples. Ne se connecte pas à une boutique. Aucune clé nécessaire.",
+  binance:
+    "Lisez les prix publics de Binance : cours actuels et passés, carnets d’ordres, échanges récents et chiffres du jour. Ne peut ni trader ni voir un compte. Binance refuse les requêtes de certains pays. Aucune clé nécessaire.",
+  salla:
+    "Gérez une boutique Salla, la plateforme saoudienne : produits, stock, catégories, commandes, clients, coupons et paniers abandonnés. Peut aussi supprimer des produits. Nécessite un jeton d’accès.",
+  brex: "Suivez les dépenses de votre entreprise sur Brex : comptes, transactions, notes de frais, budgets et plafonds. Peut aussi modifier une dépense et joindre des reçus, mais pas déplacer d’argent. Nécessite un jeton API.",
+  "ui5-web-components":
+    "Utilisez les UI5 Web Components de SAP dans un projet : API des composants, documentation et règles d’usage. Aucune clé nécessaire.",
+  "snapchat-ads":
+    "Gérez Snapchat Ads : campagnes, groupes d’annonces, annonces, audiences et rapports. Peut créer, modifier et supprimer des campagnes, donc engager des dépenses. Nécessite un compte publicitaire et un jeton d’accès.",
+  ifood:
+    "Gérez un restaurant sur iFood, l’app de livraison brésilienne : suivi, confirmation, envoi et annulation des commandes, gestion du restaurant et du menu. Nécessite une app marchand.",
+  buefy:
+    "Trouvez les composants Buefy pour un projet Vue, avec leurs propriétés, des exemples et les étapes d’installation. Aucune clé nécessaire.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -2042,6 +2078,39 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "trakt.MCP_TRAKT_ACCESS_TOKEN": "Jeton d’accès de votre compte Trakt.",
   "ultralytics.ULTRALYTICS_API_KEY":
     "Clé API, commençant par ul_, depuis les réglages d’Ultralytics.",
+  "activitypub.ACTIVITYPUB_DEFAULT_INSTANCE": "Votre instance, par ex. mastodon.social.",
+  "activitypub.ACTIVITYPUB_DEFAULT_TOKEN":
+    "Jeton d’accès de votre compte, seulement pour agir en votre nom.",
+  "activitypub.ACTIVITYPUB_ENABLE_WRITES":
+    "Mettez true pour autoriser à publier, répondre, suivre et supprimer.",
+  "etsy.ETSY_KEYSTRING": "Clé API (keystring) de votre app Etsy.",
+  "etsy.ETSY_SHARED_SECRET": "Secret partagé de la même app.",
+  "google-tasks.GOOGLE_CLIENT_ID": "Identifiant client OAuth, depuis la console Google Cloud.",
+  "google-tasks.GOOGLE_CLIENT_SECRET": "Clé secrète OAuth.",
+  "google-tasks.GOOGLE_REFRESH_TOKEN": "Jeton d’actualisation OAuth de votre compte Google.",
+  "google-chat.GOOGLE_CHAT_CREDENTIALS_JSON":
+    "Contenu complet de la clé JSON du compte de service.",
+  "google-chat.GOOGLE_CHAT_USER_EMAIL":
+    "E-mail de l’utilisateur au nom duquel agir, avec la délégation au niveau du domaine.",
+  "viber.VIBER_AUTH_TOKEN": "Jeton du bot, depuis l’administration Viber.",
+  "viber.VIBER_SENDER_NAME": "Nom affiché comme expéditeur.",
+  "vtex.VTEX_ACCOUNT_NAME": "Nom du compte, par ex. maboutique.",
+  "vtex.VTEX_API_KEY": "Clé d’application, depuis l’administration VTEX.",
+  "vtex.VTEX_API_TOKEN": "Jeton d’application associé à la clé.",
+  "vtex.VTEX_ENVIRONMENT": "En général vtexcommercestable.",
+  "salla.SALLA_ACCESS_TOKEN": "Jeton d’accès de votre app Salla.",
+  "brex.BREX_API_KEY": "Jeton utilisateur, depuis les réglages développeur de Brex.",
+  "snapchat-ads.SNAPCHAT_AD_ACCOUNT_ID": "Identifiant du compte publicitaire.",
+  "snapchat-ads.SNAPCHAT_APP_ID":
+    "Identifiant de l’app, pour une connexion qui se renouvelle seule.",
+  "snapchat-ads.SNAPCHAT_APP_SECRET": "Secret de l’app, avec l’identifiant.",
+  "snapchat-ads.SNAPCHAT_REFRESH_TOKEN": "Jeton d’actualisation, avec l’identifiant et le secret.",
+  "snapchat-ads.SNAPCHAT_ACCESS_TOKEN":
+    "Jeton d’accès, si vous n’utilisez pas les trois champs précédents. Il expire vite.",
+  "snapchat-ads.SNAPCHAT_ORG_ID":
+    "Identifiant de l’organisation, pour lister ses comptes publicitaires.",
+  "ifood.IFOOD_CLIENT_ID": "Identifiant client, depuis le portail développeur iFood.",
+  "ifood.IFOOD_CLIENT_SECRET": "Secret client de la même app.",
 };
 
 /** The server's description in a locale (French falls back to the seed's English). */
