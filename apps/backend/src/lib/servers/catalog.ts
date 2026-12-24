@@ -1049,6 +1049,43 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Consultez votre page de créateur Patreon : campagnes, membres et publications. En lecture seule. Nécessite un jeton d’accès créateur.",
   swagger:
     "Connectez n’importe quelle API REST décrite par un fichier Swagger ou OpenAPI : lecture des points d’accès, appels et contrôle des réponses. Les appels peuvent modifier des données si l’API le permet.",
+  "meta-ads":
+    "Lisez, créez et modifiez vos publicités Facebook et Instagram : campagnes, ensembles, audiences, budgets et résultats. Chaque changement peut d’abord être simulé. Nécessite un jeton d’accès Meta.",
+  "display-video-360":
+    "Gérez Google Display & Video 360 : campagnes, éléments de ligne, enchères, ciblage et créations. Il peut modifier et supprimer des éléments actifs. Nécessite un compte de service Google.",
+  "ant-design":
+    "Cherchez les composants Ant Design par nom ou catégorie, avec leurs propriétés et des exemples de code. Aucun compte nécessaire.",
+  "tailwind-css":
+    "Cherchez des classes et des couleurs Tailwind CSS, convertissez du CSS en classes Tailwind et générez palettes et modèles de composants. Aucun compte nécessaire.",
+  tidb: "Interrogez une base TiDB en SQL. Seule la lecture est permise tant que vous n’activez pas l’écriture, la suppression ou les changements de schéma. Compatible avec TiDB Cloud.",
+  xendit:
+    "Consultez votre solde Xendit, vos factures, transactions et versements en Asie du Sud-Est. La création de factures et les clés de production restent bloquées tant que vous ne les autorisez pas. Nécessite une clé API Xendit.",
+  phonepe:
+    "Créez des liens de paiement PhonePe en Inde, suivez les commandes et lancez des remboursements. Il utilise le bac à sable tant que vous ne passez pas en production. Nécessite un compte marchand PhonePe.",
+  svelte:
+    "Lisez la documentation de Svelte et SvelteKit, vérifiez vos composants et obtenez des liens vers le playground. Créé par l’équipe Svelte. Aucun compte nécessaire.",
+  vk: "Lisez les murs publics de VK, cherchez des publications et consultez les profils et communautés. Lecture seule. Nécessite un jeton d’accès VK.",
+  kakaotalk:
+    "Envoyez des messages KakaoTalk à vous-même ou aux amis qui utilisent votre app, et listez ces amis. Nécessite une app Kakao Developers.",
+  sympy:
+    "Faites des maths exactes avec SymPy : résoudre des équations, simplifier, dériver, intégrer et calculer sur des matrices. Aucun compte nécessaire.",
+  numpy:
+    "Calculez sur des tableaux avec NumPy : statistiques, algèbre linéaire, tri et nombres aléatoires. Aucun compte nécessaire.",
+  zig: "Cherchez dans la bibliothèque standard de Zig et lisez la documentation de ses fonctions intégrées, pour Zig 0.15. Aucun compte nécessaire.",
+  "apple-podcasts":
+    "Consultez les lectures, auditeurs et abonnés de votre propre émission sur Apple Podcasts. Lecture seule. Nécessite une adhésion payante à l’Apple Podcasters Program.",
+  openrouter:
+    "Demandez un deuxième avis à un autre modèle d’IA par OpenRouter, parmi ceux que vous autorisez. Chaque question utilise vos crédits OpenRouter. Nécessite une clé API.",
+  drupal:
+    "Explorez un site Drupal : contenus, types, taxonomies, utilisateurs et audits de contenu. Lecture seule avec ces réglages. Nécessite JSON:API sur le site et un jeton API.",
+  "1password":
+    "Cherchez, créez et modifiez des éléments dans les coffres 1Password de votre choix. Les valeurs secrètes restent masquées sauf si l’IA demande à les afficher. Nécessite un jeton de compte de service.",
+  bilibili:
+    "Lisez les fiches et les commentaires des vidéos Bilibili sans compte. La recherche, les sous-titres et les favoris demandent votre cookie de connexion. Lecture seule.",
+  scrapy:
+    "Lisez des pages web et récupérez textes, tableaux et liens, ou parcourez un petit site avec Scrapy. Il respecte robots.txt et n’exécute pas le JavaScript. Aucun compte nécessaire.",
+  dailymotion:
+    "Cherchez des vidéos Dailymotion par mot-clé, chaîne ou lien, avec vues, mentions J’aime et infos de la chaîne. Il passe par Apify, qui facture votre compte pour chaque vidéo trouvée. Nécessite un jeton API Apify.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -2201,6 +2238,50 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "swagger.API_DOCS_URL": "Adresse du fichier Swagger ou OpenAPI, s’il n’est pas trouvé tout seul.",
   "swagger.API_BEARER_TOKEN": "Jeton Bearer, si l’API en demande un.",
   "swagger.API_KEY": "Clé API, si l’API en demande une.",
+  "meta-ads.META_ACCESS_TOKEN":
+    "Jeton d’accès Meta. Donnez-lui seulement ads_read pour empêcher les modifications.",
+  "meta-ads.META_APP_ID":
+    "Identifiant de l’app, pour échanger le jeton contre un jeton longue durée.",
+  "meta-ads.META_APP_SECRET": "Clé secrète de l’app, utilisée avec son identifiant.",
+  "display-video-360.DV360_SERVICE_ACCOUNT_JSON":
+    "Clé JSON du compte de service, encodée en base64.",
+  "tidb.TIDB_HOST": "Adresse de la base, accessible depuis Internet.",
+  "tidb.TIDB_PORT": "Port, 4000 par défaut.",
+  "tidb.TIDB_USER": "Utilisateur de la base. Préférez un compte en lecture seule.",
+  "tidb.TIDB_PASSWORD": "Mot de passe de cet utilisateur.",
+  "tidb.TIDB_DATABASE": "Nom de la base, test par défaut.",
+  "tidb.TIDB_SSL": "Mettez true pour TiDB Cloud.",
+  "tidb.MCP_PERMISSIONS": "Ce qui est permis, par exemple read,write. Lecture seule par défaut.",
+  "xendit.XENDIT_API_KEY": "Clé secrète Xendit. Les clés de test marchent tout de suite.",
+  "xendit.XENDIT_ALLOW_LIVE": "Mettez true pour accepter une clé de production.",
+  "xendit.XENDIT_ENABLE_INVOICE_MUTATIONS": "Mettez true pour créer et faire expirer des factures.",
+  "phonepe.PHONEPE_CLIENT_ID": "Identifiant client, depuis le tableau de bord PhonePe Business.",
+  "phonepe.PHONEPE_CLIENT_SECRET": "Clé secrète client, depuis la même page.",
+  "phonepe.PHONEPE_CLIENT_VERSION": "Version du client, en général 1.",
+  "phonepe.PHONEPE_ENV": "sandbox par défaut, ou production pour de vrais paiements.",
+  "vk.VK_ACCESS_TOKEN": "Jeton d’accès VK, depuis votre app sur vk.com/dev.",
+  "kakaotalk.KAKAO_REST_API_KEY": "Clé API REST de votre app Kakao.",
+  "kakaotalk.KAKAO_REFRESH_TOKEN":
+    "Jeton d’actualisation de votre compte Kakao, avec l’autorisation talk_message. Il dure environ deux mois.",
+  "kakaotalk.KAKAO_CLIENT_SECRET": "Clé secrète client, si votre app en utilise une.",
+  "apple-podcasts.APPLE_PODCASTS_ACCESS_TOKEN":
+    "Jeton d’accès, créé avec l’outil Reporter d’Apple.",
+  "apple-podcasts.APPLE_PODCASTS_VENDOR_ID": "Votre numéro de fournisseur, en chiffres.",
+  "apple-podcasts.APPLE_PODCASTS_ACCOUNT_ID": "Seulement si votre jeton couvre plusieurs comptes.",
+  "openrouter.OPENROUTER_API_KEY": "Clé API, depuis openrouter.ai/keys.",
+  "openrouter.OPENROUTER_ALLOWED_MODELS":
+    "Identifiants des modèles autorisés, séparés par des virgules.",
+  "openrouter.OPENROUTER_SYSTEM_PROMPT": "Consignes envoyées avec chaque question.",
+  "drupal.DRUPAL_BASE_URL": "Adresse de votre site, par exemple https://example.com.",
+  "drupal.DRUPAL_API_TOKEN": "Jeton API d’un compte Drupal aux droits limités.",
+  "1password.OP_SERVICE_ACCOUNT_TOKEN":
+    "Jeton de compte de service, limité aux coffres à partager.",
+  "1password.OP_MCP_ALLOWED_VAULTS": "Noms des coffres autorisés, séparés par des virgules.",
+  "bilibili.BILIBILI_SESSDATA":
+    "Cookie SESSDATA de votre navigateur. Il donne accès à votre compte.",
+  "bilibili.BILIBILI_BILI_JCT": "Cookie bili_jct, avec SESSDATA.",
+  "bilibili.BILIBILI_DEDEUSERID": "Cookie DedeUserID, avec SESSDATA.",
+  "dailymotion.APIFY_TOKEN": "Jeton API, depuis les réglages de votre compte Apify.",
 };
 
 /** The server's description in a locale (French falls back to the seed's English). */

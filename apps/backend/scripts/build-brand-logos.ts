@@ -10,8 +10,9 @@
 // Forgejo authors), Iconify (MIT, credit Iconify OÜ), NixOS (CC-BY-4.0,
 // credit Tim Cuthbertson and the NixOS project), Vuetify (MIT, credit the
 // Vuetify team), Kiwix (CC-BY-SA-4.0, credit the Kiwix project), Airbrake
-// (Apache-2.0, credit Airbrake), Apache Druid (Apache-2.0, credit the ASF)
-// and OpenTelemetry (CC-BY-4.0, credit the OpenTelemetry Authors).
+// (Apache-2.0, credit Airbrake), Apache Druid (Apache-2.0, credit the ASF),
+// OpenTelemetry (CC-BY-4.0, credit the OpenTelemetry Authors) and Zig
+// (CC-BY-SA-4.0, credit the Zig Software Foundation).
 // The trademarks remain the
 // property of their owners. There is NO npm dependency and NO runtime/CI CDN
 // call: this script is run by hand and its output file is committed.
@@ -412,6 +413,29 @@ const LOGOS: Record<string, LogoSpec> = {
   devto: { si: "devdotto", hex: null },
   cloudflare: { si: "cloudflare" },
   bandcamp: { si: "bandcamp" },
+  "meta-ads": { si: "meta" },
+  "display-video-360": { si: "googledisplayandvideo360" },
+  "ant-design": { si: "antdesign" },
+  "tailwind-css": { si: "tailwindcss" },
+  tidb: { si: "tidb" },
+  xendit: { si: "xendit" },
+  phonepe: { si: "phonepe" },
+  svelte: { si: "svelte" },
+  vk: { si: "vk" },
+  kakaotalk: { si: "kakaotalk" },
+  sympy: { si: "sympy" },
+  numpy: { si: "numpy", hex: null },
+  zig: {
+    si: "zig",
+    credit: "Zig logo by the Zig Software Foundation, CC BY-SA 4.0",
+  },
+  "apple-podcasts": { si: "applepodcasts" },
+  openrouter: { si: "openrouter" },
+  drupal: { si: "drupal" },
+  "1password": { si: "1password" },
+  bilibili: { si: "bilibili" },
+  scrapy: { si: "scrapy" },
+  dailymotion: { si: "dailymotion", hex: null },
   gmail: { si: "gmail" },
   "google-drive": { si: "googledrive" },
   velog: { si: "velog" },

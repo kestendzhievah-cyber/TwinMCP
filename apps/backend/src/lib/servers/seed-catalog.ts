@@ -11743,6 +11743,474 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
       },
     },
   },
+  // ── Added 2026-12-25 (niche batch 19) ──
+  {
+    // npm: @cesteral/meta-mcp, community server.
+    slug: "meta-ads",
+    name: "Meta Ads",
+    description:
+      "Read, create and change your Facebook and Instagram ads: campaigns, ad sets, audiences, budgets and results. Every change can be tried as a dry run first. Requires a Meta access token.",
+    repoUrl: "https://github.com/cesteral/mcp-open-advertising",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @cesteral/meta-mcp@6.0.0",
+    version: "6.0.0",
+    configSchema: {
+      properties: {
+        META_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Meta access token. Give it ads_read only if you do not want changes.",
+        },
+        META_APP_ID: {
+          type: "string",
+          description: "App ID, to exchange the token for a long-lived one.",
+        },
+        META_APP_SECRET: {
+          type: "string",
+          secret: true,
+          description: "App secret, used with the app ID.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @cesteral/dv360-mcp, community server.
+    slug: "display-video-360",
+    name: "Display & Video 360",
+    description:
+      "Manage Google Display & Video 360: campaigns, line items, bids, targeting and creatives. It can change and delete live items. Requires a Google service account.",
+    repoUrl: "https://github.com/cesteral/mcp-open-advertising",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @cesteral/dv360-mcp@6.0.0",
+    version: "6.0.0",
+    configSchema: {
+      properties: {
+        DV360_SERVICE_ACCOUNT_JSON: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Service account JSON key, encoded in base64.",
+        },
+      },
+    },
+  },
+  {
+    // npm: ant-design-mcp, community server.
+    slug: "ant-design",
+    name: "Ant Design",
+    description:
+      "Look up Ant Design components by name or category, with their props and code examples. No account needed.",
+    repoUrl: "https://github.com/leonwgc/ant-design-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y ant-design-mcp@1.0.2",
+    version: "1.0.2",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: tailwindcss-mcp-server, community server.
+    slug: "tailwind-css",
+    name: "Tailwind CSS",
+    description:
+      "Look up Tailwind CSS classes and colours, turn plain CSS into Tailwind classes and generate palettes and component templates. No account needed.",
+    repoUrl: "https://github.com/CarbonoDev/tailwindcss-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y tailwindcss-mcp-server@0.1.1",
+    version: "0.1.1",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: @easy-mcps/tidb-mcp-server, community server.
+    slug: "tidb",
+    name: "TiDB",
+    description:
+      "Query a TiDB database in SQL. Only reading is allowed until you turn on writing, deleting or schema changes. Works with TiDB Cloud.",
+    repoUrl: "https://github.com/Code-suphub/easy-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @easy-mcps/tidb-mcp-server@1.0.6",
+    version: "1.0.6",
+    configSchema: {
+      properties: {
+        TIDB_HOST: {
+          type: "string",
+          required: true,
+          description: "Database host, reachable from the internet.",
+        },
+        TIDB_PORT: { type: "string", description: "Port, 4000 by default." },
+        TIDB_USER: {
+          type: "string",
+          required: true,
+          description: "Database user. Prefer a read-only one.",
+        },
+        TIDB_PASSWORD: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Password of this user.",
+        },
+        TIDB_DATABASE: { type: "string", description: "Database name, test by default." },
+        TIDB_SSL: { type: "string", description: "Set to true for TiDB Cloud." },
+        MCP_PERMISSIONS: {
+          type: "string",
+          description: "What is allowed, such as read,write. Read only by default.",
+        },
+      },
+    },
+  },
+  {
+    // npm: xendit-mcp, community server.
+    slug: "xendit",
+    name: "Xendit",
+    description:
+      "Check your Xendit balance, invoices, transactions and payouts in Southeast Asia. Creating invoices and live keys stay blocked until you allow them. Requires a Xendit API key.",
+    repoUrl: "https://github.com/mrslbt/xendit-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y xendit-mcp@0.3.0",
+    version: "0.3.0",
+    configSchema: {
+      properties: {
+        XENDIT_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Xendit secret key. Test keys work straight away.",
+        },
+        XENDIT_ALLOW_LIVE: { type: "string", description: "Set to true to accept a live key." },
+        XENDIT_ENABLE_INVOICE_MUTATIONS: {
+          type: "string",
+          description: "Set to true to create and expire invoices.",
+        },
+      },
+    },
+  },
+  {
+    // npm: phonepe-mcp, community server.
+    slug: "phonepe",
+    name: "PhonePe",
+    description:
+      "Create PhonePe payment links in India, follow orders and pay customers back. It uses the sandbox until you switch to production. Requires a PhonePe merchant account.",
+    repoUrl: "https://github.com/niravzxv/phonepe-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y phonepe-mcp@0.1.1",
+    version: "0.1.1",
+    configSchema: {
+      properties: {
+        PHONEPE_CLIENT_ID: {
+          type: "string",
+          required: true,
+          description: "Client ID, from the PhonePe Business dashboard.",
+        },
+        PHONEPE_CLIENT_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Client secret, from the same page.",
+        },
+        PHONEPE_CLIENT_VERSION: {
+          type: "string",
+          required: true,
+          description: "Client version, usually 1.",
+        },
+        PHONEPE_ENV: {
+          type: "string",
+          description: "sandbox by default, or production for real payments.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @sveltejs/mcp, official Svelte server.
+    slug: "svelte",
+    name: "Svelte",
+    description:
+      "Read the Svelte and SvelteKit docs, check your components for mistakes and get playground links. Made by the Svelte team. No account needed.",
+    repoUrl: "https://github.com/sveltejs/ai-tools",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @sveltejs/mcp@0.1.31",
+    version: "0.1.31",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: @theyahia/vk-mcp, community server.
+    slug: "vk",
+    name: "VK",
+    description:
+      "Read public walls on VK, search posts and look up people and communities. Read-only. Requires a VK access token.",
+    repoUrl: "https://github.com/theYahia/vk-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @theyahia/vk-mcp@1.1.1",
+    version: "1.1.1",
+    configSchema: {
+      properties: {
+        VK_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "VK access token, from your app on vk.com/dev.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @appmonster/mcp-kakao, community server.
+    slug: "kakaotalk",
+    name: "KakaoTalk",
+    description:
+      "Send KakaoTalk messages to yourself or to friends who use your app, and list those friends. Requires a Kakao Developers app.",
+    repoUrl: "https://github.com/groove79/kmcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @appmonster/mcp-kakao@0.2.0",
+    version: "0.2.0",
+    configSchema: {
+      properties: {
+        KAKAO_REST_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "REST API key of your Kakao app.",
+        },
+        KAKAO_REFRESH_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description:
+            "Refresh token of your Kakao account, with the talk_message permission. It lasts about two months.",
+        },
+        KAKAO_CLIENT_SECRET: {
+          type: "string",
+          secret: true,
+          description: "Client secret, if your app uses one.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: mcp-sympy, community server.
+    slug: "sympy",
+    name: "SymPy",
+    description:
+      "Do exact maths with SymPy: solve equations, simplify, differentiate, integrate and work with matrices. No account needed.",
+    repoUrl: "https://github.com/daedalus/mcp-sympy",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mcp-sympy@0.1.0",
+    version: "0.1.0",
+    configSchema: { properties: {} },
+  },
+  {
+    // PyPI: mcp-numpy, community server.
+    slug: "numpy",
+    name: "NumPy",
+    description:
+      "Calculate on arrays with NumPy: statistics, linear algebra, sorting and random numbers. No account needed.",
+    repoUrl: "https://github.com/daedalus/mcp-numpy",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mcp-numpy@0.1.0",
+    version: "0.1.0",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: zig-mcp, community server.
+    slug: "zig",
+    name: "Zig",
+    description:
+      "Search the Zig standard library and read the docs of its built-in functions, for Zig 0.15. No account needed.",
+    repoUrl: "https://github.com/zig-wasm/zig-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y zig-mcp@1.4.1 --version 0.15.1",
+    version: "1.4.1",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: @conorbronsdon/apple-podcasts-mcp, community server.
+    slug: "apple-podcasts",
+    name: "Apple Podcasts",
+    description:
+      "See the plays, listeners and followers of your own show on Apple Podcasts. Read-only. Requires a paid Apple Podcasters Program membership.",
+    repoUrl: "https://github.com/conorbronsdon/apple-podcasts-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @conorbronsdon/apple-podcasts-mcp@0.3.1",
+    version: "0.3.1",
+    configSchema: {
+      properties: {
+        APPLE_PODCASTS_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Access token, made with Apple’s Reporter tool.",
+        },
+        APPLE_PODCASTS_VENDOR_ID: {
+          type: "string",
+          required: true,
+          description: "Your vendor number, digits only.",
+        },
+        APPLE_PODCASTS_ACCOUNT_ID: {
+          type: "string",
+          description: "Only if your token covers several accounts.",
+        },
+      },
+    },
+  },
+  {
+    // npm: openrouter-mcp, community server.
+    slug: "openrouter",
+    name: "OpenRouter",
+    description:
+      "Ask another AI model for a second opinion through OpenRouter, among the models you allow. Each question uses your OpenRouter credits. Requires an API key.",
+    repoUrl: "https://github.com/minovap/openrouter-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y openrouter-mcp@2.0.1",
+    version: "2.0.1",
+    configSchema: {
+      properties: {
+        OPENROUTER_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key, from openrouter.ai/keys.",
+        },
+        OPENROUTER_ALLOWED_MODELS: {
+          type: "string",
+          required: true,
+          description: "Allowed model IDs, separated by commas.",
+        },
+        OPENROUTER_SYSTEM_PROMPT: {
+          type: "string",
+          description: "Instructions sent with every question.",
+        },
+      },
+    },
+  },
+  {
+    // npm: drupal-mcp-connector, community server.
+    slug: "drupal",
+    name: "Drupal",
+    description:
+      "Explore a Drupal site: content, types, taxonomies, users and content audits. Read-only with these settings. Requires JSON:API on the site and an API token.",
+    repoUrl: "https://github.com/Wilkes-Liberty/drupal-mcp-connector",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y drupal-mcp-connector@5.11.1",
+    version: "5.11.1",
+    configSchema: {
+      properties: {
+        DRUPAL_BASE_URL: {
+          type: "string",
+          required: true,
+          description: "Address of your site, such as https://example.com.",
+        },
+        DRUPAL_API_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token of a Drupal account with limited rights.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @takescake/1password-mcp, community server.
+    slug: "1password",
+    name: "1Password",
+    description:
+      "Find, create and edit items in the 1Password vaults you choose. Secret values stay hidden unless the AI asks to reveal them. Requires a service account token.",
+    repoUrl: "https://github.com/CakeRepository/1Password-MCP",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @takescake/1password-mcp@5.2.1",
+    version: "5.2.1",
+    configSchema: {
+      properties: {
+        OP_SERVICE_ACCOUNT_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Service account token, limited to the vaults you want to share.",
+        },
+        OP_MCP_ALLOWED_VAULTS: {
+          type: "string",
+          required: true,
+          description: "Names of the allowed vaults, separated by commas.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @xzxzzx/bilibili-mcp, community server.
+    slug: "bilibili",
+    name: "Bilibili",
+    description:
+      "Read the details and comments of Bilibili videos without an account. Search, subtitles and favourites need your login cookie. Read-only.",
+    repoUrl: "https://github.com/XZXZZX-Ai/bilibili-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @xzxzzx/bilibili-mcp@1.14.8",
+    version: "1.14.8",
+    configSchema: {
+      properties: {
+        BILIBILI_SESSDATA: {
+          type: "string",
+          secret: true,
+          description: "SESSDATA cookie from your browser. It gives access to your account.",
+        },
+        BILIBILI_BILI_JCT: {
+          type: "string",
+          secret: true,
+          description: "bili_jct cookie, with SESSDATA.",
+        },
+        BILIBILI_DEDEUSERID: { type: "string", description: "DedeUserID cookie, with SESSDATA." },
+      },
+    },
+  },
+  {
+    // PyPI: scrapy-mcp, community server.
+    slug: "scrapy",
+    name: "Scrapy",
+    description:
+      "Read web pages and pull out text, tables and links, or crawl a small site with Scrapy. It follows robots.txt and does not run JavaScript. No account needed.",
+    repoUrl: "https://github.com/eitan3/Scrapy_MCP_Scraper",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --with mcp~=1.0 scrapy-mcp@0.1.0",
+    version: "0.1.0",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: @mambalabsdev/mcp-dailymotion-video-search, community server.
+    slug: "dailymotion",
+    name: "Dailymotion",
+    description:
+      "Search Dailymotion videos by keyword, channel or link, with views, likes and channel details. It runs on Apify, which bills your account per video found. Requires an Apify API token.",
+    repoUrl: "https://github.com/mambalabsdev/mcp-dailymotion-video-search",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @mambalabsdev/mcp-dailymotion-video-search@1.0.4",
+    version: "1.0.4",
+    configSchema: {
+      properties: {
+        APIFY_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API token, from your Apify account settings.",
+        },
+      },
+    },
+  },
 ];
 
 // Servers with no viable runtime in a Node box: github (Go/Docker-only) and the
@@ -12245,4 +12713,25 @@ export const CATEGORY: Record<string, string> = {
   frappe: "dev",
   patreon: "data",
   swagger: "dev",
+  // Added 2026-12-25 (niche batch 19)
+  "meta-ads": "productivity",
+  "display-video-360": "productivity",
+  "ant-design": "dev",
+  "tailwind-css": "dev",
+  tidb: "data",
+  xendit: "data",
+  phonepe: "data",
+  svelte: "dev",
+  vk: "web",
+  kakaotalk: "productivity",
+  sympy: "data",
+  numpy: "data",
+  zig: "dev",
+  "apple-podcasts": "data",
+  openrouter: "ai",
+  drupal: "web",
+  "1password": "productivity",
+  bilibili: "web",
+  scrapy: "web",
+  dailymotion: "web",
 };
