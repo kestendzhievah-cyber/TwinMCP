@@ -7,3 +7,4 @@ export * from "./vault";
 export * from "./wallet";
 export * from "./scheduler";
 export * from "./social";
+export * from "./affiliates";

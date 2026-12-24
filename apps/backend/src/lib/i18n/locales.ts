@@ -68,6 +68,8 @@ export const TRANSLATED_TWINS: ReadonlyArray<{ en: string; fr: string }> = [
   { en: "/security", fr: "/fr/securite" },
   // Managed offer for companies (lib/sales/managed-offer.ts MANAGED_PATHS).
   { en: "/managed", fr: "/fr/offre-geree" },
+  // Affiliate programme (lib/affiliates/program.ts AFFILIATE_PATHS).
+  { en: "/affiliates", fr: "/fr/affiliation" },
   // Auth screens (app/(auth-fr)/fr/…; lib/i18n/auth-paths.ts). Not indexed.
   { en: "/sign-in", fr: "/fr/connexion" },
   { en: "/forgot-password", fr: "/fr/mot-de-passe-oublie" },

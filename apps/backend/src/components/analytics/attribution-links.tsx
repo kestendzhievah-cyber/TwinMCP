@@ -34,18 +34,40 @@ export function isAttributionTarget(anchor: HTMLAnchorElement): boolean {
   }
 }
 
+// The app itself: an affiliate code has no use there.
+const REF_STOPS_AT = ["/api", "/auth", "/dashboard", "/legal", "/sign-in", "/fr/connexion"];
+
+/** A same-origin link to another public page. */
+function isPublicPage(anchor: HTMLAnchorElement): boolean {
+  const raw = anchor.getAttribute("href");
+  if (!raw || raw.startsWith("#")) return false;
+  try {
+    const url = new URL(raw, window.location.href);
+    if (url.origin !== window.location.origin) return false;
+    return !REF_STOPS_AT.some((p) => url.pathname === p || url.pathname.startsWith(`${p}/`));
+  } catch {
+    return false;
+  }
+}
+
 /**
- * The attributed href for a link, or null when the current URL carries no
- * attribution key or the link does not lead to a target page.
+ * The attributed href for a link, or null when it stays as it is. Links to a
+ * target page carry every key. Other public pages carry only `ref`, so an
+ * affiliate keeps the referral when the visitor reads a few pages before
+ * signing up (lib/affiliates), without repeating the campaign keys.
  */
 export function attributedHref(
   anchor: HTMLAnchorElement,
   search: string = window.location.search
 ): string | null {
   const attribution = readAttribution(search);
-  if (!attribution || !isAttributionTarget(anchor)) return null;
   const raw = anchor.getAttribute("href");
-  return raw ? withAttribution(raw, attribution) : null;
+  if (!attribution || !raw) return null;
+  if (isAttributionTarget(anchor)) return withAttribution(raw, attribution);
+  if (!attribution.ref || !isPublicPage(anchor)) return null;
+  // Returned even when the DOM href already has it: the header's click handler
+  // must still re-route, because <Link> navigates with its own href prop.
+  return withAttribution(raw, { ref: attribution.ref });
 }
 
 /**
@@ -62,11 +84,8 @@ export function AttributionLinks() {
 
     const rewrite = () => {
       document.querySelectorAll<HTMLAnchorElement>("a[href]").forEach((a) => {
-        if (!isAttributionTarget(a)) return;
-        const raw = a.getAttribute("href");
-        if (!raw) return;
-        const next = withAttribution(raw, attribution);
-        if (next !== raw) a.setAttribute("href", next);
+        const next = attributedHref(a);
+        if (next && next !== a.getAttribute("href")) a.setAttribute("href", next);
       });
     };
 
