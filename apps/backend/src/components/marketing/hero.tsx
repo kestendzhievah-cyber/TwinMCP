@@ -7,6 +7,7 @@ import { FREE_MCP_LIMIT } from "@/components/pricing/pricing-data";
 import { walletFacts } from "@/components/pricing/wallet-copy";
 import { HeroConfigCard } from "./hero-config-card";
 import { OfferBadge, OfferTerms, offerCopy } from "./offer-badge";
+import { CATALOG_ROUNDED } from "@/lib/servers/catalog-size";
 
 // The offer, in both languages. The hero and the closing block read the same
 // table so the promise, the CTA and the terms never drift apart. The €10 shows
@@ -22,8 +23,8 @@ const COPY = {
     titleBefore: "Start with ",
     titleAccent: `${EN.signupCredit} free`,
     titleAfter: ".",
-    lead: "70+ ready-to-run MCPs, stdio included, each in its own isolated sandbox behind one URL. Paste it into Cursor, Claude, VS Code or any MCP client, and you’re live in about 2 minutes.",
-    secondary: "Browse 70+ MCPs",
+    lead: `${CATALOG_ROUNDED}+ ready-to-run MCPs, stdio included, each in its own isolated sandbox behind one URL. Paste it into Cursor, Claude, VS Code or any MCP client, and you’re live in about 2 minutes.`,
+    secondary: `Browse ${CATALOG_ROUNDED}+ MCPs`,
     catalogue: "/servers",
     finalTitle: "Your first hosted MCP server, live in about 2 minutes.",
     finalBody: `Every new account gets ${EN.signupCredit} of free credit, valid ${EN.signupDays} days, no card: ${EN.creditServers} server with up to ${FREE_MCP_LIMIT} MCPs plus TwinMCP Docs.`,
@@ -36,7 +37,7 @@ const COPY = {
     demoTitle: "See it in action",
     demoAriaLabel: "Watch TwinMCP dashboard demo",
     trustStats: [
-      { value: "70+", label: "MCPs ready" },
+      { value: `${CATALOG_ROUNDED}+`, label: "MCPs ready" },
       { value: "~2 min", label: "To live server" },
       { value: "0", label: "Dockerfiles to manage" },
       { value: "€0", label: "To start" },
@@ -47,8 +48,8 @@ const COPY = {
     titleBefore: "",
     titleAccent: `${FR.signupCredit} offerts`,
     titleAfter: " pour démarrer.",
-    lead: "Plus de 70 MCP prêts à l’emploi, stdio compris, chacun dans son propre sandbox isolé derrière une seule URL. Collez-la dans Cursor, Claude, VS Code ou tout client MCP : c’est en ligne en 2 minutes environ.",
-    secondary: "Voir les 70+ MCP",
+    lead: `Plus de ${CATALOG_ROUNDED} MCP prêts à l’emploi, stdio compris, chacun dans son propre sandbox isolé derrière une seule URL. Collez-la dans Cursor, Claude, VS Code ou tout client MCP : c’est en ligne en 2 minutes environ.`,
+    secondary: `Voir les ${CATALOG_ROUNDED}+ MCP`,
     catalogue: "/fr/serveurs",
     finalTitle: "Votre premier serveur MCP hébergé, en ligne en 2 minutes environ.",
     finalBody: `Chaque nouveau compte reçoit ${FR.signupCredit} de crédit offert, valable ${FR.signupDays} jours, sans carte : ${FR.creditServers} serveur avec jusqu’à ${FREE_MCP_LIMIT} MCP plus TwinMCP Docs.`,
@@ -61,7 +62,7 @@ const COPY = {
     demoTitle: "Voir en action",
     demoAriaLabel: "Regarder la démo du tableau de bord TwinMCP",
     trustStats: [
-      { value: "70+", label: "MCP prêts" },
+      { value: `${CATALOG_ROUNDED}+`, label: "MCP prêts" },
       { value: "~2 min", label: "Serveur en ligne" },
       { value: "0", label: "Dockerfile à gérer" },
       { value: "0 €", label: "Pour commencer" },

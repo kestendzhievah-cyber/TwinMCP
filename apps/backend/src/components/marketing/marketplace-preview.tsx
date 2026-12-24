@@ -5,6 +5,7 @@ import { BrandLogo } from "@/components/brand/brand-logo";
 import type { Locale } from "@/lib/i18n/locales";
 import { SERVERS, getServerBySlug } from "@/lib/servers/catalog";
 import { Section } from "./section";
+import { CATALOG_ROUNDED } from "@/lib/servers/catalog-size";
 
 // A logo grid of well-known catalogue MCPs. Read from the public catalogue
 // (lib/servers/catalog.ts, built from the seed: retired and internal slugs are
@@ -33,7 +34,7 @@ const TILES = 12;
 const COPY = {
   en: {
     eyebrow: "Catalogue",
-    title: "70+ MCPs, ready to run",
+    title: `${CATALOG_ROUNDED}+ MCPs, ready to run`,
     description:
       "Databases, docs, project tools, search and more. Add one to your server in a click.",
     more: (n: number) => `+${n} more`,
@@ -42,7 +43,7 @@ const COPY = {
   },
   fr: {
     eyebrow: "Catalogue",
-    title: "Plus de 70 MCP prêts à l’emploi",
+    title: `Plus de ${CATALOG_ROUNDED} MCP prêts à l’emploi`,
     description:
       "Bases de données, docs, outils projet, recherche… Ajoutez-en un à votre serveur en un clic.",
     more: (n: number) => `+${n} autres`,

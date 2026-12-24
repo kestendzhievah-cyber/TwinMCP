@@ -9,6 +9,7 @@ Cleanup and fixes:
 - Hosting: changing an MCP's config (a new API key) now restarts it with the new env: each bridge runs in its own process group and stopping it kills the whole group, plus any old bridge still on its port.
 - Hosting: Upstash box names now carry a piece of the server id, so a reused slug can no longer fail provisioning with "Box name ... is already in use".
 - Hosting: the catalogue seed that runs at container start sends 100 MCPs per query instead of one, so a restart no longer keeps the site down longer with each batch.
+- Fix: the dashboard marketplace showed only the 200 newest MCPs; it now lists the whole catalogue. The home page and sign-up counts follow it (380+).
 - Marketplace: a fourteenth batch of 20 MCPs (AfterShip, Airbrake, Apache Druid, Buy Me a Coffee, Campaign Monitor, Google Ads, HiBob, Intercom, jsDelivr, Noun Project, OpenCritic, Openverse, Penpot, PrestaShop, Qiita, Sefaria, Sonatype Nexus, start.gg, Ticketmaster, Turso) with their logos.
 - Marketplace: the Odoo entry now works without the MCP Server module (new optional ODOO_YOLO setting).
 - Marketplace: a thirteenth batch of 20 MCPs (Brandfetch, Buffer, bunny.net, CiviCRM, Civo, Cloudron, Dataiku, Drone CI, GoCD, Grav, Instatus, Invoice Ninja, LanguageTool, Mercado Pago, NATS, Personio, Pterodactyl, Ravelry, Rundeck, SimpleLocalize) with their logos.

@@ -17,6 +17,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { softwareApplicationSchema, faqPageSchema, howToSchema } from "@/lib/seo/schema";
 import { marketingOffers } from "@/components/pricing/pricing-data";
 import { SIGNUP_OFFER } from "@/components/pricing/wallet-copy";
+import { CATALOG_ROUNDED } from "@/lib/servers/catalog-size";
 
 export const metadata: Metadata = {
   title: { absolute: "MCP Server Hosting Without Managing Infra — TwinMCP" },
@@ -47,7 +48,7 @@ const homeHowTo = howToSchema({
     },
     {
       name: "Pick an MCP",
-      text: "Add one from the catalogue of 70+ MCPs (Fetch, Wikipedia, Notion, Linear, Postgres…) in one click or, after your first top-up, publish your own npm (Node.js) or PyPI (Python) package. It runs in an isolated sandbox, and stdio servers are bridged to Streamable HTTP for you.",
+      text: `Add one from the catalogue of ${CATALOG_ROUNDED}+ MCPs (Fetch, Wikipedia, Notion, Linear, Postgres…) in one click or, after your first top-up, publish your own npm (Node.js) or PyPI (Python) package. It runs in an isolated sandbox, and stdio servers are bridged to Streamable HTTP for you.`,
     },
     {
       name: "Paste the URL in your client",

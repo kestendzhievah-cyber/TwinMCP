@@ -4,6 +4,7 @@ import { ArrowRight, Box, FileCheck2, KeyRound, Wallet, type LucideIcon } from "
 import type { Locale } from "@/lib/i18n/locales";
 import { MATRIX_CLIENTS } from "@/lib/mcp/client-config";
 import { Section } from "./section";
+import { CATALOG_ROUNDED } from "@/lib/servers/catalog-size";
 
 // Trust & security: verifiable product facts only. No testimonials, customer
 // logos, user counts, ratings, uptime figures, certifications or hosting
@@ -34,7 +35,7 @@ const COPY: Record<
     eyebrow: "Trust & security",
     title: "Built to be trusted with your tools",
     stats: [
-      { value: "70+", label: "MCPs in the catalogue" },
+      { value: `${CATALOG_ROUNDED}+`, label: "MCPs in the catalogue" },
       { value: String(MATRIX_CLIENTS.length), label: "AI clients with a generated config" },
       { value: "~2 min", label: "To a live server" },
       { value: "0", label: "Dockerfiles or VPS to manage" },
@@ -68,7 +69,7 @@ const COPY: Record<
     eyebrow: "Confiance et sécurité",
     title: "Conçu pour héberger vos outils en confiance",
     stats: [
-      { value: "70+", label: "MCP au catalogue" },
+      { value: `${CATALOG_ROUNDED}+`, label: "MCP au catalogue" },
       { value: String(MATRIX_CLIENTS.length), label: "Clients IA avec config générée" },
       { value: "~2 min", label: "Jusqu’à un serveur en ligne" },
       { value: "0", label: "Dockerfile ou VPS à gérer" },

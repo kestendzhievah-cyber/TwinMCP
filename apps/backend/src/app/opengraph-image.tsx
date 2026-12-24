@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { getBrandLogo } from "@/components/brand/brand-logo";
 import { walletFacts } from "@/components/pricing/wallet-copy";
+import { CATALOG_ROUNDED } from "@/lib/servers/catalog-size";
 
 // Node runtime on purpose: the card has no dynamic input, so Next pre-renders
 // it once at build time, when src/app/fonts is on disk (no network fetch, and
@@ -207,7 +208,7 @@ export default async function OpengraphImage() {
             <div
               style={{ marginTop: 22, fontSize: 26, lineHeight: 1.35, color: MUTED, maxWidth: 960 }}
             >
-              70+ ready-to-run MCPs, each in its own isolated sandbox behind one URL.
+              {`${CATALOG_ROUNDED}+ ready-to-run MCPs, each in its own isolated sandbox behind one URL.`}
             </div>
           </div>
 

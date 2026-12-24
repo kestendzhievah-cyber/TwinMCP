@@ -18,6 +18,7 @@ import { softwareApplicationSchema, faqPageSchema, howToSchema } from "@/lib/seo
 import { marketingOffers } from "@/components/pricing/pricing-data";
 import { SIGNUP_OFFER, walletFacts } from "@/components/pricing/wallet-copy";
 import { SITE_URL } from "@/lib/site-url";
+import { CATALOG_ROUNDED } from "@/lib/servers/catalog-size";
 
 /** "10 €": the sign-up credit, from the wallet price list. */
 const FR_CREDIT = walletFacts("fr").signupCredit;
@@ -58,7 +59,7 @@ const howToFr = howToSchema({
     },
     {
       name: "Choisissez un MCP",
-      text: "Ajoutez en un clic l’un des plus de 70 MCP du catalogue (Fetch, Wikipedia, Notion, Linear, Postgres…) ou, après votre première recharge, publiez votre propre paquet npm (Node.js) ou PyPI (Python). Il tourne dans un sandbox isolé, et les serveurs stdio sont pontés vers Streamable HTTP pour vous.",
+      text: `Ajoutez en un clic l’un des plus de ${CATALOG_ROUNDED} MCP du catalogue (Fetch, Wikipedia, Notion, Linear, Postgres…) ou, après votre première recharge, publiez votre propre paquet npm (Node.js) ou PyPI (Python). Il tourne dans un sandbox isolé, et les serveurs stdio sont pontés vers Streamable HTTP pour vous.`,
     },
     {
       name: "Collez l’URL dans votre client",
