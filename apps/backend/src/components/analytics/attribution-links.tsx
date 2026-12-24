@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { readAttribution, withAttribution } from "@/lib/analytics/attribution";
+import { parseRef, refValue } from "@/lib/affiliates/program";
 
 // Carries the landing URL's campaign keys (utm_*, gclid, ref) onto the links
 // that lead to sign-up, pricing and onboarding, so the sign-up form can save
@@ -68,6 +69,27 @@ export function attributedHref(
   // Returned even when the DOM href already has it: the header's click handler
   // must still re-route, because <Link> navigates with its own href prop.
   return withAttribution(raw, { ref: attribution.ref });
+}
+
+/**
+ * A Stripe Payment Link (the managed offer) with the affiliate code as its
+ * client_reference_id, or null. Stripe shows it on the payment, so the partner
+ * who sent the client is known. Stripe accepts letters, digits, - and _ only.
+ */
+export function referencedPaymentHref(
+  anchor: HTMLAnchorElement,
+  search: string = window.location.search
+): string | null {
+  const raw = anchor.getAttribute("href");
+  if (!raw?.startsWith("https://buy.stripe.com/")) return null;
+  const ref = parseRef(new URLSearchParams(search).get("ref"));
+  if (!ref) return null;
+  const url = new URL(raw);
+  url.searchParams.set(
+    "client_reference_id",
+    `aff_${refValue(ref.code, ref.platform).replace(".", "_")}`
+  );
+  return url.toString();
 }
 
 /**

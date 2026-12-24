@@ -12,7 +12,7 @@ import { LanguageSwitcher } from "./language-switcher";
 import { SmitheryNotice } from "./smithery-notice";
 import { cn } from "@/lib/utils";
 import { track } from "@/lib/analytics/funnel";
-import { attributedHref } from "@/components/analytics/attribution-links";
+import { attributedHref, referencedPaymentHref } from "@/components/analytics/attribution-links";
 import type { Locale } from "@/lib/i18n/locales";
 import { walletFacts } from "@/components/pricing/wallet-copy";
 
@@ -244,6 +244,11 @@ export function MarketingHeader({ locale = "en" }: { locale?: Locale }) {
       }
 
       const anchor = event.target.closest<HTMLAnchorElement>("a[href]");
+      const payment = anchor && referencedPaymentHref(anchor);
+      if (payment) {
+        anchor.href = payment;
+        return;
+      }
       if (!anchor || event.defaultPrevented || event.button !== 0) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       if ((anchor.target && anchor.target !== "_self") || anchor.hasAttribute("download")) return;

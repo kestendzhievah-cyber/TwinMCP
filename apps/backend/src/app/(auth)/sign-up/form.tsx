@@ -19,11 +19,13 @@ import {
 } from "@/components/auth/auth-ui";
 import { OfferBadge } from "@/components/marketing/offer-badge";
 import { AuthDivider, GoogleButton } from "@/components/auth/google-button";
+import { CreatorCode } from "@/components/auth/creator-code";
 import { FREE_MCP_LIMIT } from "@/components/pricing/pricing-data";
 import { SIGNUP_OFFER, walletFacts } from "@/components/pricing/wallet-copy";
 import { createClient } from "@/utils/supabase/client";
 import { track } from "@/lib/analytics/funnel";
 import { readAttribution } from "@/lib/analytics/attribution";
+import { parseRef } from "@/lib/affiliates/program";
 import { friendlyAuthError } from "@/lib/auth/errors";
 // The sign-up rule, enforced on the button and stated by the weak-password
 // message: shared with the reset form (lib/auth/password-rule.ts).
@@ -191,12 +193,28 @@ export function SignUpForm({
 
   const [email, setEmail] = useState(searchParams.get("email") ?? "");
   const [password, setPassword] = useState("");
+  // The affiliate code: from the link (?ref=marie.tiktok shows "marie"), or typed.
+  const linkRef = searchParams.get("ref");
+  const linkCode = parseRef(linkRef)?.code ?? "";
+  const [creatorCode, setCreatorCode] = useState(linkCode);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
   const [existing, setExisting] = useState(false);
   const [resendCooldown, setResendCooldown] = useState(0);
   const [showPassword, setShowPassword] = useState(false);
+
+  // The page's query string with the code of the field. The link's own ref is
+  // kept whole (it also says where the link was posted) unless it was edited.
+  const signupSearch = () => {
+    const params = new URLSearchParams(window.location.search);
+    const typed = creatorCode.trim().toLowerCase();
+    if (typed !== linkCode) {
+      if (typed) params.set("ref", typed);
+      else params.delete("ref");
+    }
+    return params;
+  };
 
   const emailRedirectTo = () =>
     callbackUrl({
@@ -251,7 +269,7 @@ export function SignUpForm({
     setLoading(true);
     // First-touch attribution (utm_*, gclid, ref, landing path) rides on the
     // Supabase user metadata; /auth/callback copies it into users.metadata.
-    const attribution = readAttribution(window.location.search, {
+    const attribution = readAttribution(signupSearch(), {
       path: window.location.pathname,
       locale,
       referrer: document.referrer,
@@ -431,7 +449,12 @@ export function SignUpForm({
 
       {googleEnabled && (
         <>
-          <GoogleButton locale={locale} callbackUrl={emailRedirectTo} onError={setError} />
+          <GoogleButton
+            locale={locale}
+            callbackUrl={emailRedirectTo}
+            search={signupSearch}
+            onError={setError}
+          />
           <AuthDivider locale={locale} />
         </>
       )}
@@ -487,6 +510,8 @@ export function SignUpForm({
             <PasswordStrength password={password} locale={locale} />
           </div>
         </div>
+
+        <CreatorCode locale={locale} value={creatorCode} onChange={setCreatorCode} />
 
         {/* The live region stays mounted so errors are announced; while empty,
             a negative margin cancels its flex gap instead of reserving blank

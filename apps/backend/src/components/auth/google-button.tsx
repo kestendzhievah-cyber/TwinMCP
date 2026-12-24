@@ -53,10 +53,13 @@ function GoogleMark() {
 export function GoogleButton({
   locale = "en",
   callbackUrl,
+  search,
   onError,
 }: {
   locale?: Locale;
   callbackUrl: () => string;
+  /** Where the attribution keys are read; the page's query string by default. */
+  search?: () => URLSearchParams;
   onError: (message: string) => void;
 }) {
   const t = COPY[locale];
@@ -67,7 +70,7 @@ export function GoogleButton({
     onError("");
     track({ name: "oauth_clicked", properties: { provider: "google" } });
     const target = new URL(callbackUrl());
-    const attribution = readAttribution(window.location.search, {
+    const attribution = readAttribution(search?.() ?? window.location.search, {
       path: window.location.pathname,
       locale,
       referrer: document.referrer,
