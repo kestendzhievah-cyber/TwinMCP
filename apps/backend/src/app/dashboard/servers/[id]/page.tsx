@@ -160,7 +160,7 @@ export default async function ServerDetailPage({ params }: { params: Promise<{ i
           <p>
             This server&apos;s runtime failed to start. Open the{" "}
             <strong className="font-semibold">Logs</strong> tab below to see why, then{" "}
-            <strong className="font-semibold">Start</strong> it.
+            <strong className="font-semibold">Start</strong> it again.
           </p>
         </div>
       )}
