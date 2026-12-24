@@ -9478,7 +9478,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     slug: "campaign-monitor",
     name: "Campaign Monitor",
     description:
-      "Run email marketing in Campaign Monitor — clients, lists, subscribers, templates, campaigns, journeys and reports. It can send campaigns and delete data. Requires an API key.",
+      "Run email marketing in Campaign Monitor — clients, lists, subscribers, templates, campaigns, journeys and reports. It can send campaigns, delete data and manage people and billing: a client key limits it to one client. Requires an API key.",
     repoUrl: "https://github.com/kanopi/campaign-monitor-mcp",
     runtime: "node",
     installCmd: "true",
@@ -9582,7 +9582,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     slug: "intercom",
     name: "Intercom",
     description:
-      "Look through Intercom — list and search conversations, read full threads, and find contacts. Requires an access token.",
+      "Handle Intercom conversations — search and read them, reply, add notes, assign, snooze or close, and find contacts. Replies go to your customers. Requires an access token.",
     repoUrl: "https://github.com/vineethkrishnan/mcp-pool",
     runtime: "node",
     installCmd: "true",
@@ -9706,7 +9706,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     slug: "prestashop",
     name: "PrestaShop",
     description:
-      "Manage a PrestaShop store — products, orders and customers: list, read, create, update and delete. Give the key only the rights you need. Requires a webservice key.",
+      "Manage a PrestaShop store — create, update or delete products and customers, and read or update orders. Give the key only the rights you need. Requires a webservice key.",
     repoUrl: "https://www.npmjs.com/package/prestashop-mcp-server",
     runtime: "node",
     installCmd: "true",
@@ -9733,7 +9733,7 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     slug: "qiita",
     name: "Qiita",
     description:
-      "Read and write on Qiita, the Japanese developer community — search articles, publish or edit yours, and handle comments, tags and stocks. Requires an access token.",
+      "Read and write on Qiita, the Japanese developer community — search articles, publish, edit or delete yours, and handle comments, tags and stocks. Requires an access token.",
     repoUrl: "https://github.com/sunu-py-jp/Qiita-MCP",
     runtime: "node",
     installCmd: "true",

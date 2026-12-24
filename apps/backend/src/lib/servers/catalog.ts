@@ -865,13 +865,13 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
   "buy-me-a-coffee":
     "Consulte votre page Buy Me a Coffee : soutiens, abonnements, achats supplémentaires et résumé de vos revenus. Lecture seule. Nécessite un jeton d’accès.",
   "campaign-monitor":
-    "Gère l’e-mailing dans Campaign Monitor : clients, listes, abonnés, modèles, campagnes, parcours et rapports. Peut envoyer des campagnes et supprimer des données. Nécessite une clé API.",
+    "Gère l’e-mailing dans Campaign Monitor : clients, listes, abonnés, modèles, campagnes, parcours et rapports. Peut envoyer des campagnes, supprimer des données et gérer les accès et la facturation : une clé client le limite à un seul client. Nécessite une clé API.",
   "google-ads":
     "Analyse et modifie Google Ads : requêtes sur les campagnes, mots-clés, termes de recherche et coûts, modification des campagnes, annonces et budgets. Les modifications peuvent augmenter vos dépenses ; le mode lecture seule les retire. Nécessite un jeton développeur et des identifiants OAuth.",
   hibob:
     "Interroge HiBob sur votre équipe : employés, effectifs, ancienneté, absents et soldes de congés. Lit des données RH : limitez l’utilisateur de service au nécessaire. Nécessite un utilisateur de service API.",
   intercom:
-    "Parcourt Intercom : liste et recherche de conversations, lecture des échanges complets et recherche de contacts. Nécessite un jeton d’accès.",
+    "Traite les conversations Intercom : recherche, lecture, réponse, notes, attribution, mise en veille ou clôture, et recherche de contacts. Les réponses partent chez vos clients. Nécessite un jeton d’accès.",
   jsdelivr:
     "Explore le CDN jsDelivr : fichiers, versions et points d’entrée des paquets npm et GitHub, statistiques de téléchargement et usage des navigateurs. Sans clé.",
   "noun-project":
@@ -883,9 +883,9 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
   penpot:
     "Lit les maquettes Penpot : tableaux avec calques et styles, et design tokens d’un fichier, pour les transformer en code. Nécessite un jeton d’accès.",
   prestashop:
-    "Gère une boutique PrestaShop : produits, commandes et clients, à lister, lire, créer, modifier et supprimer. Ne donnez à la clé que les droits utiles. Nécessite une clé webservice.",
+    "Gère une boutique PrestaShop : création, modification et suppression de produits et de clients, lecture et modification des commandes. Ne donnez à la clé que les droits utiles. Nécessite une clé webservice.",
   qiita:
-    "Lit et écrit sur Qiita, la communauté japonaise de développeurs : recherche d’articles, publication et modification des vôtres, commentaires, tags et articles enregistrés. Nécessite un jeton d’accès.",
+    "Lit et écrit sur Qiita, la communauté japonaise de développeurs : recherche d’articles, publication, modification et suppression des vôtres, commentaires, tags et articles enregistrés. Nécessite un jeton d’accès.",
   sefaria:
     "Lit la bibliothèque de textes juifs Sefaria : Torah, Talmud, Michna et commentaires, avec recherche, renvois, section hebdomadaire et étude quotidienne. Sans clé.",
   "sonatype-nexus":
