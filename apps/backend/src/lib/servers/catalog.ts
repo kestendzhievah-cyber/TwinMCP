@@ -1010,6 +1010,45 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Gérez un restaurant sur iFood, l’app de livraison brésilienne : suivi, confirmation, envoi et annulation des commandes, gestion du restaurant et du menu. Nécessite une app marchand.",
   buefy:
     "Trouvez les composants Buefy pour un projet Vue, avec leurs propriétés, des exemples et les étapes d’installation. Aucune clé nécessaire.",
+  gmail:
+    "Cherchez et lisez vos e-mails Gmail, préparez des brouillons, classez avec des libellés et mettez à la corbeille. L’envoi reste désactivé tant que vous ne l’activez pas. Nécessite des identifiants OAuth Google.",
+  "google-drive":
+    "Cherchez, lisez, envoyez, déplacez et mettez à la corbeille des fichiers Google Drive, Drive partagés compris. Le partage et la suppression définitive restent désactivés tant que vous ne les activez pas. Nécessite des identifiants OAuth Google.",
+  velog:
+    "Lisez Velog, la plateforme coréenne de blogs de développeurs : recherche, lecture des articles et tendances. La connexion et la publication ne fonctionnent pas ici. Aucune clé nécessaire.",
+  telegraph:
+    "Publiez et modifiez des pages publiques sur telegra.ph, en Markdown ou à partir de modèles, et suivez leurs vues. Le jeton du compte créé s’affiche dans la conversation : gardez-le pour modifier vos pages plus tard. Aucune clé nécessaire.",
+  "google-sheets":
+    "Lisez et modifiez Google Sheets : cellules, formules, onglets, graphiques et nouvelles feuilles de calcul. Peut aussi partager une feuille. Ne voit que les fichiers partagés avec son compte de service.",
+  instagram:
+    "Gérez un compte Instagram professionnel : publication de photos, carrousels et reels, réponse ou suppression des commentaires, messages privés et statistiques. Nécessite un jeton d’accès Meta.",
+  "pinterest-ads":
+    "Gérez Pinterest Ads : campagnes, groupes d’annonces, annonces, ciblage et rapports. Peut créer, modifier et supprimer des campagnes, donc engager des dépenses. Nécessite un compte publicitaire et un jeton d’accès.",
+  "tiktok-ads":
+    "Gérez TikTok Ads : campagnes, groupes d’annonces, annonces, vidéos, ciblage et rapports. Peut créer, modifier et supprimer des campagnes, donc engager des dépenses. Nécessite un compte annonceur et un jeton d’accès.",
+  graphql:
+    "Connectez n’importe quelle API GraphQL : l’assistant lit le schéma, puis lance des requêtes. Les modifications (mutations) sont refusées, sauf si vous les autorisez.",
+  bluesky:
+    "Utilisez votre compte Bluesky : fil et notifications, recherche, publications, réponses, likes, reposts et abonnements. Peut aussi supprimer vos publications. Nécessite un mot de passe d’application.",
+  "addy-io":
+    "Gérez vos alias e-mail addy.io : création, mise en pause et suppression d’alias, destinataires, domaines et règles. Un mode lecture seule masque toutes les modifications. Nécessite une clé API.",
+  fortran:
+    "Cherchez dans la documentation Fortran : langage, compilateurs, outils de build et bibliothèques, avec la source de chaque passage. Aucune clé nécessaire.",
+  aparat:
+    "Cherchez sur Aparat, la plateforme vidéo iranienne : vidéos, chaînes, commentaires et tendances. En lecture seule. Aucune clé nécessaire.",
+  swarm:
+    "Explorez vos check-ins Foursquare Swarm : par date, ville ou type de lieu, avec vos lieux favoris et des statistiques. En lecture seule. Nécessite un jeton d’accès Foursquare.",
+  imdb: "Cherchez des films et séries (résumé, distribution, notes IMDb, Rotten Tomatoes et Metacritic) et notez ce que vous avez vu. Les données viennent d’OMDb. Nécessite une clé OMDb gratuite.",
+  modal:
+    "Suivez et pilotez vos apps Modal : journaux, conteneurs, volumes, secrets et coûts. Peut aussi arrêter des apps, lancer des commandes dans les conteneurs et supprimer des volumes. Nécessite un jeton Modal.",
+  qiskit:
+    "Travaillez sur des circuits quantiques : optimisation pour une machine cible, mesure de la complexité et conversion entre QASM 3 et QPY. Aucune clé nécessaire.",
+  frappe:
+    "Explorez un site Frappe : DocTypes, champs, enregistrements et configuration. Conçu pour les développeurs, sur un site de test. En lecture seule, sauf si vous activez les modifications. Nécessite une clé API.",
+  patreon:
+    "Consultez votre page de créateur Patreon : campagnes, membres et publications. En lecture seule. Nécessite un jeton d’accès créateur.",
+  swagger:
+    "Connectez n’importe quelle API REST décrite par un fichier Swagger ou OpenAPI : lecture des points d’accès, appels et contrôle des réponses. Les appels peuvent modifier des données si l’API le permet.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -2111,6 +2150,57 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
     "Identifiant de l’organisation, pour lister ses comptes publicitaires.",
   "ifood.IFOOD_CLIENT_ID": "Identifiant client, depuis le portail développeur iFood.",
   "ifood.IFOOD_CLIENT_SECRET": "Secret client de la même app.",
+  "gmail.GMAIL_MCP_CLIENT_ID": "Identifiant client OAuth, depuis la console Google Cloud.",
+  "gmail.GMAIL_MCP_CLIENT_SECRET": "Clé secrète OAuth.",
+  "gmail.GMAIL_MCP_REFRESH_TOKEN":
+    "Jeton d’actualisation OAuth avec accès à Gmail. Il expire après 7 jours tant que votre app Google est en mode test.",
+  "gmail.GMAIL_MCP_ALLOW_SEND": "Mettez true pour autoriser l’envoi d’e-mails.",
+  "google-drive.GDRIVE_MCP_CLIENT_ID": "Identifiant client OAuth, depuis la console Google Cloud.",
+  "google-drive.GDRIVE_MCP_CLIENT_SECRET": "Clé secrète OAuth.",
+  "google-drive.GDRIVE_MCP_REFRESH_TOKEN":
+    "Jeton d’actualisation OAuth avec accès à Drive. Il expire après 7 jours tant que votre app Google est en mode test.",
+  "google-drive.GDRIVE_MCP_ALLOW_SHARE": "Mettez true pour autoriser le partage de fichiers.",
+  "google-drive.GDRIVE_MCP_ALLOW_PERMANENT_DELETE":
+    "Mettez true pour autoriser la suppression définitive.",
+  "google-sheets.CREDENTIALS_CONFIG": "Clé JSON d’un compte de service Google, encodée en base64.",
+  "google-sheets.DRIVE_FOLDER_ID": "Identifiant du dossier Drive où travailler.",
+  "instagram.INSTAGRAM_ACCESS_TOKEN": "Jeton d’accès Meta longue durée. Il expire après 60 jours.",
+  "instagram.INSTAGRAM_ACCOUNT_ID": "Identifiant du compte Instagram professionnel.",
+  "pinterest-ads.PINTEREST_AD_ACCOUNT_ID": "Identifiant du compte publicitaire.",
+  "pinterest-ads.PINTEREST_APP_ID":
+    "Identifiant de l’app, pour une connexion qui se renouvelle seule.",
+  "pinterest-ads.PINTEREST_APP_SECRET": "Secret de l’app, avec l’identifiant.",
+  "pinterest-ads.PINTEREST_REFRESH_TOKEN":
+    "Jeton d’actualisation, avec l’identifiant et le secret.",
+  "pinterest-ads.PINTEREST_ACCESS_TOKEN":
+    "Jeton d’accès, si vous n’utilisez pas les trois champs précédents.",
+  "tiktok-ads.TIKTOK_ACCESS_TOKEN": "Jeton d’accès de TikTok API for Business.",
+  "tiktok-ads.TIKTOK_ADVERTISER_ID": "Identifiant de l’annonceur.",
+  "tiktok-ads.TIKTOK_APP_ID": "Identifiant de l’app, seulement pour lister vos comptes annonceurs.",
+  "tiktok-ads.TIKTOK_APP_SECRET": "Secret de l’app, avec l’identifiant.",
+  "graphql.ENDPOINT": "Adresse de l’API, par ex. https://api.example.com/graphql.",
+  "graphql.HEADERS": 'En-têtes en JSON, par ex. {"Authorization":"Bearer votre-jeton"}.',
+  "graphql.ALLOW_MUTATIONS": "Mettez true pour autoriser les modifications.",
+  "bluesky.BLUESKY_IDENTIFIER": "Votre identifiant, par ex. vous.bsky.social.",
+  "bluesky.BLUESKY_APP_PASSWORD":
+    "Mot de passe d’application, depuis les réglages Bluesky. Jamais votre mot de passe principal.",
+  "addy-io.ADDY_API_KEY": "Clé API addy.io, depuis Settings → API Keys.",
+  "addy-io.ADDY_READ_ONLY": "Mettez true pour n’autoriser que la lecture.",
+  "addy-io.ADDY_BASE_URL": "Adresse de votre propre instance addy.io, si vous en hébergez une.",
+  "swarm.FOURSQUARE_TOKEN": "Jeton d’accès OAuth Foursquare de votre compte.",
+  "imdb.OMDB_API_KEY": "Clé API OMDb, gratuite sur omdbapi.com.",
+  "modal.MODAL_TOKEN_ID": "Identifiant du jeton, depuis les réglages Modal → API Tokens.",
+  "modal.MODAL_TOKEN_SECRET": "Secret du jeton.",
+  "modal.MODAL_ENVIRONMENT": "Environnement Modal, si ce n’est pas celui par défaut.",
+  "frappe.FRAPPE_URL": "Adresse du site, en https.",
+  "frappe.FRAPPE_API_KEY": "Clé API d’un utilisateur Frappe.",
+  "frappe.FRAPPE_API_SECRET": "Secret API du même utilisateur.",
+  "frappe.FRAPPE_MCP_READ_ONLY": "Mettez NO pour autoriser les modifications.",
+  "patreon.PATREON_ACCESS_TOKEN": "Jeton d’accès créateur, depuis le portail développeur Patreon.",
+  "swagger.API_BASE_URL": "Adresse de l’API, par ex. https://api.example.com/v1.",
+  "swagger.API_DOCS_URL": "Adresse du fichier Swagger ou OpenAPI, s’il n’est pas trouvé tout seul.",
+  "swagger.API_BEARER_TOKEN": "Jeton Bearer, si l’API en demande un.",
+  "swagger.API_KEY": "Clé API, si l’API en demande une.",
 };
 
 /** The server's description in a locale (French falls back to the seed's English). */

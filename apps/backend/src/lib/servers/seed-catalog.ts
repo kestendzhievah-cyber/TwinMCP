@@ -11236,6 +11236,513 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
     version: "0.0.1",
     configSchema: { properties: {} },
   },
+  // ── Added 2026-12-25 (niche batch 18) ──
+  {
+    // npm: @arvoretech/gmail-mcp, community server.
+    slug: "gmail",
+    name: "Gmail",
+    description:
+      "Search and read your Gmail, write drafts, sort messages with labels and move them to the bin. Sending stays off until you turn it on. Requires Google OAuth details.",
+    repoUrl: "https://github.com/arvoreeducacao/arvore-mcp-servers",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @arvoretech/gmail-mcp@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        GMAIL_MCP_CLIENT_ID: {
+          type: "string",
+          required: true,
+          description: "OAuth client ID, from the Google Cloud console.",
+        },
+        GMAIL_MCP_CLIENT_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "OAuth client secret.",
+        },
+        GMAIL_MCP_REFRESH_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description:
+            "OAuth refresh token with Gmail access. It expires after 7 days while your Google app is in testing mode.",
+        },
+        GMAIL_MCP_ALLOW_SEND: {
+          type: "string",
+          description: "Set to true to allow sending emails.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @arvoretech/google-drive-mcp, community server.
+    slug: "google-drive",
+    name: "Google Drive",
+    description:
+      "Find, read, upload, move and bin files in Google Drive, shared drives included. Sharing and permanent deletion stay off until you turn them on. Requires Google OAuth details.",
+    repoUrl: "https://github.com/arvoreeducacao/arvore-mcp-servers",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @arvoretech/google-drive-mcp@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        GDRIVE_MCP_CLIENT_ID: {
+          type: "string",
+          required: true,
+          description: "OAuth client ID, from the Google Cloud console.",
+        },
+        GDRIVE_MCP_CLIENT_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "OAuth client secret.",
+        },
+        GDRIVE_MCP_REFRESH_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description:
+            "OAuth refresh token with Drive access. It expires after 7 days while your Google app is in testing mode.",
+        },
+        GDRIVE_MCP_ALLOW_SHARE: {
+          type: "string",
+          description: "Set to true to allow sharing files.",
+        },
+        GDRIVE_MCP_ALLOW_PERMANENT_DELETE: {
+          type: "string",
+          description: "Set to true to allow permanent deletion.",
+        },
+      },
+    },
+  },
+  {
+    // npm: velog-mcp, community server.
+    slug: "velog",
+    name: "Velog",
+    description:
+      "Read Velog, the Korean developer blog platform — search posts, open them and see what is trending. Signing in and publishing do not work here. No key needed.",
+    repoUrl: "https://github.com/stoneHee99/velog-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y velog-mcp@0.2.2",
+    version: "0.2.2",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: telegraph-mcp, community server.
+    slug: "telegraph",
+    name: "Telegraph",
+    description:
+      "Publish and edit public pages on telegra.ph, from Markdown or templates, and see their views. The account token it creates is shown in the chat: keep it to edit your pages later. No key needed.",
+    repoUrl: "https://github.com/NehoraiHadad/telegraph-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y telegraph-mcp@1.2.0",
+    version: "1.2.0",
+    configSchema: { properties: {} },
+  },
+  {
+    // PyPI: mcp-google-sheets, community server.
+    slug: "google-sheets",
+    name: "Google Sheets",
+    description:
+      "Read and write Google Sheets — cells, formulas, tabs, charts and new spreadsheets. It can also share a spreadsheet. It only sees the files shared with its service account.",
+    repoUrl: "https://github.com/xing5/mcp-google-sheets",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --with mcp~=1.0 mcp-google-sheets@0.6.3",
+    version: "0.6.3",
+    configSchema: {
+      properties: {
+        CREDENTIALS_CONFIG: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "JSON key of a Google service account, encoded in base64.",
+        },
+        DRIVE_FOLDER_ID: { type: "string", description: "ID of the Drive folder to work in." },
+      },
+    },
+  },
+  {
+    // npm: @mcpware/instagram-mcp, community server.
+    slug: "instagram",
+    name: "Instagram",
+    description:
+      "Run a professional Instagram account — publish photos, carousels and reels, answer or delete comments, send direct messages and read the stats. Requires a Meta access token.",
+    repoUrl: "https://github.com/mcpware/instagram-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @mcpware/instagram-mcp@1.0.4",
+    version: "1.0.4",
+    configSchema: {
+      properties: {
+        INSTAGRAM_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Long-lived Meta access token. It expires after 60 days.",
+        },
+        INSTAGRAM_ACCOUNT_ID: {
+          type: "string",
+          required: true,
+          description: "ID of the Instagram professional account.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @cesteral/pinterest-mcp, community server.
+    slug: "pinterest-ads",
+    name: "Pinterest Ads",
+    description:
+      "Manage Pinterest Ads — campaigns, ad groups, ads, targeting and reports. It can create, change and delete campaigns, which can spend money. Requires an ad account and an access token.",
+    repoUrl: "https://github.com/cesteral/mcp-open-advertising",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @cesteral/pinterest-mcp@6.0.0",
+    version: "6.0.0",
+    configSchema: {
+      properties: {
+        PINTEREST_AD_ACCOUNT_ID: { type: "string", required: true, description: "Ad account ID." },
+        PINTEREST_APP_ID: {
+          type: "string",
+          description: "App ID, for a connection that renews itself.",
+        },
+        PINTEREST_APP_SECRET: {
+          type: "string",
+          secret: true,
+          description: "App secret, with the app ID.",
+        },
+        PINTEREST_REFRESH_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "Refresh token, with the app ID and secret.",
+        },
+        PINTEREST_ACCESS_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "Access token, if you do not use the three fields above.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @cesteral/tiktok-mcp, community server.
+    slug: "tiktok-ads",
+    name: "TikTok Ads",
+    description:
+      "Manage TikTok Ads — campaigns, ad groups, ads, videos, targeting and reports. It can create, change and delete campaigns, which can spend money. Requires an advertiser account and an access token.",
+    repoUrl: "https://github.com/cesteral/mcp-open-advertising",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @cesteral/tiktok-mcp@5.0.0",
+    version: "5.0.0",
+    configSchema: {
+      properties: {
+        TIKTOK_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "TikTok API for Business access token.",
+        },
+        TIKTOK_ADVERTISER_ID: { type: "string", required: true, description: "Advertiser ID." },
+        TIKTOK_APP_ID: {
+          type: "string",
+          description: "App ID, only to list your advertiser accounts.",
+        },
+        TIKTOK_APP_SECRET: {
+          type: "string",
+          secret: true,
+          description: "App secret, with the app ID.",
+        },
+      },
+    },
+  },
+  {
+    // npm: mcp-graphql, community server.
+    slug: "graphql",
+    name: "GraphQL",
+    description:
+      "Connect any GraphQL API — the assistant reads the schema, then runs queries. Changes (mutations) are refused unless you allow them.",
+    repoUrl: "https://github.com/blurrah/mcp-graphql",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y mcp-graphql@2.0.4",
+    version: "2.0.4",
+    configSchema: {
+      properties: {
+        ENDPOINT: {
+          type: "string",
+          required: true,
+          description: "Address of the API, e.g. https://api.example.com/graphql.",
+        },
+        HEADERS: {
+          type: "string",
+          secret: true,
+          description: 'Headers in JSON, e.g. {"Authorization":"Bearer your-token"}.',
+        },
+        ALLOW_MUTATIONS: { type: "string", description: "Set to true to allow changes." },
+      },
+    },
+  },
+  {
+    // npm: @isteam/bluesky-mcp, community server.
+    slug: "bluesky",
+    name: "Bluesky",
+    description:
+      "Use your Bluesky account — read your timeline and notifications, search, post, reply, like, repost and follow. It can also delete your posts. Requires an app password.",
+    repoUrl: "https://github.com/isteamhq/bluesky-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @isteam/bluesky-mcp@1.0.1",
+    version: "1.0.1",
+    configSchema: {
+      properties: {
+        BLUESKY_IDENTIFIER: {
+          type: "string",
+          required: true,
+          description: "Your handle, e.g. you.bsky.social.",
+        },
+        BLUESKY_APP_PASSWORD: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "App password, from Bluesky settings. Never your main password.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: addy-mcp, community server.
+    slug: "addy-io",
+    name: "addy.io",
+    description:
+      "Manage your addy.io email aliases — create, pause and delete aliases, recipients, domains and rules. A read-only mode hides every change. Requires an API key.",
+    repoUrl: "https://github.com/Former-Stranger/addy-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx addy-mcp@0.1.2",
+    version: "0.1.2",
+    configSchema: {
+      properties: {
+        ADDY_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "addy.io API key, from Settings → API Keys.",
+        },
+        ADDY_READ_ONLY: { type: "string", description: "Set to true to only allow reading." },
+        ADDY_BASE_URL: {
+          type: "string",
+          description: "Address of your own addy.io instance, if you host one.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: fortran-mcp, community server.
+    slug: "fortran",
+    name: "Fortran Docs",
+    description:
+      "Search Fortran documentation — language features, compilers, build tools and libraries, with the source of each passage. No key needed.",
+    repoUrl: "https://github.com/minhqdao/fortran-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx fortran-mcp@0.3.0",
+    version: "0.3.0",
+    configSchema: { properties: {} },
+  },
+  {
+    // PyPI: aparat-mcp, community server.
+    slug: "aparat",
+    name: "Aparat",
+    description:
+      "Search Aparat, the Iranian video platform — videos, channels, comments and trends. Read-only. No key needed.",
+    repoUrl: "https://github.com/sepehr071/aparat-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx aparat-mcp@0.1.3",
+    version: "0.1.3",
+    configSchema: { properties: {} },
+  },
+  {
+    // PyPI: swarm-mcp, community server.
+    slug: "swarm",
+    name: "Foursquare Swarm",
+    description:
+      "Explore your Foursquare Swarm check-ins — by date, city or type of place, with your top venues and stats. Read-only. Requires a Foursquare access token.",
+    repoUrl: "https://github.com/alexpriest/swarm-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx swarm-mcp@0.6.0",
+    version: "0.6.0",
+    configSchema: {
+      properties: {
+        FOURSQUARE_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Foursquare OAuth access token for your account.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: imdb-mcp-server, community server.
+    slug: "imdb",
+    name: "IMDb (via OMDb)",
+    description:
+      "Look up films and series — plot, cast and ratings from IMDb, Rotten Tomatoes and Metacritic — and keep a list of what you watched. Data comes from OMDb. Requires a free OMDb key.",
+    repoUrl: "https://github.com/abdullahh-sheikhh/imdb-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --with mcp~=1.0 imdb-mcp-server@0.1.0",
+    version: "0.1.0",
+    configSchema: {
+      properties: {
+        OMDB_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "OMDb API key, free at omdbapi.com.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: mcp-modal, community server.
+    slug: "modal",
+    name: "Modal",
+    description:
+      "Watch and run your Modal apps — logs, containers, volumes, secrets and costs. It can also stop apps, run commands in containers and delete volumes. Requires a Modal token.",
+    repoUrl: "https://github.com/george-bobby/mcp-modal",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mcp-modal@1.0.1",
+    version: "1.0.1",
+    configSchema: {
+      properties: {
+        MODAL_TOKEN_ID: {
+          type: "string",
+          required: true,
+          description: "Token ID, from Modal settings → API Tokens.",
+        },
+        MODAL_TOKEN_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Token secret.",
+        },
+        MODAL_ENVIRONMENT: {
+          type: "string",
+          description: "Modal environment, if not the default one.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: qiskit-mcp-server, official Qiskit server.
+    slug: "qiskit",
+    name: "Qiskit",
+    description:
+      "Work on quantum circuits — optimise them for a target machine, measure their complexity and convert between QASM 3 and QPY. No key needed.",
+    repoUrl: "https://github.com/Qiskit/mcp-servers",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx qiskit-mcp-server@0.3.3",
+    version: "0.3.3",
+    configSchema: { properties: {} },
+  },
+  {
+    // PyPI: mcp-frappe, community server.
+    slug: "frappe",
+    name: "Frappe",
+    description:
+      "Explore a Frappe site — DocTypes, fields, records and configuration. Made for developers, on a test site. Read-only unless you turn changes on. Requires an API key.",
+    repoUrl: "https://github.com/DannyFiallo030503/mcp-frappe",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mcp-frappe@0.4.0",
+    version: "0.4.0",
+    configSchema: {
+      properties: {
+        FRAPPE_URL: {
+          type: "string",
+          required: true,
+          description: "Address of the site, in https.",
+        },
+        FRAPPE_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key of a Frappe user.",
+        },
+        FRAPPE_API_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API secret of the same user.",
+        },
+        FRAPPE_MCP_READ_ONLY: { type: "string", description: "Set to NO to allow changes." },
+      },
+    },
+  },
+  {
+    // PyPI: patreon-mcp-server, community server.
+    slug: "patreon",
+    name: "Patreon",
+    description:
+      "Read your Patreon creator page — campaigns, members and posts. Read-only. Requires a creator access token.",
+    repoUrl: "https://github.com/kyurish/patreon-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --with mcp~=1.0 patreon-mcp-server@0.1.1",
+    version: "0.1.1",
+    configSchema: {
+      properties: {
+        PATREON_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Creator access token, from the Patreon developer portal.",
+        },
+      },
+    },
+  },
+  {
+    // npm: swagger-mcp, community server.
+    slug: "swagger",
+    name: "Swagger / OpenAPI",
+    description:
+      "Connect any REST API that has a Swagger or OpenAPI file — read its endpoints, call them and check the answers. Calls can change data if the API allows it.",
+    repoUrl: "https://github.com/amrsa1/swagger-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y swagger-mcp@2.0.0",
+    version: "2.0.0",
+    configSchema: {
+      properties: {
+        API_BASE_URL: {
+          type: "string",
+          required: true,
+          description: "Address of the API, e.g. https://api.example.com/v1.",
+        },
+        API_DOCS_URL: {
+          type: "string",
+          description: "Address of the Swagger or OpenAPI file, if it is not found by itself.",
+        },
+        API_BEARER_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "Bearer token, if the API needs one.",
+        },
+        API_KEY: { type: "string", secret: true, description: "API key, if the API needs one." },
+      },
+    },
+  },
 ];
 
 // Servers with no viable runtime in a Node box: github (Go/Docker-only) and the
@@ -11717,4 +12224,25 @@ export const CATEGORY: Record<string, string> = {
   "snapchat-ads": "data",
   ifood: "data",
   buefy: "dev",
+  // Added 2026-12-25 (niche batch 18)
+  gmail: "productivity",
+  "google-drive": "productivity",
+  velog: "web",
+  telegraph: "productivity",
+  "google-sheets": "productivity",
+  instagram: "productivity",
+  "pinterest-ads": "data",
+  "tiktok-ads": "data",
+  graphql: "dev",
+  bluesky: "productivity",
+  "addy-io": "utility",
+  fortran: "dev",
+  aparat: "web",
+  swarm: "data",
+  imdb: "data",
+  modal: "dev",
+  qiskit: "dev",
+  frappe: "dev",
+  patreon: "data",
+  swagger: "dev",
 };

@@ -3,7 +3,7 @@
  * apart from seed-catalog.ts so client components can use it without shipping
  * the whole catalogue. catalog-size.test.ts fails when a new batch makes it stale.
  */
-export const CATALOG_ROUNDED = 440;
+export const CATALOG_ROUNDED = 460;
 
 /**
  * Safety cap on the rows the dashboard marketplace loads. It must stay well above
