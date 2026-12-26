@@ -1123,6 +1123,41 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Consultez joueurs, classements, historique des parties, parties en cours, rotation des champions et Clash de League of Legends. Nécessite une clé API Riot Games ; une clé de développement expire toutes les 24 heures.",
   teradata:
     "Explorez une base Teradata : listez les tables, prévisualisez et profilez les données, vérifiez leur qualité et lancez du SQL. Rien ne bloque le SQL qui modifie : connectez un compte en lecture seule. Votre base doit être accessible depuis internet.",
+  "bambu-lab":
+    "Trouvez des réponses sur votre imprimante 3D Bambu Lab : cherchez dans le wiki officiel et lisez ses guides d’installation, d’entretien et de réparation. Les outils qui lisent les fichiers Bambu Studio ou les codes d’erreur ne marchent que sur votre ordinateur, pas d’ici. Serveur communautaire, aucun compte nécessaire.",
+  basecamp:
+    "Travaillez avec vos projets Basecamp : lisez et écrivez messages, tâches, commentaires, documents et tableaux de cartes, et retrouvez des personnes. Il peut modifier et archiver des éléments. Serveur communautaire, nécessite une application Basecamp à enregistrer gratuitement.",
+  cardano:
+    "Consultez les jetons Cardano : trouvez-en un par son nom, voyez son dernier cours, comparez les prix d’échange entre plateformes et parcourez les rendements. Il ne signe et n’envoie jamais de transaction. Serveur communautaire de l’agrégateur Fetch, aucun compte nécessaire.",
+  codeforces:
+    "Suivez la programmation compétitive sur Codeforces : consultez un joueur et son classement, les prochains concours, les résultats, les soumissions, et cherchez des problèmes par thème. Serveur communautaire en lecture seule, aucun compte nécessaire.",
+  "apache-kafka":
+    "Regardez dans un cluster Apache Kafka : listez les sujets et les groupes de consommateurs, mesurez le retard d’un groupe, lisez les messages récents, envoyez-en un et changez des réglages. Vos serveurs doivent être accessibles depuis internet. Serveur communautaire.",
+  igdb: "Cherchez un jeu par titre dans la base de jeux vidéo IGDB et obtenez sa fiche complète : dates de sortie, plateformes, genres, studios et notes. Serveur communautaire en lecture seule, nécessite une application développeur Twitch gratuite.",
+  line: "Envoyez des messages depuis votre compte officiel LINE, à une personne ou à tous ses abonnés, lisez le profil d’un contact, vérifiez votre quota de messages et gérez les menus enrichis. Serveur officiel, nécessite un jeton d’accès de canal LINE.",
+  looker:
+    "Interrogez vos données Looker : parcourez modèles et explorations, lancez des requêtes et du SQL, et retrouvez tableaux de bord et rapports enregistrés. Il peut aussi créer, modifier et supprimer rapports et tableaux de bord. La gestion des utilisateurs est désactivée ici. Serveur communautaire, nécessite des identifiants API Looker.",
+  mantine:
+    "Donnez à votre IA la documentation des composants et hooks React de Mantine : cherchez-les, lisez comment en utiliser un et obtenez la commande d’installation. Serveur communautaire en lecture seule, aucun compte nécessaire.",
+  polars:
+    "Donnez à votre IA la documentation exacte de Polars, la bibliothèque de données pour Python : cherchez des fonctions, lisez leur aide et suivez des guides, y compris pour passer de pandas à Polars. Serveur communautaire en lecture seule, aucun compte nécessaire.",
+  solana:
+    "Observez la blockchain Solana : vérifiez le solde d’un portefeuille, inspectez un jeton, voyez qui l’a créé et repérez les signes courants d’arnaque. Il ne demande jamais de clé privée et ne peut pas envoyer de fonds. Serveur communautaire, aucun compte nécessaire.",
+  spinnaker:
+    "Suivez vos déploiements Spinnaker : applications, pipelines, exécutions passées et en cours, clusters et répartiteurs de charge. En lecture seule tant que vous n’activez pas les modifications. Votre Spinnaker Gate doit être accessible depuis internet. Serveur communautaire.",
+  "starling-bank":
+    "Consultez vos comptes Starling Bank : soldes, opérations, cartes, prélèvements et objectifs d’épargne. Il peut aussi bloquer une carte et déplacer de l’argent vers l’épargne : ne donnez au jeton que les droits de lecture si vous voulez seulement consulter. Serveur communautaire.",
+  steamdb:
+    "Cherchez des jeux Steam et voyez leur fiche, le nombre de joueurs en ce moment, les classements et les actualités récentes. Serveur communautaire qui lit les données publiques de Steam et SteamSpy, aucun compte nécessaire.",
+  storyblok:
+    "Gérez vos contenus Storyblok : trouvez, écrivez, publiez et supprimez des stories, et gérez composants, fichiers et sources de données. Serveur communautaire, nécessite un jeton d’accès personnel Storyblok.",
+  svgo: "Collez une image SVG et recevez une version allégée, produite avec SVGO, ainsi que le poids gagné. Serveur communautaire, aucun compte nécessaire.",
+  tidal:
+    "Explorez le catalogue TIDAL : cherchez titres, albums, artistes et playlists, et trouvez de la musique similaire. Vos propres playlists et favoris ne sont pas accessibles d’ici. Serveur communautaire, nécessite une application développeur TIDAL gratuite.",
+  wakatime:
+    "Demandez combien de temps vous avez codé aujourd’hui ou sur une période, par projet, langage et éditeur, depuis votre compte WakaTime. Serveur communautaire en lecture seule, nécessite une clé API WakaTime.",
+  wasabi:
+    "Gérez votre stockage cloud Wasabi : listez, créez et supprimez des espaces, parcourez et supprimez des fichiers, et créez des liens de téléchargement temporaires. Serveur communautaire, nécessite une clé d’accès Wasabi.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -2356,6 +2391,60 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "league-of-legends.RIOT_API_KEY": "Clé API, depuis developer.riotgames.com.",
   "teradata.DATABASE_URI":
     "Adresse avec utilisateur et mot de passe : teradata://utilisateur:motdepasse@hote:1025/utilisateur.",
+  "basecamp.BASECAMP_CLIENT_ID":
+    "Identifiant client de votre application Basecamp, depuis launchpad.37signals.com/integrations.",
+  "basecamp.BASECAMP_CLIENT_SECRET": "Secret client de la même application.",
+  "basecamp.BASECAMP_REFRESH_TOKEN":
+    "Jeton d’actualisation obtenu quand vous autorisez l’application sur votre compte.",
+  "basecamp.BASECAMP_ACCOUNT_ID":
+    "Numéro de compte : les chiffres après 3.basecamp.com/ dans la barre d’adresse.",
+  "basecamp.BASECAMP_USER_AGENT":
+    "Nom et contact demandés par Basecamp, par exemple Mon app (moi@exemple.com).",
+  "cardano.FETCH_API_TOKEN":
+    "Clé partenaire Fetch gratuite. Utile seulement pour des limites plus hautes.",
+  "apache-kafka.KAFKA_BROKERS":
+    "Adresses des serveurs séparées par des virgules, par exemple broker1.exemple.com:9092.",
+  "apache-kafka.KAFKA_USERNAME": "Nom d’utilisateur SASL, si votre cluster en demande un.",
+  "apache-kafka.KAFKA_PASSWORD": "Mot de passe SASL.",
+  "apache-kafka.KAFKA_SASL_MECHANISM": "plain (par défaut), scram-sha-256 ou scram-sha-512.",
+  "apache-kafka.KAFKA_SSL": "Mettez true pour une connexion chiffrée.",
+  "igdb.IGDB_CLIENT_ID":
+    "Identifiant client de votre application Twitch, depuis dev.twitch.tv/console.",
+  "igdb.IGDB_CLIENT_SECRET": "Secret client de la même application Twitch.",
+  "line.CHANNEL_ACCESS_TOKEN":
+    "Jeton d’accès de votre canal Messaging API, depuis la LINE Developers Console.",
+  "line.DESTINATION_USER_ID":
+    "Identifiant de la personne qui reçoit les messages quand aucun n’est précisé.",
+  "looker.LOOKER_BASE_URL":
+    "Adresse de votre Looker, par exemple https://monentreprise.looker.com.",
+  "looker.LOOKER_CLIENT_ID":
+    "Identifiant client API, depuis les clés API de votre utilisateur Looker.",
+  "looker.LOOKER_CLIENT_SECRET": "Secret client API qui va avec.",
+  "solana.SOLANA_RPC_URL":
+    "Votre propre adresse RPC. Sinon, l’adresse publique gratuite est utilisée, avec des limites basses.",
+  "spinnaker.GATE_URL":
+    "Adresse de votre Spinnaker Gate, par exemple https://spin-gate.exemple.com.",
+  "spinnaker.GATE_TOKEN": "Jeton d’accès à Gate, s’il en demande un.",
+  "spinnaker.TOOLSETS":
+    "Laissez vide pour la lecture seule. Mettez all pour laisser l’IA lancer, arrêter et modifier des pipelines.",
+  "starling-bank.STARLING_BANK_ACCESS_TOKEN":
+    "Jeton d’accès personnel, depuis developer.starlingbank.com. Ne cochez que les droits utiles.",
+  "steamdb.STEAM_API_KEY":
+    "Clé API Web Steam. Utile seulement pour lire la bibliothèque d’un joueur.",
+  "storyblok.STORYBLOK_PERSONAL_ACCESS_TOKEN":
+    "Jeton d’accès personnel, depuis les réglages de votre compte Storyblok.",
+  "storyblok.STORYBLOK_SPACE_ID": "Numéro de votre espace, depuis ses réglages.",
+  "storyblok.STORYBLOK_REGION": "Région de votre espace : eu (par défaut), us, ca ou ap.",
+  "tidal.TIDAL_CLIENT_ID": "Identifiant client de votre application, depuis developer.tidal.com.",
+  "tidal.TIDAL_CLIENT_SECRET": "Secret client de la même application.",
+  "tidal.TIDAL_DEFAULT_COUNTRY": "Code pays à deux lettres, par exemple FR. US par défaut.",
+  "wakatime.WAKATIME_API_KEY": "Clé API secrète, depuis vos réglages WakaTime.",
+  "wasabi.WASABI_ACCESS_KEY_ID":
+    "Clé d’accès, depuis la console Wasabi. Une clé limitée aux espaces utiles est plus sûre.",
+  "wasabi.WASABI_SECRET_ACCESS_KEY": "Clé secrète qui va avec.",
+  "wasabi.WASABI_REGION": "Région de vos espaces, par exemple eu-central-2.",
+  "wasabi.WASABI_ENDPOINT":
+    "Adresse de cette région sans https, par exemple s3.eu-central-2.wasabisys.com.",
 };
 
 /** The server's description in a locale (French falls back to the seed's English). */
