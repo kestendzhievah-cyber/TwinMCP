@@ -36,6 +36,12 @@ and the rose budget (§3) are unchanged.
   (the cost estimator, the sign-in form). Never a card inside a card.
 - **Layout.** Left-aligned heads at section size (`text-4xl md:text-5xl`, `leading-[1.05]`),
   a 12-column grid in `max-w-6xl`: head on 4–5 columns, the content on 7–8.
+- **Home page (2026-12-26).** Order: hero, clients, steps, catalogue, comparison, use cases,
+  offer, price, trust, FAQ, closing band. The hero shows the outcome, an AI client using a
+  hosted MCP (`HeroScene`, real tool names, data labelled as made up), and the config card
+  sits beside the steps. One ink band (the logo wall) and one `bg-offer` panel (the credit)
+  per page. Client components never import `BrandLogo`: render the logo on the server and
+  pass it as a prop, or the whole logo table ships to the browser.
 - **Interior pages.** Solutions, comparisons, security and use cases are built from three
   shared pieces, so a new interior page should start from them:
   `PageHero` (`components/marketing/page-hero.tsx`: breadcrumbs, a left-aligned H1 on 7 of

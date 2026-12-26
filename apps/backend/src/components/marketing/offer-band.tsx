@@ -81,30 +81,36 @@ export function OfferFacts({
   );
 }
 
-// The credit, set as figures: the head and the action on one row, the three
-// figures across the container, the small print under them. No tinted box.
+// The credit, set as figures on the soft pink of the offer (docs/DESIGN.md §2):
+// the one tinted panel of the page, because it holds the gift. The head and the
+// action on one row, the three figures across it, the small print under them.
 export function OfferBand({ locale = "en" }: { locale?: Locale }) {
   const f = offerFacts(locale);
   const o = offerCopy(locale);
   return (
-    <section id="offer" className="scroll-mt-20 bg-background py-24 md:py-32">
-      <div data-sticky-cta-hide className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-x-10">
-          <h2 className="text-4xl leading-[1.05] text-foreground md:text-5xl lg:col-span-8">
-            {f.title}
-          </h2>
-          <div className="lg:col-span-4 lg:justify-self-end">
-            <Button asChild size="lg" className="w-full sm:w-auto">
-              <Link href={o.signUpHref as Route} data-cta-location="offer_band">
-                {o.cta}
-              </Link>
-            </Button>
+    <section id="offer" className="scroll-mt-20 bg-background pt-20 md:pt-28">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div
+          data-sticky-cta-hide
+          className="rounded-3xl border border-offer-border bg-offer p-6 sm:p-10 lg:p-12"
+        >
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-x-10">
+            <h2 className="text-4xl leading-[1.05] text-foreground md:text-5xl lg:col-span-8">
+              {f.title}
+            </h2>
+            <div className="lg:col-span-4 lg:justify-self-end">
+              <Button asChild size="xl" className="w-full sm:w-auto">
+                <Link href={o.signUpHref as Route} data-cta-location="offer_band">
+                  {o.cta}
+                </Link>
+              </Button>
+            </div>
           </div>
+          <OfferFacts locale={locale} className="mt-10" />
+          <p className="mt-8 max-w-[80ch] text-sm leading-relaxed text-muted-foreground">
+            {f.smallPrint}
+          </p>
         </div>
-        <OfferFacts locale={locale} className="mt-14" />
-        <p className="mt-10 max-w-[68ch] text-sm leading-relaxed text-muted-foreground">
-          {f.smallPrint}
-        </p>
       </div>
     </section>
   );

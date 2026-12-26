@@ -22,6 +22,9 @@ import { COMPARISONS } from "@/lib/compare/data";
 const SRC = join(__dirname, "..");
 const MARKETING_FILES = [
   "components/marketing/hero.tsx",
+  "components/marketing/hero-scene.tsx",
+  "components/marketing/self-host-compare.tsx",
+  "components/marketing/marketplace-preview.tsx",
   "components/marketing/hero-config-card.tsx",
   "components/marketing/offer-badge.tsx",
   "components/marketing/offer-band.tsx",
@@ -40,6 +43,9 @@ const MARKETING_FILES = [
 // Every surface that states TwinMCP's price since the switch to the prepaid
 // wallet (2026-10-29). None may describe the retired subscription model.
 const PRICING_SURFACES = [
+  "components/marketing/hero-scene.tsx",
+  "components/marketing/self-host-compare.tsx",
+  "components/marketing/marketplace-preview.tsx",
   "components/pricing/pricing-data.ts",
   "components/marketing/hero.tsx",
   "components/marketing/faq.tsx",

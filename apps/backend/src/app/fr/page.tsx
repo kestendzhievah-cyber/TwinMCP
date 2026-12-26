@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { Hero, FinalCta } from "@/components/marketing/hero";
 import { IdeLogosBar } from "@/components/marketing/ide-logos-bar";
+import { SelfHostCompare } from "@/components/marketing/self-host-compare";
 import { OfferBand } from "@/components/marketing/offer-band";
 import { HowItWorks } from "@/components/marketing/how-it-works";
 import { MarketplacePreview } from "@/components/marketing/marketplace-preview";
@@ -17,6 +18,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { softwareApplicationSchema, faqPageSchema, howToSchema } from "@/lib/seo/schema";
 import { marketingOffers } from "@/components/pricing/pricing-data";
 import { SIGNUP_OFFER, walletFacts } from "@/components/pricing/wallet-copy";
+import { CATALOG_ROUNDED } from "@/lib/servers/catalog-size";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
 
@@ -59,7 +61,7 @@ const howToFr = howToSchema({
     },
     {
       name: "Choisissez un MCP",
-      text: "Ajoutez en un clic l’un des plus de 70 MCP du catalogue (Fetch, Wikipedia, Notion, Linear, Postgres…) ou, après votre première recharge, publiez votre propre paquet npm (Node.js) ou PyPI (Python). Il tourne dans un sandbox isolé, et les serveurs stdio sont pontés vers Streamable HTTP pour vous.",
+      text: `Ajoutez en un clic l’un des plus de ${CATALOG_ROUNDED} MCP du catalogue (Fetch, Wikipedia, Notion, Linear, Postgres…) ou, après votre première recharge, publiez votre propre paquet npm (Node.js) ou PyPI (Python). Il tourne dans un sandbox isolé, et les serveurs stdio sont pontés vers Streamable HTTP pour vous.`,
     },
     {
       name: "Collez l’URL dans votre client",
@@ -104,14 +106,12 @@ export default async function FrHomePage({
       />
       <TrackOnMount name="landing_view" properties={{ locale: "fr" }} />
       <AttributionLinks />
-      {/* Paid traffic lands here: the offer the ads promise comes first (hero
-          + what the credit buys), then how it works, the catalogue, use cases,
-          the price, trust, objections and a closing CTA restating the terms. */}
+      {/* Paid traffic lands here: what they get and the credit first (hero),
+          then how it works, "is my tool there?", what it saves them, use cases,
+          what the credit buys, the price, trust, objections and a closing CTA
+          restating the terms. */}
       <Hero locale="fr" />
       <IdeLogosBar locale="fr" />
-      <div className={CV}>
-        <OfferBand locale="fr" />
-      </div>
       <div className={CV}>
         <HowItWorks locale="fr" />
       </div>
@@ -119,7 +119,13 @@ export default async function FrHomePage({
         <MarketplacePreview locale="fr" />
       </div>
       <div className={CV}>
+        <SelfHostCompare locale="fr" />
+      </div>
+      <div className={CV}>
         <UseCasesStrip locale="fr" />
+      </div>
+      <div className={CV}>
+        <OfferBand locale="fr" />
       </div>
       <div className={CV}>
         <PricingTeaser locale="fr" />
