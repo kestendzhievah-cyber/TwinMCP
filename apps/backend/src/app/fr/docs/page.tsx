@@ -207,9 +207,9 @@ export default function DocsPageFr() {
                   Connecteurs (MCPs)
                 </h3>
                 <p className="mt-2 text-base leading-7">
-                  Plus de {CATALOG_ROUNDED} connecteurs installables en un clic depuis le catalogue, sans écrire de
-                  code : GitLab, Postgres, MongoDB, Notion, Slack, HubSpot, Stripe, et bien
-                  d&apos;autres. Chaque connecteur installé a sa propre URL,{" "}
+                  Plus de {CATALOG_ROUNDED} connecteurs installables en un clic depuis le catalogue,
+                  sans écrire de code : GitLab, Postgres, MongoDB, Notion, Slack, HubSpot, Stripe,
+                  et bien d&apos;autres. Chaque connecteur installé a sa propre URL,{" "}
                   <code>{docsExampleUrl("fr")}</code>, servie en Streamable HTTP.
                 </p>
               </div>
