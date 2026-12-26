@@ -5,7 +5,7 @@ import { PRICING } from "./pricing";
 // (contract W4). "Promo-only" = the wallet has never been funded with real
 // money (no paid top-up, no converted subscription).
 //
-// The €10 credit is free compute, so the MCPs that turn a box into a general
+// The sign-up credit is free compute, so the MCPs that turn a box into a general
 // purpose computer (a shell, a code interpreter, a scripted browser) wait for
 // a first top-up. Everything else in the catalogue stays installable.
 //

@@ -507,10 +507,14 @@ function CreditCard({
             )}
             {promo && (
               <p className="text-sm tabular-nums text-offer-foreground">
-                of {FACTS.signupCredit}
-                {days && `, ${days}`}
-                {nudge.promoExpiresAt && `, until ${formatDate(nudge.promoExpiresAt)}`}
-                {paidMicros > 0 && `, balance ${eur(total)}`}
+                {[
+                  promoMicros <= SIGNUP_MICROS && `of ${FACTS.signupCredit}`,
+                  days,
+                  nudge.promoExpiresAt && `until ${formatDate(nudge.promoExpiresAt)}`,
+                  paidMicros > 0 && `balance ${eur(total)}`,
+                ]
+                  .filter(Boolean)
+                  .join(", ")}
               </p>
             )}
             {tone === "neutral" && promoMicros > 0 && nudge.promoDaysLeft !== null && (

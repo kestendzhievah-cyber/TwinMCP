@@ -1,4 +1,4 @@
-// Throwaway-inbox domains refused for the €10 sign-up credit (contract W4).
+// Throwaway-inbox domains refused for the sign-up credit (contract W4).
 // The account itself still works: only the promotional credit is withheld.
 //
 // A curated subset of the most common entries of the community blocklist

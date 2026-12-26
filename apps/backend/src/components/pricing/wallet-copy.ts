@@ -41,7 +41,7 @@ export const BOX_SIZES: readonly BoxSize[] = ["small", "medium", "large"];
 
 /**
  * A euro amount for copy: whole amounts drop the decimals ("€10", "10 €"),
- * others keep what they need to stay exact ("€0.10", "0,92 €"). French puts a
+ * others keep what they need to stay exact ("€0.40", "0,99 €"). French puts a
  * no-break space before the sign, as the pricing helper formats it.
  */
 export function eurAmount(eur: number, locale: Locale = "en"): string {
@@ -68,7 +68,7 @@ export interface WalletFacts {
   maxTopup: string;
   /** Preset top-up amounts, formatted. */
   presets: string[];
-  /** "€0.10": price of 1,000 tool calls. */
+  /** "€0.40": price of 1,000 tool calls. */
   per1000Calls: string;
   /**
    * Price of one active CPU-hour on a small box. Medium and large are not

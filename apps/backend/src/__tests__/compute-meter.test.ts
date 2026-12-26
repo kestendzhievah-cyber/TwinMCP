@@ -20,7 +20,7 @@ import { epochToDate, toBoxUsage } from "@/lib/upstash/box-client";
 // Compute metering and wallet enforcement are money logic: every decision is a
 // pure function, tested here against a fixed price list (×10, 0.92 EUR/USD).
 
-const P: Pricing = { ...loadPricing(), multiplier: 10, usdToEur: 0.92 };
+const P: Pricing = { ...loadPricing(), multiplier: 10, computeMultiplier: 10, usdToEur: 0.92 };
 const HOUR = 3_600_000;
 const DAY = 86_400_000;
 const T0 = new Date("2026-11-01T10:00:00.000Z");
@@ -471,7 +471,7 @@ describe("decideEnforcement — promo-only deletion countdown", () => {
 });
 
 describe("decideEnforcement — promo kill switch", () => {
-  it("promo-only real cost over €0.20 today: pause and raise a daily flag", () => {
+  it("promo-only real cost over €0.10 today: pause and raise a daily flag", () => {
     // 0.25 USD × 0.92 = 0.23 € > 0.20 €
     const d = decideEnforcement(input({ computeCostTodayUsd: 0.25, computeCostTotalUsd: 0.25 }));
     expect(d.newKillSwitch).toMatchObject({ reason: "daily", day: "2026-11-01" });
@@ -480,13 +480,13 @@ describe("decideEnforcement — promo kill switch", () => {
   });
 
   it("under the caps: nothing", () => {
-    const d = decideEnforcement(input({ computeCostTodayUsd: 0.2, computeCostTotalUsd: 0.9 }));
+    const d = decideEnforcement(input({ computeCostTodayUsd: 0.1, computeCostTotalUsd: 0.45 }));
     expect(d.newKillSwitch).toBeNull();
     expect(d.pauseServerIds).toEqual([]);
   });
 
-  it("total real cost over €0.90: total flag, even on a quiet day", () => {
-    const d = decideEnforcement(input({ computeCostTodayUsd: 0, computeCostTotalUsd: 1.0 }));
+  it("total real cost over €0.42: total flag, even on a quiet day", () => {
+    const d = decideEnforcement(input({ computeCostTodayUsd: 0, computeCostTotalUsd: 0.5 }));
     expect(d.newKillSwitch?.reason).toBe("total");
     expect(d.pauseReason).toBe("promo_total_cap");
   });
@@ -517,19 +517,32 @@ describe("decideEnforcement — promo kill switch", () => {
   });
 
   it("trips while the promo balance is still positive (caps sit below the promo's real cost)", () => {
-    // €10 promo at ×10 is worth €1 of real cost. Burn €0.95 of real cost
-    // (€9.50 billed): €0.50 of credit left, and the total cap already tripped.
-    const billed = priceComputeMicros(0.95 / 0.92, P);
+    // €5 promo at ×10 is worth €0.50 of real cost. Burn €0.45 of real cost
+    // (€4.50 billed): €0.50 of credit left, and the total cap already tripped.
+    const billed = priceComputeMicros(0.45 / 0.92, P);
     const d = decideEnforcement(
       input({
-        totalMicros: 10_000_000 - billed,
+        totalMicros: 5_000_000 - billed,
         computeCostTodayUsd: 0,
-        computeCostTotalUsd: 0.95 / 0.92,
+        computeCostTotalUsd: 0.45 / 0.92,
       })
     );
-    expect(10_000_000 - billed).toBeGreaterThan(0);
+    expect(5_000_000 - billed).toBeGreaterThan(0);
     expect(d.newKillSwitch?.reason).toBe("total");
     expect(d.pauseServerIds).toEqual(["s1"]);
+  });
+
+  it("keeps the caps of an account that got a larger sign-up credit", () => {
+    const pricing = loadPricing();
+    const usd = (eur: number) => eur / pricing.usdToEur;
+    const at = (totalEur: number, promoGrantedMicros?: number) =>
+      decideEnforcement(input({ pricing, promoGrantedMicros, computeCostTotalUsd: usd(totalEur) }))
+        .newKillSwitch?.reason;
+    const above = pricing.promoTotalCostCapEur * 1.5;
+    expect(at(above, 5_000_000)).toBe("total");
+    expect(at(above)).toBe("total");
+    expect(at(above, 10_000_000)).toBeUndefined();
+    expect(at(pricing.promoTotalCostCapEur * 2.1, 10_000_000)).toBe("total");
   });
 
   it("never applies to a funded account", () => {

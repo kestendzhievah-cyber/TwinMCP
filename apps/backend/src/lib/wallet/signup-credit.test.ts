@@ -151,13 +151,13 @@ describe("grantSignupCredit", () => {
   const grant = (userId: string, email: string | null, ip: string | null = "81.250.12.7") =>
     grantSignupCredit({ userId, email, ip }, deps);
 
-  it("grants €10 of promo credit valid 30 days, keyed per user", async () => {
+  it("grants €5 of promo credit valid 30 days, keyed per user", async () => {
     expect(await grant("u1", "jane@example.com")).toEqual({ granted: true });
     expect(ledger.credit).toHaveBeenCalledTimes(1);
     const input = ledger.credit.mock.calls[0][0];
     expect(input).toMatchObject({
       userId: "u1",
-      amountMicros: 10_000_000,
+      amountMicros: 5_000_000,
       bucket: "promo",
       kind: "signup_credit",
       idempotencyKey: signupCreditKey("u1"),

@@ -7,10 +7,12 @@
 // Pure and client-safe. Unit-tested in src/__tests__/changelog.test.ts.
 
 import type { Locale } from "@/lib/i18n/locales";
-import { walletFacts } from "@/components/pricing/wallet-copy";
+import { eurAmount, walletFacts } from "@/components/pricing/wallet-copy";
 
 const EN = walletFacts("en");
 const FR = walletFacts("fr");
+/** The sign-up credit when the wallet launched (it went down on 2026-12-26). */
+const LAUNCH_CREDIT = { en: eurAmount(10, "en"), fr: eurAmount(10, "fr") };
 
 export type ChangeKind = "new" | "improved" | "fixed";
 
@@ -23,17 +25,30 @@ export interface ChangelogEntry {
 }
 
 export const CHANGELOG: ChangelogEntry[] = [
+  // ── Sign-up credit ───────────────────────────────────────────────────────
+  {
+    date: "2026-12-26",
+    kind: "improved",
+    en: {
+      title: `The sign-up credit is now ${EN.signupCredit}`,
+      body: `New accounts get ${EN.signupCredit} of free credit, valid ${EN.signupDays} days, no card. Accounts created before keep the ${LAUNCH_CREDIT.en} they received.`,
+    },
+    fr: {
+      title: `Le crédit offert à l’inscription passe à ${FR.signupCredit}`,
+      body: `Les nouveaux comptes reçoivent ${FR.signupCredit} de crédit offert, valable ${FR.signupDays} jours, sans carte. Les comptes déjà créés gardent les ${LAUNCH_CREDIT.fr} reçus.`,
+    },
+  },
   // ── Pricing switch ───────────────────────────────────────────────────────
   {
     date: "2026-10-29",
     kind: "new",
     en: {
-      title: `Pay as you go, with ${EN.signupCredit} of free credit`,
-      body: `Subscriptions are gone. You top up a prepaid balance from ${EN.minTopup} and pay only for what your servers use: tool calls (${EN.per1000Calls} per 1,000) and active CPU time (from ${EN.cpuHour.small} per hour). New accounts get ${EN.signupCredit} of free credit, valid ${EN.signupDays} days, no card. At zero, calls stop: no surprise bills. Daily tool-call caps are removed, and Pro subscriptions are converted to credit for the unused part of their period.`,
+      title: `Pay as you go, with ${LAUNCH_CREDIT.en} of free credit`,
+      body: `Subscriptions are gone. You top up a prepaid balance from ${EN.minTopup} and pay only for what your servers use: tool calls (${EN.per1000Calls} per 1,000) and active CPU time (from ${EN.cpuHour.small} per hour). New accounts get ${LAUNCH_CREDIT.en} of free credit, valid ${EN.signupDays} days, no card. At zero, calls stop: no surprise bills. Daily tool-call caps are removed, and Pro subscriptions are converted to credit for the unused part of their period.`,
     },
     fr: {
-      title: `Paiement à l’usage, avec ${FR.signupCredit} de crédit offert`,
-      body: `Fini les abonnements. Vous rechargez un solde prépayé à partir de ${FR.minTopup} et ne payez que ce que vos serveurs utilisent : les appels d’outils (${FR.per1000Calls} les 1 000) et le temps CPU actif (dès ${FR.cpuHour.small} l’heure). Les nouveaux comptes reçoivent ${FR.signupCredit} de crédit offert, valable ${FR.signupDays} jours, sans carte. À zéro, les appels s’arrêtent : aucune facture surprise. Les plafonds journaliers d’appels disparaissent, et les abonnements Pro sont convertis en crédit pour la part non utilisée de leur période.`,
+      title: `Paiement à l’usage, avec ${LAUNCH_CREDIT.fr} de crédit offert`,
+      body: `Fini les abonnements. Vous rechargez un solde prépayé à partir de ${FR.minTopup} et ne payez que ce que vos serveurs utilisent : les appels d’outils (${FR.per1000Calls} les 1 000) et le temps CPU actif (dès ${FR.cpuHour.small} l’heure). Les nouveaux comptes reçoivent ${LAUNCH_CREDIT.fr} de crédit offert, valable ${FR.signupDays} jours, sans carte. À zéro, les appels s’arrêtent : aucune facture surprise. Les plafonds journaliers d’appels disparaissent, et les abonnements Pro sont convertis en crédit pour la part non utilisée de leur période.`,
     },
   },
   // ── Week of 27 October ───────────────────────────────────────────────────

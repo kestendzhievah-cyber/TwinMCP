@@ -357,6 +357,12 @@ export interface EnforceInput {
   computeCostTodayUsd: number;
   computeCostTotalUsd: number;
   /**
+   * Sign-up credit this account was given, micro-euros. The promo caps are
+   * shares of today's credit, so an account that got a larger one (€10 before
+   * 2026-12-26) keeps the caps that went with it.
+   */
+  promoGrantedMicros?: number;
+  /**
    * A legacy subscription still being paid (active / past_due) that the
    * owner's conversion script has not converted yet: its wallet is usually
    * empty, but the period is paid, so it is never paused for "no credit".
@@ -427,10 +433,14 @@ export function decideEnforcement(input: EnforceInput): EnforceDecision {
   if (!funded) {
     const todayEur = input.computeCostTodayUsd * pricing.usdToEur;
     const totalEur = input.computeCostTotalUsd * pricing.usdToEur;
+    const grant = Math.max(
+      1,
+      (input.promoGrantedMicros ?? 0) / eurToMicros(pricing.signupCreditEur)
+    );
     const reason =
-      totalEur > pricing.promoTotalCostCapEur
+      totalEur > pricing.promoTotalCostCapEur * grant
         ? "total"
-        : todayEur > pricing.promoDailyCostCapEur
+        : todayEur > pricing.promoDailyCostCapEur * grant
           ? "daily"
           : null;
     // Raise (or escalate daily → total) only when not already stored.
@@ -1107,7 +1117,7 @@ export async function runWalletEnforce(
       hasWallet: boolean;
     }
   >();
-  const costs = new Map<string, { today: number; total: number }>();
+  const costs = new Map<string, { today: number; total: number; granted: number }>();
   const dayStart = new Date(`${utcDay(now)}T00:00:00.000Z`);
   for (let i = 0; i < userIds.length; i += 500) {
     const chunk = userIds.slice(i, i + 500);
@@ -1148,11 +1158,14 @@ export async function runWalletEnforce(
           string | null
         >`sum(case when ${creditLedger.createdAt} >= ${dayStart.toISOString()}::timestamptz then ${usd} else 0 end)::text`,
         total: sql<string | null>`sum(${usd})::text`,
+        granted: sql<
+          string | null
+        >`sum(case when ${creditLedger.kind} = 'signup_credit' then ${creditLedger.deltaMicros} else 0 end)::text`,
       })
       .from(creditLedger)
       .where(
         and(
-          eq(creditLedger.kind, "usage_compute"),
+          inArray(creditLedger.kind, ["usage_compute", "signup_credit"]),
           inArray(creditLedger.userId, chunk),
           sql`position('#' in ${creditLedger.idempotencyKey}) = 0`
         )
@@ -1160,7 +1173,11 @@ export async function runWalletEnforce(
       .groupBy(creditLedger.userId);
     for (const r of costRows) {
       if (!r.userId) continue;
-      costs.set(r.userId, { today: Number(r.today ?? 0), total: Number(r.total ?? 0) });
+      costs.set(r.userId, {
+        today: Number(r.today ?? 0),
+        total: Number(r.total ?? 0),
+        granted: Number(r.granted ?? 0),
+      });
     }
   }
 
@@ -1172,7 +1189,7 @@ export async function runWalletEnforce(
     const srv = byUser.get(userId)!;
     const funded = isFunded(acct.fundedAt, acct.subscriptionStatus);
     const totalMicros = effectiveTotalMicros(acct, now);
-    const cost = costs.get(userId) ?? { today: 0, total: 0 };
+    const cost = costs.get(userId) ?? { today: 0, total: 0, granted: 0 };
     const decision = decideEnforcement({
       now,
       totalMicros,
@@ -1184,6 +1201,7 @@ export async function runWalletEnforce(
       runtimeServerIds: srv.runtime,
       computeCostTodayUsd: cost.today,
       computeCostTotalUsd: cost.total,
+      promoGrantedMicros: cost.granted,
       payingSubscription: isFunded(null, acct.subscriptionStatus),
     });
     // Without WALLET_ENFORCE_ENABLED, the deletion countdown stays a report:
