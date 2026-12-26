@@ -5,7 +5,7 @@ import { PRICING, eurToMicros } from "./pricing";
 import { hashEmail, normalizeEmail } from "./email-normalize";
 import { isDisposableEmail } from "./disposable-domains";
 
-// The €10 promotional sign-up credit (contract W4). Server-only.
+// The promotional sign-up credit (contract W4). Server-only.
 //
 // One grant per person, as far as cheap signals allow:
 //   1. a confirmed, real address (the caller decides "confirmed"; a missing or

@@ -300,8 +300,9 @@ export function DashboardNav({
             {eur(balance.promoMicros)}
           </p>
           <p className="mt-1 text-xs text-offer-foreground">
-            of {FACTS.signupCredit}
-            {days && `, ${days}`}
+            {[balance.promoMicros <= SIGNUP_MICROS && `of ${FACTS.signupCredit}`, days]
+              .filter(Boolean)
+              .join(", ")}
           </p>
           {extra > 0 && (
             <p className="text-xs text-offer-foreground">Balance {eur(balance.totalMicros)}</p>

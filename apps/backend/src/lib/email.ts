@@ -252,7 +252,7 @@ export interface SignupCreditEmail {
   expiresAt: Date | null;
   /** What the credit pays for, each line assuming it all goes to that one item. */
   examples: string[];
-  /** "€0.10" per 1,000 tool calls. */
+  /** "€0.40" per 1,000 tool calls. */
   per1000Calls: string;
   /** "€10.00", the smallest top-up. */
   minTopup: string;
