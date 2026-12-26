@@ -4,25 +4,25 @@ import { Button } from "@/components/ui/button";
 import type { Locale } from "@/lib/i18n/locales";
 import { FREE_MCP_LIMIT } from "@/components/pricing/pricing-data";
 import { walletFacts } from "@/components/pricing/wallet-copy";
-import { HeroConfigCard } from "./hero-config-card";
+import { HeroScene } from "./hero-scene";
 import { OfferTerms, offerCopy } from "./offer-badge";
+import { CATALOG_ROUNDED } from "@/lib/servers/catalog-size";
 
 // The offer, in both languages. The hero and the closing block read the same
-// table so the promise, the CTA and the terms never drift apart. The €10 shows
-// four times above the fold (badge, H1, CTA, terms line) and every figure comes
-// from the wallet facts (components/pricing/wallet-copy.ts): at zero, calls
+// table so the promise, the CTA and the terms never drift apart. The H1 says
+// what the visitor gets (their tools, usable by their AI) and what we do (host
+// the MCP servers); the credit is in the CTA, the terms line and the header.
+// Every figure comes from the wallet facts (components/pricing/wallet-copy.ts): at zero, calls
 // stop; nothing is billed beyond the balance.
 const EN = walletFacts("en");
 const FR = walletFacts("fr");
 
 const COPY = {
   en: {
-    titleLead: "Host any MCP server.",
-    titleBefore: "Start with ",
-    titleAccent: `${EN.signupCredit} free`,
-    titleAfter: ".",
-    lead: "70+ ready-to-run MCPs, stdio included, each in its own isolated sandbox behind one URL. Paste it into Cursor, Claude, VS Code or any MCP client, and you’re live in about 2\u00a0minutes.",
-    secondary: "Browse 70+ MCPs",
+    titleLead: "Plug your tools into your AI.",
+    titleAfter: "We host the MCP servers.",
+    lead: `Pick from ${CATALOG_ROUNDED}+ ready-to-run MCPs, paste one URL into Cursor, Claude, VS Code or any MCP client, and your AI can use them. Live in about 2\u00a0minutes, with no server to manage.`,
+    secondary: `Browse ${CATALOG_ROUNDED}+ MCPs`,
     catalogue: "/servers",
     finalTitle: "Your first hosted MCP server, live in about 2\u00a0minutes.",
     finalBody: `Every new account gets ${EN.signupCredit} of free credit, valid ${EN.signupDays} days, no card: ${EN.creditServers} server with up to ${FREE_MCP_LIMIT} MCPs plus TwinMCP Docs.`,
@@ -33,12 +33,10 @@ const COPY = {
     guidedSetup: "/demo",
   },
   fr: {
-    titleLead: "Hébergez n’importe quel serveur MCP.",
-    titleBefore: "",
-    titleAccent: `${FR.signupCredit} offerts`,
-    titleAfter: " pour démarrer.",
-    lead: "Plus de 70 MCP prêts à l’emploi, stdio compris, chacun dans son propre sandbox isolé derrière une seule URL. Collez-la dans Cursor, Claude, VS Code ou tout client MCP : c’est en ligne en 2\u00a0minutes environ.",
-    secondary: "Voir les 70+ MCP",
+    titleLead: "Branchez vos outils à votre IA.",
+    titleAfter: "Nous hébergeons les serveurs MCP.",
+    lead: `Choisissez parmi plus de ${CATALOG_ROUNDED} MCP prêts à l’emploi, collez une URL dans Cursor, Claude, VS Code ou tout client MCP, et votre IA s’en sert. En ligne en 2\u00a0minutes environ, sans serveur à gérer.`,
+    secondary: `Voir les ${CATALOG_ROUNDED}+ MCP`,
     catalogue: "/fr/serveurs",
     finalTitle: "Votre premier serveur MCP hébergé, en ligne en 2\u00a0minutes environ.",
     finalBody: `Chaque nouveau compte reçoit ${FR.signupCredit} de crédit offert, valable ${FR.signupDays} jours, sans carte : ${FR.creditServers} serveur avec jusqu’à ${FREE_MCP_LIMIT} MCP plus TwinMCP Docs.`,
@@ -51,9 +49,9 @@ const COPY = {
 } as const;
 
 // Settled hero (Hallmark redesign): the head, the lead, the two actions and
-// the terms on six columns, the client config the dashboard generates on the
-// other six, centred in one screen. The head is one colour and one weight; the
-// offer lives in it, in the primary action and in the terms line under it.
+// the terms on six columns, an AI client using a hosted MCP on the other six,
+// centred in one screen. The head is one colour and one weight; the offer lives
+// in the primary action and in the terms line under it.
 //
 // `#hero-cta` is what the sticky mobile CTA watches. CTA clicks are reported by
 // the marketing header’s delegated listener (any element with
@@ -66,11 +64,7 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
       <div className="mx-auto grid max-w-6xl gap-12 px-4 pb-16 pt-10 sm:px-6 md:pb-20 md:pt-14 lg:min-h-[44rem] lg:grid-cols-12 lg:items-center lg:gap-x-10 lg:py-16">
         <div className="flex min-w-0 flex-col lg:col-span-6">
           <h1 className="text-[2.75rem] leading-[1.03] text-foreground sm:text-6xl lg:text-[3.5rem] xl:text-[3.75rem]">
-            {t.titleLead}
-            <br />
-            {t.titleBefore}
-            {t.titleAccent.split(" ").join("\u00a0")}
-            {t.titleAfter}
+            {t.titleLead} {t.titleAfter}
           </h1>
 
           <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-muted-foreground">
@@ -97,7 +91,7 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
         </div>
 
         <div className="min-w-0 lg:col-span-6">
-          <HeroConfigCard locale={locale} />
+          <HeroScene locale={locale} />
         </div>
       </div>
     </section>

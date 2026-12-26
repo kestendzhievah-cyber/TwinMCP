@@ -1,9 +1,9 @@
 import type { Locale } from "@/lib/i18n/locales";
+import { HeroConfigCard } from "./hero-config-card";
 import { offerCopy } from "./offer-badge";
 
 // Three steps from sign-up to a connected client. Keep the HowTo JSON-LD of
 // app/(marketing)/page.tsx and app/fr/page.tsx (PT2M) in step with this list.
-// The client configs themselves live in the hero's config card.
 const EN = offerCopy("en");
 const FR = offerCopy("fr");
 
@@ -46,48 +46,46 @@ const COPY = {
   },
 } as const;
 
-// Steps, as a real ordered list: the head held on the left, the three stages
-// on the right, each under a hairline with its numeral set large in the serif.
+// Steps, as a real ordered list with serif numerals, beside the thing the last
+// step asks for: the config block to paste, one tab per client.
 export function HowItWorks({ locale = "en" }: { locale?: Locale }) {
   const t = COPY[locale];
   return (
     <section
       id="how-it-works"
       aria-labelledby="how-it-works-title"
-      className="scroll-mt-20 border-y border-border bg-surface-alt py-24 md:py-32"
+      className="scroll-mt-20 border-b border-border bg-surface-alt py-20 md:py-28"
     >
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-x-10">
-        <div className="lg:col-span-5">
-          <h2
-            id="how-it-works-title"
-            className="max-w-[14ch] text-4xl leading-[1.05] text-foreground md:text-5xl lg:sticky lg:top-28"
-          >
-            {t.title}
-          </h2>
-        </div>
-        <ol className="border-t border-input lg:col-span-7">
-          {t.steps.map((s, i) => (
-            <li
-              key={s.title}
-              className="grid min-w-0 grid-cols-[3.5rem_minmax(0,1fr)] gap-x-6 border-b border-input py-8 md:grid-cols-[5rem_minmax(0,1fr)] md:py-10"
-            >
-              <span
-                aria-hidden
-                className="font-display text-6xl leading-[0.85] text-foreground tabular-nums md:text-7xl"
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <h2 id="how-it-works-title" className="text-4xl leading-[1.05] text-foreground md:text-5xl">
+          {t.title}
+        </h2>
+        <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-x-12">
+          <ol className="border-t border-input lg:col-span-5">
+            {t.steps.map((s, i) => (
+              <li
+                key={s.title}
+                className="grid min-w-0 grid-cols-[2.75rem_minmax(0,1fr)] gap-x-5 border-b border-input py-7"
               >
-                {i + 1}
-              </span>
-              <div className="min-w-0">
-                <h3 className="text-2xl leading-snug text-foreground md:text-[1.625rem]">
-                  {s.title}
-                </h3>
-                <p className="mt-3 max-w-[46ch] text-base leading-relaxed text-muted-foreground">
-                  {s.body}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
+                <span
+                  aria-hidden
+                  className="font-display text-5xl leading-[0.85] text-foreground tabular-nums"
+                >
+                  {i + 1}
+                </span>
+                <div className="min-w-0">
+                  <h3 className="text-2xl leading-snug text-foreground">{s.title}</h3>
+                  <p className="mt-2 max-w-[46ch] text-base leading-relaxed text-muted-foreground">
+                    {s.body}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="min-w-0 lg:col-span-7">
+            <HeroConfigCard locale={locale} />
+          </div>
+        </div>
       </div>
     </section>
   );

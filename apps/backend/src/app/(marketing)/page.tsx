@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { Hero, FinalCta } from "@/components/marketing/hero";
 import { IdeLogosBar } from "@/components/marketing/ide-logos-bar";
+import { SelfHostCompare } from "@/components/marketing/self-host-compare";
 import { OfferBand } from "@/components/marketing/offer-band";
 import { HowItWorks } from "@/components/marketing/how-it-works";
 import { MarketplacePreview } from "@/components/marketing/marketplace-preview";
@@ -17,6 +18,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { softwareApplicationSchema, faqPageSchema, howToSchema } from "@/lib/seo/schema";
 import { marketingOffers } from "@/components/pricing/pricing-data";
 import { SIGNUP_OFFER } from "@/components/pricing/wallet-copy";
+import { CATALOG_ROUNDED } from "@/lib/servers/catalog-size";
 
 export const metadata: Metadata = {
   title: { absolute: "MCP Server Hosting Without Managing Infra — TwinMCP" },
@@ -47,7 +49,7 @@ const homeHowTo = howToSchema({
     },
     {
       name: "Pick an MCP",
-      text: "Add one from the catalogue of 70+ MCPs (Fetch, Wikipedia, Notion, Linear, Postgres…) in one click or, after your first top-up, publish your own npm (Node.js) or PyPI (Python) package. It runs in an isolated sandbox, and stdio servers are bridged to Streamable HTTP for you.",
+      text: `Add one from the catalogue of ${CATALOG_ROUNDED}+ MCPs (Fetch, Wikipedia, Notion, Linear, Postgres…) in one click or, after your first top-up, publish your own npm (Node.js) or PyPI (Python) package. It runs in an isolated sandbox, and stdio servers are bridged to Streamable HTTP for you.`,
     },
     {
       name: "Paste the URL in your client",
@@ -93,14 +95,12 @@ export default async function HomePage({
       />
       <TrackOnMount name="landing_view" properties={{ locale: "en" }} />
       <AttributionLinks />
-      {/* Paid traffic lands here: the offer comes first (hero + what the credit
-          buys), then how it works, the catalogue, use cases, the price, trust,
-          objections and a closing CTA that restates the terms. */}
+      {/* Paid traffic lands here: what they get and the credit first (hero),
+          then how it works, "is my tool there?", what it saves them, use cases,
+          what the credit buys, the price, trust, objections and a closing CTA
+          restating the terms. */}
       <Hero />
       <IdeLogosBar />
-      <div className={CV}>
-        <OfferBand />
-      </div>
       <div className={CV}>
         <HowItWorks />
       </div>
@@ -108,7 +108,13 @@ export default async function HomePage({
         <MarketplacePreview />
       </div>
       <div className={CV}>
+        <SelfHostCompare />
+      </div>
+      <div className={CV}>
         <UseCasesStrip />
+      </div>
+      <div className={CV}>
+        <OfferBand />
       </div>
       <div className={CV}>
         <PricingTeaser />

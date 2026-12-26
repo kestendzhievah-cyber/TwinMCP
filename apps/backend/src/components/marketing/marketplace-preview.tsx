@@ -1,106 +1,164 @@
 import Link from "next/link";
 import type { Route } from "next";
-import { BrandLogo } from "@/components/brand/brand-logo";
+import { BrandLogo, hasBrandLogo } from "@/components/brand/brand-logo";
 import type { Locale } from "@/lib/i18n/locales";
-import { SERVERS, categoryLabel, getServerBySlug } from "@/lib/servers/catalog";
+import { CATEGORY_ORDER, SERVERS, categoryLabel, getServerBySlug } from "@/lib/servers/catalog";
+import { CATALOG_ROUNDED } from "@/lib/servers/catalog-size";
+import { CatalogSearch, type CatalogRow } from "./catalog-search";
 
-// An index of well-known catalogue MCPs. Read from the public catalogue
-// (lib/servers/catalog.ts, built from the seed: retired and internal slugs are
-// already out), so a slug that leaves the catalogue drops from the grid and the
-// "+N more" tile follows the real count (catalogue size − logos shown). No
-// database read on the home page. Brave Search is the spare: it fills the grid
-// if an earlier slug ever leaves the catalogue.
-const FEATURED = [
+// A wall of well-known catalogue MCPs, each tile a link to the MCP's page. Read
+// from the public catalogue (lib/servers/catalog.ts, built from the seed:
+// retired and internal slugs are already out), so a slug that leaves the
+// catalogue, or has no mark, drops from the wall. No database read on the home
+// page. The first PHONE_TILES are the ones a phone shows.
+export const WALL = [
   "notion",
-  "linear",
   "stripe",
-  "sentry",
   "postgres",
-  "supabase",
-  "mongodb",
-  "redis",
   "figma",
-  "gitlab",
+  "linear",
   "hubspot",
+  "supabase",
+  "airtable",
+  "sentry",
+  "gitlab",
+  "mongodb",
+  "gmail",
+  "odoo",
+  "discord",
+  "vercel",
+  "cloudflare",
+  "google-drive",
+  "google-sheets",
+  "redis",
+  "mysql",
+  "snowflake",
+  "elasticsearch",
+  "grafana",
+  "datadog",
+  "posthog",
+  "kubernetes",
+  "asana",
+  "trello",
+  "todoist",
+  "clickup",
+  "calendly",
+  "zendesk",
+  "intercom",
+  "telegram",
+  "webflow",
+  "xero",
+  "deepl",
+  "perplexity",
   "brave-search",
+  "neon",
+  "netlify",
+  "angular",
+  "minio",
 ] as const;
 
-/** Index rows, the "+N more" link included: ten named rows fill two columns. */
-const TILES = 13;
+const TILES = 40;
+const PHONE_TILES = 20;
 
 const COPY = {
   en: {
-    eyebrow: "Catalogue",
-    title: "70+ MCPs, ready to run",
+    title: `${CATALOG_ROUNDED}+ MCPs, ready to run`,
     description:
-      "Databases, docs, project tools, search and more. Add one to your server in a click.",
-    more: (n: number) => `+${n} more`,
-    moreLabel: (n: number) => `Browse the full catalogue (${n} more MCPs)`,
+      "Databases, shops, project tools, docs, search. Look yours up, then add it to your server in a click.",
+    more: (n: number) => `Browse all ${n} MCPs`,
+    wall: "Some of the MCPs in the catalogue",
     base: "/servers",
+    search: {
+      label: "Search the catalogue",
+      placeholder: "Search: Notion, Shopify, Postgres…",
+      none: "Not in the catalogue yet.",
+      noneHint: "After your first top-up, you can host any npm or PyPI MCP.",
+      count: "{n} results",
+    },
   },
   fr: {
-    eyebrow: "Catalogue",
-    title: "Plus de 70 MCP prêts à l’emploi",
+    title: `Plus de ${CATALOG_ROUNDED} MCP prêts à l’emploi`,
     description:
-      "Bases de données, docs, outils projet, recherche… Ajoutez-en un à votre serveur en un clic.",
-    more: (n: number) => `+${n} autres`,
-    moreLabel: (n: number) => `Voir tout le catalogue (${n} autres MCP)`,
+      "Bases de données, boutiques, outils projet, docs, recherche. Cherchez le vôtre, puis ajoutez-le à votre serveur en un clic.",
+    more: (n: number) => `Voir les ${n} MCP`,
+    wall: "Quelques MCP du catalogue",
     base: "/fr/serveurs",
+    search: {
+      label: "Rechercher dans le catalogue",
+      placeholder: "Notion, Shopify, Postgres…",
+      none: "Pas encore au catalogue.",
+      noneHint: "Après votre première recharge, vous pouvez héberger tout MCP npm ou PyPI.",
+      count: "{n} résultats",
+    },
   },
 } as const;
 
-// The catalogue as an index: the head, its line and the link to the rest on
-// the left, eleven well-known MCPs on the right in two columns of rows (logo,
-// name, category), each row a link to the MCP's page.
+/** The published MCPs the wall shows, in order. */
+export function wallServers() {
+  return WALL.map((slug) => getServerBySlug(slug))
+    .filter((s): s is NonNullable<typeof s> => s !== undefined && hasBrandLogo(s.slug))
+    .slice(0, TILES);
+}
+
+// The one navy band of the page (the ink of the code panels): white tiles on
+// it, so every mark keeps its own colours, and no rose button (contrast). In
+// dark mode the ink token turns light, so the band takes the strong surface.
 export function MarketplacePreview({ locale = "en" }: { locale?: Locale }) {
   const t = COPY[locale];
-  // TILES − 1 named rows plus the "+N more" link, which follows the real count.
-  const shown = FEATURED.map((slug) => getServerBySlug(slug))
-    .filter((s): s is NonNullable<typeof s> => s !== undefined)
-    .slice(0, TILES - 1);
-  const more = Math.max(0, SERVERS.length - shown.length);
+  const rows: CatalogRow[] = SERVERS.map((s) => [
+    s.slug,
+    s.name,
+    CATEGORY_ORDER.indexOf(s.categoryKey),
+  ]);
 
   return (
     <section
       id="marketplace"
       aria-labelledby="marketplace-title"
-      className="scroll-mt-20 bg-background py-24 md:py-32"
+      className="scroll-mt-20 bg-foreground py-20 text-background dark:bg-surface-band dark:text-foreground md:py-28"
     >
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-x-10">
-        <div className="flex flex-col gap-6 lg:col-span-4">
-          <h2
-            id="marketplace-title"
-            className="max-w-[12ch] text-4xl leading-[1.05] text-foreground md:text-5xl"
-          >
-            {t.title}
-          </h2>
-          <p className="max-w-[34ch] text-lg leading-relaxed text-muted-foreground">
-            {t.description}
-          </p>
-          <Link
-            href={t.base as Route}
-            data-cta-location="marketplace_catalog"
-            aria-label={t.moreLabel(more)}
-            className="self-start rounded-sm text-base font-medium text-brand underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
-            {t.more(more)}
-          </Link>
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-x-10">
+          <div className="lg:col-span-6">
+            <h2 id="marketplace-title" className="max-w-[14ch] text-4xl leading-[1.05] md:text-5xl">
+              {t.title}
+            </h2>
+            <p className="mt-5 max-w-[44ch] text-lg leading-relaxed text-background/80 dark:text-muted-foreground">
+              {t.description}
+            </p>
+          </div>
+          <div className="flex flex-col gap-5 lg:col-span-6 lg:pt-2">
+            <CatalogSearch
+              rows={rows}
+              categories={CATEGORY_ORDER.map((key) => categoryLabel(key, locale))}
+              base={t.base}
+              copy={t.search}
+            />
+            <Link
+              href={t.base as Route}
+              data-cta-location="marketplace_catalog"
+              className="self-start rounded-sm text-base font-medium underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background focus-visible:ring-offset-2 focus-visible:ring-offset-foreground dark:focus-visible:ring-ring"
+            >
+              {t.more(SERVERS.length)}
+            </Link>
+          </div>
         </div>
 
-        <ul className="grid border-t border-border sm:grid-cols-2 sm:gap-x-10 lg:col-span-8">
-          {shown.map((s) => (
-            <li key={s.slug} className="border-b border-border">
+        <ul
+          aria-label={t.wall}
+          className="mt-12 grid grid-cols-5 gap-2.5 sm:grid-cols-8 sm:gap-3 lg:grid-cols-10"
+        >
+          {wallServers().map((s, i) => (
+            <li key={s.slug} className={i >= PHONE_TILES ? "max-sm:hidden" : undefined}>
               <Link
                 href={`${t.base}/${s.slug}` as Route}
-                className="group flex min-h-16 items-center gap-4 rounded-sm py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                prefetch={false}
+                title={s.name}
+                aria-label={s.name}
+                data-cta-location="marketplace_wall"
+                className="grid aspect-square place-items-center rounded-xl bg-card text-foreground transition-transform duration-200 ease-out hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background focus-visible:ring-offset-2 focus-visible:ring-offset-foreground motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:focus-visible:ring-ring"
               >
-                <BrandLogo slug={s.slug} size={24} decorative className="shrink-0" />
-                <span className="min-w-0 flex-1 truncate text-base font-medium text-foreground group-hover:text-brand">
-                  {s.name}
-                </span>
-                <span className="shrink-0 text-sm text-muted-foreground">
-                  {categoryLabel(s.categoryKey, locale)}
-                </span>
+                <BrandLogo slug={s.slug} size={32} decorative className="h-7 w-7 md:h-8 md:w-8" />
               </Link>
             </li>
           ))}
