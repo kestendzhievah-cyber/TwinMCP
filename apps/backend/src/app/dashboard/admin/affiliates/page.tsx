@@ -38,7 +38,7 @@ export default async function AdminAffiliatesPage() {
     <div className="space-y-6 md:space-y-8">
       <AdminPageHeader
         title="Affiliés"
-        description={`${AFFILIATE.commissionPct} % en argent sur chaque recharge, disponibles après ${AFFILIATE.holdDays} jours. Le virement se fait depuis votre banque : cette page ne fait que l’enregistrer.`}
+        description={`${AFFILIATE.commissionPct} % en argent sur chaque paiement, disponibles après ${AFFILIATE.holdDays} jours. Le virement se fait depuis votre banque : cette page ne fait que l’enregistrer.`}
       />
 
       <Card className="overflow-hidden">
@@ -98,8 +98,10 @@ export default async function AdminAffiliatesPage() {
                 <TableRow>
                   <TableHead>Affilié</TableHead>
                   <TableHead>Code</TableHead>
+                  <TableHead className="text-right">Visites</TableHead>
                   <TableHead className="text-right">Inscrits</TableHead>
-                  <TableHead className="text-right">Recharges HT</TableHead>
+                  <TableHead className="text-right">Clients</TableHead>
+                  <TableHead className="text-right">Paiements HT</TableHead>
                   <TableHead className="text-right">Commissions</TableHead>
                   <TableHead className="text-right">Versé</TableHead>
                   <TableHead />
@@ -108,9 +110,18 @@ export default async function AdminAffiliatesPage() {
               <TableBody>
                 {affiliates.map((a) => (
                   <TableRow key={a.id}>
-                    <TableCell>{a.email ?? "Compte supprimé"}</TableCell>
+                    <TableCell>
+                      {a.email ?? "Compte supprimé"}
+                      {a.sharedIp > 0 && (
+                        <span className="block text-sm text-destructive">
+                          À vérifier : {a.sharedIp} inscrit(s) sur la même connexion Internet
+                        </span>
+                      )}
+                    </TableCell>
                     <TableCell className="font-mono text-sm">{a.code}</TableCell>
+                    <TableCell className="text-right tabular-nums">{a.visits}</TableCell>
                     <TableCell className="text-right tabular-nums">{a.referrals}</TableCell>
+                    <TableCell className="text-right tabular-nums">{a.clients}</TableCell>
                     <TableCell className="text-right tabular-nums">{eur(a.baseMicros)}</TableCell>
                     <TableCell className="text-right tabular-nums">
                       {eur(a.commissionMicros)}

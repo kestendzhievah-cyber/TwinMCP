@@ -14,16 +14,17 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { formatDateTime } from "@/lib/format";
+import { formatDate, formatDateTime } from "@/lib/format";
 import { formatEur, formatEurAmount } from "@/lib/wallet/pricing";
 import {
   AFFILIATE,
   AFFILIATE_PATHS,
-  affiliateLink,
+  PAYMENT_WAIT_MS,
   canRequestPayout,
+  platformLabel,
 } from "@/lib/affiliates/program";
-import { getAffiliate, getOverview } from "@/lib/affiliates/store";
-import { CopyLink, JoinForm, PayoutButton } from "./actions";
+import { PAYMENTS_SHOWN, getAffiliate, getOverview } from "@/lib/affiliates/store";
+import { BioLinks, ChooseCode, JoinForm, PayoutButton } from "./actions";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Affiliates" };
@@ -37,13 +38,13 @@ export default async function AffiliatesPage() {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) redirect("/sign-in?returnTo=/dashboard/affiliates");
+  if (!user) redirect("/sign-up?returnTo=/dashboard/affiliates");
 
   const affiliate = await getAffiliate(user.id);
   const header = (
     <PageHeader
       title="Affiliates"
-      description={`Earn ${AFFILIATE.commissionPct}% in cash on every top-up of the people you refer.`}
+      description={`Earn ${AFFILIATE.commissionPct}% in cash on every payment of the clients you bring.`}
     />
   );
 
@@ -55,7 +56,7 @@ export default async function AffiliatesPage() {
           <CardHeader>
             <CardTitle as="h2">Get your link</CardTitle>
             <CardDescription>
-              {AFFILIATE.commissionPct}% of each top-up excl. VAT, with no time limit, paid by bank
+              {AFFILIATE.commissionPct}% of each payment excl. VAT, with no time limit, paid by bank
               transfer from {MIN_PAYOUT}. Commissions are available after {AFFILIATE.holdDays} days.
             </CardDescription>
           </CardHeader>
@@ -67,10 +68,14 @@ export default async function AffiliatesPage() {
     );
   }
 
-  const { balance, referrals, payouts } = await getOverview(affiliate);
+  const { balance, totals, platforms, payments, payouts, canChooseCode } =
+    await getOverview(affiliate);
+  const now = Date.now();
   const open = payouts.some((p) => p.status === "requested");
   const stats = [
-    { label: "Sign-ups", value: String(referrals.length) },
+    { label: "Visits", value: String(totals.visits) },
+    { label: "Sign-ups", value: String(totals.signups) },
+    { label: "Paying clients", value: String(totals.clients) },
     { label: "Earned", value: formatEur(balance.earnedMicros) },
     { label: `Waiting ${AFFILIATE.holdDays} days`, value: formatEur(balance.pendingMicros) },
     { label: "Available", value: formatEur(balance.availableMicros) },
@@ -84,7 +89,7 @@ export default async function AffiliatesPage() {
         <CardHeader>
           <CardTitle as="h2">Your link</CardTitle>
           <CardDescription>
-            Say that the link is paid when you share it.{" "}
+            Put it in your bio and under your videos. Say that it is a paid link.{" "}
             <Link
               href={`${AFFILIATE_PATHS.en}#rules` as Route}
               className="text-brand underline underline-offset-4"
@@ -93,9 +98,9 @@ export default async function AffiliatesPage() {
             </Link>
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
-          <CopyLink label="English" url={affiliateLink(SITE_URL, affiliate.code, "en")} />
-          <CopyLink label="French" url={affiliateLink(SITE_URL, affiliate.code, "fr")} />
+        <CardContent className="space-y-6">
+          <BioLinks origin={SITE_URL} code={affiliate.code} />
+          {canChooseCode && <ChooseCode />}
         </CardContent>
       </Card>
 
@@ -104,7 +109,7 @@ export default async function AffiliatesPage() {
           <CardTitle as="h2">Earnings</CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
-          <dl className="grid grid-cols-2 gap-6 lg:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-6 sm:grid-cols-3">
             {stats.map((s) => (
               <div key={s.label}>
                 <dt className="text-sm text-muted-foreground">{s.label}</dt>
@@ -131,37 +136,88 @@ export default async function AffiliatesPage() {
         </CardContent>
       </Card>
 
-      <Card className="overflow-hidden">
-        <CardHeader>
-          <CardTitle as="h2">People you referred</CardTitle>
-          <CardDescription>
-            {referrals.length === 0
-              ? "Nobody has signed up through your link yet."
-              : "Names and addresses are not shown, to protect their privacy."}
-          </CardDescription>
-        </CardHeader>
-        {referrals.length > 0 && (
+      {platforms.length > 0 && (
+        <Card className="overflow-hidden">
+          <CardHeader>
+            <CardTitle as="h2">Where your clients come from</CardTitle>
+          </CardHeader>
           <CardContent className="p-0">
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Signed up</TableHead>
-                  <TableHead className="text-right">Topped up excl. VAT</TableHead>
-                  <TableHead className="text-right">Your commission</TableHead>
+                  <TableHead>Link</TableHead>
+                  <TableHead className="text-right">Visits</TableHead>
+                  <TableHead className="text-right">Sign-ups</TableHead>
+                  <TableHead className="text-right">Paying clients</TableHead>
+                  <TableHead className="text-right">Commission</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {referrals.map((r, i) => (
-                  <TableRow key={i}>
-                    <TableCell>{formatDateTime(r.joinedAt)}</TableCell>
+                {platforms.map((p) => (
+                  <TableRow key={p.platform}>
+                    <TableCell>{platformLabel(p.platform)}</TableCell>
+                    <TableCell className="text-right tabular-nums">{p.visits}</TableCell>
+                    <TableCell className="text-right tabular-nums">{p.signups}</TableCell>
+                    <TableCell className="text-right tabular-nums">{p.clients}</TableCell>
                     <TableCell className="text-right tabular-nums">
-                      {formatEur(r.baseMicros)}
-                    </TableCell>
-                    <TableCell className="text-right tabular-nums">
-                      {formatEur(r.commissionMicros)}
+                      {formatEur(p.commissionMicros)}
                     </TableCell>
                   </TableRow>
                 ))}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
+      )}
+
+      <Card className="overflow-hidden">
+        <CardHeader>
+          <CardTitle as="h2">Payments of your clients</CardTitle>
+          <CardDescription>
+            {payments.length === 0
+              ? "Each payment will appear here with your commission."
+              : `Each client keeps the same number. Names are not shown, to protect their privacy.${
+                  payments.length === PAYMENTS_SHOWN ? ` Latest ${PAYMENTS_SHOWN} payments.` : ""
+                }`}
+          </CardDescription>
+        </CardHeader>
+        {payments.length > 0 && (
+          <CardContent className="p-0">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Date</TableHead>
+                  <TableHead>Client</TableHead>
+                  <TableHead>Link</TableHead>
+                  <TableHead className="text-right">Paid excl. VAT</TableHead>
+                  <TableHead className="text-right">Your {AFFILIATE.commissionPct}%</TableHead>
+                  <TableHead>Status</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {payments.map((p, i) => {
+                  const unlocks = new Date(p.paidAt.getTime() + PAYMENT_WAIT_MS);
+                  return (
+                    <TableRow key={i}>
+                      <TableCell>{formatDateTime(p.paidAt)}</TableCell>
+                      <TableCell>Client {p.client}</TableCell>
+                      <TableCell>{platformLabel(p.platform)}</TableCell>
+                      <TableCell className="text-right tabular-nums">
+                        {formatEur(p.baseMicros)}
+                      </TableCell>
+                      <TableCell className="text-right tabular-nums">
+                        {formatEur(p.commissionMicros)}
+                      </TableCell>
+                      <TableCell>
+                        {p.baseMicros < 0
+                          ? "Refund"
+                          : unlocks.getTime() <= now
+                            ? "Confirmed"
+                            : `Confirmed on ${formatDate(unlocks)}`}
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
               </TableBody>
             </Table>
           </CardContent>

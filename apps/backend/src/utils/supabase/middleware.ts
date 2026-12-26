@@ -44,7 +44,14 @@ export const updateSession = async (request: NextRequest) => {
 
   if (!user && startsWithAny(pathname, PROTECTED_PREFIXES)) {
     const url = request.nextUrl.clone();
-    url.pathname = "/sign-in";
+    // Someone who wants an affiliate link has no account yet, most of the time.
+    // The sign-up form links to the sign-in and keeps the return path.
+    url.pathname =
+      pathname === "/dashboard/affiliates"
+        ? request.nextUrl.searchParams.get("lang") === "fr"
+          ? "/fr/inscription"
+          : "/sign-up"
+        : "/sign-in";
     url.search = `?returnTo=${encodeURIComponent(pathname + search)}`;
     return NextResponse.redirect(url);
   }

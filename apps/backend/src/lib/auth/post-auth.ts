@@ -124,6 +124,24 @@ export async function completePostAuth(input: CompletePostAuthInput): Promise<Po
       .returning({ id: users.id });
     firstSession = inserted.length > 0;
 
+    // The row can be created elsewhere a moment before (first dashboard request):
+    // keep the first-touch attribution then too, or the affiliate would lose the
+    // referral. Only on a new account that has none, so it can never be changed.
+    if (!firstSession && hasAttribution) {
+      await db
+        .update(users)
+        .set({
+          metadata: sql`COALESCE(${users.metadata}, '{}'::jsonb) || ${JSON.stringify({ attribution })}::jsonb`,
+        })
+        .where(
+          and(
+            eq(users.id, user.id),
+            sql`${users.createdAt} > now() - interval '1 hour'`,
+            sql`${users.metadata}->'attribution' IS NULL`
+          )
+        );
+    }
+
     // Existing row: backfill a missing address (older OAuth sign-ups were
     // stored with an empty or placeholder email). Never overwrite a real one.
     if (!firstSession && realEmail) {

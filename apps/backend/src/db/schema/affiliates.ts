@@ -1,5 +1,15 @@
 import { sql } from "drizzle-orm";
-import { bigint, index, pgTable, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
+import {
+  bigint,
+  date,
+  index,
+  integer,
+  pgTable,
+  primaryKey,
+  text,
+  timestamp,
+  uniqueIndex,
+} from "drizzle-orm/pg-core";
 import { users } from "./core";
 
 // Affiliate programme (lib/affiliates). Commissions are cash, paid by bank
@@ -14,7 +24,7 @@ export const affiliates = pgTable(
   {
     id: text("id").primaryKey(),
     userId: text("user_id").references(() => users.id, { onDelete: "set null" }),
-    /** The value of ?ref= in the affiliate's link. Lowercase. */
+    /** The code shown today. Lowercase. Every code it ever had: affiliate_codes. */
     code: text("code").notNull(),
     status: text("status").$type<AffiliateStatus>().notNull().default("active"),
     termsAcceptedAt: timestamp("terms_accepted_at", { withTimezone: true }).notNull().defaultNow(),
@@ -24,6 +34,48 @@ export const affiliates = pgTable(
     uniqueIndex("affiliates_user_idx").on(t.userId),
     uniqueIndex("affiliates_code_idx").on(t.code),
   ]
+);
+
+/** Every code that leads to an affiliate: old links keep working for good. */
+export const affiliateCodes = pgTable(
+  "affiliate_codes",
+  {
+    code: text("code").primaryKey(),
+    affiliateId: text("affiliate_id")
+      .notNull()
+      .references(() => affiliates.id),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("affiliate_codes_affiliate_idx").on(t.affiliateId)]
+);
+
+/** Who referred an account. Written once per account, never changed. */
+export const affiliateReferrals = pgTable(
+  "affiliate_referrals",
+  {
+    userId: text("user_id").primaryKey(),
+    affiliateId: text("affiliate_id")
+      .notNull()
+      .references(() => affiliates.id),
+    code: text("code").notNull(),
+    platform: text("platform"),
+    joinedAt: timestamp("joined_at", { withTimezone: true }).notNull(),
+  },
+  (t) => [index("affiliate_referrals_affiliate_idx").on(t.affiliateId, t.joinedAt)]
+);
+
+/** Visits of the short link, per day and platform. No visitor data. */
+export const affiliateClicks = pgTable(
+  "affiliate_clicks",
+  {
+    affiliateId: text("affiliate_id")
+      .notNull()
+      .references(() => affiliates.id),
+    day: date("day").notNull(),
+    platform: text("platform").notNull().default(""),
+    clicks: integer("clicks").notNull().default(0),
+  },
+  (t) => [primaryKey({ name: "affiliate_clicks_pk", columns: [t.affiliateId, t.day, t.platform] })]
 );
 
 /** One row per ledger entry of a referred account; negative after a refund. */
