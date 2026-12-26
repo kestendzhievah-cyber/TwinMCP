@@ -4,6 +4,7 @@ import { OfferBadge } from "@/components/marketing/offer-badge";
 import { FREE_MCP_LIMIT } from "@/components/pricing/pricing-data";
 import { walletFacts } from "@/components/pricing/wallet-copy";
 import type { Locale } from "@/lib/i18n/locales";
+import { CATALOG_ROUNDED } from "@/lib/servers/catalog-size";
 
 /**
  * Which side panel an auth screen shows (docs/DESIGN.md, "Auth"):
@@ -48,7 +49,7 @@ const COPY = {
         body: "Pick an MCP from the catalogue, paste the server URL into your client. No Docker, no VPS to keep warm.",
       },
       {
-        title: "70+ MCPs out of the box",
+        title: `${CATALOG_ROUNDED}+ MCPs out of the box`,
         body: "Fetch, memory, time, Notion and more, each in its own isolated sandbox.",
       },
       {
@@ -69,7 +70,7 @@ const COPY = {
         body: "Choisissez un MCP dans le catalogue, collez l’URL du serveur dans votre client. Sans Docker, sans VPS à maintenir.",
       },
       {
-        title: "Plus de 70 MCP prêts à l’emploi",
+        title: `Plus de ${CATALOG_ROUNDED} MCP prêts à l’emploi`,
         body: "Fetch, memory, time, Notion et d’autres, chacun dans son propre sandbox isolé.",
       },
       {

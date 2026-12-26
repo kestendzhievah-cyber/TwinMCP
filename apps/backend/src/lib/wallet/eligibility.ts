@@ -18,9 +18,15 @@ import { PRICING } from "./pricing";
  *   - shell        runs arbitrary shell commands and scripts inside the box
  *   - e2b          "E2B Code Interpreter": model-driven code execution
  *   - browserbase  drives a headless cloud browser
+ *   - jupyter      runs code on a Jupyter kernel
  * Keep in sync with the catalogue; eligibility.test.ts checks each slug exists.
  */
-export const PROMO_EXCLUDED_MCP_SLUGS: readonly string[] = ["shell", "e2b", "browserbase"];
+export const PROMO_EXCLUDED_MCP_SLUGS: readonly string[] = [
+  "shell",
+  "e2b",
+  "browserbase",
+  "jupyter",
+];
 
 const EXCLUDED_SET: ReadonlySet<string> = new Set(PROMO_EXCLUDED_MCP_SLUGS);
 

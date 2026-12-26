@@ -10,6 +10,7 @@ import { EmptyState } from "@/components/dashboard/empty-state";
 import { RefreshCatalogButton } from "./refresh-button";
 import { getWallet } from "@/lib/wallet/ledger";
 import { isPromoOnly } from "@/lib/wallet/eligibility";
+import { MARKETPLACE_ROW_CAP } from "@/lib/servers/catalog-size";
 
 export default async function MarketplacePage() {
   const supabase = await createClient();
@@ -51,7 +52,7 @@ export default async function MarketplacePage() {
   // `category` ships in migration 0009. When the app image is deployed before
   // migrations run (deploy → migrate ordering), the column can be briefly
   // absent — degrade to a category-less catalog instead of 500-ing the page.
-  // Capped at 200 so the render/transfer stays bounded as the catalog grows.
+  // The cap is only a safety net: the grid renders 24 cards at a time.
   const loadCatalog = async (): Promise<MarketplaceEntry[]> => {
     try {
       const rows = await db
@@ -59,7 +60,7 @@ export default async function MarketplacePage() {
         .from(mcpServers)
         .where(catalogWhere)
         .orderBy(desc(mcpServers.isOfficial), desc(mcpServers.createdAt))
-        .limit(200);
+        .limit(MARKETPLACE_ROW_CAP);
       return rows.map(toEntry);
     } catch (err) {
       console.error("[marketplace] catalog query with category failed; falling back", err);
@@ -68,7 +69,7 @@ export default async function MarketplacePage() {
         .from(mcpServers)
         .where(catalogWhere)
         .orderBy(desc(mcpServers.isOfficial), desc(mcpServers.createdAt))
-        .limit(200);
+        .limit(MARKETPLACE_ROW_CAP);
       return rows.map((c) => ({ ...toEntry(c), category: null }));
     }
   };

@@ -21,6 +21,7 @@ import { API_KEY_PLACEHOLDER, IDE_LABELS, MATRIX_CLIENTS } from "@/lib/mcp/clien
 import { TOOL_POLICY_DENIED_CODE } from "@/lib/mcp/aggregate";
 import { CREDIT_RPC_CODE, CreditDocsSection } from "@/components/pricing/credit-docs-section";
 import { walletFacts } from "@/components/pricing/wallet-copy";
+import { CATALOG_ROUNDED } from "@/lib/servers/catalog-size";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://twinmcp.fr";
 
@@ -206,7 +207,7 @@ export default function DocsPageFr() {
                   Connecteurs (MCPs)
                 </h3>
                 <p className="mt-2 text-base leading-7">
-                  Plus de 70 connecteurs installables en un clic depuis le catalogue, sans écrire de
+                  Plus de {CATALOG_ROUNDED} connecteurs installables en un clic depuis le catalogue, sans écrire de
                   code : GitLab, Postgres, MongoDB, Notion, Slack, HubSpot, Stripe, et bien
                   d&apos;autres. Chaque connecteur installé a sa propre URL,{" "}
                   <code>{docsExampleUrl("fr")}</code>, servie en Streamable HTTP.
