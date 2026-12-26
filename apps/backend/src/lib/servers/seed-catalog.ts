@@ -12211,6 +12211,452 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
       },
     },
   },
+  // ── Added 2026-12-26 (niche batch 20) ──
+  {
+    // npm: @tomtom-org/tomtom-mcp, official server; 1.0.1 is the last version that runs on Node 20.
+    slug: "tomtom",
+    name: "TomTom",
+    description:
+      "Find addresses and places, plan routes with several stops, see live traffic and get map images from TomTom. Requires a TomTom API key.",
+    repoUrl: "https://github.com/tomtom-international/tomtom-maps-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @tomtom-org/tomtom-mcp@1.0.1",
+    version: "1.0.1",
+    configSchema: {
+      properties: {
+        TOMTOM_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key, from the TomTom developer portal.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @mui/mcp, official server; 0.1.5 is the last version that runs on Node 20.
+    slug: "mui",
+    name: "MUI",
+    description:
+      "Give your AI the current documentation of Material UI and MUI X, so it writes components with the right props. No account needed for the documentation.",
+    repoUrl: "https://github.com/mui/mui-x",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @mui/mcp@0.1.5",
+    version: "0.1.5",
+    configSchema: {
+      properties: {
+        MUI_RECIPES_API_KEY: {
+          type: "string",
+          secret: true,
+          description: "MUI Recipes key. Only needed to generate components from a prompt.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @angular/cli, official server; 21.x still runs on Node 20.
+    slug: "angular",
+    name: "Angular",
+    description:
+      "Give your AI Angular's own best practices, documentation search and tutor, so it writes current Angular code. Runs read-only. No account needed.",
+    repoUrl: "https://github.com/angular/angular-cli",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @angular/cli@21.2.34 mcp --read-only",
+    version: "21.2.34",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: @alchemy/mcp-server, official server.
+    slug: "alchemy",
+    name: "Alchemy",
+    description:
+      "Look up token prices, wallet balances, NFTs and transaction history on many blockchains with Alchemy. Sending funds is not set up here. Requires an Alchemy API key.",
+    repoUrl: "https://github.com/alchemyplatform/alchemy-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @alchemy/mcp-server@0.3.0",
+    version: "0.3.0",
+    configSchema: {
+      properties: {
+        ALCHEMY_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key, from the Alchemy dashboard.",
+        },
+      },
+    },
+  },
+  {
+    // npm: mcp-echarts, community server.
+    slug: "apache-echarts",
+    name: "Apache ECharts",
+    description:
+      "Turn your numbers into charts with Apache ECharts: bars, lines, pies, maps of heat, funnels, gauges, Sankey diagrams and more, as PNG or SVG. No account needed.",
+    repoUrl: "https://github.com/hustcc/mcp-echarts",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y mcp-echarts@0.7.1",
+    version: "0.7.1",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: mcp-maven-deps, community server.
+    slug: "apache-maven",
+    name: "Apache Maven",
+    description:
+      "Check the latest version of a Java or Kotlin library on Maven Central, list its past versions and confirm that one exists. No account needed.",
+    repoUrl: "https://github.com/Bigsy/maven-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y mcp-maven-deps@0.2.0",
+    version: "0.2.0",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: mcp-apifox, community server.
+    slug: "apifox",
+    name: "Apifox",
+    description:
+      "Paste an Apifox link and let your AI read that API's definition: address, parameters and responses. Read-only. Requires an Apifox access token.",
+    repoUrl: "https://github.com/sujianqingfeng/mcp-apifox",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y mcp-apifox@1.0.3",
+    version: "1.0.3",
+    configSchema: {
+      properties: {
+        APIFOX_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Access token, from your Apifox account settings.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @atomgit.com/atomgit-mcp-server, published under the atomgit.com scope.
+    slug: "atomgit",
+    name: "AtomGit",
+    description:
+      "Manage your AtomGit repositories, issues, pull requests, releases and pipelines. Deleting, archiving and transferring are blocked by default. Requires an AtomGit token.",
+    repoUrl: "https://github.com/kylezhang/AtomGit-MCP-Server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @atomgit.com/atomgit-mcp-server@2.10.0",
+    version: "2.10.0",
+    configSchema: {
+      properties: {
+        ATOMGIT_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Personal access token, from your AtomGit settings.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @socketsecurity/mcp, official server; 0.0.8 is the last version that runs on Node 20.
+    slug: "socket",
+    name: "Socket",
+    description:
+      "Check the packages your project uses with Socket: security, quality, upkeep and licence scores for npm, PyPI and more. Read-only. Requires a Socket API key.",
+    repoUrl: "https://github.com/SocketDev/socket-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @socketsecurity/mcp@0.0.8",
+    version: "0.0.8",
+    configSchema: {
+      properties: {
+        SOCKET_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key with the packages:list permission, from the Socket dashboard.",
+        },
+      },
+    },
+  },
+  {
+    // npm: icloud-mcp, community server.
+    slug: "icloud",
+    name: "iCloud",
+    description:
+      "Read, sort and answer your iCloud Mail, and manage iCloud calendars and contacts. It can send and delete, so set the send mode first. Reminders need a Mac and do not work here. Requires an app-specific password.",
+    repoUrl: "https://github.com/adamzaidi/icloud-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y icloud-mcp@2.8.0",
+    version: "2.8.0",
+    configSchema: {
+      properties: {
+        IMAP_USER: { type: "string", required: true, description: "Your iCloud email address." },
+        IMAP_PASSWORD: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "App-specific password from account.apple.com, not your Apple password.",
+        },
+        ICLOUD_MCP_SEND_MODE: {
+          type: "string",
+          description: "on (default) sends mail, drafts only saves drafts, off refuses.",
+        },
+      },
+    },
+  },
+  {
+    // npm: mdn-mcp, community server.
+    slug: "mdn",
+    name: "MDN Web Docs",
+    description:
+      "Search MDN and read its pages on HTML, CSS, JavaScript, HTTP and web APIs, with browser compatibility. No account needed.",
+    repoUrl: "https://github.com/anvme/mdn-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y mdn-mcp@1.0.0",
+    version: "1.0.0",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: mcp-minio, community server.
+    slug: "minio",
+    name: "MinIO",
+    description:
+      "List buckets and files on your MinIO server, read and upload files, create buckets and share links. It can also delete files. Your server must be reachable from the internet.",
+    repoUrl: "https://github.com/aevsai/mcp-minio",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y mcp-minio@1.0.7",
+    version: "1.0.7",
+    configSchema: {
+      properties: {
+        MINIO_ENDPOINT: {
+          type: "string",
+          required: true,
+          description: "Server address without https://, for example minio.example.com.",
+        },
+        MINIO_PORT: { type: "string", description: "Port. 9000 by default, often 443 with SSL." },
+        MINIO_SSL: { type: "string", description: "Set true to connect over https." },
+        MINIO_ACCESS_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Access key. A key limited to the right buckets is safer.",
+        },
+        MINIO_SECRET_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Secret key that goes with the access key.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @openzeppelin/contracts-mcp, official server.
+    slug: "openzeppelin",
+    name: "OpenZeppelin",
+    description:
+      "Generate smart contracts from the OpenZeppelin libraries: tokens, NFTs, governance and accounts, in Solidity, Cairo, Stylus and Stellar. It writes code and never deploys it. No account needed.",
+    repoUrl: "https://github.com/OpenZeppelin/contracts-wizard",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @openzeppelin/contracts-mcp@0.8.1",
+    version: "0.8.1",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: @gianpieropuleo/radix-mcp-server, community server.
+    slug: "radix-ui",
+    name: "Radix UI",
+    description:
+      "Browse Radix UI themes, primitives and colours: component source code, documentation and install steps. No account needed; a GitHub token raises the hourly limit.",
+    repoUrl: "https://github.com/gianpieropuleo/radix-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @gianpieropuleo/radix-mcp-server@2.0.0",
+    version: "2.0.0",
+    configSchema: {
+      properties: {
+        GITHUB_PERSONAL_ACCESS_TOKEN: {
+          type: "string",
+          secret: true,
+          description:
+            "GitHub token without any permission, to go from 60 to 5,000 requests an hour.",
+        },
+      },
+    },
+  },
+  {
+    // npm: retool-mcp, community server.
+    slug: "retool",
+    name: "Retool",
+    description:
+      "Manage a Retool organisation: apps, folders, workflows, resources, users, groups and audit logs. It can create and delete apps and deactivate users. Requires a Retool API token.",
+    repoUrl: "https://github.com/TechnicalRhino/retool-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y retool-mcp@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        RETOOL_URL: {
+          type: "string",
+          required: true,
+          description: "Address of your Retool, for example https://example.retool.com.",
+        },
+        RETOOL_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description:
+            "API token from Settings > API. Give it read access only if you do not want changes.",
+        },
+      },
+    },
+  },
+  {
+    // npm: ups-mcp, community server.
+    slug: "ups",
+    name: "UPS",
+    description:
+      "Track UPS parcels, compare rates and delivery times, find drop-off points, create labels and book pickups. It starts in the UPS test environment. Requires UPS developer credentials.",
+    repoUrl: "https://github.com/roscoej/ups-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y ups-mcp@0.1.0",
+    version: "0.1.0",
+    configSchema: {
+      properties: {
+        UPS_CLIENT_ID: {
+          type: "string",
+          required: true,
+          description: "Client ID of your app on developer.ups.com.",
+        },
+        UPS_CLIENT_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Client secret of the same app.",
+        },
+        UPS_ACCOUNT_NUMBER: {
+          type: "string",
+          description: "UPS account number, needed for rates and shipments.",
+        },
+        UPS_ENVIRONMENT: {
+          type: "string",
+          description:
+            "sandbox (default) or production. In production, labels and pickups are billed.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @vineethnkrishnan/vercel-mcp, community server.
+    slug: "vercel",
+    name: "Vercel",
+    description:
+      "List your Vercel projects and deployments and read build logs to see why a deployment failed. It can also create, cancel and promote deployments. Requires a Vercel token.",
+    repoUrl: "https://github.com/vineethkrishnan/mcp-pool",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @vineethnkrishnan/vercel-mcp@0.1.4",
+    version: "0.1.4",
+    configSchema: {
+      properties: {
+        VERCEL_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Access token, from your Vercel account settings.",
+        },
+        VERCEL_TEAM_ID: { type: "string", description: "Team ID, to work on a team's projects." },
+      },
+    },
+  },
+  {
+    // PyPI: doris-mcp-server, official server.
+    slug: "apache-doris",
+    name: "Apache Doris",
+    description:
+      "Query an Apache Doris database in plain words: browse tables, run read-only SQL, explain slow queries and check the cluster. Your database must be reachable from the internet, or the server stops at start.",
+    repoUrl: "https://github.com/apache/doris-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx doris-mcp-server@1.0.0 --transport stdio",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        DORIS_HOST: {
+          type: "string",
+          required: true,
+          description: "Address of the Doris frontend.",
+        },
+        DORIS_PORT: { type: "string", description: "MySQL port of the frontend. 9030 by default." },
+        DORIS_USER: {
+          type: "string",
+          required: true,
+          description: "User name. A read-only user is safer.",
+        },
+        DORIS_PASSWORD: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Password of that user.",
+        },
+        DORIS_DATABASE: { type: "string", description: "Default database." },
+      },
+    },
+  },
+  {
+    // PyPI: league-mcp, community server.
+    slug: "league-of-legends",
+    name: "League of Legends",
+    description:
+      "Look up League of Legends players, ranks, match history, live games, champion rotation and Clash. Requires a Riot Games API key; a development key expires every 24 hours.",
+    repoUrl: "https://github.com/kostadindev/League-of-Legends-MCP",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --with mcp~=1.0 league-mcp@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        RIOT_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key, from developer.riotgames.com.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: teradata-mcp-server, official server, started with its smaller eda profile. base_readQuery runs any SQL, so the listing asks for a read-only user.
+    slug: "teradata",
+    name: "Teradata",
+    description:
+      "Explore a Teradata database: list tables, preview and profile data, check its quality and run SQL. Nothing blocks SQL that writes, so connect a read-only user. Your database must be reachable from the internet.",
+    repoUrl: "https://github.com/Teradata/teradata-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx teradata-mcp-server@0.2.9 --profile eda",
+    version: "0.2.9",
+    configSchema: {
+      properties: {
+        DATABASE_URI: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Address with user and password: teradata://user:password@host:1025/user.",
+        },
+      },
+    },
+  },
 ];
 
 // Servers with no viable runtime in a Node box: github (Go/Docker-only) and the
@@ -12734,4 +13180,25 @@ export const CATEGORY: Record<string, string> = {
   bilibili: "web",
   scrapy: "web",
   dailymotion: "web",
+  // Added 2026-12-26 (niche batch 20)
+  tomtom: "utility",
+  mui: "dev",
+  angular: "dev",
+  alchemy: "data",
+  "apache-echarts": "data",
+  "apache-maven": "dev",
+  apifox: "dev",
+  atomgit: "dev",
+  socket: "dev",
+  icloud: "productivity",
+  mdn: "dev",
+  minio: "data",
+  openzeppelin: "dev",
+  "radix-ui": "dev",
+  retool: "dev",
+  ups: "utility",
+  vercel: "dev",
+  "apache-doris": "data",
+  "league-of-legends": "utility",
+  teradata: "data",
 };

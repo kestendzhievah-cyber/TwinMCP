@@ -12,6 +12,7 @@ Cleanup and fixes:
 - Hosting: the catalogue seed that runs at container start sends 100 MCPs per query instead of one, so a restart no longer keeps the site down longer with each batch.
 - Fix: the dashboard marketplace showed only the 200 newest MCPs; it now lists the whole catalogue. The home page and sign-up counts follow it (380+).
 - Fix: a server that failed to start now tells you to press Start, the button the page really shows, instead of Restart.
+- Marketplace: a twentieth batch of 20 MCPs (Alchemy, Angular, Apache Doris, Apache ECharts, Apache Maven, Apifox, AtomGit, iCloud, League of Legends, MDN Web Docs, MinIO, MUI, OpenZeppelin, Radix UI, Retool, Socket, Teradata, TomTom, UPS, Vercel) with their logos.
 - Marketplace: a nineteenth batch of 20 MCPs (1Password, Ant Design, Apple Podcasts, Bilibili, Dailymotion, Display & Video 360, Drupal, KakaoTalk, Meta Ads, NumPy, OpenRouter, PhonePe, Scrapy, Svelte, SymPy, Tailwind CSS, TiDB, VK, Xendit, Zig) with their logos.
 - Marketplace: an eighteenth batch of 20 MCPs (addy.io, Aparat, Bluesky, Fortran Docs, Foursquare Swarm, Frappe, Gmail, Google Drive, Google Sheets, GraphQL, IMDb, Instagram, Modal, Patreon, Pinterest Ads, Qiskit, Swagger / OpenAPI, Telegraph, TikTok Ads, Velog) with their logos.
 - Marketplace: a seventeenth batch of 20 MCPs (ActivityPub, BigCommerce Docs, Binance Market Data, Brex, Buefy Docs, Etsy, Google Chat, Google Tasks, GSAP, iFood, PrimeReact Docs, Salla, Snapchat Ads, StackBlitz, Stellar DeFi, Substack, TanStack Docs, UI5 Web Components, Viber, VTEX) with their logos.

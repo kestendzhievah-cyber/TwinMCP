@@ -11,8 +11,10 @@
 // credit Tim Cuthbertson and the NixOS project), Vuetify (MIT, credit the
 // Vuetify team), Kiwix (CC-BY-SA-4.0, credit the Kiwix project), Airbrake
 // (Apache-2.0, credit Airbrake), Apache Druid (Apache-2.0, credit the ASF),
-// OpenTelemetry (CC-BY-4.0, credit the OpenTelemetry Authors) and Zig
-// (CC-BY-SA-4.0, credit the Zig Software Foundation).
+// OpenTelemetry (CC-BY-4.0, credit the OpenTelemetry Authors), Zig
+// (CC-BY-SA-4.0, credit the Zig Software Foundation), Angular (CC-BY-4.0,
+// credit Google) and Apache ECharts, Apache Maven and Apache Doris
+// (Apache-2.0, credit the ASF).
 // The trademarks remain the
 // property of their owners. There is NO npm dependency and NO runtime/CI CDN
 // call: this script is run by hand and its output file is committed.
@@ -413,6 +415,42 @@ const LOGOS: Record<string, LogoSpec> = {
   devto: { si: "devdotto", hex: null },
   cloudflare: { si: "cloudflare" },
   bandcamp: { si: "bandcamp" },
+  tomtom: { si: "tomtom" },
+  mui: { si: "mui" },
+  angular: {
+    si: "angular",
+    hex: null,
+    credit: "Angular logo by Google, licensed under CC BY 4.0 (https://angular.dev/press-kit)",
+  },
+  alchemy: { si: "alchemy", hex: null },
+  "apache-echarts": {
+    si: "apacheecharts",
+    credit:
+      "Apache ECharts logo by the Apache Software Foundation, licensed under Apache-2.0 (https://echarts.apache.org)",
+  },
+  "apache-maven": {
+    si: "apachemaven",
+    credit:
+      "Apache Maven logo by the Apache Software Foundation, licensed under Apache-2.0 (https://maven.apache.org)",
+  },
+  apifox: { si: "apifox" },
+  atomgit: { si: "atomgit" },
+  socket: { si: "socket" },
+  icloud: { si: "icloud" },
+  mdn: { si: "mdnwebdocs", hex: null },
+  minio: { si: "minio" },
+  openzeppelin: { si: "openzeppelin" },
+  "radix-ui": { si: "radixui", hex: null },
+  retool: { si: "retool", hex: null },
+  ups: { si: "ups", hex: null },
+  vercel: { si: "vercel", hex: null },
+  "apache-doris": {
+    si: "apachedoris",
+    credit:
+      "Apache Doris logo by the Apache Software Foundation, licensed under Apache-2.0 (https://doris.apache.org)",
+  },
+  "league-of-legends": { si: "leagueoflegends" },
+  teradata: { si: "teradata" },
   "meta-ads": { si: "meta" },
   "display-video-360": { si: "googledisplayandvideo360" },
   "ant-design": { si: "antdesign" },

@@ -1086,6 +1086,43 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Lisez des pages web et récupérez textes, tableaux et liens, ou parcourez un petit site avec Scrapy. Il respecte robots.txt et n’exécute pas le JavaScript. Aucun compte nécessaire.",
   dailymotion:
     "Cherchez des vidéos Dailymotion par mot-clé, chaîne ou lien, avec vues, mentions J’aime et infos de la chaîne. Il passe par Apify, qui facture votre compte pour chaque vidéo trouvée. Nécessite un jeton API Apify.",
+  tomtom:
+    "Trouvez adresses et lieux, planifiez des trajets avec plusieurs étapes, consultez le trafic en direct et obtenez des images de carte avec TomTom. Nécessite une clé API TomTom.",
+  mui: "Donnez à votre IA la documentation à jour de Material UI et MUI X, pour qu’elle écrive des composants avec les bonnes propriétés. Aucun compte nécessaire pour la documentation.",
+  angular:
+    "Donnez à votre IA les bonnes pratiques, la recherche de documentation et le tuteur d’Angular, pour qu’elle écrive du code Angular actuel. Fonctionne en lecture seule. Aucun compte nécessaire.",
+  alchemy:
+    "Consultez cours de jetons, soldes de portefeuilles, NFT et historique des transactions sur de nombreuses blockchains avec Alchemy. L’envoi de fonds n’est pas configuré ici. Nécessite une clé API Alchemy.",
+  "apache-echarts":
+    "Transformez vos chiffres en graphiques avec Apache ECharts : barres, courbes, camemberts, cartes de chaleur, entonnoirs, jauges, diagrammes de Sankey et plus, en PNG ou SVG. Aucun compte nécessaire.",
+  "apache-maven":
+    "Vérifiez la dernière version d’une bibliothèque Java ou Kotlin sur Maven Central, listez ses anciennes versions et confirmez qu’une version existe. Aucun compte nécessaire.",
+  apifox:
+    "Collez un lien Apifox et laissez votre IA lire la définition de cette API : adresse, paramètres et réponses. Lecture seule. Nécessite un jeton d’accès Apifox.",
+  atomgit:
+    "Gérez vos dépôts, tickets, demandes de fusion, versions et pipelines AtomGit. Suppression, archivage et transfert sont bloqués par défaut. Nécessite un jeton AtomGit.",
+  socket:
+    "Vérifiez avec Socket les paquets utilisés par votre projet : notes de sécurité, qualité, entretien et licence pour npm, PyPI et d’autres. Lecture seule. Nécessite une clé API Socket.",
+  icloud:
+    "Lisez, triez et répondez à vos mails iCloud, et gérez calendriers et contacts iCloud. Il peut envoyer et supprimer : réglez d’abord le mode d’envoi. Les rappels exigent un Mac et ne marchent pas ici. Nécessite un mot de passe d’app.",
+  mdn: "Cherchez dans MDN et lisez ses pages sur HTML, CSS, JavaScript, HTTP et les API web, avec la compatibilité des navigateurs. Aucun compte nécessaire.",
+  minio:
+    "Listez les compartiments et fichiers de votre serveur MinIO, lisez et envoyez des fichiers, créez des compartiments et partagez des liens. Il peut aussi supprimer des fichiers. Votre serveur doit être accessible depuis internet.",
+  openzeppelin:
+    "Générez des contrats intelligents à partir des bibliothèques OpenZeppelin : jetons, NFT, gouvernance et comptes, en Solidity, Cairo, Stylus et Stellar. Il écrit le code sans jamais le déployer. Aucun compte nécessaire.",
+  "radix-ui":
+    "Parcourez les thèmes, primitives et couleurs de Radix UI : code source des composants, documentation et étapes d’installation. Aucun compte nécessaire ; un jeton GitHub relève la limite horaire.",
+  retool:
+    "Gérez une organisation Retool : applications, dossiers, workflows, ressources, utilisateurs, groupes et journaux d’audit. Il peut créer et supprimer des applications et désactiver des utilisateurs. Nécessite un jeton API Retool.",
+  ups: "Suivez vos colis UPS, comparez tarifs et délais, trouvez des points de dépôt, créez des étiquettes et réservez des enlèvements. Il démarre dans l’environnement de test d’UPS. Nécessite des identifiants développeur UPS.",
+  vercel:
+    "Listez vos projets et déploiements Vercel et lisez les journaux de construction pour comprendre un échec. Il peut aussi créer, annuler et promouvoir des déploiements. Nécessite un jeton Vercel.",
+  "apache-doris":
+    "Interrogez une base Apache Doris avec vos mots : parcourez les tables, lancez du SQL en lecture seule, expliquez les requêtes lentes et vérifiez le cluster. Votre base doit être accessible depuis internet, sinon le serveur s’arrête au démarrage.",
+  "league-of-legends":
+    "Consultez joueurs, classements, historique des parties, parties en cours, rotation des champions et Clash de League of Legends. Nécessite une clé API Riot Games ; une clé de développement expire toutes les 24 heures.",
+  teradata:
+    "Explorez une base Teradata : listez les tables, prévisualisez et profilez les données, vérifiez leur qualité et lancez du SQL. Rien ne bloque le SQL qui modifie : connectez un compte en lecture seule. Votre base doit être accessible depuis internet.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -2282,6 +2319,43 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "bilibili.BILIBILI_BILI_JCT": "Cookie bili_jct, avec SESSDATA.",
   "bilibili.BILIBILI_DEDEUSERID": "Cookie DedeUserID, avec SESSDATA.",
   "dailymotion.APIFY_TOKEN": "Jeton API, depuis les réglages de votre compte Apify.",
+  "tomtom.TOMTOM_API_KEY": "Clé API, depuis le portail développeur TomTom.",
+  "mui.MUI_RECIPES_API_KEY":
+    "Clé MUI Recipes. Utile seulement pour générer des composants à partir d’une demande.",
+  "alchemy.ALCHEMY_API_KEY": "Clé API, depuis le tableau de bord Alchemy.",
+  "apifox.APIFOX_ACCESS_TOKEN": "Jeton d’accès, depuis les réglages de votre compte Apifox.",
+  "atomgit.ATOMGIT_TOKEN": "Jeton d’accès personnel, depuis vos réglages AtomGit.",
+  "socket.SOCKET_API_KEY": "Clé API avec le droit packages:list, depuis le tableau de bord Socket.",
+  "icloud.IMAP_USER": "Votre adresse e-mail iCloud.",
+  "icloud.IMAP_PASSWORD":
+    "Mot de passe d’app créé sur account.apple.com, pas votre mot de passe Apple.",
+  "icloud.ICLOUD_MCP_SEND_MODE":
+    "on (par défaut) envoie les mails, drafts enregistre seulement des brouillons, off refuse.",
+  "minio.MINIO_ENDPOINT": "Adresse du serveur sans https://, par exemple minio.exemple.fr.",
+  "minio.MINIO_PORT": "Port. 9000 par défaut, souvent 443 avec SSL.",
+  "minio.MINIO_SSL": "Mettez true pour vous connecter en https.",
+  "minio.MINIO_ACCESS_KEY": "Clé d’accès. Une clé limitée aux bons compartiments est plus sûre.",
+  "minio.MINIO_SECRET_KEY": "Clé secrète associée à la clé d’accès.",
+  "radix-ui.GITHUB_PERSONAL_ACCESS_TOKEN":
+    "Jeton GitHub sans aucun droit, pour passer de 60 à 5 000 requêtes par heure.",
+  "retool.RETOOL_URL": "Adresse de votre Retool, par exemple https://exemple.retool.com.",
+  "retool.RETOOL_API_KEY":
+    "Jeton API depuis Settings > API. Donnez-lui seulement la lecture pour empêcher les modifications.",
+  "ups.UPS_CLIENT_ID": "Identifiant client de votre app sur developer.ups.com.",
+  "ups.UPS_CLIENT_SECRET": "Clé secrète de la même app.",
+  "ups.UPS_ACCOUNT_NUMBER": "Numéro de compte UPS, nécessaire pour les tarifs et les envois.",
+  "ups.UPS_ENVIRONMENT":
+    "sandbox (par défaut) ou production. En production, étiquettes et enlèvements sont facturés.",
+  "vercel.VERCEL_TOKEN": "Jeton d’accès, depuis les réglages de votre compte Vercel.",
+  "vercel.VERCEL_TEAM_ID": "Identifiant d’équipe, pour travailler sur les projets d’une équipe.",
+  "apache-doris.DORIS_HOST": "Adresse du frontend Doris.",
+  "apache-doris.DORIS_PORT": "Port MySQL du frontend. 9030 par défaut.",
+  "apache-doris.DORIS_USER": "Nom d’utilisateur. Un compte en lecture seule est plus sûr.",
+  "apache-doris.DORIS_PASSWORD": "Mot de passe de cet utilisateur.",
+  "apache-doris.DORIS_DATABASE": "Base par défaut.",
+  "league-of-legends.RIOT_API_KEY": "Clé API, depuis developer.riotgames.com.",
+  "teradata.DATABASE_URI":
+    "Adresse avec utilisateur et mot de passe : teradata://utilisateur:motdepasse@hote:1025/utilisateur.",
 };
 
 /** The server's description in a locale (French falls back to the seed's English). */
