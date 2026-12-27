@@ -1158,6 +1158,46 @@ export const FR_DESCRIPTIONS: Record<string, string> = {
     "Demandez combien de temps vous avez codé aujourd’hui ou sur une période, par projet, langage et éditeur, depuis votre compte WakaTime. Serveur communautaire en lecture seule, nécessite une clé API WakaTime.",
   wasabi:
     "Gérez votre stockage cloud Wasabi : listez, créez et supprimez des espaces, parcourez et supprimez des fichiers, et créez des liens de téléchargement temporaires. Serveur communautaire, nécessite une clé d’accès Wasabi.",
+  "apache-flink":
+    "Surveillez votre cluster Apache Flink : listez les tâches, comprenez pourquoi l’une a échoué, vérifiez les points de reprise, les étapes lentes, les mesures et les journaux. Lecture seule : il ne peut ni arrêter ni modifier une tâche. Serveur communautaire, l’adresse de votre Flink doit être accessible depuis internet.",
+  conan:
+    "Travaillez avec les paquets C et C++ grâce à Conan : trouvez une bibliothèque, comparez ses versions et ses options, vérifiez les licences d’un projet et créez-en un nouveau. Serveur officiel de l’équipe Conan, aucun compte nécessaire.",
+  groupme:
+    "Suivez vos conversations GroupMe : lisez les groupes et les messages privés, cherchez dans l’historique et répondez. Il envoie des messages en votre nom. Serveur communautaire, nécessite un jeton d’accès GroupMe gratuit.",
+  mixcloud:
+    "Explorez les émissions de radio et les mix de DJ sur Mixcloud : cherchez des émissions, des artistes et des genres, et voyez ce qui est populaire ou nouveau. Avec un jeton, il peut aussi suivre, mettre en favori et republier pour vous. Serveur communautaire, aucun compte nécessaire pour parcourir.",
+  modelscope:
+    "Cherchez dans ModelScope, la communauté d’IA ouverte d’Alibaba : trouvez des modèles, des jeux de données, des applications de démonstration, des articles de recherche et des serveurs MCP, et créez des images à partir d’un texte. Serveur officiel, un jeton gratuit est nécessaire pour les images.",
+  pastebin:
+    "Partagez du texte et du code sur Pastebin : créez des pastes publics, non listés ou privés, listez les vôtres et supprimez-les. Serveur communautaire, nécessite la clé développeur gratuite de votre compte Pastebin.",
+  "stack-exchange":
+    "Cherchez dans Stack Overflow et les autres sites Stack Exchange : collez une erreur pour trouver les discussions qui en parlent, lisez une question avec ses meilleures réponses et explorez un sujet. Serveur communautaire en lecture seule, aucun compte nécessaire.",
+  tablecheck:
+    "Gérez votre restaurant sur TableCheck : vérifiez les tables libres, traitez les réservations, les clients et les abonnements, et bloquez des créneaux. Il peut créer, modifier, annuler et supprimer. Serveur communautaire, nécessite une clé API TableCheck.",
+  "app-store":
+    "Étudiez les applications de l’App Store d’Apple : cherchez des applications, comparez des concurrents, voyez les classements par pays, et lisez les avis et les captures d’écran. Serveur communautaire en lecture seule, aucun compte nécessaire.",
+  unity:
+    "Donnez à votre IA la référence exacte des scripts Unity : cherchez des classes et des méthodes, obtenez la bonne signature et voyez ce qui est obsolète, pour Unity 2022, 2023 et 6. Il ne contrôle pas votre éditeur. Serveur communautaire, aucun compte nécessaire.",
+  mariadb:
+    "Interrogez votre base MariaDB avec vos mots : explorez ses tables et lisez ses données. Lecture seule par défaut ; vous choisissez s’il peut aussi écrire, supprimer ou modifier les tables. Serveur communautaire, votre base doit être accessible depuis internet.",
+  picnic:
+    "Préparez vos courses Picnic : cherchez des produits, remplissez le panier, trouvez moins cher, voyez les promotions et choisissez un créneau de livraison. Il ne peut pas passer la commande : vous confirmez dans l’application. Serveur communautaire pour les Pays-Bas, l’Allemagne et la France.",
+  padlet:
+    "Travaillez avec vos murs Padlet : créez un mur en une phrase, lisez ses publications et commentaires, ajoutez des publications, répondez et réagissez. Serveur communautaire, nécessite une clé API Padlet, réservée aux abonnements payants.",
+  overleaf:
+    "Travaillez sur vos documents Overleaf : lisez vos fichiers LaTeX, passez d’une section à l’autre, et modifiez un fichier ou une section. Il écrit dans votre vrai projet. Serveur communautaire, nécessite l’accès Git d’Overleaf, inclus dans les abonnements payants.",
+  "akamai-cloud":
+    "Consultez votre compte Akamai Cloud (anciennement Linode) : serveurs, bases de données, Kubernetes, stockage, domaines, factures et limites, ainsi que les prix et des estimations de coût. Serveur officiel en lecture seule ; les prix fonctionnent sans compte.",
+  adonisjs:
+    "Donnez à votre IA la documentation d’AdonisJS, versions 5 à 7, avec les modèles Edge, l’outil de base de données Lucid et les paquets officiels. Serveur communautaire en lecture seule, aucun compte nécessaire.",
+  siemens:
+    "Cherchez dans les manuels publics d’automatisme Siemens, comme TIA Portal, STEP 7 et WinCC : trouvez une page, lisez-la, parcourez une table des matières et ouvrez la fiche technique d’un produit. Serveur communautaire en lecture seule, aucun compte nécessaire.",
+  celery:
+    "Surveillez vos tâches de fond Celery : voyez quels processus sont actifs et combien de tâches attendent dans chaque file. Serveur communautaire en lecture seule, votre courtier de messages doit être accessible depuis internet.",
+  blazemeter:
+    "Lisez vos tests de charge BlazeMeter : listez les projets et les exécutions, puis voyez le résumé, les erreurs, les critères non respectés et les temps de réponse d’une exécution. Serveur communautaire en lecture seule, nécessite une clé API BlazeMeter.",
+  plurk:
+    "Utilisez le réseau social Plurk : lisez votre fil et les réponses, cherchez dans les messages publics, consultez un profil, publiez et répondez. Il publie en votre nom. Serveur communautaire, nécessite les clés gratuites d’une application Plurk.",
 };
 
 /** French config-field hints, keyed `<slug>.<FIELD>`. */
@@ -2445,6 +2485,56 @@ export const FR_FIELD_DESCRIPTIONS: Record<string, string> = {
   "wasabi.WASABI_REGION": "Région de vos espaces, par exemple eu-central-2.",
   "wasabi.WASABI_ENDPOINT":
     "Adresse de cette région sans https, par exemple s3.eu-central-2.wasabisys.com.",
+  "apache-flink.FLINK_REST_URL":
+    "Adresse de l’API REST de Flink, par exemple https://flink.exemple.com.",
+  "apache-flink.FLINK_REST_TOKEN": "Jeton d’accès, si l’adresse de votre Flink est protégée ainsi.",
+  "groupme.GROUPME_ACCESS_TOKEN":
+    "Jeton d’accès, affiché sur dev.groupme.com après connexion, en cliquant sur Access Token.",
+  "mixcloud.MIXCLOUD_TOKEN": "Jeton d’accès Mixcloud. Utile seulement pour agir sur votre compte.",
+  "modelscope.MODELSCOPE_API_TOKEN":
+    "Jeton gratuit depuis modelscope.cn/my/myaccesstoken. Nécessaire pour créer des images.",
+  "pastebin.PASTEBIN_DEV_KEY":
+    "Clé développeur, affichée sur pastebin.com/doc_api une fois connecté.",
+  "pastebin.PASTEBIN_USER_KEY":
+    "Clé utilisateur. Utile seulement pour les pastes privés, et pour lister ou supprimer les vôtres.",
+  "stack-exchange.STACKEXCHANGE_KEY":
+    "Clé gratuite depuis stackapps.com. Fait passer la limite de 300 à 10 000 requêtes par jour.",
+  "stack-exchange.SE_DEFAULT_SITE":
+    "Site consulté par défaut, par exemple stackoverflow ou serverfault.",
+  "tablecheck.TABLECHECK_API_KEY": "Clé API fournie par TableCheck pour votre restaurant.",
+  "unity.UNITY_VERSION":
+    "Votre version d’Unity : 2022, 2023, 6 ou une version précise comme 6000.3.",
+  "mariadb.MARIADB_HOST": "Adresse du serveur de base de données.",
+  "mariadb.MARIADB_PORT": "Port, 3306 par défaut.",
+  "mariadb.MARIADB_USER": "Nom d’utilisateur. Un utilisateur en lecture seule est plus sûr.",
+  "mariadb.MARIADB_PASSWORD": "Mot de passe de cet utilisateur.",
+  "mariadb.MARIADB_DATABASE": "Nom de la base de données.",
+  "mariadb.MCP_PERMISSIONS":
+    "Ce qu’il peut faire : read (par défaut), ou une liste comme read,write. Aussi delete et ddl.",
+  "picnic.PICNIC_AUTH_KEY":
+    "Clé affichée par la commande npx picnic-mcp login, lancée une fois sur votre ordinateur.",
+  "picnic.PICNIC_COUNTRY_CODE": "NL (par défaut), DE ou FR.",
+  "padlet.PADLET_API_KEY": "Clé API depuis la section Développeur de vos réglages Padlet.",
+  "overleaf.OVERLEAF_PROJECT_ID":
+    "Identifiant du projet : la dernière partie de son adresse sur overleaf.com.",
+  "overleaf.OVERLEAF_GIT_TOKEN":
+    "Jeton d’authentification Git, depuis les réglages du compte Overleaf.",
+  "akamai-cloud.LINODE_TOKEN":
+    "Jeton d’accès personnel en lecture seule, depuis cloud.linode.com. Inutile pour les prix.",
+  "celery.CELERY_BROKER_URL":
+    "Adresse de votre courtier Redis ou RabbitMQ, avec son mot de passe, par exemple rediss://:motdepasse@hote:6379/0.",
+  "blazemeter.BASE_URL": "Adresse de BlazeMeter : https://a.blazemeter.com.",
+  "blazemeter.BZM_USERNAME":
+    "Identifiant de la clé API, depuis la page API Keys de vos réglages BlazeMeter.",
+  "blazemeter.BZM_PASSWORD": "Secret de la clé API qui va avec.",
+  "blazemeter.BZM_WORKSPACE_ID": "Espace de travail utilisé par défaut pour lister les projets.",
+  "blazemeter.BZM_ACCOUNT_ID": "Compte utilisé par défaut pour lister les espaces de travail.",
+  "plurk.PLURK_CONSUMER_KEY":
+    "Clé de l’application, depuis plurk.com/PlurkApp une fois l’application créée.",
+  "plurk.PLURK_CONSUMER_SECRET": "Secret de l’application, depuis la même page.",
+  "plurk.PLURK_ACCESS_TOKEN":
+    "Jeton d’accès, créé avec le lien de console de test de votre application.",
+  "plurk.PLURK_ACCESS_TOKEN_SECRET": "Secret du jeton d’accès qui va avec.",
 };
 
 /** The server's description in a locale (French falls back to the seed's English). */
