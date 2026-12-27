@@ -12657,6 +12657,950 @@ export const OFFICIAL_MCPS: SeedEntry[] = [
       },
     },
   },
+  // ── Added 2026-12-26 (niche batch 21) ──
+  {
+    // npm: bambu-lab-mcp, community server. The Bambu Studio and error code tools read files on the user's own computer, so only the wiki tools work when hosted.
+    slug: "bambu-lab",
+    name: "Bambu Lab",
+    description:
+      "Get answers about your Bambu Lab 3D printer: search the official wiki and read its guides on setup, upkeep and repairs. The tools that read Bambu Studio files or error codes only work on your own computer, not from here. Community server, no account needed.",
+    repoUrl: "https://github.com/Sh0oya/bambu-lab-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y bambu-lab-mcp@1.1.0",
+    version: "1.1.0",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: @kiptilyi/basecamp-mcp, community server.
+    slug: "basecamp",
+    name: "Basecamp",
+    description:
+      "Work with your Basecamp projects: read and write messages, to-dos, comments, documents and card tables, and look up people. It can edit and archive items. Community server, requires a Basecamp app you register for free.",
+    repoUrl: "https://github.com/kiptilyi/basecamp-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @kiptilyi/basecamp-mcp@1.1.1",
+    version: "1.1.1",
+    configSchema: {
+      properties: {
+        BASECAMP_CLIENT_ID: {
+          type: "string",
+          required: true,
+          description: "Client ID of your Basecamp app, from launchpad.37signals.com/integrations.",
+        },
+        BASECAMP_CLIENT_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Client secret of the same app.",
+        },
+        BASECAMP_REFRESH_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Refresh token obtained when you authorise the app on your account.",
+        },
+        BASECAMP_ACCOUNT_ID: {
+          type: "string",
+          required: true,
+          description: "Account number: the digits after 3.basecamp.com/ in your address bar.",
+        },
+        BASECAMP_USER_AGENT: {
+          type: "string",
+          required: true,
+          description: "Name and contact that Basecamp asks for, such as My app (me@example.com).",
+        },
+      },
+    },
+  },
+  {
+    // npm: @fetchswap/cardano-mcp, published by the Fetch aggregator. cardano_build_swap only returns an unsigned transaction.
+    slug: "cardano",
+    name: "Cardano",
+    description:
+      "Look up Cardano tokens: find one by name, see its latest price, compare swap quotes across exchanges and browse yield figures. It never signs or sends a transaction. Community server by the Fetch aggregator, no account needed.",
+    repoUrl: "https://github.com/ADA-Markets/fetch-cardano-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @fetchswap/cardano-mcp@0.1.0",
+    version: "0.1.0",
+    configSchema: {
+      properties: {
+        FETCH_API_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "Free Fetch partner key. Only needed for higher limits.",
+        },
+      },
+    },
+  },
+  {
+    // npm: codeforces-mcp-server, community server, no public repository.
+    slug: "codeforces",
+    name: "Codeforces",
+    description:
+      "Follow competitive programming on Codeforces: look up a player and their rating, upcoming contests, standings, submissions, and search problems by topic. Read-only community server, no account needed.",
+    repoUrl: "https://www.npmjs.com/package/codeforces-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y codeforces-mcp-server@1.0.2",
+    version: "1.0.2",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: mcp-kafka, community server, no public repository.
+    slug: "apache-kafka",
+    name: "Apache Kafka",
+    description:
+      "Look inside an Apache Kafka cluster: list topics and consumer groups, measure how far behind a group is, read recent messages, send one and change settings. Your brokers must be reachable from the internet. Community server.",
+    repoUrl: "https://www.npmjs.com/package/mcp-kafka",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y mcp-kafka@1.2.6",
+    version: "1.2.6",
+    configSchema: {
+      properties: {
+        KAFKA_BROKERS: {
+          type: "string",
+          required: true,
+          description: "Broker addresses separated by commas, such as broker1.example.com:9092.",
+        },
+        KAFKA_USERNAME: {
+          type: "string",
+          description: "SASL user name, if your cluster asks for one.",
+        },
+        KAFKA_PASSWORD: { type: "string", secret: true, description: "SASL password." },
+        KAFKA_SASL_MECHANISM: {
+          type: "string",
+          description: "plain (default), scram-sha-256 or scram-sha-512.",
+        },
+        KAFKA_SSL: { type: "string", description: "Set to true for an encrypted connection." },
+      },
+    },
+  },
+  {
+    // npm: igdb-mcp-server, community server; its repository is private.
+    slug: "igdb",
+    name: "IGDB",
+    description:
+      "Search the IGDB video game database by title and get a game's full details: release dates, platforms, genres, studios and scores. Read-only community server, requires a free Twitch developer app.",
+    repoUrl: "https://www.npmjs.com/package/igdb-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y igdb-mcp-server@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        IGDB_CLIENT_ID: {
+          type: "string",
+          required: true,
+          description: "Client ID of your Twitch app, from dev.twitch.tv/console.",
+        },
+        IGDB_CLIENT_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Client secret of the same Twitch app.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @line/line-bot-mcp-server, official server; 0.3.2 is the last version without a bundled browser, and 0.5 needs Node 22.
+    slug: "line",
+    name: "LINE",
+    description:
+      "Send messages from your LINE Official Account, to one person or to all its followers, read a contact's profile, check your message quota and manage rich menus. Official server, requires a LINE channel access token.",
+    repoUrl: "https://github.com/line/line-bot-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @line/line-bot-mcp-server@0.3.2",
+    version: "0.3.2",
+    configSchema: {
+      properties: {
+        CHANNEL_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description:
+            "Channel access token of your Messaging API channel, from the LINE Developers Console.",
+        },
+        DESTINATION_USER_ID: {
+          type: "string",
+          description: "User ID that receives messages when none is given.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: looker-mcp-server, community server, started with its explore, query, schema and content groups; the administration groups stay off.
+    slug: "looker",
+    name: "Looker",
+    description:
+      "Ask questions about your Looker data: browse models and explores, run queries and SQL, and find dashboards and saved reports. It can also create, change and delete reports and dashboards. User management is turned off here. Community server, requires Looker API credentials.",
+    repoUrl: "https://github.com/ultrathink-solutions/looker-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx looker-mcp-server@0.26.1 --groups explore,query,schema,content",
+    version: "0.26.1",
+    configSchema: {
+      properties: {
+        LOOKER_BASE_URL: {
+          type: "string",
+          required: true,
+          description: "Address of your Looker, such as https://mycompany.looker.com.",
+        },
+        LOOKER_CLIENT_ID: {
+          type: "string",
+          required: true,
+          description: "API client ID, from your Looker user's API keys.",
+        },
+        LOOKER_CLIENT_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API client secret that goes with it.",
+        },
+      },
+    },
+  },
+  {
+    // npm: mantine-mcp, community server; its repository is private.
+    slug: "mantine",
+    name: "Mantine",
+    description:
+      "Give your AI the documentation of the Mantine React components and hooks: search them, read how to use one and get the install command. Read-only community server, no account needed.",
+    repoUrl: "https://www.npmjs.com/package/mantine-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y mantine-mcp@1.0.2",
+    version: "1.0.2",
+    configSchema: { properties: {} },
+  },
+  {
+    // PyPI: polars-mcp, community server, no public repository.
+    slug: "polars",
+    name: "Polars",
+    description:
+      "Give your AI the exact documentation of the Polars data library for Python: search functions, read their help and follow guides, including moving from pandas. Read-only community server, no account needed.",
+    repoUrl: "https://pypi.org/project/polars-mcp/",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --with mcp~=1.0 polars-mcp@0.2.1",
+    version: "0.2.1",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: @rigel-protocol/solana-mcp, community server, read-only by design.
+    slug: "solana",
+    name: "Solana",
+    description:
+      "Look at the Solana blockchain: check a wallet's balance, inspect a token, see who created it and spot common warning signs of a scam. It never asks for a private key and cannot send funds. Community server, no account needed.",
+    repoUrl: "https://github.com/sylenzor/rigelonchain",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @rigel-protocol/solana-mcp@1.2.4",
+    version: "1.2.4",
+    configSchema: {
+      properties: {
+        SOLANA_RPC_URL: {
+          type: "string",
+          secret: true,
+          description:
+            "Your own RPC address. The free public one is used otherwise, with low limits.",
+        },
+      },
+    },
+  },
+  {
+    // npm: spinnaker-mcp, community server; it downloads its program from its GitHub releases and checks it against checksums shipped in the package.
+    slug: "spinnaker",
+    name: "Spinnaker",
+    description:
+      "Follow your Spinnaker deployments: applications, pipelines, past and running executions, clusters and load balancers. Read-only unless you turn on changes. Your Spinnaker Gate must be reachable from the internet. Community server.",
+    repoUrl: "https://github.com/GeiserX/spinnaker-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y spinnaker-mcp@0.4.3",
+    version: "0.4.3",
+    configSchema: {
+      properties: {
+        GATE_URL: {
+          type: "string",
+          required: true,
+          description: "Address of your Spinnaker Gate, such as https://spin-gate.example.com.",
+        },
+        GATE_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "Bearer token for Gate, if it asks for one.",
+        },
+        TOOLSETS: {
+          type: "string",
+          description:
+            "Leave empty for read-only. Set to all to let the AI start, stop and edit pipelines.",
+        },
+      },
+    },
+  },
+  {
+    // npm: starling-bank-mcp, community server. Payments also need a signing key that this listing does not ask for.
+    slug: "starling-bank",
+    name: "Starling Bank",
+    description:
+      "See your Starling Bank accounts: balances, transactions, cards, direct debits and savings goals. It can also lock a card and move money to savings, so give the token only the read permissions if you just want to look. Community server.",
+    repoUrl: "https://github.com/domdomegg/starling-bank-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y starling-bank-mcp@2.0.0",
+    version: "2.0.0",
+    configSchema: {
+      properties: {
+        STARLING_BANK_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description:
+            "Personal access token, from developer.starlingbank.com. Tick only the permissions you need.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: steamdb-mcp, community server; it reads Steam's own data and SteamSpy, not a SteamDB account.
+    slug: "steamdb",
+    name: "SteamDB",
+    description:
+      "Search Steam games and see details, current player counts, top charts and recent news. Community server that reads public Steam and SteamSpy data, no account needed.",
+    repoUrl: "https://github.com/irfanmaulanaak/steamdb-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --with mcp~=1.0 steamdb-mcp@0.1.0",
+    version: "0.1.0",
+    configSchema: {
+      properties: {
+        STEAM_API_KEY: {
+          type: "string",
+          secret: true,
+          description: "Steam Web API key. Only needed to read a player's library.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @tarasrushchak/storyblok-mcp-server, community server.
+    slug: "storyblok",
+    name: "Storyblok",
+    description:
+      "Manage your Storyblok content: find, write, publish and delete stories, and handle components, assets and data sources. Community server, requires a Storyblok personal access token.",
+    repoUrl: "https://github.com/TarasKhust/storyblok-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @tarasrushchak/storyblok-mcp-server@0.1.1",
+    version: "0.1.1",
+    configSchema: {
+      properties: {
+        STORYBLOK_PERSONAL_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Personal access token, from your Storyblok account settings.",
+        },
+        STORYBLOK_SPACE_ID: {
+          type: "string",
+          required: true,
+          description: "Number of your space, from its settings.",
+        },
+        STORYBLOK_REGION: {
+          type: "string",
+          description: "Region of your space: eu (default), us, ca or ap.",
+        },
+      },
+    },
+  },
+  {
+    // npm: svgo-mcp, community server, no public repository.
+    slug: "svgo",
+    name: "SVGO",
+    description:
+      "Paste an SVG image and get a lighter version of it, made with SVGO, along with the size saved. Community server, no account needed.",
+    repoUrl: "https://www.npmjs.com/package/svgo-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y svgo-mcp@0.1.1",
+    version: "0.1.1",
+    configSchema: { properties: {} },
+  },
+  {
+    // npm: tidal-mcp, community server. The login tool opens a page on the machine that runs the server, so account tools do not work when hosted.
+    slug: "tidal",
+    name: "TIDAL",
+    description:
+      "Explore the TIDAL catalogue: search tracks, albums, artists and playlists, and find similar music. Your own playlists and favourites are not reachable from here. Community server, requires a free TIDAL developer app.",
+    repoUrl: "https://github.com/teobouancheau/tidal-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y tidal-mcp@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        TIDAL_CLIENT_ID: {
+          type: "string",
+          required: true,
+          description: "Client ID of your app, from developer.tidal.com.",
+        },
+        TIDAL_CLIENT_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Client secret of the same app.",
+        },
+        TIDAL_DEFAULT_COUNTRY: {
+          type: "string",
+          description: "Two-letter country code, such as FR. US by default.",
+        },
+      },
+    },
+  },
+  {
+    // npm: wakatime-mcp, community server, no public repository.
+    slug: "wakatime",
+    name: "WakaTime",
+    description:
+      "Ask how much time you spent coding today or over a period, by project, language and editor, from your WakaTime account. Read-only community server, requires a WakaTime API key.",
+    repoUrl: "https://www.npmjs.com/package/wakatime-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y wakatime-mcp@0.0.2",
+    version: "0.0.2",
+    configSchema: {
+      properties: {
+        WAKATIME_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Secret API key, from your WakaTime settings.",
+        },
+      },
+    },
+  },
+  {
+    // npm: wasabi-mcp, community server; 1.0.0 is the last version that talks over stdio, 2.x only serves HTTP.
+    slug: "wasabi",
+    name: "Wasabi",
+    description:
+      "Manage your Wasabi cloud storage: list, create and delete buckets, browse and delete files, and create temporary download links. Community server, requires a Wasabi access key.",
+    repoUrl: "https://github.com/danielrosehill/Wasabi-S3-MCP",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y wasabi-mcp@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        WASABI_ACCESS_KEY_ID: {
+          type: "string",
+          required: true,
+          description:
+            "Access key, from the Wasabi console. A key limited to the buckets you need is safer.",
+        },
+        WASABI_SECRET_ACCESS_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Secret key that goes with it.",
+        },
+        WASABI_REGION: {
+          type: "string",
+          required: true,
+          description: "Region of your buckets, such as eu-central-2.",
+        },
+        WASABI_ENDPOINT: {
+          type: "string",
+          required: true,
+          description:
+            "Address of that region without https, such as s3.eu-central-2.wasabisys.com.",
+        },
+      },
+    },
+  },
+  // ── Added 2026-12-27 (niche batch 22) ──
+  {
+    // PyPI: flink-mcp-server, community server.
+    slug: "apache-flink",
+    name: "Apache Flink",
+    description:
+      "Monitor your Apache Flink cluster: list jobs, see why one failed, check checkpoints, slow steps, metrics and logs. Read-only, so it cannot stop or change a job. Community server, your Flink address must be reachable from the internet.",
+    repoUrl: "https://github.com/hakkiburakalks/flink-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx flink-mcp-server@0.4.4",
+    version: "0.4.4",
+    configSchema: {
+      properties: {
+        FLINK_REST_URL: {
+          type: "string",
+          required: true,
+          description: "Address of the Flink REST API, such as https://flink.example.com.",
+        },
+        FLINK_REST_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "Access token, if your Flink address is protected by one.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: conan-mcp, official server by the Conan team. Imports mcp.server.fastmcp, removed in mcp 2.x.
+    slug: "conan",
+    name: "Conan",
+    description:
+      "Work with C and C++ packages through Conan: find a library, compare its versions and options, check the licences of a project and create a new one. Official server by the Conan team, no account needed.",
+    repoUrl: "https://github.com/conan-io/conan-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --with mcp~=1.0 conan-mcp@0.1.0",
+    version: "0.1.0",
+    configSchema: { properties: {} },
+  },
+  {
+    // PyPI: groupme-mcp-server, community server. Telemetry only runs when an OTEL endpoint is set.
+    slug: "groupme",
+    name: "GroupMe",
+    description:
+      "Catch up on your GroupMe chats: read groups and direct messages, search the history and reply. It sends messages as you. Community server, requires a free GroupMe access token.",
+    repoUrl: "https://github.com/oddrationale/groupme-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx groupme-mcp-server@0.5.0",
+    version: "0.5.0",
+    configSchema: {
+      properties: {
+        GROUPME_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description:
+            "Access token, shown when you sign in at dev.groupme.com and click Access Token.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: mixcloud-mcp-server, community server. Uploads read files from the server machine, so they are not useful when hosted.
+    slug: "mixcloud",
+    name: "Mixcloud",
+    description:
+      "Explore Mixcloud radio shows and DJ mixes: search shows, artists and genres, and see what is popular or new. With a token it can also follow, favorite and repost for you. Community server, no account needed to browse.",
+    repoUrl: "https://github.com/muntag/mixcloud-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mixcloud-mcp-server@0.1.1",
+    version: "0.1.1",
+    configSchema: {
+      properties: {
+        MIXCLOUD_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "Mixcloud access token. Only needed for actions on your account.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: modelscope-mcp-server, official server.
+    slug: "modelscope",
+    name: "ModelScope",
+    description:
+      "Search ModelScope, Alibaba’s open AI community: find models, datasets, demo apps, research papers and MCP servers, and create images from text. Official server, a free token is needed for images.",
+    repoUrl: "https://github.com/modelscope/modelscope-mcp-server",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx modelscope-mcp-server@0.2.1",
+    version: "0.2.1",
+    configSchema: {
+      properties: {
+        MODELSCOPE_API_TOKEN: {
+          type: "string",
+          secret: true,
+          description: "Free token from modelscope.cn/my/myaccesstoken. Needed to create images.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: mcp-pastebin, community server.
+    slug: "pastebin",
+    name: "Pastebin",
+    description:
+      "Share text and code on Pastebin: create public, unlisted or private pastes, list yours and delete them. Community server, requires the free developer key of your Pastebin account.",
+    repoUrl: "https://github.com/neopunisher/py-pastebin-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mcp-pastebin@0.1.0",
+    version: "0.1.0",
+    configSchema: {
+      properties: {
+        PASTEBIN_DEV_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Developer API key, shown on pastebin.com/doc_api once signed in.",
+        },
+        PASTEBIN_USER_KEY: {
+          type: "string",
+          secret: true,
+          description: "User key. Only needed for private pastes, and to list or delete yours.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: stackexchange-mcp, community server.
+    slug: "stack-exchange",
+    name: "Stack Exchange",
+    description:
+      "Search Stack Overflow and the other Stack Exchange sites: paste an error to find matching threads, read a question with its best answers and explore a topic. Read-only community server, no account needed.",
+    repoUrl: "https://github.com/YashLimbani/stackexchange-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx stackexchange-mcp@0.1.2",
+    version: "0.1.2",
+    configSchema: {
+      properties: {
+        STACKEXCHANGE_KEY: {
+          type: "string",
+          secret: true,
+          description:
+            "Free key from stackapps.com. Raises the daily limit from 300 to 10,000 requests.",
+        },
+        SE_DEFAULT_SITE: {
+          type: "string",
+          description: "Site searched by default, such as stackoverflow or serverfault.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: mcp-tablecheck, community server.
+    slug: "tablecheck",
+    name: "TableCheck",
+    description:
+      "Manage your restaurant on TableCheck: check free tables, handle bookings, customers and memberships, and block time slots. It can create, change, cancel and delete. Community server, requires a TableCheck API key.",
+    repoUrl: "https://github.com/asgard-ai-platform/mcp-tablecheck",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mcp-tablecheck@0.1.0",
+    version: "0.1.0",
+    configSchema: {
+      properties: {
+        TABLECHECK_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key provided by TableCheck for your restaurant.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: appstore-mcp, community server. Needs fastmcp 3: it fails to start with the newest release. Anthropic and OpenAI keys are optional, for review digests only.
+    slug: "app-store",
+    name: "App Store",
+    description:
+      "Research apps on the Apple App Store: search apps, compare competitors, see the top charts by country, and read reviews and screenshots. Read-only community server, no account needed.",
+    repoUrl: "https://github.com/LaurMost/appstore-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --with fastmcp~=3.0 appstore-mcp@0.1.0",
+    version: "0.1.0",
+    configSchema: { properties: {} },
+  },
+  {
+    // PyPI: unity-api-mcp, community server. Downloads a 20-30 MB documentation database on first start.
+    slug: "unity",
+    name: "Unity",
+    description:
+      "Give your AI the exact Unity scripting reference: search classes and methods, get the right signature and see what is deprecated, for Unity 2022, 2023 and 6. It does not control your editor. Community server, no account needed.",
+    repoUrl: "https://github.com/fuatcankoseoglu/unity-api-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx unity-api-mcp@2.1.2",
+    version: "2.1.2",
+    configSchema: {
+      properties: {
+        UNITY_VERSION: {
+          type: "string",
+          description: "Your Unity version: 2022, 2023, 6 or a precise one such as 6000.3.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @easy-mcps/mariadb-mcp-server, community server. Only the read tool exists unless MCP_PERMISSIONS says otherwise.
+    slug: "mariadb",
+    name: "MariaDB",
+    description:
+      "Query your MariaDB database in plain words: explore its tables and read its data. Read-only by default; you choose whether it may also write, delete or change tables. Community server, your database must be reachable from the internet.",
+    repoUrl: "https://github.com/Code-suphub/easy-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @easy-mcps/mariadb-mcp-server@1.0.8",
+    version: "1.0.8",
+    configSchema: {
+      properties: {
+        MARIADB_HOST: {
+          type: "string",
+          required: true,
+          description: "Address of the database server.",
+        },
+        MARIADB_PORT: { type: "string", description: "Port, 3306 by default." },
+        MARIADB_USER: {
+          type: "string",
+          required: true,
+          description: "User name. A read-only user is safest.",
+        },
+        MARIADB_PASSWORD: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Password of that user.",
+        },
+        MARIADB_DATABASE: { type: "string", required: true, description: "Name of the database." },
+        MCP_PERMISSIONS: {
+          type: "string",
+          description:
+            "What it may do: read (default), or a list such as read,write. Also delete and ddl.",
+        },
+      },
+    },
+  },
+  {
+    // npm: picnic-mcp, community server. No tool places an order.
+    slug: "picnic",
+    name: "Picnic",
+    description:
+      "Prepare your Picnic groceries: search products, fill the cart, find cheaper alternatives, see promotions and pick a delivery slot. It cannot place the order: you confirm in the app. Community server for the Netherlands, Germany and France.",
+    repoUrl: "https://github.com/MRVDH/picnic-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y picnic-mcp@1.3.1",
+    version: "1.3.1",
+    configSchema: {
+      properties: {
+        PICNIC_AUTH_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description:
+            "Key printed by the command npx picnic-mcp login, run once on your own computer.",
+        },
+        PICNIC_COUNTRY_CODE: { type: "string", description: "NL (default), DE or FR." },
+      },
+    },
+  },
+  {
+    // npm: padlet-mcp, community server.
+    slug: "padlet",
+    name: "Padlet",
+    description:
+      "Work with your Padlet boards: create a board from one sentence, read its posts and comments, add posts, reply and react. Community server, requires a Padlet API key, which needs a paid plan.",
+    repoUrl: "https://github.com/mathruffian-dot/padlet-mcp",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y padlet-mcp@0.1.0",
+    version: "0.1.0",
+    configSchema: {
+      properties: {
+        PADLET_API_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key from the Developer section of your Padlet settings.",
+        },
+      },
+    },
+  },
+  {
+    // npm: @mjyoo2/overleaf-mcp, community server. Works through the Git access of Overleaf.
+    slug: "overleaf",
+    name: "Overleaf",
+    description:
+      "Work on your Overleaf documents: read your LaTeX files, move through sections, and edit a file or a section. It writes to your real project. Community server, requires Overleaf’s Git access, included in paid plans.",
+    repoUrl: "https://github.com/mjyoo2/OverleafMCP",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y @mjyoo2/overleaf-mcp@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        OVERLEAF_PROJECT_ID: {
+          type: "string",
+          required: true,
+          description: "Project ID: the last part of the project address on overleaf.com.",
+        },
+        OVERLEAF_GIT_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Git authentication token, from the Overleaf account settings.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: akamai-cloud-mcp, official server.
+    slug: "akamai-cloud",
+    name: "Akamai Cloud",
+    description:
+      "See your Akamai Cloud (formerly Linode) account: servers, databases, Kubernetes, storage, domains, invoices and limits, plus prices and cost estimates. Read-only official server; prices work without an account.",
+    repoUrl: "https://github.com/akamai-developers/akamai-cloud-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx akamai-cloud-mcp@0.1.0",
+    version: "0.1.0",
+    configSchema: {
+      properties: {
+        LINODE_TOKEN: {
+          type: "string",
+          secret: true,
+          description:
+            "Personal access token with read-only scopes, from cloud.linode.com. Not needed for prices.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: adonis-docs-mcp, community server. Imports mcp.server.fastmcp, removed in mcp 2.x.
+    slug: "adonisjs",
+    name: "AdonisJS",
+    description:
+      "Give your AI the AdonisJS documentation, versions 5 to 7, along with the Edge templates, the Lucid database tool and the official packages. Read-only community server, no account needed.",
+    repoUrl: "https://github.com/pimentelleo/adonis-docs-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --with mcp~=1.0 adonis-docs-mcp@0.9.0",
+    version: "0.9.0",
+    configSchema: { properties: {} },
+  },
+  {
+    // PyPI: siemens-docs-mcp, community server.
+    slug: "siemens",
+    name: "Siemens",
+    description:
+      "Search the public Siemens automation manuals, such as TIA Portal, STEP 7 and WinCC: find a page, read it, browse a table of contents and open a product datasheet. Read-only community server, no account needed.",
+    repoUrl: "https://github.com/Czarnak/siemens-docs-mcp",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx siemens-docs-mcp@0.3.0",
+    version: "0.3.0",
+    configSchema: { properties: {} },
+  },
+  {
+    // PyPI: mcp-server-celery, community server.
+    slug: "celery",
+    name: "Celery",
+    description:
+      "Check on your Celery background jobs: see which workers are alive and how many tasks are waiting in each queue. Read-only community server, your message broker must be reachable from the internet.",
+    repoUrl: "https://github.com/arieleven/mcp-server-celery",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx mcp-server-celery@0.1.0",
+    version: "0.1.0",
+    configSchema: {
+      properties: {
+        CELERY_BROKER_URL: {
+          type: "string",
+          required: true,
+          secret: true,
+          description:
+            "Address of your Redis or RabbitMQ broker, with its password, such as rediss://:password@host:6379/0.",
+        },
+      },
+    },
+  },
+  {
+    // npm: blazemeter-mcp, community server. GET requests only.
+    slug: "blazemeter",
+    name: "BlazeMeter",
+    description:
+      "Read your BlazeMeter load tests: list projects and test runs, then see the summary, errors, failed criteria and response times of a run. Read-only community server, requires a BlazeMeter API key.",
+    repoUrl: "https://github.com/pbandreddy/blazemeter-mcp-server",
+    runtime: "node",
+    installCmd: "true",
+    startCmd: "npx -y blazemeter-mcp@1.0.0",
+    version: "1.0.0",
+    configSchema: {
+      properties: {
+        BASE_URL: {
+          type: "string",
+          required: true,
+          description: "Address of BlazeMeter: https://a.blazemeter.com.",
+        },
+        BZM_USERNAME: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key ID, from the API Keys page of your BlazeMeter settings.",
+        },
+        BZM_PASSWORD: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "API key secret that goes with it.",
+        },
+        BZM_WORKSPACE_ID: {
+          type: "string",
+          description: "Workspace used by default to list projects.",
+        },
+        BZM_ACCOUNT_ID: {
+          type: "string",
+          description: "Account used by default to list workspaces.",
+        },
+      },
+    },
+  },
+  {
+    // PyPI: mcp-plurk, community server, needs Python 3.14.
+    slug: "plurk",
+    name: "Plurk",
+    description:
+      "Use the Plurk social network: read your timeline and replies, search public posts, look up a profile, post and reply. It posts as you. Community server, requires the free keys of a Plurk app.",
+    repoUrl: "https://github.com/asgard-ai-platform/mcp-plurk",
+    runtime: "node",
+    installCmd: "command -v uvx >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh",
+    startCmd: "uvx --python 3.14 mcp-plurk@0.1.0",
+    version: "0.1.0",
+    configSchema: {
+      properties: {
+        PLURK_CONSUMER_KEY: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "App key, from plurk.com/PlurkApp once your app is created.",
+        },
+        PLURK_CONSUMER_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "App secret, from the same page.",
+        },
+        PLURK_ACCESS_TOKEN: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Access token, made with the test console link of your app.",
+        },
+        PLURK_ACCESS_TOKEN_SECRET: {
+          type: "string",
+          required: true,
+          secret: true,
+          description: "Access token secret that goes with it.",
+        },
+      },
+    },
+  },
 ];
 
 // Servers with no viable runtime in a Node box: github (Go/Docker-only) and the
@@ -13201,4 +14145,45 @@ export const CATEGORY: Record<string, string> = {
   "apache-doris": "data",
   "league-of-legends": "utility",
   teradata: "data",
+  // Added 2026-12-26 (niche batch 21)
+  "bambu-lab": "creative",
+  basecamp: "productivity",
+  cardano: "data",
+  codeforces: "dev",
+  "apache-kafka": "data",
+  igdb: "utility",
+  line: "productivity",
+  looker: "data",
+  mantine: "dev",
+  polars: "dev",
+  solana: "data",
+  spinnaker: "dev",
+  "starling-bank": "productivity",
+  steamdb: "utility",
+  storyblok: "web",
+  svgo: "web",
+  tidal: "creative",
+  wakatime: "dev",
+  wasabi: "data",
+  // Added 2026-12-27 (niche batch 22)
+  "apache-flink": "data",
+  conan: "dev",
+  groupme: "productivity",
+  mixcloud: "creative",
+  modelscope: "ai",
+  pastebin: "dev",
+  "stack-exchange": "dev",
+  tablecheck: "productivity",
+  "app-store": "data",
+  unity: "dev",
+  mariadb: "data",
+  picnic: "utility",
+  padlet: "productivity",
+  overleaf: "productivity",
+  "akamai-cloud": "dev",
+  adonisjs: "dev",
+  siemens: "dev",
+  celery: "dev",
+  blazemeter: "dev",
+  plurk: "productivity",
 };
